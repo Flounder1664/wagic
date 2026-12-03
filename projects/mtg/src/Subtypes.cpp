@@ -45,17 +45,30 @@ int Subtypes::find(string value, bool forceAdd)
     return id;
 }
 
-// Adds a subtype to the list, and associated it with a parent type.
-//The association can happen only once, a subtype is then definitely associated to its parent type.
-// If you associate "goblin" to "creature", trying to associate "goblin" to "land" afterwards will fail. "goblin" will stay associated to its first parent.
+// Adds a subtype to the list, and files it under a parent type.
+//A subtype's parent is the type most cards file it under; a tie keeps the earlier one. It used to
+//be whichever card filed it LAST, so the parent depended on load order and on every card made
+//later in the session: at load Angel ended up an Instant type (Sarah's Wings, a Tribal Instant),
+//Horse, Samurai, Unicorn and Fish non-creature types too, so "loses all creature types" (Noggle the
+//Mind) left them on the creature. Counting keeps Forest a land type although Dryad Arbor is a creature.
 int Subtypes::add(string value, unsigned int parentType)
 {
     unsigned int subtype = find(value);
-    if (parentType && isSubType(subtype))
+    if (parentType && isSubType(subtype) && parentType < 64)
     {
         if ((unsigned int)(subtypesToType.size()) < subtype + 1)
+        {
             subtypesToType.resize(1 + subtype * 2, 0); //multiplying by 2 to avoid resizing at every insertion
-        subtypesToType[subtype] = parentType;
+            parentVotes.resize(subtypesToType.size());
+        }
+        vector<int>& votes = parentVotes[subtype];
+        if (votes.size() < parentType + 1)
+            votes.resize(parentType + 1, 0);
+        votes[parentType]++;
+        unsigned int current = subtypesToType[subtype];
+        int currentVotes = (current && current < votes.size()) ? votes[current] : 0;
+        if (!current || votes[parentType] > currentVotes)
+            subtypesToType[subtype] = parentType;
     }
     if (isSubType(subtype) && (parentType == TYPE_CREATURE))
     {

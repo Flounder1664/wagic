@@ -1865,13 +1865,10 @@ bool TypeTargetChooser::canTarget(Targetable * target,bool withoutProtections)
         {
 
             if (card->hasSubtype(types[i])) return true;
-            if (card->data->basicAbilities[(int)Constants::CHANGELING])
-            {
-                if (!MTGAllCards::isSubtypeOfType(i,Subtypes::TYPE_CREATURE))
-                    return false;
-
+            //a changeling is every creature type. This passed the loop index i, not types[i], so no
+            //changeling could ever be chosen by a creature-type target (Rend Spirit).
+            if (card->data->basicAbilities[(int)Constants::CHANGELING] && MTGAllCards::isSubtypeOfType(types[i], Subtypes::TYPE_CREATURE))
                 return true;
-            }
             if(card->getLCName().size())
             {
             if (MTGAllCards::findType(card->getLCName()) == types[i]) 

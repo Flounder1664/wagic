@@ -41,7 +41,8 @@ public:
 protected:
     map<string, int> values;
     vector<string> valuesById;
-    vector<unsigned int> subtypesToType;
+    vector<unsigned int> subtypesToType; //each subtype's parent type: the one most cards file it under
+    vector<vector<int> > parentVotes;     //[subtype][parent type] = how many times it was filed there
 public:
     vector<string> subtypesCreature;
     Subtypes();

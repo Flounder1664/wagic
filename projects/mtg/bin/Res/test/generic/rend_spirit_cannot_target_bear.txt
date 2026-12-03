@@ -1,0 +1,20 @@
+#Negative twin of rend_spirit_targets_changeling: Grizzly Bears is not a Spirit, so the click on it
+#does not choose a target and the Bears stay on the battlefield.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Rend Spirit
+manapool:{2}{B}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Rend Spirit
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Rend Spirit
+manapool:{2}{B}
+[PLAYER2]
+inplay:Grizzly Bears
+[END]

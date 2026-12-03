@@ -1557,6 +1557,44 @@ void TestSuite::pregameTests()
         }
     }
 
+    //A subtype's parent type is the one most cards file it under, not whichever card filed it last:
+    //that made "loses all creature types" (116 cards) depend on the order the primitive files were
+    //read, which differs between readdir, core.zip and Android. And a creature's or Kindred card's
+    //subtypes are creature types whatever its other types ("Enchantment Creature", "Kindred Instant").
+    nbTests++;
+    Log("<h3>pregame/SubtypeParentByMajority</h3>");
+    {
+        Subtypes st;
+        for (int i = 0; i < 3; i++)
+        {
+            st.add("Bear", Subtypes::TYPE_CREATURE);
+            st.add("Forest", Subtypes::TYPE_LAND);
+        }
+        st.add("Bear", Subtypes::TYPE_ENCHANTMENT); //filed last, but a minority
+        st.add("Forest", Subtypes::TYPE_CREATURE);  //Dryad Arbor
+        bool ok = st.isSubtypeOfType(st.find("Bear"), Subtypes::TYPE_CREATURE)
+            && st.isSubtypeOfType(st.find("Forest"), Subtypes::TYPE_LAND);
+        CardPrimitive enchantmentCreature;
+        enchantmentCreature.setType("Enchantment");
+        enchantmentCreature.setSubtype("Creature");
+        enchantmentCreature.setSubtype("Zzpregamebeast");
+        CardPrimitive kindredInstant;
+        kindredInstant.setType("Kindred");
+        kindredInstant.setSubtype("Instant");
+        kindredInstant.setSubtype("Zzpregameangel");
+        ok = ok && MTGAllCards::isSubtypeOfType(MTGAllCards::findType("Zzpregamebeast"), Subtypes::TYPE_CREATURE)
+            && MTGAllCards::isSubtypeOfType(MTGAllCards::findType("Zzpregameangel"), Subtypes::TYPE_CREATURE);
+        if (!ok)
+        {
+            sprintf(result, "<span class=\"error\">subtype parent types are not by majority / creature-first: Bear %i Forest %i beast %i angel %i</span><br />",
+                (int) st.isSubtypeOfType(st.find("Bear"), Subtypes::TYPE_CREATURE), (int) st.isSubtypeOfType(st.find("Forest"), Subtypes::TYPE_LAND),
+                (int) MTGAllCards::isSubtypeOfType(MTGAllCards::findType("Zzpregamebeast"), Subtypes::TYPE_CREATURE),
+                (int) MTGAllCards::isSubtypeOfType(MTGAllCards::findType("Zzpregameangel"), Subtypes::TYPE_CREATURE));
+            Log(result);
+            nbFailed++;
+        }
+    }
+
     //Meta theme decks (Nov 2026): every line must resolve through the real deck
     //loader. MTGDeck drops an unknown card name silently, so a typo or a card
     //with no set printing shows up only as a short deck.

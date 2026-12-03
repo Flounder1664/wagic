@@ -368,8 +368,10 @@ void MTGCardInstance::initMTGCI()
             if (subtype == "Clue" || subtype == "Equipment" || subtype == "Food" || subtype == "Treasure")
                 continue;
 
-            // Don't send any event to the gameObserver inside of initMCGI, so calling the parent setSubtype method instead
-            CardPrimitive::setSubtype(subtype.c_str());
+            // Don't send any event to the gameObserver inside of initMCGI, so calling the parent addType
+            //method instead. Not setSubtype: that files the type in the registry, and every changeling
+            //would add a vote to every creature type (Subtypes::add).
+            CardPrimitive::addType(MTGAllCards::findType(subtype));
         }
     }
 

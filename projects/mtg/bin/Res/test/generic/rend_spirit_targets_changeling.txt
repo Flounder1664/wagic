@@ -1,0 +1,20 @@
+#Rend Spirit ("Destroy target Spirit") can target a changeling: it is every creature type. The
+#creature-type target check passed its loop index instead of the type id, so a changeling never
+#matched a creature-type target. Negative twin: rend_spirit_cannot_target_bear.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Rend Spirit
+manapool:{2}{B}
+[PLAYER2]
+inplay:Changeling Outcast
+[DO]
+Rend Spirit
+Changeling Outcast
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Rend Spirit
+[PLAYER2]
+graveyard:Changeling Outcast
+[END]

@@ -1,0 +1,21 @@
+#Noggle the Mind: the enchanted creature is a Noggle and loses all other creature types. Angel is the
+#test because the subtype registry used to file it under whichever card named it LAST at load - Sarah's
+#Wings, a Tribal Instant - so losesubtypesof(creature) left Angel on Serra Angel. Now a subtype's parent
+#is the type most cards file it under. The Noggle type proves the Aura resolved.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Noggle the Mind
+manapool:{1}{U}
+inplay:Serra Angel
+[PLAYER2]
+[DO]
+Noggle the Mind
+Serra Angel
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Serra Angel,Noggle the Mind
+type:Serra Angel=Noggle,-Angel
+[PLAYER2]
+[END]

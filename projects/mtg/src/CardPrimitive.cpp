@@ -258,8 +258,10 @@ void CardPrimitive::setSubtype(const string& value)
         }
     }
 
-    // "Artifact Creature" should have "Creature" as parent type
-    if (parentType == Subtypes::TYPE_ARTIFACT && isCreature())
+    //The subtypes of a creature are creature types whatever its other card types ("Artifact
+    //Creature", "Enchantment Creature"), and so are a Kindred card's (CR 205.3m: "Kindred Instant -
+    //Angel"). Subtypes::add counts the filings, so Dryad Arbor's Forest stays a land type.
+    if (parentType && (isCreature() || hasSubtype(Subtypes::TYPE_KINDRED) || hasSubtype(MTGAllCards::findType("Tribal", false))))
         parentType = Subtypes::TYPE_CREATURE;
 
     int id = MTGAllCards::add(value, parentType);
