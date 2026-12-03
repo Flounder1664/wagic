@@ -1,0 +1,37 @@
+#Sygg, Wanderwine Wisdom: its enter trigger gives target creature "whenever this creature deals
+#combat damage to a player, draw a card" until end of turn. John (scenario 65, 2026-10-31): Grizzly
+#Bears hit the opponent and he drew nothing. Bears attacks: opponent at 18 and Mountain drawn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+hand:696722
+manapool:{1}{U}
+library:Plains,Swamp,Mountain
+[PLAYER2]
+library:Forest,Forest,Forest
+[DO]
+696722
+Grizzly Bears
+next
+#begin
+next
+#attackers
+Grizzly Bears
+next
+#blockers
+next
+#damage
+next
+#end combat
+next
+[ASSERT]
+SECONDMAIN
+[PLAYER1]
+inplay:Grizzly Bears,696722
+hand:Mountain
+library:Plains,Swamp
+[PLAYER2]
+life:18
+library:Forest,Forest,Forest
+[END]

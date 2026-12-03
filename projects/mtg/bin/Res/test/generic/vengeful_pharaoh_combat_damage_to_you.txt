@@ -1,0 +1,29 @@
+#Vengeful Pharaoh: whenever combat damage is dealt to you while it is in your graveyard, destroy target
+#attacking creature, then put the Pharaoh on top of your library. Its trigger was written
+#@combatdamaged(player,planeswalker), a comma form the trigger parser does not read, so it never fired
+#(found 2026-12-03 beside Sygg's, scenario 65). The opponent's Hill Giant attacks unblocked.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Vengeful Pharaoh
+library:Plains,Plains
+[PLAYER2]
+inplay:Hill Giant
+library:Forest,Forest
+[DO]
+goto end
+goto combatattackers
+Hill Giant
+next
+next
+Hill Giant
+[ASSERT]
+COMBATDAMAGE
+[PLAYER1]
+life:17
+library:Vengeful Pharaoh,*,*
+[PLAYER2]
+graveyard:Hill Giant
+hand:*
+library:*
+[END]
