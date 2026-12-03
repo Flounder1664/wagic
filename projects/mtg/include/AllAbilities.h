@@ -3239,12 +3239,31 @@ public:
     bool nonstatic;
     bool cda;
     int triggers;
+    //"until your next turn" (uynt): ends when its controller's next turn begins, not at end of
+    //turn and not when the source leaves (Oko, Lorwyn Liege +1). Added by PTInstant through a
+    //GenericAbilityMod, which leaves the removal to this testDestroy.
+    bool uynt;
+    int uyntTurn;
+    int uyntControllerId;
     APowerToughnessModifier(GameObserver* observer, int id, MTGCardInstance * _source, MTGCardInstance * _target, WParsedPT * wppt,string PT, bool nonstatic) :
         MTGAbility(observer, id, _source, _target), wppt(wppt),PT(PT),nonstatic(nonstatic)
     {
         aType = MTGAbility::STANDARD_PUMP;
         cda = PT.find("cdaactive") != string::npos;
         triggers = 0;
+        uynt = false;
+        uyntTurn = 0;
+        uyntControllerId = 0;
+    }
+    int testDestroy()
+    {
+        if (!uynt)
+            return MTGAbility::testDestroy();
+        if (game->turn > uyntTurn && game->currentPlayer->getId() == uyntControllerId)
+            return 1;
+        if (!target || !game->isInPlay((MTGCardInstance *) target))
+            return 1;
+        return 0;
     }
     
     void Update(float)
@@ -3377,6 +3396,11 @@ public:
             }
             else
                 _target->addptbonus(wppt->power.getValue(),wppt->toughness.getValue());
+        }
+        if (uynt)
+        {
+            uyntTurn = game->turn;
+            uyntControllerId = source->controller()->getId();
         }
         if(_target->has(Constants::INDESTRUCTIBLE) && wppt->toughness.getValue() < 0 && _target->toughness <= 0)
             _target->toGrave(true); // The indestructible creatures can have different destination zone after death.
@@ -6082,6 +6106,7 @@ public:
     bool nonstatic;
     int lastTriggeredTurn;
     WParsedPT * newWppt;
+    bool uynt; //"until your next turn" rather than until end of turn
     PTInstant(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target, WParsedPT * wppt, string s = "", bool nonstatic = false);
     int resolve();
     const string getMenuText();

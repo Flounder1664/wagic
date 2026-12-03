@@ -9829,6 +9829,7 @@ InstantAbility(observer, id, source, target), wppt(wppt), s(s), nonstatic(nonsta
     ability = NEW APowerToughnessModifier(game, id, source, target, wppt, s, nonstatic);
     aType = MTGAbility::STANDARD_PUMP;
     lastTriggeredTurn = source->getObserver()->turn;
+    uynt = false;
 }
 
 int PTInstant::resolve()
@@ -9840,6 +9841,16 @@ int PTInstant::resolve()
     lastTriggeredTurn = source->getObserver()->turn;
     APowerToughnessModifier * a = ability->clone();
     a->triggers = ability->triggers;
+    if (uynt)
+    {
+        //GenericInstantAbility removes what it holds at end of turn; this one ends itself when
+        //its controller's next turn begins (APowerToughnessModifier::testDestroy)
+        a->uynt = true;
+        GenericAbilityMod * wrapper = NEW GenericAbilityMod(game, 1, source, (Damageable *) (this->target), a);
+        wrapper->addToGame();
+        ((Damageable *) (this->target))->afterDamage();
+        return 1;
+    }
     GenericInstantAbility * wrapper = NEW GenericInstantAbility(game, 1, source, (Damageable *) (this->target), a);
     wrapper->addToGame();
     ((Damageable *) (this->target))->afterDamage();//additional check the negative pt after resolving..

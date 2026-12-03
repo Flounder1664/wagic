@@ -6147,6 +6147,15 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
     {
         if(s.find("nonstatic") != string::npos)
             nonstatic = true;
+        //"until your next turn" from an activated ability or a spell (Oko, Lorwyn Liege +1): it used
+        //to be a PTInstant like any other, so it ended at end of turn
+        bool ptUynt = untilYourNextTurn && !forceUEOT && !forceForever;
+        if (ptUynt && (activated || card->hasType(Subtypes::TYPE_INSTANT) || card->hasType(Subtypes::TYPE_SORCERY)))
+        {
+            PTInstant * pti = NEW PTInstant(observer, id, card, target, wppt, s, nonstatic);
+            pti->uynt = true;
+            return pti;
+        }
         if (!activated)
         {
             if (((card->hasType(Subtypes::TYPE_INSTANT) || card->hasType(Subtypes::TYPE_SORCERY)) && !forceForever && !untilYourNextEndTurn && !untilYourNextTurn) || forceUEOT)

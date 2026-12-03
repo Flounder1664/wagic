@@ -1,0 +1,30 @@
+#Twin of oko_liege_plus_one_lasts_through_opponents_turn: on Oko's controller's next turn the
+#-2/-0 has ended and Hill Giant is 3/3 again.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:696872
+library:Grizzly Bears,Ornithopter,Shock
+[PLAYER2]
+inplay:Hill Giant
+library:Forest,Forest,Forest
+[DO]
+696872
+menu +1: Target creature gets -2/-0
+Hill Giant
+goto end
+goto firstmain
+goto end
+goto secondmain
+[ASSERT]
+SECONDMAIN
+[PLAYER1]
+inplay:696872
+hand:*
+library:*,*
+[PLAYER2]
+inplay:Hill Giant
+hand:*
+library:*,*
+pt:Hill Giant=3/3
+[END]

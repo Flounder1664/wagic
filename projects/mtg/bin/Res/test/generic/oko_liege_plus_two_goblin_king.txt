@@ -1,0 +1,25 @@
+#Oko, Lorwyn Liege +2: up to one target creature gains all creature types. John (scenario 61,
+#2026-10-31): Grizzly Bears became a Shapeshifter but Goblin King's +1/+1 did not apply. A changeling
+#granted later never got the creature types (they were only added when the card was created).
+#Negative half: the Bears are 2/2 before (Goblin King alone does not pump them) - see the pt below
+#against Goblin King's own 2/2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Goblin King,Grizzly Bears,696872
+library:Hill Giant,Ornithopter,Shock
+[PLAYER2]
+library:Forest,Forest,Forest
+[DO]
+696872
+menu +2: Gains all creature types
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Goblin King,Grizzly Bears,696872
+library:Hill Giant,Ornithopter,Shock
+pt:Grizzly Bears=3/3
+[PLAYER2]
+library:Forest,Forest,Forest
+[END]
