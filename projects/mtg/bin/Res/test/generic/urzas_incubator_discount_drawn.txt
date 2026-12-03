@@ -1,0 +1,25 @@
+#Urza's Incubator naming Giant: a Hill Giant drawn after it entered costs {2} less, so {1}{R}
+#casts it (same one-shot lord as Gathering Stone, scenario 57).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Urza's Incubator,Divination
+manapool:{3}{2}{U}{1}{R}
+library:Forest,Grizzly Bears,Hill Giant
+[PLAYER2]
+[DO]
+Urza's Incubator
+menu Choose a type
+menu Choose a type
+menu Giant
+Divination
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Urza's Incubator,Hill Giant
+hand:Grizzly Bears
+graveyard:Divination
+library:Forest
+[PLAYER2]
+[END]

@@ -1,0 +1,20 @@
+#Gathering Stone naming Giant: Hill Giant ({3}{R}) costs {1} less, so {2}{R} casts it
+#(John, scenario 57: chose Giant and Hill Giant got no discount).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Gathering Stone,Hill Giant
+manapool:{4}{2}{R}
+[PLAYER2]
+[DO]
+Gathering Stone
+menu Choose a type
+menu Choose a type
+menu Giant
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Gathering Stone,Hill Giant
+[PLAYER2]
+[END]

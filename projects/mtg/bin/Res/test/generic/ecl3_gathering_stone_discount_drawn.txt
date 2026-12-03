@@ -1,0 +1,28 @@
+#Gathering Stone naming Bear: a Grizzly Bears DRAWN after the Stone entered also costs {1} less,
+#so {G} casts it (John, scenario 57: no discount on a card that reached the hand later; the bare
+#lord inside chooseatype applied once, to the cards that were there).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Gathering Stone,Divination
+manapool:{4}{2}{U}{G}
+library:Forest,Grizzly Bears,Hill Giant
+[PLAYER2]
+[DO]
+Gathering Stone
+menu Choose a type
+menu Choose a type
+menu Bear
+Hill Giant
+menu cancel
+Divination
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Gathering Stone,Grizzly Bears
+hand:Hill Giant
+graveyard:Divination
+library:Forest
+[PLAYER2]
+[END]
