@@ -1,0 +1,24 @@
+#Bristlebane Outrider with Lure attacks into Grizzly Bears and Hill Giant: Hill Giant must block, and
+#Grizzly Bears (power 2) cannot (John, scenario 34: Hill Giant moved to block, then went back).
+#Without the block P2 would take 3.
+[INIT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:Bristlebane Outrider,Lure@Bristlebane Outrider
+[PLAYER2]
+inplay:Grizzly Bears,Hill Giant
+[DO]
+Bristlebane Outrider
+next
+ai
+next
+next
+[ASSERT]
+SECONDMAIN
+[PLAYER1]
+inplay:Lure,Bristlebane Outrider
+[PLAYER2]
+inplay:Grizzly Bears
+graveyard:Hill Giant
+life:20
+[END]
