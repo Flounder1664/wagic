@@ -1,0 +1,21 @@
+#Torbran: a red source you control deals +2 to a permanent an opponent controls.
+#Shock (2) alone does not kill Hill Giant (3/3); with Torbran it deals 4 and the Giant dies.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:473109
+hand:Shock
+manapool:{R}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Shock
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:473109
+graveyard:Shock
+[PLAYER2]
+graveyard:Hill Giant
+[END]

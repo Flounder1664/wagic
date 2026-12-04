@@ -1,0 +1,40 @@
+#The Flame of Keld chapter III: a red source you control deals +2 this turn. The Saga starts at lore 1;
+#two more first main phases take it to 3. Raging Goblin then attacks unblocked and deals 3.
+#Twin: flame_of_keld_ch2_no_bonus (lore 2, the Goblin deals 1). Grizzly Bears in the graveyard must stay there:
+#chapter III returns nothing.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:The Flame of Keld,Raging Goblin
+graveyard:Grizzly Bears
+library:Hill Giant,Hill Giant,Hill Giant,Hill Giant,Hill Giant,Hill Giant
+[PLAYER2]
+library:Hill Giant,Hill Giant,Hill Giant,Hill Giant
+life:20
+[DO]
+eot
+eot
+eot
+eot
+next
+next
+next
+next
+next
+Raging Goblin
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:The Flame of Keld,Raging Goblin
+counter:The Flame of Keld=Lore:3
+graveyard:Grizzly Bears
+hand:*,*,*,*
+library:*,*
+[PLAYER2]
+hand:*,*
+library:*,*
+life:17
+[END]

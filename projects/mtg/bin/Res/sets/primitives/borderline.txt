@@ -71960,10 +71960,11 @@ type=Land
 [/card]
 [card]
 name=Mechanized Warfare
-auto=@damaged(*|opponentbattlefield) from(artifact[-red]|mybattlefield):all(trigger[to]) damage:1
-auto=@damagefoeof(player) from(artifact[-red]|mybattlefield):damage:1 opponent
-auto=@damaged(*|opponentbattlefield) from(*[-Mechanized Warfare;red]|mybattlefield):all(trigger[to]) damage:1
-auto=@damagefoeof(player) from(*[-Mechanized Warfare;red]|mybattlefield):damage:1 opponent
+#2026-12-04: sources were limited to mybattlefield, so red and artifact SPELLS (Shock) got no +1; now myzones.
+auto=@damaged(*|opponentbattlefield) from(artifact[-red]|myzones):all(trigger[to]) damage:1
+auto=@damagefoeof(player) from(artifact[-red]|myzones):damage:1 opponent
+auto=@damaged(*|opponentbattlefield) from(*[-Mechanized Warfare;red]|myzones):all(trigger[to]) damage:1
+auto=@damagefoeof(player) from(*[-Mechanized Warfare;red]|myzones):damage:1 opponent
 text=If a red or artifact source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 1 instead.
 mana={1}{R}{R}
 type=Enchantment
@@ -117083,7 +117084,7 @@ auto=counter(0/0,1,Lore)
 auto=@each my firstmain:counter(0/0,1,Lore)
 auto=all(*|myhand) reject
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.2.Lore}=) draw:2 controller
-auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}=) moveto(hand) target(*[land;creature]|mygraveyard)
+#2026-12-04: removed a chapter III line that returned a land or creature from the graveyard (not on this card).
 auto=@damaged(creature|opponentBattlefield) from(*[-The Flame of Keld;red]|*) restriction{compare(hascntlore)~equalto~3}:all(trigger[to]) damage:2
 auto=@damaged(creature|myBattlefield) from(*[-The Flame of Keld;red]|myzones) restriction{compare(hascntlore)~equalto~3}:all(trigger[to]) damage:2
 auto=@damageof(player) from(*[-The Flame of Keld;red]|myzones) restriction{compare(hascntlore)~equalto~3}:damage:2 controller
@@ -120374,9 +120375,13 @@ toughness=4
 [/card]
 [card]
 name=Torbran, Thane of Red Fell
-auto=@damaged(creature|opponentBattlefield) from(*[-Torbran^ Thane of Red Fell;red]|*):all(trigger[to]) damage:2
-auto=@combatdamaged(creature|opponentBattlefield) from(this):all(trigger[to]) damage:2
-auto=@damagefoeof(player) from(*[-Torbran^ Thane of Red Fell;red]|*):damage:2 opponent
+#2026-12-04: the old lines filtered sources with *[-Torbran^ Thane of Red Fell;red] and never fired. Other red
+#sources you control: other *[red]|myzones. Torbran itself (also red) gets combat-only lines, because its own +2 is
+#noncombat damage from Torbran and would otherwise trigger itself again.
+auto=@damaged(*|opponentBattlefield) from(other *[red]|myzones):all(trigger[to]) damage:2
+auto=@damagefoeof(player) from(other *[red]|myzones):damage:2 opponent
+auto=@combatdamaged(*|opponentBattlefield) from(this):all(trigger[to]) damage:2
+auto=@combatdamagefoeof(player) from(this):damage:2 opponent
 text=If a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.
 mana={1}{R}{R}{R}
 type=Legendary Creature

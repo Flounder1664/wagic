@@ -1,0 +1,21 @@
+#Torbran, Thane of Red Fell (473109): a red source you control deals +2 to an opponent.
+#Shock to the opponent's face deals 4. Twins: torbran_opponents_torbran_no_bonus, torbran_shock_self_no_bonus.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:473109
+hand:Shock
+manapool:{R}
+[PLAYER2]
+life:20
+[DO]
+Shock
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:473109
+graveyard:Shock
+[PLAYER2]
+life:16
+[END]
