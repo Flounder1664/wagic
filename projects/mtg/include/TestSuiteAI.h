@@ -185,6 +185,9 @@ public:
     std::vector<std::string> expectedPT;
     std::vector<std::string> expectedCounters;
     std::vector<std::string> expectedTypes;
+    //  face:<name-or-id>=<id>         the database id of the face a card in play shows
+    //                                    (which printing a double-faced card turned into, wagic#46)
+    std::vector<std::string> expectedFaces;
     //inplay:<aura>@<card>: (aura, enchanted card), each a name or an id. Seeded attached in
     //[INIT], checked in [ASSERT].
     std::vector<std::pair<std::string, std::string> > attachments;

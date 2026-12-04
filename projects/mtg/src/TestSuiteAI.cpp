@@ -73,6 +73,12 @@ bool TestSuiteAI::parseLine(const string& s)
         expectedCounters.push_back(s.substr(kCounter.size()));
         return true;
     }
+    static const string kFace = "face:";
+    if (s.compare(0, kFace.size(), kFace) == 0)
+    {
+        expectedFaces.push_back(s.substr(kFace.size()));
+        return true;
+    }
     static const string kType = "type:";
     if (s.compare(0, kType.size(), kType) == 0)
     {
@@ -858,6 +864,40 @@ void TestSuiteGame::assertGame()
             {
                 sprintf(result, "<span class=\"error\">==pt problem for '%s' (player %i). Expected %i/%i, got %i/%i==</span><br />",
                                 who.c_str(), i, wantP, wantT, found->getPower(), found->getToughness());
+                Log(result); error++;
+            }
+        }
+        //face:<name-or-id>=<id> - the face a card shows. The suite keeps a card's own id through a
+        //transform (tests name cards by it), so this reads the face the engine tracks instead.
+        for (size_t e = 0; e < endState.players[i]->expectedFaces.size(); ++e)
+        {
+            string spec = endState.players[i]->expectedFaces[e];
+            size_t eq = spec.find('=');
+            if (eq == string::npos)
+            {
+                sprintf(result, "<span class=\"error\">==malformed face: assertion '%s' (want face:name=id)==</span><br />", spec.c_str());
+                Log(result); error++; continue;
+            }
+            string who = spec.substr(0, eq);
+            int wantId = atoi(spec.c_str() + eq + 1);
+            MTGCardInstance * found = NULL;
+            int mtgid = Rules::getMTGId(who);
+            for (int k = 0; k < p->game->inPlay->nb_cards && !found; k++)
+            {
+                MTGCardInstance * c = p->game->inPlay->cards[k];
+                if (!c) continue;
+                if (mtgid ? (c->getMTGId() == mtgid) : (c->getLCName() == who)) found = c;
+            }
+            if (!found)
+            {
+                sprintf(result, "<span class=\"error\">==face: '%s' is not on player %i's battlefield==</span><br />", who.c_str(), i);
+                Log(result); error++; continue;
+            }
+            int got = found->faceMTGId ? found->faceMTGId : found->getMTGId();
+            if (got != wantId)
+            {
+                sprintf(result, "<span class=\"error\">==face problem for '%s' (player %i). Expected face %i, got %i==</span><br />",
+                                who.c_str(), i, wantId, got);
                 Log(result); error++;
             }
         }

@@ -1,0 +1,34 @@
+#wagic#46: a DFC flipping back and forth alternates between exactly its own two ids. The
+#second INR printing of Village Messenger (687839 // 687840) transforms at the next upkeep
+#(no spells cast), then player 1 casts two spells on their turn and it transforms back at the
+#following upkeep. It must end on 687839; by name it came back as the first printing, 686019.
+#Proof: with the id lookup disabled each test fails when run alone. In a full run an earlier
+#test can leave the right printing in getCardByName's name cache, so the old code may pass.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:687839
+hand:Ornithopter,Ornithopter
+library:Alpha Tyrranax,Ancient Carp
+[PLAYER2]
+library:Barbarian Horde,Craw Wurm,Hill Giant
+[DO]
+goto upkeep
+goto draw
+goto upkeep
+goto firstmain
+Ornithopter
+Ornithopter
+goto upkeep
+goto draw
+[ASSERT]
+DRAW
+[PLAYER1]
+inplay:687839,Ornithopter,Ornithopter
+hand:Ancient Carp
+library:Alpha Tyrranax
+face:687839=687839
+[PLAYER2]
+hand:Hill Giant,Craw Wurm
+library:Barbarian Horde
+[END]

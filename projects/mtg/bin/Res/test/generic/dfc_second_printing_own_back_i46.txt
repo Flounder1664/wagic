@@ -1,0 +1,26 @@
+#wagic#46: a DFC transforms into the back of ITS OWN printing. INR registers Village
+#Messenger twice (686019 // 686020 and 687839 // 687840). The second printing used to turn into
+#the first printing's back, 686020, because the other face was found by name within the set.
+#No spell is cast this turn, so at the next upkeep 687839 transforms; it must show 687840.
+#Proof: with the id lookup disabled each test fails when run alone. In a full run an earlier
+#test can leave the right printing in getCardByName's name cache, so the old code may pass.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:687839
+library:Alpha Tyrranax,Ancient Carp
+[PLAYER2]
+library:Barbarian Horde,Craw Wurm
+[DO]
+goto upkeep
+goto draw
+[ASSERT]
+DRAW
+[PLAYER1]
+inplay:687840
+library:Alpha Tyrranax,Ancient Carp
+face:687839=687840
+[PLAYER2]
+hand:Craw Wurm
+library:Barbarian Horde
+[END]
