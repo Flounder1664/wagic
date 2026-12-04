@@ -16183,6 +16183,7 @@ toughness=6
 [/card]
 [card]
 name=Bristlebane Outrider
+#VERIFIED IN GAME 2026-12-04 (John, scenario queue): with Lure, the computer blocked with Hill Giant and not Grizzly Bears; power 2 or less cannot block it (scenario 34).
 auto=cantbeblockedby(creature[power<=2])
 auto=aslongas(other creature[fresh]|mybattlefield) 2/0
 note=The +2/+0 checks for another creature you control that entered this turn and is still on the battlefield; one that entered and has since left no longer counts.
@@ -124386,6 +124387,7 @@ toughness=2
 [/card]
 [card]
 name=Sygg, Wanderwine Wisdom
+#VERIFIED IN GAME 2026-12-04 (John, scenario queue): enter trigger targets your creature, which draws you a card when it deals combat damage to the opponent (scenario 65).
 backside=Sygg, Wanderbrine Shield
 anyzone={0}:doubleside(backside)
 abilities=unblockable
@@ -147472,6 +147474,7 @@ toughness=2
 [/card]
 [card]
 name=Amazing Acrobatics
+#VERIFIED IN GAME 2026-12-04 (John, scenario queue): both modes cast in response to the computer's spell: countered it and tapped creatures (scenario 50).
 #REVIEW-V counter and Both modes are tested with player 2 countering (om1_amazing_acrobatics_*)
 auto=choice name(Counter target spell) fizzle target(*|stack)
 auto=choice name(Tap one or two target creatures) tap target(<upto:2>creature)
@@ -148181,6 +148184,7 @@ toughness=1
 [/card]
 [card]
 name=Origin of Spider-Man
+#VERIFIED IN GAME 2026-12-04 (John, scenario queue): all three chapters in one game, chapter III fired once (scenario 49).
 auto=counter(0/0,1,Lore)
 auto=@each my firstmain:counter(0/0,1,Lore)
 auto=token(Spider,Creature Spider,2/1,green,reach)
