@@ -18,6 +18,8 @@ The Action Stack contains all information for Game Events that can be interrupte
 #include "CardSelector.h"
 #include "CrashLog.h"
 #include "MTGCardInstance.h"
+#include "ActionLayer.h"
+#include "SimpleMenu.h"
 #include <typeinfo>
 #include <sstream>
 
@@ -1608,6 +1610,42 @@ void ActionStack::Render()
     float height = 25;
     float currenty = y0 + 5;
 
+    //"Look at the board" while ordering triggers: the stack as it stands, top (resolves first) at the
+    //top, with no interrupt buttons - nothing can be done to it until the triggers are ordered
+    if (mode == ACTIONSTACK_STANDARD && isBrowsingTriggerOrder())
+    {
+        float total = 0.f;
+        for (size_t i = 0; i < mObjects.size(); i++)
+        {
+            Interruptible * current = (Interruptible *) mObjects[i];
+            if (current && current->state == NOT_RESOLVED)
+                total += current->mHeight;
+        }
+        const float panel = y0 + 16; //below the phase bar, which says "press Next to order them"
+        const float top = panel + 18;
+        JRenderer * renderer = JRenderer::GetInstance();
+        renderer->FillRect(x0 - 7, panel, width + 17, total + 22, ARGB(225,5,5,5));
+        renderer->DrawRect(x0 - 7, panel, width + 17, total + 22, ARGB(255,240,240,240));
+        WFont * mFont = observer->getResourceManager()->GetWFont(Fonts::MAIN_FONT);
+        mFont->SetBase(0);
+        mFont->SetScale(DEFAULT_MAIN_FONT_SCALE);
+        mFont->SetColor(ARGB(255,255,255,255));
+        mFont->DrawString(_("Stack (top resolves first)"), x0 + 5, panel + 3);
+        float below = 0.f;
+        for (size_t i = 0; i < mObjects.size(); i++)
+        {
+            Interruptible * current = (Interruptible *) mObjects[i];
+            if (current && current->state == NOT_RESOLVED)
+            {
+                below += current->mHeight;
+                current->x = x0;
+                current->y = top + (total - below);
+                current->Render();
+            }
+        }
+        return;
+    }
+
     if (mode == ACTIONSTACK_STANDARD)
     {
         if (!askIfWishesToInterrupt || !askIfWishesToInterrupt->displayStack())
@@ -2373,7 +2411,16 @@ string ActionStack::triggerOrderLabel(MTGAbility * a, bool shortForm)
         return "Triggered ability";
     MTGCardInstance * card = a->source;
     string name = card->name;
-    const string& text = card->text;
+    //Drawing a card (the menu's own preview, a zoom) formats its text once and empties card->text
+    //(CardPrimitive::getFormattedText): read it back from the formatted lines then, or the menu
+    //reopened after "Look at the board" loses the card's words ("Cinder Giant: Deal 2 Damage")
+    string text = card->text;
+    if (text.empty())
+    {
+        const vector<string>& lines = card->getFormattedText(true);
+        for (size_t i = 0; i < lines.size(); i++)
+            text += (i ? " " : "") + orderTrim(lines[i]);
+    }
     GenericTriggeredAbility * gta = dynamic_cast<GenericTriggeredAbility *>(a);
     string spec = gta ? gta->triggerSpec : "";
     string effectLine = gta ? gta->effectLine : "";
@@ -2646,6 +2693,39 @@ bool ActionStack::orderNeedsMenu()
     return false;
 }
 
+//The entry as the menu draws it, cut at a word until, highlighted (the enlarged size), it ends left
+//of the card preview: measured with the menu's own font, at the game's virtual screen size, which
+//the window scales as a whole (John's 2000-pixel window shows the same layout as 480).
+static string orderFitMenuLabel(const string& number, string label, const string& suffix)
+{
+    string out = number + label + suffix;
+    WFont * font = WResourceManager::Instance() ? WResourceManager::Instance()->GetWFont(Fonts::MAIN_FONT) : NULL;
+    if (!font)
+        return out;
+    const float room = SimpleMenu::itemRoomLeftOf(ActionLayer::menuPreviewLeft());
+    float backup = font->GetScale();
+    font->SetScale(1.2f); //SimpleButton's SCALE_SELECTED: every entry is compact, as some are 20+ long
+    //a font with no glyphs loaded (the headless test build) measures nothing: leave the label whole
+    float probe = font->GetStringWidth("Keep this order");
+    while (probe > 0 && probe < 1000 && font->GetStringWidth(out.c_str()) > room && label.size() > 8)
+    {
+        string body = label;
+        if (body.size() > 3 && body.compare(body.size() - 3, 3, "...") == 0)
+            body.erase(body.size() - 3);
+        size_t space = body.rfind(' ');
+        if (space == string::npos || space < 4)
+            body.erase(body.size() - 1);
+        else
+            body.erase(space);
+        while (body.size() && string(",.:- ").find(body[body.size() - 1]) != string::npos)
+            body.erase(body.size() - 1);
+        label = body + "...";
+        out = number + label + suffix;
+    }
+    font->SetScale(backup);
+    return out;
+}
+
 void ActionStack::openTriggerOrderMenu()
 {
     MTGCardInstance * menuCard = ((StackAbility *) orderPending[0])->ability->source;
@@ -2677,11 +2757,12 @@ void ActionStack::openTriggerOrderMenu()
     for (size_t g = 0; g < orderGroups.size(); g++)
     {
         MTGAbility * a = ((StackAbility *) orderGroups[g][0])->ability;
-        std::ostringstream label;
-        label << (orderPicks + g + 1) << ". " << (clash[g] ? labels[g] : shown[g]);
+        std::ostringstream number, suffix;
+        number << (orderPicks + g + 1) << ". ";
         if (orderGroups[g].size() > 1)
-            label << " (x" << orderGroups[g].size() << ")";
-        entries.push_back(NEW ATriggerOrderEntry(observer, menuCard, label.str(), a->source));
+            suffix << " (x" << orderGroups[g].size() << ")";
+        string label = orderFitMenuLabel(number.str(), clash[g] ? labels[g] : shown[g], suffix.str());
+        entries.push_back(NEW ATriggerOrderEntry(observer, menuCard, label, a->source));
     }
     ATriggerOrderMenu * menu = NEW ATriggerOrderMenu(observer, observer->mLayers->actionLayer()->getMaxId(), menuCard, entries);
     menu->addToGame();

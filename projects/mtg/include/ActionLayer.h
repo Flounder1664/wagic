@@ -33,6 +33,8 @@ public:
     //True while an open menu is drawing a preview card for its highlighted entry: the
     //CardSelector's hover preview then stays hidden instead of covering it (John, 2026-11-22).
     bool isShowingMenuPreview();
+    //Left edge of the single card preview drawn beside a menu (Render)
+    static float menuPreviewLeft();
     int stuffHappened;
     virtual void Render();
     virtual void Update(float dt);

@@ -222,6 +222,11 @@ bool ActionLayer::isShowingMenuPreview()
     return entry >= 0 && entry < (int) menuPreviewCards.size() && menuPreviewCards[entry];
 }
 
+float ActionLayer::menuPreviewLeft()
+{
+    return SCREEN_WIDTH_F - CardGui::BigWidth * 0.80f - 4;
+}
+
 void ActionLayer::Render()
 {
     if (menuObject)
@@ -257,7 +262,7 @@ void ActionLayer::Render()
         }
         else if (entry >= 0 && entry < (int) menuPreviewCards.size() && menuPreviewCards[entry] && observer->getCardSelector())
         {
-            const float scale = 0.80f;
+            const float scale = 0.80f; //menuPreviewLeft()
             Pos pos = Pos(SCREEN_WIDTH_F - CardGui::BigWidth * scale / 2 - 4, 142, scale, 0.0, 255);
             pos.actY = 142;
             CardGui::DrawCard(menuPreviewCards[entry], pos, observer->getCardSelector()->GetDrawMode());
@@ -528,6 +533,17 @@ void ActionLayer::setCustomMenuObject(Targetable * object, bool must,vector<MTGA
             currentActionCard = (MTGCardInstance*)abilities[0]->target;
             abilitiesMenu->Add(mObjects.size()-1, currentAction->getMenuText(),"",false);
         }
+        //One card is drawn at the right of the menu for the highlighted entry: keep the menu (and
+        //its enlarged highlighted entry) left of it (John, 2026-12-04: "the long menu options and
+        //preview clash"). The two-card layout draws at both edges and keeps its own short menu.
+        bool anyPreview = false, anyPair = false;
+        for (size_t k = 0; k < menuPreviewCards.size(); k++)
+        {
+            anyPreview = anyPreview || menuPreviewCards[k];
+            anyPair = anyPair || menuPreviewCards2[k];
+        }
+        if (anyPreview && !anyPair)
+            abilitiesMenu->mMaxRight = menuPreviewLeft();
     }
     if (!must)
         abilitiesMenu->Add(kCancelMenuID, "Cancel");

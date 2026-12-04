@@ -36,6 +36,10 @@ private:
 
 public:
     bool autoTranslate;
+    //Right edge the menu must stay left of (a card preview is drawn beyond it); 0: none
+    float mMaxRight;
+    //The widest item (at its highlighted size) that fits a menu kept left of maxRight
+    static float itemRoomLeftOf(float maxRight);
     bool isMultipleChoice;
     SimpleMenu(JGE*, WResourceManager*, int id, JGuiListener* listener, int fontId, float x, float y, const char * _title = "", int _maxItems = 7, bool centerHorizontal = true, bool centerVertical = true);
     virtual ~SimpleMenu();

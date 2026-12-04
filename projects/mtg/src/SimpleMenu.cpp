@@ -11,6 +11,7 @@ namespace SimpleMenuConst
     const float kPoleWidth = 7;
     const float kVerticalMargin = 20;
     const float kHorizontalMargin = 30;
+    const float kTightMargin = 8;
 
     
 #ifdef TOUCH_ENABLED
@@ -37,6 +38,7 @@ SimpleMenu::SimpleMenu(JGE* jge, WResourceManager* resourceManager, int id, JGui
     : JGuiController(jge, id, listener), fontId(fontId), mCenterHorizontal(centerHorizontal), mCenterVertical(centerVertical), stars(0)
 {
     autoTranslate = true;
+    mMaxRight = 0;
     isMultipleChoice = false;
     mHeight = 2 * SimpleMenuConst::kVerticalMargin;
     mWidth = 0;
@@ -147,10 +149,16 @@ void SimpleMenu::Render()
         if ((!title.empty()) && (mWidth < titleFont->GetStringWidth(title.c_str()))) 
             mWidth = titleFont->GetStringWidth(title.c_str());
          titleFont->SetScale(scaleFactor);
-        mWidth += 2 * SimpleMenuConst::kHorizontalMargin;
+        //beside a card preview the side margins shrink before anything is drawn under the card
+        float margin = SimpleMenuConst::kHorizontalMargin;
+        if (mMaxRight > 0 && mWidth + 2 * margin > mMaxRight - 8)
+            margin = SimpleMenuConst::kTightMargin;
+        mWidth += 2 * margin;
 
         if (mCenterHorizontal)
             mX = (SCREEN_WIDTH_F - mWidth) / 2;
+        if (mMaxRight > 0 && mX + mWidth > mMaxRight - 4)
+            mX = (mMaxRight - 4 - mWidth > 4) ? mMaxRight - 4 - mWidth : 4; //(std::max: windows.h's max macro)
 
         if (mCenterVertical)
             mY = (SCREEN_HEIGHT_F - mHeight) / 2;
@@ -347,6 +355,12 @@ void SimpleMenu::Update(float dt)
         mClosed = false;
         timeOpen += dt * 10;
     }
+}
+
+float SimpleMenu::itemRoomLeftOf(float maxRight)
+{
+    //Render: mX >= 4, mX + mWidth <= maxRight - 4, mWidth = item + 15 + 2 * kTightMargin
+    return maxRight - 8 - 15 - 2 * SimpleMenuConst::kTightMargin;
 }
 
 void SimpleMenu::Add(int id, const string& text, string desc, bool forceFocus)
