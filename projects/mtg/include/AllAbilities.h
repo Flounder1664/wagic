@@ -4977,11 +4977,13 @@ public:
     MTGAbility * a;
     ThisDescriptor * td;
     string restrictionCheck;
+    bool keepWatching; //"while" in the line: keep checking the condition after a trigger resolves it
     AThis(GameObserver* observer, int _id, MTGCardInstance * _source, Damageable * _target, ThisDescriptor * _td, MTGAbility * ability, string restriction = "") :
         MTGAbility(observer, _id, _source, _target), NestedAbility(ability)
     {
         td = _td;
         restrictionCheck = restriction;
+        keepWatching = false;
         ability->source = source;
         ability->target = target;
         a = NULL;
@@ -5026,6 +5028,17 @@ public:
             removeAbilityFromGame();
         }
         if (ability->oneShot) a = NULL; //allows to call the effect several times
+        return 1;
+    }
+
+    //A this(...) condition in a triggered ability's effect is an "if" checked once, as the trigger
+    //resolves. The started ability then lives and ends on its own (a targeted must MayAbility
+    //deletes itself once its target is picked), so the pointer to it is dropped at once.
+    int resolveOnce()
+    {
+        a = NULL;
+        resolve();
+        a = NULL;
         return 1;
     }
 

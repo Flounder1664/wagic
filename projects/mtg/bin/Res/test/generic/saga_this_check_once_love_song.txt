@@ -1,0 +1,44 @@
+#Love Song of Night and Day played chapter by chapter, not read ahead: chapter III must ask for its
+#targets ONCE. A "this(counter...)" check in a trigger's effect used to stay in the game after the
+#trigger resolved. The chapter III line triggers at lore 2 too (its check fails then), so at lore 3 that
+#leftover check asked for chapter III as well as the real lore-3 trigger. One answer left the other
+#prompt open, the stack never emptied and the Saga was never sacrificed. Chapter II here only makes a
+#token, so nothing hid the extra prompt (on Summon: Primal Garuda a dangling pointer sometimes removed
+#it, depending on heap layout). Fixed 2026-12-04: the check runs once, when the trigger resolves.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Eager Cadet
+hand:Love Song of Night and Day
+manapool:{2}{W}
+library:Hill Giant,Hill Giant,Hill Giant,Hill Giant,Hill Giant,Hill Giant,Hill Giant,Hill Giant
+[PLAYER2]
+library:Hill Giant,Hill Giant,Hill Giant,Hill Giant,Hill Giant,Hill Giant,Hill Giant,Hill Giant
+[DO]
+Love Song of Night and Day
+choice 0
+eot
+eot
+next
+next
+next
+eot
+eot
+next
+next
+next
+Grizzly Bears
+Eager Cadet
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Eager Cadet,*
+pt:Grizzly Bears=3/3
+pt:Eager Cadet=2/2
+graveyard:Love Song of Night and Day
+hand:*,*,*,*
+library:*,*,*,*
+[PLAYER2]
+hand:*,*,*,*
+library:*,*,*,*
+[END]

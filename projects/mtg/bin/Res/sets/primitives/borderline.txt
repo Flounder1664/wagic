@@ -6890,7 +6890,7 @@ auto=counter(0/0,1,Lore)
 auto=@each my firstmain:counter(0/0,1,Lore)
 auto=destroy target(*[-land])
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.2.Lore}=2) deplete:3
-#Final chapter: keep the sacrifice line BELOW this one. A this() watcher from an earlier chapter already delivers it, so a later sacrifice opens a second target menu (saga order audit 2026-10-27).
+#Final chapter: the sacrifice line sits BELOW this one (saga order audit 2026-10-27). The audit's reason, a this() check left over from an earlier chapter that delivered this one, is gone since 2026-12-04: a this() in a trigger is now checked once, when it resolves.
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) may reject notatarget(*|myhand) and!(target(*[creature;land]|myGraveyard) moveTo(hand))!
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) sacrifice(this)
 text=(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.) -- I - Destroy target nonland permanent. -- II - Mill three cards. -- III - You may discard a card. When you do, return target creature or land card from your graveyard to your hand.
@@ -116696,7 +116696,7 @@ auto=@each my firstmain:counter(0/0,1,Lore)
 auto=deplete:3 opponent
 auto=deplete:3 controller
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.2.Lore}=) ability$!name(Choose one) choice name(Don't exile any card) donothing _ choice name(Exile 1 card) moveto(exile) target(<1>*|graveyard) && life:1 controller _ choice name(Exile 2 cards) moveto(exile) target(<2>*|graveyard) && life:2 controller!$ controller
-#Final chapter: keep the sacrifice line BELOW this one. A this() watcher from an earlier chapter already delivers it, so a later sacrifice opens a second target menu (saga order audit 2026-10-27).
+#Final chapter: the sacrifice line sits BELOW this one (saga order audit 2026-10-27). The audit's reason, a this() check left over from an earlier chapter that delivered this one, is gone since 2026-12-04: a this() in a trigger is now checked once, when it resolves.
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) moveto(hand) target(*[land;creature]|mygraveyard)
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) sacrifice(this)
 text=(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.) -- I - Each player mills three cards. -- II - Exile up to two target cards from graveyards. For each creature card exiled this way, you gain 1 life. -- III - Return target creature or land card from your graveyard to your hand.
@@ -116789,7 +116789,7 @@ auto=counter(0/0,1,Lore)
 auto=@each my firstmain:counter(0/0,1,Lore)
 auto=name(Create powestone) token(Powerstone)*2 and!( tap(noevent) )!
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.2.Lore}=) all(creature|opponentbattlefield) transforms((,newability[mustattack])) uynt
-#Final chapter: keep the sacrifice line BELOW this one. A this() watcher from an earlier chapter already delivers it, so a later sacrifice opens a second target menu (saga order audit 2026-10-27).
+#Final chapter: the sacrifice line sits BELOW this one (saga order audit 2026-10-27). The audit's reason, a this() check left over from an earlier chapter that delivered this one, is gone since 2026-12-04: a this() in a trigger is now checked once, when it resolves.
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) target(<2>anytarget) damage:type:artifact:mybattlefield
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) sacrifice(this)
 text=(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.) -- I - Create two tapped Powerstone tokens. -- II - Choose two target players. Until your next turn, each creature they control attacks the other chosen player each combat if able. -- III - The Brothers' War deals X damage to any target and X damage to any other target, where X is the number of artifacts you control.
@@ -129479,7 +129479,7 @@ auto=counter(0/0,1,Lore)
 auto=@each my firstmain:counter(0/0,1,Lore)
 auto=create(human:creature human:1/1:white)
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.2.Lore}=) _FOOD_
-#Final chapter: keep the sacrifice line BELOW this one. A this() watcher from an earlier chapter already delivers it, so a later sacrifice opens a second target menu (saga order audit 2026-10-27).
+#Final chapter: the sacrifice line sits BELOW this one (saga order audit 2026-10-27). The audit's reason, a this() check left over from an earlier chapter that delivered this one, is gone since 2026-12-04: a this() in a trigger is now checked once, when it resolves.
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}=) counter(1/1,type:food:mybattlefieldplus1plusend) target(creature|myBattlefield)
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}=) sacrifice(this)
 text=(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.) -- I - Create a 1/1 white Human creature token. -- II - Create a Food token. -- III - Put X +1/+1 counters on target creature you control, where X is one plus the number of Foods you control.
@@ -135530,7 +135530,7 @@ auto=counter(0/0,1,Lore)
 auto=@each my firstmain:counter(0/0,1,Lore)
 auto=deplete:5 controller
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.2.Lore}=2) all(land|mygraveyard) moveto(mybattlefield) and!( tap(noevent) )!
-#Final chapter: keep the sacrifice line BELOW this one. A this() watcher from an earlier chapter already delivers it, so a later sacrifice opens a second target menu (saga order audit 2026-10-27).
+#Final chapter: the sacrifice line sits BELOW this one (saga order audit 2026-10-27). The audit's reason, a this() check left over from an earlier chapter that delivered this one, is gone since 2026-12-04: a this() in a trigger is now checked once, when it resolves.
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) target(other creature|mybattlefield) transforms((,trample,newability[type:land:mybattlefield/type:land:mybattlefield])) ueot
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) sacrifice(this)
 text=I - Mill five cards. -- II - Return all land cards from your graveyard to the battlefield tapped. -- III - Another target creature gains trample and gets +X/+X where X is the number of lands you control.

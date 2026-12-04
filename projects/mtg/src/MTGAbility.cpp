@@ -3281,6 +3281,8 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
             if (result)
             {
                 result->oneShot = oneShot;
+                if (AThis * thisCheck = dynamic_cast<AThis *>(result))
+                    thisCheck->keepWatching = (s.find("while ") != string::npos);
                 a->forcedAlive = forcedalive;
                 if(neverRemove)
                 {
@@ -9197,6 +9199,16 @@ int GenericTriggeredAbility::resolve()
     }
     if (ability->oneShot)
         return ability->resolve();
+    //A trigger whose effect is "this(condition) effect" checks the condition once, now. It used to
+    //add a copy of the this() check to the game for good: a Saga's chapter III line that triggered
+    //at lore 2 (condition false) kept watching, and at lore 3 asked for chapter III a second time,
+    //beside the real lore-3 trigger. The chapter II copy kept a pointer to the MayAbility it had
+    //started, which deletes itself, and at lore 3 removed whatever object now sat at that address.
+    //When malloc happened to put the stray chapter III prompt there, it vanished and the Saga
+    //worked; any change in object sizes made Summon: Primal Garuda stall with a prompt left over.
+    AThis * condition = dynamic_cast<AThis *>(ability);
+    if (condition && !condition->keepWatching)
+        return condition->resolveOnce();
     MTGAbility * clone = ability->clone();
     clone->addToGame();
     return 1;
