@@ -47783,6 +47783,7 @@ toughness=2
 [/card]
 [card]
 name=Gathering Stone
+#VERIFIED IN GAME 2026-12-04 (John, scenario queue): the Giant discount reaches a Hill Giant that arrives in hand later (scenario 57).
 auto=chooseatype transforms((,newability[lord(*[chosentype]|mycastingzone) changecost(colorless:-1)],newability[reveal:1 optionone name(Put into your hand) target(<upto:1>*[chosentype]|reveal) moveto(myhand) optiononeend optiontwo name(Keep it on top) target(<1>*|reveal) moveto(mylibrary) and!( may name(Put it into your graveyard) moveto(mygraveyard) all(*[zpos=1]|mylibrary) )! optiontwoend revealend],newability[@each my upkeep:reveal:1 optionone name(Put into your hand) target(<upto:1>*[chosentype]|reveal) moveto(myhand) optiononeend optiontwo name(Keep it on top) target(<1>*|reveal) moveto(mylibrary) and!( may name(Put it into your graveyard) moveto(mygraveyard) all(*[zpos=1]|mylibrary) )! optiontwoend revealend])) forever chooseend
 text=As this artifact enters, choose a creature type. -- Spells you cast of the chosen type cost {1} less to cast. -- When this artifact enters and at the beginning of your upkeep, look at the top card of your library. If it's a card of the chosen type, you may reveal it and put it into your hand. If you don't put the card into your hand, you may put it into your graveyard.
 mana={4}
@@ -111125,6 +111126,7 @@ toughness=2
 [/card]
 [card]
 name=Shrill Howler
+#VERIFIED IN GAME 2026-12-04 (John, scenario queue): second printing (687845) transforms to its own Howling Chorus art (wagic#46, scenario 61).
 abilities=strong
 auto={5}{G}:flip(Howling Chorus)
 text=Creatures with power less than Shrill Howler's power can't block it. -- {5}{G}: Transform Shrill Howler.
@@ -115099,6 +115101,7 @@ type=Enchantment
 [/card]
 [card]
 name=Smoldering Werewolf
+#VERIFIED IN GAME 2026-12-04 (John, scenario queue): second printing (687837) transforms to its own Erupting Dreadwolf art (wagic#46, scenario 60).
 auto=target(<upto:2>creature) damage:1
 auto={4}{R}{R}:flip(Erupting Dreadwolf)
 text=When Smoldering Werewolf enters, it deals 1 damage to each of up to two target creatures. -- {4}{R}{R}: Transform Smoldering Werewolf.

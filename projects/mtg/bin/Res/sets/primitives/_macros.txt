@@ -227,7 +227,7 @@
 #AUTO_DEFINE _WARDDISCARDRANDOM_ @targeted(this) from(*|opponentzones):choice name(Ward - discard at random) name(Ward - discard at random) target(*|opponentzones) transforms((,newability[pay[[{D}]] name(discard a card at random) donothing?fizzle])) oneshot
 
 # Renown
-#AUTO_DEFINE _RENOWN_($c) this(cantargetcard(*[-renown]) transforms((,newability[@combatdamaged(player) from(this):counter(1/1.$c) && becomes(renown) forever]))
+#AUTO_DEFINE _RENOWN_($c) @combatdamaged(player) from(this):this(cantargetcard(*[-renown])) counter(1/1.$c) && becomes(renown) forever
 
 # Exile card. Return it to the battlefield under its owner's control at the beginning of the next end step.
 # (blink)ueot doesn't work if a creature uses it on itself
