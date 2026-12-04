@@ -289,10 +289,15 @@ public:
         TRIGGER_ORDER_AUTO = 2     //APNAP only
     };
     int triggerOrderMode;
-    //A human-readable "<Card>: <effect>" for a triggered ability, never primitive syntax.
-    static string triggerOrderLabel(MTGAbility * ability);
+    //A human-readable "<Card>: <effect>" for a triggered ability, never primitive syntax. The short
+    //form (about 40 characters) is what the menu shows; the long form is the card's own words, used
+    //when two different triggers in one menu would read the same short.
+    static string triggerOrderLabel(MTGAbility * ability, bool shortForm = true);
     void triggerOrderPicked(int choice);
     bool isOrderingTriggers() { return orderingTriggers; }
+    //"Look at the board": the order menu is put away (nothing resolves, nothing is played) until Next.
+    bool isBrowsingTriggerOrder() { return orderingTriggers && orderBrowsing; }
+    void stopBrowsingTriggerOrder();
 protected:
     vector<Interruptible *> triggerBatch;
     vector<Interruptible *> orderPending; //the asking player's triggers still to order, first-to-resolve first
@@ -302,6 +307,8 @@ protected:
     vector< vector<Interruptible *> > orderGroups;
     int orderPicks;
     bool orderingTriggers;
+    bool orderBrowsing;  //"Look at the board" chosen; Next ends it
+    bool orderReopen;    //Next pressed: Update puts the same menu back
     MTGAbility * orderMenu; //the open ATriggerOrderMenu (compared only, never dereferenced)
     Player * orderingPlayer;
     Player * orderPreviousInterrupter;

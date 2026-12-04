@@ -1859,7 +1859,7 @@ void TestSuiteGame::initGame()
             GenericTriggeredAbility * gta = dynamic_cast<GenericTriggeredAbility *>(al->mObjects[i]);
             if (gta && gta->source)
                 DebugTrace("TRIGGER LABEL | " << gta->source->name << " | @" << gta->triggerSpec << ":" << gta->effectLine
-                           << " | " << ActionStack::triggerOrderLabel(gta));
+                           << " | " << ActionStack::triggerOrderLabel(gta) << " | " << ActionStack::triggerOrderLabel(gta, false));
         }
     }
     //"opening": the hands above are the opening hands; the test's [DO] answers the menus

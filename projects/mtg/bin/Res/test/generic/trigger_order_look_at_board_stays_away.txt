@@ -1,0 +1,24 @@
+#Negative twin of trigger_order_look_at_board_then_next: without Next the put-away order menu does
+#not come back, so the choice answers nothing and both dies triggers are still waiting: nothing
+#drawn, nothing milled.
+triggerorder
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Day of Judgment
+inplay:Burrowing Razormaw,Palace Familiar
+library:Grizzly Bears,Hill Giant,Craw Wurm,Llanowar Elves,Giant Growth,Shock
+manapool:{2}{W}{W}
+[PLAYER2]
+[DO]
+Day of Judgment
+choice 1
+choice 3
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:
+library:Grizzly Bears,Hill Giant,Craw Wurm,Llanowar Elves,Giant Growth,Shock
+graveyard:Palace Familiar,Burrowing Razormaw,Day of Judgment
+[PLAYER2]
+[END]

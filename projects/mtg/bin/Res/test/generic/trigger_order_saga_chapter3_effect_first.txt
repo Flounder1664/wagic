@@ -1,8 +1,8 @@
 #Simultaneous triggers (wagic#14, merged wagic#36): The Elder Dragon War read ahead to chapter III.
-#Chapter III's effect and the Saga's sacrifice trigger together, and the player now orders them. The
-#menu lists the sacrifice first (it is on top); picking the chapter III entry by its label makes the
-#Dragon arrive first, then the Saga is sacrificed. Failed before the menu existed ("menu!" fails
-#when no menu offers the label).
+#Chapter III and the Saga's sacrifice trigger together, but the sacrifice is a state-based action
+#under the rules, not the player's to order: it stays below the chapter and makes no menu (John,
+#2026-12-04). So no order menu holds the stack: the Dragon arrives and the Saga is sacrificed.
+#Failed before the sacrifice was kept out of the menu (the menu held both, the Saga stayed in play).
 triggerorder
 [INIT]
 firstmain
@@ -15,7 +15,6 @@ life:20
 [DO]
 The Elder Dragon War
 choice 2
-menu! 2. The Elder Dragon War: III - Create a 4/4 red Dragon token with flying
 [ASSERT]
 firstmain
 [PLAYER1]

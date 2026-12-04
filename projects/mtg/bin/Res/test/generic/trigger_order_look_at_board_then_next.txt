@@ -1,0 +1,31 @@
+#Simultaneous triggers (wagic#14): "Look at the board (Next to come back)" puts the order menu away so
+#the board and stack can be looked at (John, 2026-12-04). While it is away nothing resolves and a
+#click plays nothing (Lightning Bolt stays in hand); Next brings the same menu back without moving
+#the phase on, and picking Burrowing Razormaw mills before the draw (Hill Giant drawn).
+#Negative twin: trigger_order_look_at_board_stays_away.
+triggerorder
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Day of Judgment,Lightning Bolt
+inplay:Burrowing Razormaw,Palace Familiar
+library:Grizzly Bears,Hill Giant,Craw Wurm,Llanowar Elves,Giant Growth,Shock
+manapool:{2}{W}{W}{R}
+[PLAYER2]
+life:20
+[DO]
+Day of Judgment
+menu! Look at the board (Next to come back)
+Lightning Bolt
+next
+menu! 2. Burrowing Razormaw: Mill four cards
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Lightning Bolt,Hill Giant
+library:Grizzly Bears
+graveyard:Palace Familiar,Burrowing Razormaw,Day of Judgment,Craw Wurm,Llanowar Elves,Giant Growth,Shock
+manapool:{R}
+[PLAYER2]
+life:20
+[END]

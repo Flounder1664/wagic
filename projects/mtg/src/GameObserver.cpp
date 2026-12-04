@@ -360,6 +360,12 @@ void GameObserver::nextCombatStep()
 
 void GameObserver::userRequestNextGamePhase(bool allowInterrupt, bool log)
 {
+    //"Look at the board" put the trigger order menu away: Next only brings it back
+    if (mLayers && mLayers->stackLayer() && mLayers->stackLayer()->isBrowsingTriggerOrder())
+    {
+        mLayers->stackLayer()->stopBrowsingTriggerOrder();
+        return;
+    }
     if (openingActive)
     {
         //the game has not begun: both openings come first (CR 103). Next only brings back an
@@ -1766,6 +1772,10 @@ int GameObserver::cardClick(MTGCardInstance * card, Targetable * object, bool lo
         //Nothing is played before the game begins: during the opening a click only answers a
         //target prompt (Gemstone Caverns' exile) or bottoms a card, above.
         if (openingActive && !targetChooser)
+            return 0;
+        //Nor while the board is looked at during the ordering of triggers (nothing is played until
+        //they are on the stack in order)
+        if (mLayers && mLayers->stackLayer() && mLayers->stackLayer()->isBrowsingTriggerOrder() && !targetChooser)
             return 0;
     }
 

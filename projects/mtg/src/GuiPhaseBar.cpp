@@ -169,6 +169,8 @@ void GuiPhaseBar::Render()
         else
             snprintf(buf, sizeof(buf), "%s", _("Opening hand").c_str());
     }
+    else if (observer->mLayers && observer->mLayers->stackLayer() && observer->mLayers->stackLayer()->isBrowsingTriggerOrder())
+        snprintf(buf, sizeof(buf), "%s", _("Triggers: press Next to order them").c_str());
 #if !defined (PSP)
     if(phaseinfo.get())
     {//fix phaseinfo graphics... should look nice now...
