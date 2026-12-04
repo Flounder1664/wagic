@@ -225,6 +225,7 @@ void MTGCardInstance::initMTGCI()
     setKicks = -1;
     sample = "";
     model = NULL;
+    faceMTGId = 0;
     isToken = false;
     exileRiderSuppressed = false;
     lifeOrig = 0;

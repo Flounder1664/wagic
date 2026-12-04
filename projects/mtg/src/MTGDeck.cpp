@@ -113,7 +113,13 @@ int MTGAllCards::processConfLine(string &s, MTGCard *card, CardPrimitive * primi
         }
         break;
 
-    case 'b': //buyback/Bestow/backside
+    case 'b': //buyback/Bestow/backside/backid
+        if (key == "backid")
+        { //backid: this printing's back face (wagic#46). A _cards.dat key, so it goes on the card.
+            if (!card) card = NEW MTGCard();
+            card->backId = atoi(val.c_str());
+            break;
+        }
         if (!primitive) primitive = NEW CardPrimitive();
         if (key[1] == 'e' && key[2] == 's')
         { //bestow
@@ -181,7 +187,13 @@ int MTGAllCards::processConfLine(string &s, MTGCard *card, CardPrimitive * primi
 
             break;
         }
-    case 'f': //flashback//morph
+    case 'f': //flashback//morph//frontid
+        if (key == "frontid")
+        { //frontid: this printing's front face (wagic#46). A _cards.dat key, so it goes on the card.
+            if (!card) card = NEW MTGCard();
+            card->frontId = atoi(val.c_str());
+            break;
+        }
         {
             if (!primitive) primitive = NEW CardPrimitive();
             if(ManaCost * cost = primitive->getManaCost())

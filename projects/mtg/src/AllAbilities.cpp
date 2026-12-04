@@ -6069,6 +6069,34 @@ AAMeld::~AAMeld()
     SAFE_DELETE(andAbility);
 }
 
+//The other face of a double-faced card, named faceName (wagic#46). When the face the card
+//shows now is linked to its partner by id (backid=/frontid= in _cards.dat) and that partner
+//has the wanted name, that exact printing is used, so every printing turns into its own back
+//and a card flipping back and forth alternates between exactly its own two ids. Otherwise -
+//an unlinked set, or a name that is not the linked face (copy effects, "choose a name") -
+//the first card of that name in the set, as before.
+static MTGCard * findOtherFace(MTGCardInstance * card, const string& faceName)
+{
+    int current = card->faceMTGId ? card->faceMTGId : card->getMTGId();
+    MTGCard * shown = current > 0 ? MTGCollection()->getCardById(current) : NULL;
+    if (shown)
+    {
+        string wanted = faceName;
+        std::transform(wanted.begin(), wanted.end(), wanted.begin(), ::tolower);
+        int linked[2] = { shown->backId, shown->frontId };
+        for (int i = 0; i < 2; i++)
+        {
+            if (!linked[i]) continue;
+            MTGCard * other = MTGCollection()->getCardById(linked[i]);
+            if (!other || !other->data) continue;
+            string otherName = other->data->name;
+            std::transform(otherName.begin(), otherName.end(), otherName.begin(), ::tolower);
+            if (otherName == wanted) return other;
+        }
+    }
+    return MTGCollection()->getCardByName(faceName, card->setId);
+}
+
 //Turn side of double faced cards
 AATurnSide::AATurnSide(GameObserver* observer, int id, MTGCardInstance * card, MTGCardInstance * _target, string SideName) :
     ActivatedAbility(observer, id, card, 0), _SideName(SideName)
@@ -6089,7 +6117,7 @@ int AATurnSide::resolve()
         if(_target->isFlipped == 0){
             if(_SideName == "backside" && _target->backSide != "") 
                 _SideName = _target->backSide; // Added to allow to turn a card on its backside.
-            fcard = MTGCollection()->getCardByName(_SideName, _target->setId);
+            fcard = findOtherFace(_target, _SideName);
             if(!fcard) return 0;
             sideCard = NEW MTGCardInstance(fcard, _target->controller()->game);
             _target->nameOrig = _target->name; 
@@ -6116,7 +6144,7 @@ int AATurnSide::resolve()
                 }
             }
         } else {
-            fcard = MTGCollection()->getCardByName(_target->nameOrig, _target->setId);
+            fcard = findOtherFace(_target, _target->nameOrig);
             if(!fcard) return 0;
             _target->name = _target->nameOrig;
             _target->setName(_target->nameOrig);
@@ -6140,6 +6168,7 @@ int AATurnSide::resolve()
             _target->setMTGId(sideCard->getMTGId());
             _target->setId = sideCard->setId;
         }
+        _target->faceMTGId = sideCard->getMTGId();
         _target->power = sideCard->power;
         _target->toughness = sideCard->toughness;
         _target->origpower = sideCard->origpower;
@@ -6225,7 +6254,7 @@ int AAFlip::resolve()
                 flipStats = _target->chooseaname; // Added to allow the transformation of a card in a choosen name.
             else if(flipStats == "backside" && _target->backSide != "") 
                 flipStats = _target->backSide; // Added to allow the transformation of a card in its backside (e.g. Werewolves transformations).
-            MTGCard * fcard = MTGCollection()->getCardByName(flipStats, _target->setId);
+            MTGCard * fcard = findOtherFace(_target, flipStats);
             if(!fcard) return 0;
             MTGCardInstance * myFlip = NEW MTGCardInstance(fcard, _target->controller()->game);
             MTGCardInstance * myParent = NULL;
@@ -6271,6 +6300,7 @@ int AAFlip::resolve()
                 _target->setMTGId(myFlip->getMTGId());
                 _target->setId = myFlip->setId;
             }
+            _target->faceMTGId = myFlip->getMTGId();
             //check pw
             if(_target->hasType(Subtypes::TYPE_PLANESWALKER))
             {

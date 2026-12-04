@@ -315,6 +315,10 @@ public:
     bool discarded;
     int copiedID;
     int copiedSetID;
+    //Database id of the face this card currently shows, set on every transform (wagic#46).
+    //0 = its own id. Kept apart from getMTGId() because the test suite never changes the id
+    //on a flip (tests name cards by id), and the next flip needs to know which face it is on.
+    int faceMTGId;
     bool canPlayFromLibrary();
     bool StackIsEmptyandSorcerySpeed();
     int forcedBorderA;

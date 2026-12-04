@@ -32,6 +32,8 @@ MTGCard::MTGCard(MTGCard * source)
     mtgid = source->mtgid;
     setId = source->setId;
     data = source->data;
+    backId = source->backId;
+    frontId = source->frontId;
 }
 
 MTGCard::~MTGCard()
@@ -42,6 +44,8 @@ int MTGCard::init()
 {
     setId = 0;
     mtgid = 0;
+    backId = 0;
+    frontId = 0;
     data = NULL;
     rarity = Constants::RARITY_C;
     return 1;

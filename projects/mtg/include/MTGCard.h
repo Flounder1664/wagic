@@ -32,6 +32,11 @@ protected:
 public:
     int setId;
     CardPrimitive * data;
+    //The other face of THIS printing of a double-faced card (wagic#46), from backid= on a
+    //front's _cards.dat entry and frontid= on a back's. 0 = not linked: a transform then finds
+    //the other face by name within the set, which picks the set's first printing.
+    int backId;
+    int frontId;
 
     MTGCard();
     MTGCard(int set_id);
