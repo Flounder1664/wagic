@@ -2726,6 +2726,57 @@ static string orderFitMenuLabel(const string& number, string label, const string
     return out;
 }
 
+//One entry's triggers split into real triggers (CR 603.3b: each is ordered on its own). A card the
+//engine writes as several lines for one printed ability (Bitterblossom: lose life / create Faerie)
+//fires all of them for one event: they are one instance and move together. The k-th time a source's
+//line fired belongs to its k-th instance (two Palace Familiars, or Blood Artist seeing two deaths,
+//are two). Order of first appearance, items in their pending order.
+static vector< vector<Interruptible *> > orderInstances(const vector<Interruptible *>& group)
+{
+    vector< vector<Interruptible *> > instances;
+    vector<MTGCardInstance *> sources;
+    vector< vector<string> > seenLines; //per source: one entry per item already placed
+    vector< vector<int> > seenInstance;
+    for (size_t i = 0; i < group.size(); i++)
+    {
+        MTGAbility * a = ((StackAbility *) group[i])->ability;
+        GenericTriggeredAbility * gta = dynamic_cast<GenericTriggeredAbility *>(a);
+        std::ostringstream key;
+        if (gta)
+            key << gta->triggerSpec << ":" << gta->effectLine;
+        else
+            key << (void *) a;
+        size_t s = std::find(sources.begin(), sources.end(), a->source) - sources.begin();
+        if (s == sources.size())
+        {
+            sources.push_back(a->source);
+            seenLines.push_back(vector<string>());
+            seenInstance.push_back(vector<int>());
+        }
+        //this line's n-th firing for this source joins the source's n-th instance
+        int n = 0;
+        for (size_t k = 0; k < seenLines[s].size(); k++)
+            if (seenLines[s][k] == key.str())
+                n++;
+        vector<int> mine; //this source's instances, in order of creation
+        for (size_t k = 0; k < seenInstance[s].size(); k++)
+            if (std::find(mine.begin(), mine.end(), seenInstance[s][k]) == mine.end())
+                mine.push_back(seenInstance[s][k]);
+        int target;
+        if (n < (int) mine.size())
+            target = mine[n];
+        else
+        {
+            target = (int) instances.size();
+            instances.push_back(vector<Interruptible *>());
+        }
+        instances[target].push_back(group[i]);
+        seenLines[s].push_back(key.str());
+        seenInstance[s].push_back(target);
+    }
+    return instances;
+}
+
 void ActionStack::openTriggerOrderMenu()
 {
     MTGCardInstance * menuCard = ((StackAbility *) orderPending[0])->ability->source;
@@ -2759,8 +2810,9 @@ void ActionStack::openTriggerOrderMenu()
         MTGAbility * a = ((StackAbility *) orderGroups[g][0])->ability;
         std::ostringstream number, suffix;
         number << (orderPicks + g + 1) << ". ";
-        if (orderGroups[g].size() > 1)
-            suffix << " (x" << orderGroups[g].size() << ")";
+        size_t times = orderInstances(orderGroups[g]).size(); //real triggers, not engine lines
+        if (times > 1)
+            suffix << " (x" << times << ")";
         string label = orderFitMenuLabel(number.str(), clash[g] ? labels[g] : shown[g], suffix.str());
         entries.push_back(NEW ATriggerOrderEntry(observer, menuCard, label, a->source));
     }
@@ -2794,9 +2846,12 @@ void ActionStack::triggerOrderPicked(int choice)
         finishTriggerOrder(); //"Keep this order"
         return;
     }
-    for (size_t i = 0; i < orderGroups[index].size(); i++)
+    //one real trigger resolves first: copies stay in the menu, so others can go between them
+    vector< vector<Interruptible *> > instances = orderInstances(orderGroups[index]);
+    vector<Interruptible *> picked = instances.size() ? instances[0] : vector<Interruptible *>();
+    for (size_t i = 0; i < picked.size(); i++)
     {
-        Interruptible * item = orderGroups[index][i];
+        Interruptible * item = picked[i];
         vector<Interruptible *>::iterator it = std::find(orderPending.begin(), orderPending.end(), item);
         if (it == orderPending.end())
             continue; //gone from the stack meanwhile

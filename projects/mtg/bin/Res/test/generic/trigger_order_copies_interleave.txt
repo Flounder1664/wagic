@@ -1,0 +1,26 @@
+#Simultaneous triggers (wagic#14, CR 603.3b): two Palace Familiars and a Burrowing Razormaw die
+#together. The Familiars' triggers are one entry, "(x2)", but each is its own trigger: a pick moves
+#ONE of them, so the mill can go between the two draws (John, 2026-12-04). Draw (Shock), mill four
+#(Giant Growth, Llanowar Elves, Craw Wurm, Hill Giant), draw (Grizzly Bears). Failed before: the
+#pick moved both draws together and the second menu never came (Shock and Giant Growth drawn).
+triggerorder
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Day of Judgment
+inplay:Palace Familiar,Palace Familiar,Burrowing Razormaw
+library:Grizzly Bears,Hill Giant,Craw Wurm,Llanowar Elves,Giant Growth,Shock
+manapool:{2}{W}{W}
+[PLAYER2]
+[DO]
+Day of Judgment
+menu! 2. Palace Familiar: Draw a card (x2)
+menu! 2. Burrowing Razormaw: Mill four cards
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock,Grizzly Bears
+library:
+graveyard:Palace Familiar,Palace Familiar,Burrowing Razormaw,Day of Judgment,Hill Giant,Craw Wurm,Llanowar Elves,Giant Growth
+[PLAYER2]
+[END]

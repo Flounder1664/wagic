@@ -1,0 +1,27 @@
+#Simultaneous triggers (wagic#14): Bitterblossom's "lose 1 life and create a Faerie" is one printed
+#trigger that the engine writes as two lines, and so is Phyrexian Arena's "draw a card and lose 1
+#life". Each is ONE trigger in the order menu, with no "(x2)" (John, 2026-12-04: "they don't happen
+#twice"). Picking the Arena resolves both its halves (draw, lose 1), then Bitterblossom's both.
+#Failed before: the entries read "(x2)".
+triggerorder
+[INIT]
+UNTAP
+[PLAYER1]
+inplay:Phyrexian Arena,Bitterblossom
+library:Grizzly Bears,Hill Giant
+life:20
+[PLAYER2]
+library:Craw Wurm,Craw Wurm,Craw Wurm
+[DO]
+next
+menu! 2. Phyrexian Arena: Draw a card and lose 1 life
+[ASSERT]
+UPKEEP
+[PLAYER1]
+inplay:Phyrexian Arena,Bitterblossom,*
+hand:Hill Giant
+library:Grizzly Bears
+life:18
+[PLAYER2]
+library:Craw Wurm,Craw Wurm,Craw Wurm
+[END]
