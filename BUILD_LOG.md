@@ -117,3 +117,4 @@ Device serials:
 2026-12-04 46392bc1b (wagic-v146-windows)  device=Windows result=core-zip-patch - 1 member(s): sets/primitives/borderline.txt; backup core.zip.ship202612041134.old; read back ok. exes + core.zip from 46392bc1b (this() checked once; Saga comment updates); both exes launch-checked 12s
 2026-12-04 78480b527 (wagic-v146-windows)  device=Windows result=core-zip-patch - 3 member(s): sets/primitives/borderline.txt, sets/primitives/mtg.txt, sets/primitives/planeswalkers.txt; backup core.zip.ship202612041700.old; read back ok. Torbran, Mechanized Warfare, The Flame of Keld fixes (483a6c51a)
 ```
+2026-12-04 207616fa0 (wagic-v146-windows)  device=Windows result=exe-deploy - Wagic.exe + Wagic-testsuite.exe (wagic#46: DFC transform uses backid=/frontid= so each printing flips to its own face). Full WSL suite 0/3047. Both launch-checked 12s from G: before replacing; backups pruned to 3. core.zip patched separately (_cards.dat of 9 sets). Android not rebuilt.
