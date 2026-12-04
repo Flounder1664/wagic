@@ -5,7 +5,9 @@
 #Re-applied to retest against the five null-deref engine fixes -- fix #5
 #(parseTrigger returning NULL while the restriction{} assignment dereferenced
 #it) is exactly this crash's shape.
-#Saga enters with lore 1; two more upkeeps take it to 3 and fire chapter III.
+#Saga enters with lore 1; two more first main phases take it to 3 and fire chapter III.
+#2026-12-04: it asserted at UNTAP, before lore 3, so it never saw the transform; it now
+#asserts in FIRSTMAIN after chapter III (same fix as saga_avatar_flip on 2026-11-19).
 [INIT]
 firstmain
 [PLAYER1]
@@ -20,13 +22,17 @@ eot
 eot
 eot
 eot
+next
+next
+next
 [ASSERT]
-UNTAP
+FIRSTMAIN
 [PLAYER1]
 #the Saga is gone and the transformed back face is on the battlefield
 inplay:Avatar Kuruk
-hand:*,*
-library:*,*,*,*
+#two draw steps plus chapter II's draw
+hand:*,*,*
+library:*,*,*
 life:20
 [PLAYER2]
 hand:*,*
