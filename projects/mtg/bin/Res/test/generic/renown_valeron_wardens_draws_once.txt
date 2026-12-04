@@ -1,0 +1,45 @@
+#Valeron Wardens draws one card when Topan Freeblade becomes renowned, and none on the second hit
+#(it is already renowned). Two draw steps + 1 = three cards in hand.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Topan Freeblade,Valeron Wardens
+library:Forest,Forest,Forest,Forest
+[PLAYER2]
+library:Forest,Forest,Forest,Forest
+life:20
+[DO]
+eot
+eot
+next
+next
+next
+next
+next
+Topan Freeblade
+next
+next
+next
+eot
+eot
+next
+next
+next
+next
+next
+Topan Freeblade
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Topan Freeblade,Valeron Wardens
+pt:Topan Freeblade=3/3
+hand:*,*,*
+library:*
+[PLAYER2]
+hand:*,*
+library:*,*
+life:15
+[END]

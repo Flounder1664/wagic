@@ -1,0 +1,23 @@
+#Renown creatures enter with no counters and set off no "counter added" event. Before 2026-12-04 the _RENOWN_
+#macro fired two counter-added events on entry, so Valeron Wardens drew two cards when cast (John, in game).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Valeron Wardens,Topan Freeblade
+manapool:{2}{G}{1}{W}
+library:Forest,Forest,Forest
+[PLAYER2]
+life:20
+[DO]
+Valeron Wardens
+Topan Freeblade
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Valeron Wardens,Topan Freeblade
+pt:Valeron Wardens=1/3
+pt:Topan Freeblade=2/2
+library:Forest,Forest,Forest
+[PLAYER2]
+life:20
+[END]
