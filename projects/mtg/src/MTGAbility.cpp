@@ -2710,7 +2710,10 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
                 delete trigger;
                 return NULL;
             }
-            return NEW GenericTriggeredAbility(observer, id, card, trigger, a, NULL, target);
+            GenericTriggeredAbility * gta = NEW GenericTriggeredAbility(observer, id, card, trigger, a, NULL, target);
+            gta->triggerSpec = splitTrigger[1];
+            gta->effectLine = splitTrigger[2];
+            return gta;
         }
     }
 

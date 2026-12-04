@@ -1,0 +1,24 @@
+#Simultaneous triggers (wagic#14): the same two dies triggers the other way round. Seeded Razormaw
+#first, so Palace Familiar's trigger is on top and would draw Shock before the mill. Picking the
+#Razormaw entry by its label makes the mill resolve first: Shock is milled and Hill Giant drawn.
+#The label is the card name and the effect from its text. Failed before the order menu existed.
+triggerorder
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Day of Judgment
+inplay:Burrowing Razormaw,Palace Familiar
+library:Grizzly Bears,Hill Giant,Craw Wurm,Llanowar Elves,Giant Growth,Shock
+manapool:{2}{W}{W}
+[PLAYER2]
+[DO]
+Day of Judgment
+menu! 2. Burrowing Razormaw: Mill four cards
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hill Giant
+library:Grizzly Bears
+graveyard:Palace Familiar,Burrowing Razormaw,Day of Judgment,Craw Wurm,Llanowar Elves,Giant Growth,Shock
+[PLAYER2]
+[END]

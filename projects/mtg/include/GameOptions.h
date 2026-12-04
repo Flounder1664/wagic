@@ -87,6 +87,7 @@ public:
         INTERRUPT_CLEANUP,
         INTERRUPT_AFTEREND,
         CARDSTATUS_BADGES, // in-duel verification badge display: 0 off / 1 untested only / 2 all
+        ORDER_TRIGGERS, // simultaneous triggers I control: 0 ask (order menu) / 1 automatic (APNAP only)
         BEGIN_AWARDS, //Options after this use the GameOptionAward struct, which includes a timestamp.
         DIFFICULTY_MODE_UNLOCKED = BEGIN_AWARDS,
         EVILTWIN_MODE_UNLOCKED,
@@ -264,6 +265,20 @@ public:
 private:
     OptionCardBadges();
     static OptionCardBadges mDef;
+};
+
+class OptionOrderTriggers : public EnumDefinition
+{
+public:
+    enum { ASK = 0, AUTOMATIC = 1 };
+    static EnumDefinition * getInstance()
+    {
+        return &mDef;
+    }
+
+private:
+    OptionOrderTriggers();
+    static OptionOrderTriggers mDef;
 };
 
 class OptionMaxGrade : public EnumDefinition

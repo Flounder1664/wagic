@@ -72,6 +72,7 @@ const string Options::optionNames[] = {
   "interruptCleanup",
   "interruptAfterEnd",
   "card_status_badges",
+  "order_triggers",
 //Unlocked modes
   "prx_handler",
   "prx_eviltwin",
@@ -494,6 +495,11 @@ GameOption * GameOptions::get(int optionID)
         case Options::CARDSTATUS_BADGES:
             goEnum = NEW GameOptionEnum();
             goEnum->def = OptionCardBadges::getInstance();
+            go = goEnum;
+            break;
+        case Options::ORDER_TRIGGERS:
+            goEnum = NEW GameOptionEnum();
+            goEnum->def = OptionOrderTriggers::getInstance();
             go = goEnum;
             break;
         case Options::MAX_GRADE:
@@ -1038,6 +1044,13 @@ OptionCardBadges::OptionCardBadges()
     mDef.values.push_back(EnumDefinition::assoc(OFF, "Off"));
     mDef.values.push_back(EnumDefinition::assoc(FLAGGED_ONLY, "Flagged only"));
     mDef.values.push_back(EnumDefinition::assoc(ALL, "All"));
+}
+
+OptionOrderTriggers OptionOrderTriggers::mDef;
+OptionOrderTriggers::OptionOrderTriggers()
+{
+    mDef.values.push_back(EnumDefinition::assoc(ASK, "Ask"));
+    mDef.values.push_back(EnumDefinition::assoc(AUTOMATIC, "Automatic"));
 }
 
 OptionVolume OptionVolume::mDef;

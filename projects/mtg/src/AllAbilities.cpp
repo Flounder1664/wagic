@@ -9056,6 +9056,49 @@ MenuAbility::~MenuAbility()
 
         }
 }
+
+//Simultaneous-trigger order menu (see ActionStack::finalizeTriggerBatch)
+ATriggerOrderEntry::ATriggerOrderEntry(GameObserver* observer, MTGCardInstance * menuCard, const string& _label, MTGCardInstance * preview) :
+    MTGAbility(observer, 0, menuCard), label(_label)
+{
+    target = menuCard;
+    menuPreviewCard = preview;
+}
+
+ATriggerOrderEntry * ATriggerOrderEntry::clone() const
+{
+    return NEW ATriggerOrderEntry(*this);
+}
+
+ATriggerOrderMenu::ATriggerOrderMenu(GameObserver* observer, int _id, MTGCardInstance * menuCard, vector<MTGAbility*> entries) :
+    MenuAbility(observer, _id, menuCard, menuCard, true, entries, menuCard ? menuCard->controller() : NULL, "Which trigger resolves first?")
+{
+    canBeInterrupted = false;
+}
+
+void ATriggerOrderMenu::Update(float)
+{
+    //Open once, when no other menu or target prompt is up. (MenuAbility::Update rebuilds its menu.)
+    ActionLayer * al = game->mLayers->actionLayer();
+    if (triggered || processed || al->menuObject || game->getCurrentTargetChooser())
+        return;
+    triggered = 1;
+    al->setCustomMenuObject(source, true, abilities, newNameString);
+}
+
+int ATriggerOrderMenu::reactToChoiceClick(Targetable *, int choice, int control)
+{
+    ActionLayer * al = game->mLayers->actionLayer();
+    if (control < 0 || control >= (int) al->mObjects.size() || al->mObjects[control] != this)
+        return 0;
+    if (!triggered || processed)
+        return 0;
+    processed = true;
+    removeMenu = true;
+    forceDestroy = 1;
+    game->mLayers->stackLayer()->triggerOrderPicked(choice);
+    return 1;
+}
 ///
 //MultiAbility : triggers several actions for a cost
 MultiAbility::MultiAbility(GameObserver* observer, int _id, MTGCardInstance * card, Targetable * _target, ManaCost * _cost) :

@@ -1,0 +1,25 @@
+#Simultaneous triggers (wagic#14, CR 603.3b): Day of Judgment kills Palace Familiar (dies: draw a
+#card) and Burrowing Razormaw (dies: mill four). Without ordering, Razormaw's trigger is on top and
+#mills Shock before the draw, so Hill Giant is drawn. The order menu lists the triggers top first
+#(entry 0 is "Keep this order"); choice 2 makes Palace Familiar resolve first, so Shock is drawn.
+#Failed before the order menu existed (hand was Hill Giant).
+triggerorder
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Day of Judgment
+inplay:Palace Familiar,Burrowing Razormaw
+library:Grizzly Bears,Hill Giant,Craw Wurm,Llanowar Elves,Giant Growth,Shock
+manapool:{2}{W}{W}
+[PLAYER2]
+[DO]
+Day of Judgment
+choice 2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+library:Grizzly Bears
+graveyard:Palace Familiar,Burrowing Razormaw,Day of Judgment,Hill Giant,Craw Wurm,Llanowar Elves,Giant Growth
+[PLAYER2]
+[END]

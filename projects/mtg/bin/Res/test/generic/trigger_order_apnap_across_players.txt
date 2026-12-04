@@ -1,0 +1,30 @@
+#Simultaneous triggers (wagic#14), APNAP (CR 101.4). On player 2's turn two upkeep triggers go on
+#the stack together: player 1's Wheel of Torture (X damage, X = 3 minus cards in hand) and player 2's
+#Phyrexian Arena (draw a card, lose 1 life). The active player's (player 2's) go on the stack first,
+#so the Wheel resolves first: 3 damage to an empty hand, then Arena: 20 - 3 - 1 = 16. Before APNAP the
+#Arena (seeded later) was on top and drew first, so the Wheel dealt only 2 (life 17).
+triggerorder
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Wheel of Torture
+library:Craw Wurm,Craw Wurm
+[PLAYER2]
+inplay:Phyrexian Arena
+library:Hill Giant,Hill Giant,Hill Giant,Hill Giant
+life:20
+[DO]
+eot
+next
+next
+[ASSERT]
+DRAW
+[PLAYER1]
+inplay:Wheel of Torture
+library:*,*
+[PLAYER2]
+inplay:Phyrexian Arena
+hand:*,*
+library:*,*
+life:16
+[END]

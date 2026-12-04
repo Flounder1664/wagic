@@ -1,0 +1,22 @@
+#Simultaneous triggers (wagic#14): two Palace Familiars die together. Their triggers are copies of the
+#same ability, so there is nothing to order and no menu opens: both draws happen at once. (A menu
+#here would hold the stack - no "choice" answers it - and the hand would stay empty.)
+triggerorder
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Day of Judgment
+inplay:Palace Familiar,Palace Familiar
+library:Grizzly Bears,Hill Giant,Craw Wurm,Llanowar Elves,Giant Growth,Shock
+manapool:{2}{W}{W}
+[PLAYER2]
+[DO]
+Day of Judgment
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock,Giant Growth
+library:Grizzly Bears,Hill Giant,Craw Wurm,Llanowar Elves
+graveyard:Palace Familiar,Palace Familiar,Day of Judgment
+[PLAYER2]
+[END]

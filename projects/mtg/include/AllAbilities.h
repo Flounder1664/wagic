@@ -2263,6 +2263,30 @@ public:
 
 };
 
+//One entry of the simultaneous-trigger order menu (ActionStack::openTriggerOrderMenu): only a label,
+//and the card to show beside the menu while the entry is highlighted.
+class ATriggerOrderEntry: public MTGAbility
+{
+public:
+    string label;
+    ATriggerOrderEntry(GameObserver* observer, MTGCardInstance * menuCard, const string& label, MTGCardInstance * preview);
+    int resolve() { return 1; }
+    const string getMenuText() { return label; }
+    ATriggerOrderEntry * clone() const;
+};
+
+//"Which trigger resolves first?" (CR 603.3b). Entry 0 keeps the order shown; any other entry makes
+//that trigger resolve first among those left. The answer goes to ActionStack::triggerOrderPicked,
+//which opens a new menu for the rest when there is still a choice to make.
+class ATriggerOrderMenu: public MenuAbility
+{
+public:
+    ATriggerOrderMenu(GameObserver* observer, int _id, MTGCardInstance * menuCard, vector<MTGAbility*> entries);
+    void Update(float dt);
+    int reactToChoiceClick(Targetable * object, int choice, int control);
+    const string getMenuText() { return "Order triggers"; }
+};
+
 class AAProliferate: public ActivatedAbility
 {
 public:
@@ -5003,6 +5027,15 @@ public:
     void Update(float)
     {
         resolve();
+    }
+
+    //Would the condition let the effect happen right now? (No side effects.)
+    bool conditionHolds()
+    {
+        if (td)
+            return td->match(source) > 0;
+        AbilityFactory abf(game);
+        return abf.parseCastRestrictions(source, source->controller(), restrictionCheck) != 0;
     }
 
     int resolve()

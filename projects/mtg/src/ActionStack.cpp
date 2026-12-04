@@ -742,6 +742,9 @@ int ActionStack::addAbility(MTGAbility * ability)
 {
     StackAbility * stackAbility = NEW StackAbility(observer, mObjects.size(), ability);
     int result = addAction(stackAbility);
+    //A trigger joins the batch that is ordered before anyone gets priority (a copy is not a trigger)
+    if (!copyingAbility && (dynamic_cast<TriggeredAbility *>(ability) || ability->etbTrigger))
+        triggerBatch.push_back(stackAbility);
     if (!observer->players[0]->isAI() && ability->source->controller() == observer->players[0] && 0
         == options[Options::INTERRUPTMYABILITIES].number)
     {
@@ -942,6 +945,12 @@ ActionStack::ActionStack(GameObserver* game)
     mode = ACTIONSTACK_STANDARD;
     checked = 0;
     lastActionController = NULL;
+    triggerOrderMode = TRIGGER_ORDER_OPTION;
+    orderingTriggers = false;
+    orderPicks = 0;
+    orderMenu = NULL;
+    orderingPlayer = NULL;
+    orderPreviousInterrupter = NULL;
 
     if(!observer->getResourceManager()) return;
     for (int i = 0; i < 8; ++i)
@@ -1167,9 +1176,29 @@ void ActionStack::Update(float dt)
     if (getCurrentTutorial() && (observer->players[0]->isHuman() || observer->players[1]->isHuman() ) )
         return;
 
+    //Nothing resolves while a player orders their simultaneous triggers (in the test suite too,
+    //where the players are scripted AIs and an open menu does not otherwise hold the stack)
+    if (orderingTriggers)
+    {
+        //a menu that went away unanswered must not hold the game forever
+        if (observer->mLayers->actionLayer()->getIndexOf(orderMenu) == -1)
+            finishTriggerOrder();
+        else
+            return;
+    }
+
     if (observer->mLayers->actionLayer()->menuObject)// || observer->LPWeffect) //test fix for hang for both legendary with action/reveal
         if(observer->players[0]->isHuman() || observer->players[1]->isHuman())
             return;//dont do any of this if a menuobject exist.
+
+    //Triggers put on the stack since a player last got priority: order them now, before anyone does
+    //(once no target is being chosen and no menu is open, so every trigger of the batch is here).
+    if (triggerBatch.size() && !observer->getCurrentTargetChooser() && !observer->mLayers->actionLayer()->menuObject)
+    {
+        finalizeTriggerBatch();
+        if (orderingTriggers)
+            return;
+    }
 
     askIfWishesToInterrupt = NULL;
     //modal = 0;
@@ -1441,6 +1470,12 @@ int ActionStack::garbageCollect()
         Interruptible * current = ((Interruptible *) *iter);
         if (current->state != NOT_RESOLVED)
         {
+            //never leave a dangling pointer in the trigger batch or the order menu's lists
+            triggerBatch.erase(std::remove(triggerBatch.begin(), triggerBatch.end(), current), triggerBatch.end());
+            orderPending.erase(std::remove(orderPending.begin(), orderPending.end(), current), orderPending.end());
+            orderFixed.erase(std::remove(orderFixed.begin(), orderFixed.end(), current), orderFixed.end());
+            for (size_t g = 0; g < orderGroups.size(); g++)
+                orderGroups[g].erase(std::remove(orderGroups[g].begin(), orderGroups[g].end(), current), orderGroups[g].end());
             AManaProducer * amp = dynamic_cast<AManaProducer*>(current);
             if(amp)
             {
@@ -1851,4 +1886,635 @@ int ActionStack::copyStackAbility(Player * you, int kind, TargetChooser * source
     }
     copyingAbility = false;
     return made;
+}
+
+//
+// Simultaneous triggered abilities: APNAP order and the order menu (CR 603.3b, CR 101.4)
+//
+
+int ActionStack::effectiveTriggerOrderMode()
+{
+    if (triggerOrderMode != TRIGGER_ORDER_OPTION)
+        return triggerOrderMode;
+    return options[Options::ORDER_TRIGGERS].number == OptionOrderTriggers::AUTOMATIC ? TRIGGER_ORDER_AUTO : TRIGGER_ORDER_ASK;
+}
+
+static string orderLower(string s)
+{
+    std::transform(s.begin(), s.end(), s.begin(), ::tolower);
+    return s;
+}
+
+static string orderTrim(const string& s)
+{
+    size_t b = s.find_first_not_of(" \t");
+    if (b == string::npos)
+        return "";
+    size_t e = s.find_last_not_of(" \t");
+    return s.substr(b, e - b + 1);
+}
+
+//Reminder text "(...)" adds nothing to a menu label.
+static string orderStripReminder(const string& s)
+{
+    string out;
+    int depth = 0;
+    for (size_t i = 0; i < s.size(); i++)
+    {
+        if (s[i] == '(')
+            depth++;
+        else if (s[i] == ')' && depth > 0)
+            depth--;
+        else if (!depth)
+            out += s[i];
+    }
+    //"draw a card. (reminder)" leaves a stray space before the end
+    string tidy;
+    for (size_t i = 0; i < out.size(); i++)
+        if (!(out[i] == ' ' && (tidy.empty() || tidy[tidy.size() - 1] == ' ')))
+            tidy += out[i];
+    return orderTrim(tidy);
+}
+
+static void orderReplaceAll(string& s, const string& from, const string& to)
+{
+    if (from.empty())
+        return;
+    size_t pos = 0;
+    while ((pos = s.find(from, pos)) != string::npos)
+    {
+        s.replace(pos, from.size(), to);
+        pos += to.size();
+    }
+}
+
+static int orderRoman(const string& r)
+{
+    static const char * numerals[] = { "I", "II", "III", "IV", "V", "VI", "VII" };
+    for (int i = 0; i < 7; i++)
+        if (r == numerals[i])
+            return i + 1;
+    return 0;
+}
+
+//The paragraphs of a card's text= (" -- " separates them), reminder text removed.
+static vector<string> orderParagraphs(const string& text)
+{
+    vector<string> out;
+    size_t start = 0;
+    while (start <= text.size())
+    {
+        size_t sep = text.find(" -- ", start);
+        string para = text.substr(start, sep == string::npos ? string::npos : sep - start);
+        para = orderStripReminder(para);
+        if (para.size())
+            out.push_back(para);
+        if (sep == string::npos)
+            break;
+        start = sep + 4;
+    }
+    return out;
+}
+
+//"When/Whenever/At ..." clauses of the card's text, each from its first word to the next such clause.
+//The parenthesized reminder texts of a card: Afterlife, Exploit, Dethrone... say their trigger there.
+static vector<string> orderReminders(const string& text)
+{
+    vector<string> out;
+    int depth = 0;
+    string cur;
+    for (size_t i = 0; i < text.size(); i++)
+    {
+        if (text[i] == '(')
+        {
+            if (depth++ == 0)
+                cur.clear();
+            continue;
+        }
+        if (text[i] == ')' && depth > 0)
+        {
+            if (--depth == 0 && orderTrim(cur).size())
+                out.push_back(orderTrim(cur));
+            continue;
+        }
+        if (depth)
+            cur += text[i];
+    }
+    return out;
+}
+
+static vector<string> orderClausesOf(const vector<string>& paras);
+
+static vector<string> orderTriggerClauses(const string& text, bool reminders = false)
+{
+    return orderClausesOf(reminders ? orderReminders(text) : orderParagraphs(text));
+}
+
+static vector<string> orderClausesOf(const vector<string>& paras)
+{
+    vector<string> clauses;
+    static const char * starts[] = { "When ", "Whenever ", "At the beginning", "At end of", "At the end" };
+    for (size_t p = 0; p < paras.size(); p++)
+    {
+        const string& para = paras[p];
+        vector<size_t> found;
+        for (size_t i = 0; i < para.size(); i++)
+        {
+            //a clause starts the paragraph, or follows a sentence end or an ability word's dash
+            bool boundary = i == 0 || (i >= 2 && (para.compare(i - 2, 2, ". ") == 0 || para.compare(i - 2, 2, "- ") == 0));
+            if (!boundary)
+                continue;
+            for (int k = 0; k < 5; k++)
+                if (para.compare(i, strlen(starts[k]), starts[k]) == 0)
+                {
+                    found.push_back(i);
+                    break;
+                }
+        }
+        for (size_t f = 0; f < found.size(); f++)
+        {
+            size_t end = f + 1 < found.size() ? found[f + 1] : string::npos;
+            clauses.push_back(orderTrim(para.substr(found[f], end == string::npos ? string::npos : end - found[f])));
+        }
+    }
+    return clauses;
+}
+
+//The text of Saga chapter n ("I, II - Draw a card." serves chapters 1 and 2).
+static string orderChapterText(const string& text, int n)
+{
+    vector<string> paras = orderParagraphs(text);
+    for (size_t p = 0; p < paras.size(); p++)
+    {
+        const string& para = paras[p];
+        size_t dash = para.find(" - ");
+        if (dash == string::npos || dash > 20)
+            continue;
+        string nums = para.substr(0, dash);
+        bool match = false, allRoman = true;
+        size_t start = 0;
+        while (start <= nums.size())
+        {
+            size_t comma = nums.find(',', start);
+            string r = orderTrim(nums.substr(start, comma == string::npos ? string::npos : comma - start));
+            int v = orderRoman(r);
+            if (!v)
+                allRoman = false;
+            if (v == n)
+                match = true;
+            if (comma == string::npos)
+                break;
+            start = comma + 1;
+        }
+        if (allRoman && match)
+            return orderTrim(para.substr(dash + 3));
+    }
+    return "";
+}
+
+//Words in a card's trigger condition that go with a trigger spec ("movedTo(this|graveyard) from(battlefield)").
+static vector<string> orderKeywords(const string& specIn, bool etb)
+{
+    vector<string> k;
+    if (etb)
+    {
+        k.push_back("enters");
+        return k;
+    }
+    string spec = orderLower(specIn);
+    size_t mv = spec.find("movedto(");
+    if (mv != string::npos)
+    {
+        size_t bar = spec.find('|', mv);
+        size_t close = spec.find(')', mv);
+        string subject = spec.substr(mv + 8, (bar == string::npos ? close : bar) - (mv + 8));
+        string dest = (bar != string::npos && bar < close) ? spec.substr(bar + 1, close - bar - 1) : "";
+        bool fromPlay = spec.find("battlefield", close) != string::npos;
+        if (dest.find("graveyard") != string::npos && fromPlay)
+        {
+            k.push_back("dies");
+            k.push_back("die");
+            k.push_back("put into a graveyard");
+        }
+        else if (dest.find("graveyard") != string::npos)
+            k.push_back("graveyard");
+        else if (dest.find("battlefield") != string::npos)
+        {
+            k.push_back("enters");
+            k.push_back("enter");
+        }
+        else if (dest.find("nonbattlezone") != string::npos)
+            k.push_back("leaves");
+        else if (dest.find("exile") != string::npos)
+            k.push_back("exile");
+        else if (dest.find("hand") != string::npos)
+            k.push_back("hand");
+        else if (dest.find("library") != string::npos)
+            k.push_back("library");
+        if (subject.find("land") != string::npos)
+            k.push_back("land");
+        if (subject.find("other") != string::npos)
+            k.push_back("another");
+        if (subject.find("creature") != string::npos)
+            k.push_back("creature");
+        if (subject.find("artifact") != string::npos)
+            k.push_back("artifact");
+        if (subject.find("token") != string::npos)
+            k.push_back("token");
+        return k;
+    }
+    struct Pair { const char * spec; const char * word; };
+    static const Pair pairs[] = {
+        { "upkeep", "upkeep" }, { "drawn", "draw" }, { "draw", "draw step" }, { "endofturn", "end step" },
+        { " end", "end step" }, { "combatbegins", "beginning of combat" }, { "firstmain", "main phase" },
+        { "secondmain", "main phase" }, { "attacking", "attacks" }, { "attacked", "attacks" },
+        { "blocking", "blocks" }, { "blocked", "blocked" }, { "combatdamage", "combat damage" },
+        { "damaged", "damage" }, { "casted", "cast" }, { "lifed", "gain life" }, { "lifeof", "gain life" },
+        { "lifelost", "lose life" }, { "lifeloss", "lose life" }, { "tapped", "tapped" }, { "untapped", "untap" },
+        { "sacrificed", "sacrifice" }, { "discarded", "discard" }, { "cycled", "cycle" },
+        { "counteradded", "counter" }, { "counterremoved", "counter" }, { "targeted", "target" },
+        { "explored", "explore" }, { "mutated", "mutate" }, { "vehicled", "crew" }, { "transformed", "transform" },
+        { "foretold", "foretell" }, { "dungeoncompleted", "dungeon" }, { "surveiled", "surveil" },
+        { "scryed", "scry" }, { "tokencreated", "create" }, { "bending", "bend" }, { "trained", "train" },
+        { "becomesmonarch", "monarch" }, { "proliferated", "proliferate" }, { "shuffled", "shuffle" }
+    };
+    for (size_t i = 0; i < sizeof(pairs) / sizeof(pairs[0]); i++)
+        if (spec.find(pairs[i].spec) != string::npos)
+            k.push_back(pairs[i].word);
+    return k;
+}
+
+//An author's name(...) at the head of the effect line ("may name(Draw a card) draw:1").
+static string orderNameFromLine(const string& line)
+{
+    string s = orderTrim(line);
+    const char * lead[] = { "may ", "choice " };
+    for (int i = 0; i < 2; i++)
+        if (orderLower(s).compare(0, strlen(lead[i]), lead[i]) == 0)
+            s = orderTrim(s.substr(strlen(lead[i])));
+    if (orderLower(s).compare(0, 5, "name(") != 0)
+        return "";
+    size_t close = s.find(')');
+    if (close == string::npos)
+        return "";
+    return orderTrim(s.substr(5, close - 5));
+}
+
+//Menu text that is a real description, not a default ("Ability") or syntax.
+static bool orderReadable(const string& s)
+{
+    if (s.size() < 3 || s.find_first_of("()|$!{}[]:@~") != string::npos)
+        return false;
+    string l = orderLower(s);
+    return l != "ability" && l != "action" && l != "triggered ability";
+}
+
+string ActionStack::triggerOrderLabel(MTGAbility * a)
+{
+    if (!a || !a->source)
+        return "Triggered ability";
+    MTGCardInstance * card = a->source;
+    string name = card->name;
+    const string& text = card->text;
+    GenericTriggeredAbility * gta = dynamic_cast<GenericTriggeredAbility *>(a);
+    string spec = gta ? gta->triggerSpec : "";
+    string effectLine = gta ? gta->effectLine : "";
+    string lowEffect = orderLower(effectLine);
+    string effect;
+
+    //A Saga's own "add a lore counter" step (each first main phase); its text is reminder text
+    if (lowEffect.find("counter(0/0,1,lore)") != string::npos && orderLower(spec).find("lore") == string::npos)
+        effect = "Add a lore counter";
+
+    //Saga chapters: "counteradded(...Lore) from(this):this(counter{0/0.3.Lore}) ..."
+    size_t lore = lowEffect.find(".lore}");
+    if (effect.empty() && orderLower(spec).find("lore") != string::npos && lore != string::npos)
+    {
+        size_t dot = lowEffect.rfind('.', lore - 1);
+        int chapter = dot != string::npos ? atoi(lowEffect.substr(dot + 1, lore - dot - 1).c_str()) : 0;
+        if (lowEffect.find("sacrifice(this)") != string::npos || lowEffect.find("sacrifice all(this)") != string::npos)
+            effect = "Sacrifice this Saga";
+        else if (chapter > 0)
+        {
+            static const char * numerals[] = { "", "I", "II", "III", "IV", "V", "VI", "VII" };
+            string chapterText = chapter <= 7 ? orderChapterText(text, chapter) : "";
+            effect = string(chapter <= 7 ? numerals[chapter] : "") + (chapterText.size() ? " - " + chapterText : "");
+        }
+    }
+
+    //The card's own words for this trigger: the "When/Whenever/At" clause it implements, from the comma on
+    if (effect.empty())
+    {
+        //the card's name reads "it" ("When it dies, ..."): done first, as a legend's name has a comma
+        string ownText = text;
+        orderReplaceAll(ownText, name, "it");
+        size_t shortComma = name.find(", ");
+        if (shortComma != string::npos && shortComma >= 4)
+            orderReplaceAll(ownText, name.substr(0, shortComma), "it");
+        vector<string> keys = orderKeywords(spec, !gta && a->etbTrigger);
+        vector<string> clauses;
+        int best = -1, bestScore = 0;
+        //the card's rules text first, then its reminder text (Afterlife's dies trigger is only there)
+        for (int pass = 0; pass < 2 && best < 0; pass++)
+        {
+            clauses = orderTriggerClauses(ownText, pass == 1);
+            for (size_t c = 0; c < clauses.size(); c++)
+            {
+                size_t comma = clauses[c].find(", ");
+                string condition = orderLower(clauses[c].substr(0, comma));
+                int score = 0;
+                for (size_t k = 0; k < keys.size(); k++)
+                    if (condition.find(keys[k]) != string::npos)
+                        score++;
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    best = (int) c;
+                }
+            }
+        }
+        if (best < 0)
+            clauses = orderTriggerClauses(ownText);
+        //Several clauses fit equally (Momentum Rumbler's two attack triggers): the card's k-th such
+        //trigger, in the order its lines were written, is taken to be the k-th clause
+        if (best >= 0 && gta && card->getObserver() && card->getObserver()->mLayers)
+        {
+            vector<int> tied;
+            for (size_t c = 0; c < clauses.size(); c++)
+            {
+                string condition = orderLower(clauses[c].substr(0, clauses[c].find(", ")));
+                int score = 0;
+                for (size_t k = 0; k < keys.size(); k++)
+                    if (condition.find(keys[k]) != string::npos)
+                        score++;
+                if (score == bestScore)
+                    tied.push_back((int) c);
+            }
+            if (tied.size() > 1)
+            {
+                ActionLayer * al = card->getObserver()->mLayers->actionLayer();
+                size_t rank = 0;
+                for (size_t i = 0; al && i < al->mObjects.size() && al->mObjects[i] != a; i++)
+                {
+                    GenericTriggeredAbility * other = dynamic_cast<GenericTriggeredAbility *>(al->mObjects[i]);
+                    if (other && other->source == card && orderKeywords(other->triggerSpec, false) == keys)
+                        rank++;
+                }
+                best = tied[rank < tied.size() ? rank : tied.size() - 1];
+            }
+        }
+        //a trigger the keywords cannot place, on a card with one trigger sentence: that sentence
+        if (best < 0 && clauses.size() == 1 && keys.empty())
+            best = 0;
+        if (best >= 0)
+        {
+            size_t comma = clauses[best].find(", ");
+            if (comma != string::npos)
+                effect = orderTrim(clauses[best].substr(comma + 2));
+            //an intervening "if ..., " is checked by the game; the menu names what happens
+            if (effect.compare(0, 3, "if ") == 0 && effect.find(", ") != string::npos)
+                effect = orderTrim(effect.substr(effect.find(", ") + 2));
+        }
+    }
+    if (effect.empty())
+    {
+        string named = orderNameFromLine(effectLine);
+        if (orderReadable(named))
+            effect = named;
+    }
+    if (effect.empty())
+    {
+        string menu = a->getMenuText();
+        if (orderReadable(menu))
+            effect = menu;
+    }
+    if (effect.empty())
+        effect = "Triggered ability";
+
+    //"put a +1/+1 counter on Ajani's Pridemate" -> "on it"; a legend's text uses its short name
+    orderReplaceAll(effect, name, "it");
+    size_t nameComma = name.find(", ");
+    if (nameComma != string::npos && nameComma >= 4)
+        orderReplaceAll(effect, name.substr(0, nameComma), "it");
+    //older token wording, said the short way: "Put a 1/1 red Elemental creature token onto the
+    //battlefield" -> "Create a 1/1 red Elemental token"
+    if (effect.compare(0, 4, "Put ") == 0 || effect.compare(0, 4, "put ") == 0)
+    {
+        size_t onto = effect.find(" onto the battlefield");
+        size_t token = effect.find(" token");
+        if (onto != string::npos && token != string::npos && token < onto)
+            effect = "Create " + effect.substr(4, onto - 4) + effect.substr(onto + 21);
+    }
+    orderReplaceAll(effect, " creature token", " token");
+    if (effect.size() && effect[effect.size() - 1] == '.')
+        effect.erase(effect.size() - 1);
+    if (effect.size() && effect[0] >= 'a' && effect[0] <= 'z')
+        effect[0] = (char) (effect[0] - 'a' + 'A');
+
+    //Fit the menu: cut the effect at a word, never the card name.
+    const size_t maxLabel = 72;
+    size_t budget = name.size() + 2 + 16 >= maxLabel ? 16 : maxLabel - name.size() - 2;
+    if (effect.size() > budget)
+    {
+        size_t cut = effect.rfind(' ', budget - 3);
+        if (cut == string::npos || cut < budget / 2)
+            cut = budget - 3;
+        effect = orderTrim(effect.substr(0, cut));
+        while (effect.size() && (effect[effect.size() - 1] == ',' || effect[effect.size() - 1] == '.'))
+            effect.erase(effect.size() - 1);
+        effect += "...";
+    }
+    return name + ": " + effect;
+}
+
+//The intervening-if of a "this(...)" trigger effect is false: it will do nothing, so it is not offered.
+static bool orderIsNoOp(MTGAbility * a)
+{
+    GenericTriggeredAbility * gta = dynamic_cast<GenericTriggeredAbility *>(a);
+    AThis * cond = gta ? dynamic_cast<AThis *>(gta->ability) : NULL;
+    return cond && !cond->conditionHolds();
+}
+
+static Player * orderController(Interruptible * item)
+{
+    StackAbility * sa = dynamic_cast<StackAbility *>(item);
+    if (!sa || !sa->ability || !sa->ability->source)
+        return NULL;
+    return sa->ability->source->controller();
+}
+
+void ActionStack::finalizeTriggerBatch()
+{
+    vector<Interruptible *> batch;
+    batch.swap(triggerBatch);
+    int orderMode = effectiveTriggerOrderMode();
+    if (orderMode == TRIGGER_ORDER_OFF)
+        return;
+
+    //The batch's live items and the stack stackSlots they hold (bottom first)
+    vector<int> stackSlots;
+    vector<Interruptible *> items;
+    for (size_t i = 0; i < mObjects.size(); i++)
+    {
+        Interruptible * current = (Interruptible *) mObjects[i];
+        if (current->state != NOT_RESOLVED || !orderController(current))
+            continue;
+        if (std::find(batch.begin(), batch.end(), current) == batch.end())
+            continue;
+        stackSlots.push_back((int) i);
+        items.push_back(current);
+    }
+    if (items.size() < 2)
+        return;
+
+    //APNAP: the active player's triggers go on the stack first (lower), each player's in trigger order
+    Player * active = observer->currentPlayer;
+    vector<Interruptible *> sorted;
+    for (size_t i = 0; i < items.size(); i++)
+        if (orderController(items[i]) == active)
+            sorted.push_back(items[i]);
+    for (size_t i = 0; i < items.size(); i++)
+        if (orderController(items[i]) != active)
+            sorted.push_back(items[i]);
+    for (size_t k = 0; k < stackSlots.size(); k++)
+        mObjects[stackSlots[k]] = sorted[k];
+
+    if (orderMode != TRIGGER_ORDER_ASK)
+        return;
+    //Who is asked: a person. The test suite (scripted AI players) asks its player 1 when a test opts in.
+    Player * asker = NULL;
+    if (triggerOrderMode == TRIGGER_ORDER_ASK)
+        asker = observer->players[0];
+    else
+        for (size_t i = 0; i < observer->players.size() && !asker; i++)
+            if (observer->players[i]->isHuman())
+                asker = observer->players[i];
+    if (!asker)
+        return;
+
+    orderPending.clear();
+    orderFixed.clear();
+    orderGroups.clear();
+    orderPicks = 0;
+    for (int k = (int) sorted.size() - 1; k >= 0; k--) //top of the stack resolves first
+        if (orderController(sorted[k]) == asker && !orderIsNoOp(((StackAbility *) sorted[k])->ability))
+            orderPending.push_back(sorted[k]);
+    orderingPlayer = asker;
+    if (orderNeedsMenu())
+        openTriggerOrderMenu();
+    else
+    {
+        orderPending.clear();
+        orderingPlayer = NULL;
+    }
+}
+
+//Two or more of the triggers left to order, and not all the same ability
+bool ActionStack::orderNeedsMenu()
+{
+    if (orderPending.size() < 2)
+        return false;
+    string first = triggerOrderLabel(((StackAbility *) orderPending[0])->ability);
+    for (size_t i = 1; i < orderPending.size(); i++)
+        if (triggerOrderLabel(((StackAbility *) orderPending[i])->ability) != first)
+            return true;
+    return false;
+}
+
+void ActionStack::openTriggerOrderMenu()
+{
+    MTGCardInstance * menuCard = ((StackAbility *) orderPending[0])->ability->source;
+    orderGroups.clear();
+    vector<string> labels;
+    for (size_t i = 0; i < orderPending.size(); i++)
+    {
+        string label = triggerOrderLabel(((StackAbility *) orderPending[i])->ability);
+        size_t g = std::find(labels.begin(), labels.end(), label) - labels.begin();
+        if (g == labels.size())
+        {
+            labels.push_back(label);
+            orderGroups.push_back(vector<Interruptible *>());
+        }
+        orderGroups[g].push_back(orderPending[i]);
+    }
+    vector<MTGAbility *> entries;
+    entries.push_back(NEW ATriggerOrderEntry(observer, menuCard, "Keep this order", NULL));
+    for (size_t g = 0; g < orderGroups.size(); g++)
+    {
+        MTGAbility * a = ((StackAbility *) orderGroups[g][0])->ability;
+        std::ostringstream label;
+        label << (orderPicks + g + 1) << ". " << labels[g];
+        if (orderGroups[g].size() > 1)
+            label << " (x" << orderGroups[g].size() << ")";
+        entries.push_back(NEW ATriggerOrderEntry(observer, menuCard, label.str(), a->source));
+    }
+    ATriggerOrderMenu * menu = NEW ATriggerOrderMenu(observer, observer->mLayers->actionLayer()->getMaxId(), menuCard, entries);
+    menu->addToGame();
+    orderMenu = menu;
+    if (!orderingTriggers)
+        orderPreviousInterrupter = observer->isInterrupting;
+    orderingTriggers = true;
+    //the menu is the asking player's to answer: the other player (an AI) must not act meanwhile
+    observer->isInterrupting = orderingPlayer;
+    std::ostringstream trace;
+    for (size_t i = 0; i < entries.size(); i++)
+        trace << (i ? " | " : "") << entries[i]->getMenuText();
+    DebugTrace("TRIGGER ORDER menu: " << trace.str());
+}
+
+void ActionStack::triggerOrderPicked(int choice)
+{
+    if (!orderingTriggers)
+        return;
+    int index = choice - 1;
+    if (choice <= 0 || index >= (int) orderGroups.size())
+    {
+        finishTriggerOrder(); //"Keep this order"
+        return;
+    }
+    for (size_t i = 0; i < orderGroups[index].size(); i++)
+    {
+        Interruptible * item = orderGroups[index][i];
+        vector<Interruptible *>::iterator it = std::find(orderPending.begin(), orderPending.end(), item);
+        if (it == orderPending.end())
+            continue; //gone from the stack meanwhile
+        orderFixed.push_back(item);
+        orderPending.erase(it);
+    }
+    orderPicks++;
+    if (orderNeedsMenu())
+        openTriggerOrderMenu();
+    else
+        finishTriggerOrder();
+}
+
+void ActionStack::finishTriggerOrder()
+{
+    vector<Interruptible *> order = orderFixed; //first to resolve first
+    order.insert(order.end(), orderPending.begin(), orderPending.end());
+    //The stackSlots these items hold now, bottom first; the top one gets the first to resolve
+    vector<int> stackSlots;
+    vector<Interruptible *> present;
+    for (size_t i = 0; i < mObjects.size(); i++)
+        if (std::find(order.begin(), order.end(), (Interruptible *) mObjects[i]) != order.end())
+            stackSlots.push_back((int) i);
+    for (size_t i = 0; i < order.size(); i++)
+        for (size_t j = 0; j < mObjects.size(); j++)
+            if (mObjects[j] == order[i])
+            {
+                present.push_back(order[i]);
+                break;
+            }
+    for (size_t j = 0; j < present.size() && j < stackSlots.size(); j++)
+        mObjects[stackSlots[stackSlots.size() - 1 - j]] = present[j];
+    orderPending.clear();
+    orderFixed.clear();
+    orderGroups.clear();
+    orderPicks = 0;
+    orderingTriggers = false;
+    orderMenu = NULL;
+    if (observer->isInterrupting == orderingPlayer)
+        observer->isInterrupting = orderPreviousInterrupter;
+    orderingPlayer = NULL;
+    orderPreviousInterrupter = NULL;
 }

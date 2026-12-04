@@ -1,0 +1,22 @@
+#Simultaneous triggers (wagic#14), option "Automatic": APNAP only, never the order menu. Two different
+#dies triggers of player 1 keep the order they triggered in (Razormaw's mill on top, then the draw:
+#Hill Giant is drawn), and nothing waits for an answer.
+triggerorder auto
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Day of Judgment
+inplay:Palace Familiar,Burrowing Razormaw
+library:Grizzly Bears,Hill Giant,Craw Wurm,Llanowar Elves,Giant Growth,Shock
+manapool:{2}{W}{W}
+[PLAYER2]
+[DO]
+Day of Judgment
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hill Giant
+library:Grizzly Bears
+graveyard:Palace Familiar,Burrowing Razormaw,Day of Judgment,Craw Wurm,Llanowar Elves,Giant Growth,Shock
+[PLAYER2]
+[END]

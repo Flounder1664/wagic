@@ -1,0 +1,23 @@
+#Simultaneous triggers (wagic#14): two Palace Familiars and a Burrowing Razormaw die together. The
+#Familiars' triggers are copies, so the menu shows them as ONE entry, "(x2)", and picking it makes
+#both draws resolve before the mill: Shock and Giant Growth are drawn, the other four milled. Keeping
+#the order would mill first and draw Hill Giant and Grizzly Bears. Failed before the menu existed.
+triggerorder
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Day of Judgment
+inplay:Palace Familiar,Palace Familiar,Burrowing Razormaw
+library:Grizzly Bears,Hill Giant,Craw Wurm,Llanowar Elves,Giant Growth,Shock
+manapool:{2}{W}{W}
+[PLAYER2]
+[DO]
+Day of Judgment
+menu! 2. Palace Familiar: Draw a card (x2)
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock,Giant Growth
+graveyard:Palace Familiar,Palace Familiar,Burrowing Razormaw,Day of Judgment,Grizzly Bears,Hill Giant,Craw Wurm,Llanowar Elves
+[PLAYER2]
+[END]

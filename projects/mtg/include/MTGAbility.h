@@ -487,6 +487,10 @@ public:
     TriggeredAbility * t;
     queue<Targetable *> targets;
     MTGAbility * destroyCondition;
+    //The card line this trigger came from: "@<triggerSpec>:<effectLine>". Read only to describe the
+    //trigger in the simultaneous-trigger order menu (ActionStack::triggerOrderLabel).
+    string triggerSpec;
+    string effectLine;
     GenericTriggeredAbility(GameObserver* observer, int id, MTGCardInstance * _source,  TriggeredAbility * _t, MTGAbility * a,MTGAbility * dc = NULL, Targetable * _target = NULL);
     virtual int trigger();
     virtual int triggerOnEvent(WEvent * e);

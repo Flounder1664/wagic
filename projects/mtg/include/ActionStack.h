@@ -275,6 +275,41 @@ public:
     void setCurrentTutorial(ATutorialMessage* message) {currentTutorial = message;};
     ATutorialMessage* getCurrentTutorial() {return currentTutorial;};
     bool isCalm() {return interruptDecision[0] == NOT_DECIDED && interruptDecision[1] == NOT_DECIDED;};
+
+    //Simultaneous triggered abilities (CR 603.3b, APNAP CR 101.4). Every triggered ability put on the
+    //stack since a player last got priority is one batch. Before anyone gets priority, the batch is
+    //re-stacked: the active player's triggers below, the other player's on top (they resolve first),
+    //each player's in the order they triggered. Then a human who controls two or more different
+    //triggers in it picks which resolves first ("Keep this order" is the first entry).
+    enum
+    {
+        TRIGGER_ORDER_OPTION = -1, //a real game: follow Options::ORDER_TRIGGERS
+        TRIGGER_ORDER_OFF = 0,     //no re-stacking at all (the test suite, unless a test asks)
+        TRIGGER_ORDER_ASK = 1,     //APNAP, then the order menu
+        TRIGGER_ORDER_AUTO = 2     //APNAP only
+    };
+    int triggerOrderMode;
+    //A human-readable "<Card>: <effect>" for a triggered ability, never primitive syntax.
+    static string triggerOrderLabel(MTGAbility * ability);
+    void triggerOrderPicked(int choice);
+    bool isOrderingTriggers() { return orderingTriggers; }
+protected:
+    vector<Interruptible *> triggerBatch;
+    vector<Interruptible *> orderPending; //the asking player's triggers still to order, first-to-resolve first
+    vector<Interruptible *> orderFixed;   //already picked, first-to-resolve first
+    //The open menu's entries: triggers with the same label (copies, or one card's sentence split into
+    //several engine triggers) are one entry and move together. Order of first appearance.
+    vector< vector<Interruptible *> > orderGroups;
+    int orderPicks;
+    bool orderingTriggers;
+    MTGAbility * orderMenu; //the open ATriggerOrderMenu (compared only, never dereferenced)
+    Player * orderingPlayer;
+    Player * orderPreviousInterrupter;
+    int effectiveTriggerOrderMode();
+    void finalizeTriggerBatch();
+    bool orderNeedsMenu();
+    void openTriggerOrderMenu();
+    void finishTriggerOrder();
 };
 
 #endif

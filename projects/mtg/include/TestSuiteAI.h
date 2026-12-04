@@ -46,6 +46,10 @@ protected:
     bool forceAbility;
     bool groupedTypeMenu;
     bool opening; //"opening": run the real opening (mulligan, Leylines, reveals) before turn 0
+    //"triggerorder" / "triggerorder auto": order simultaneous triggers like a real game (APNAP, and
+    //for "triggerorder" the order menu for player 1, answered with "choice N"). Off by default, so
+    //tests written before it keep the old order.
+    int triggerOrder;
     GameType gameType;
     unsigned int seed;
     int aiMaxCalls;
