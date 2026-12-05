@@ -1,0 +1,21 @@
+#Tellah: Lava Axe (5 mana) makes a Hero and draws two; Tellah stays (under 8).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:702244
+hand:Lava Axe
+library:Forest,Forest
+manapool:{4}{R}
+[PLAYER2]
+[DO]
+Lava Axe
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:702244,*
+graveyard:Lava Axe
+hand:Forest,Forest
+[PLAYER2]
+life:15
+[END]

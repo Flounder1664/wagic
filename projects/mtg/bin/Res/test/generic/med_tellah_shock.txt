@@ -1,0 +1,22 @@
+#Tellah, Great Sage: Shock (1 mana) makes a 1/1 Hero, draws nothing and Tellah stays. (Tellah by id: comma in name.)
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:702244
+hand:Shock
+library:Forest,Forest
+manapool:{R}
+[PLAYER2]
+[DO]
+Shock
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:702244,*
+graveyard:Shock
+library:Forest,Forest
+pt:Hero=1/1
+[PLAYER2]
+life:18
+[END]

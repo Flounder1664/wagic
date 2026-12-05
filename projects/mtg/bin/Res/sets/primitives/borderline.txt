@@ -162118,3 +162118,15 @@ subtype=Human Rogue
 power=1
 toughness=1
 [/card]
+[card]
+name=Tellah, Great Sage
+auto=@movedTo(*[-creature]|mystack):token(Hero,Creature Hero,1/1)
+auto=@movedTo(*[-creature]|mystack) restriction{compare(lastcastmanaspent)~morethan~3}:name(Draw two) draw:2 controller
+auto=@movedTo(*[-creature]|mystack) restriction{compare(lastcastmanaspent)~morethan~7}:name(Sacrifice Tellah and deal damage) damage:lastcastmanaspent opponent && all(this) sacrifice
+text=Whenever you cast a noncreature spell, create a 1/1 colorless Hero creature token. If four or more mana was spent to cast that spell, draw two cards. If eight or more mana was spent to cast that spell, sacrifice Tellah and it deals that much damage to each opponent.
+mana={3}{U}{R}
+type=Legendary Creature
+subtype=Human Wizard
+power=3
+toughness=3
+[/card]
