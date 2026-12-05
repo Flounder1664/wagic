@@ -1,0 +1,21 @@
+#Molten-Core Maestro: Lava Axe (five mana) gives it a +1/+1 counter, then adds {R} equal to its power, 3.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Molten-Core Maestro
+hand:Lava Axe
+manapool:{4}{R}
+[PLAYER2]
+[DO]
+Lava Axe
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Molten-Core Maestro
+graveyard:Lava Axe
+pt:Molten-Core Maestro=3/3
+manapool:{R}{R}{R}
+[PLAYER2]
+life:15
+[END]
