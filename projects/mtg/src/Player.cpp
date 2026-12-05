@@ -34,6 +34,12 @@ Player::Player(GameObserver *observer, string file, string fileSmall, MTGDeck * 
     scrySurveilThisTurn = 0;
     crimesThisTurn = 0;
     sacrificedThisTurn = 0;
+    leftBattlefieldThisTurn = 0;
+    toGraveyardThisTurn = 0;
+    descendedThisTurn = 0;
+    discardedThisTurn = 0;
+    creaturesEnteredThisTurn = 0;
+    manaSpentThisTurn = 0;
     preventable = 0;
     mAvatarTex = NULL;
     type_as_damageable = DAMAGEABLE_PLAYER;

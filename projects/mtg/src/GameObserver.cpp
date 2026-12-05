@@ -256,6 +256,16 @@ void GameObserver::nextGamePhase()
         currentPlayer->opponent()->crimesThisTurn = 0;
         currentPlayer->sacrificedThisTurn = 0;
         currentPlayer->opponent()->sacrificedThisTurn = 0;
+        for (int p = 0; p < 2; ++p)
+        {
+            Player * pl = players[p];
+            pl->leftBattlefieldThisTurn = 0;
+            pl->toGraveyardThisTurn = 0;
+            pl->descendedThisTurn = 0;
+            pl->discardedThisTurn = 0;
+            pl->creaturesEnteredThisTurn = 0;
+            pl->manaSpentThisTurn = 0;
+        }
         currentPlayer->drawCounter = 0;
         currentPlayer->raidcount = 0;
         currentPlayer->cycledCount = 0;
@@ -2034,6 +2044,51 @@ void GameObserver::untapPhase()
     currentPlayer->inPlay()->untapAll();
 }
 
+//Per-turn history on Player, read as WParsedInt variables (pleftbattlefield, pdescended,
+//pdiscardedthisturn, pcreaturesentered, gravestormcount, pmanaspent) and by @expend(N).
+void GameObserver::countTurnHistory(WEvent * ev)
+{
+    if (WEventZoneChange * z = dynamic_cast<WEventZoneChange *>(ev))
+    {
+        if (!z->card || !z->from || !z->to || z->from == z->to)
+            return;
+        for (size_t i = 0; i < players.size(); ++i)
+        {
+            Player * p = players[i];
+            if (z->from == p->game->inPlay && z->to != p->opponent()->game->inPlay)
+            {
+                p->leftBattlefieldThisTurn++;
+                if (z->to == p->game->graveyard || z->to == p->opponent()->game->graveyard)
+                    p->toGraveyardThisTurn++;
+            }
+            if (z->to == p->game->inPlay && z->from != p->opponent()->game->inPlay && z->card->isCreature())
+                p->creaturesEnteredThisTurn++;
+            if (z->to == p->game->graveyard && !z->card->isToken && z->card->isPermanent())
+                p->descendedThisTurn++;
+        }
+        return;
+    }
+    if (WEventCardDiscard * d = dynamic_cast<WEventCardDiscard *>(ev))
+    {
+        if (d->card && d->card->owner)
+            d->card->owner->discardedThisTurn++;
+        return;
+    }
+    if (WEventConsumeMana * m = dynamic_cast<WEventConsumeMana *>(ev))
+    {
+        for (size_t i = 0; i < players.size(); ++i)
+        {
+            Player * p = players[i];
+            if (m->forSpell && m->source == p->getManaPool())
+            {
+                p->manaSpentThisTurn++;
+                //queued behind the current event: receiveEvent is re-entrant through its queue
+                receiveEvent(NEW WEventExpend(p, p->manaSpentThisTurn));
+            }
+        }
+    }
+}
+
 int GameObserver::receiveEvent(WEvent * e)
 {
     if (!e) 
@@ -2050,6 +2105,7 @@ int GameObserver::receiveEvent(WEvent * e)
             if (sac->card && sac->card->controller())
                 sac->card->controller()->sacrificedThisTurn++;
         }
+        countTurnHistory(ev);
         result += mLayers->receiveEvent(ev);
         for (int i = 0; i < 2; ++i)
         {

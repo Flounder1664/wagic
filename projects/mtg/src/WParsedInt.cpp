@@ -53,6 +53,42 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
         intValue = p->crimesThisTurn;
         return;
     }
+    //Per-turn history (GameObserver::countTurnHistory). Early returns: see above.
+    if (s == "pleftbattlefield" || s == "oleftbattlefield")
+    {
+        Player * p = (s[0] == 'p') ? card->controller() : card->controller()->opponent();
+        intValue = p->leftBattlefieldThisTurn;
+        return;
+    }
+    if (s == "pdescended" || s == "odescended")
+    {
+        Player * p = (s[0] == 'p') ? card->controller() : card->controller()->opponent();
+        intValue = p->descendedThisTurn;
+        return;
+    }
+    if (s == "pdiscardedthisturn" || s == "odiscardedthisturn")
+    {
+        Player * p = (s[0] == 'p') ? card->controller() : card->controller()->opponent();
+        intValue = p->discardedThisTurn;
+        return;
+    }
+    if (s == "pcreaturesentered" || s == "ocreaturesentered")
+    {
+        Player * p = (s[0] == 'p') ? card->controller() : card->controller()->opponent();
+        intValue = p->creaturesEnteredThisTurn;
+        return;
+    }
+    if (s == "pmanaspent" || s == "omanaspent")
+    {
+        Player * p = (s[0] == 'p') ? card->controller() : card->controller()->opponent();
+        intValue = p->manaSpentThisTurn;
+        return;
+    }
+    if (s == "gravestormcount")
+    {
+        intValue = card->controller()->toGraveyardThisTurn + card->controller()->opponent()->toGraveyardThisTurn;
+        return;
+    }
     //Permanents this player sacrificed this turn. Early return: see above.
     if (s == "psacrificedcount" || s == "osacrificedcount")
     {

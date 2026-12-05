@@ -328,7 +328,8 @@ struct WEventEngageMana : public WEvent {
 struct WEventConsumeMana : public WEvent {
   int color;
   ManaPool * source;
-  WEventConsumeMana(int color, ManaPool * source);
+  bool forSpell; //spent while casting a spell (expend counts only these)
+  WEventConsumeMana(int color, ManaPool * source, bool forSpell = false);
 };
 
 //Event when a manapool is emptied
@@ -402,6 +403,13 @@ struct WEventplayerEnergized : public WEvent {
     int nb_count;
     using WEvent::getTarget;
     virtual Targetable * getTarget(Player * player);
+};
+
+//The mana a player has spent this turn just rose to `total` (expend N triggers at total == N).
+struct WEventExpend : public WEvent {
+    WEventExpend(Player * player, int total);
+    Player * player;
+    int total;
 };
 
 //alterexperience event

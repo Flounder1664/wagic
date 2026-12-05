@@ -72,6 +72,14 @@ public:
     int sacrificedThisTurn; //permanents this player sacrificed this turn (Count Nefaria, Sawblade Skinripper)
     int crimesThisTurn; //crimes this player committed this turn ("if you've committed a crime this turn")
     int scrySurveilThisTurn; //times this player scried or surveilled this turn ("as long as you've scried or surveilled this turn")
+    //Per-turn history, reset at the start of each turn in GameObserver and counted from the
+    //event queue in GameObserver::receiveEvent. Each is a WParsedInt variable (p.../o...).
+    int leftBattlefieldThisTurn; //permanents that left this player's battlefield (disappear)
+    int toGraveyardThisTurn;     //permanents put into a graveyard from this player's battlefield (gravestorm)
+    int descendedThisTurn;       //permanent cards put into this player's graveyard from anywhere (descend)
+    int discardedThisTurn;       //cards this player discarded
+    int creaturesEnteredThisTurn;//creatures that entered this player's battlefield
+    int manaSpentThisTurn;       //mana this player spent casting spells (expend; WEventExpend fires as it rises)
     int devotionOffset;
     int lastShuffleTurn;
     //Number of cards this player exiled via Serum Powder's redraw. The

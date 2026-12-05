@@ -1343,6 +1343,24 @@ TriggeredAbility * AbilityFactory::parseTrigger(string s, string, int id, Spell 
     int lifeamount = lifelost ? atoi(s.substr(s.find("foelost(") + 8,')').c_str()) : 0;
     bool neverRemove = (s.find("dontremove") != string::npos);
 
+    //Expend N (TrExpend): @expend(4), @expendfoe(4).
+    {
+        size_t at = s.find("expend(");
+        bool foe = false;
+        if (at == string::npos)
+        {
+            at = s.find("expendfoe(");
+            foe = (at != string::npos);
+        }
+        if (at != string::npos)
+        {
+            size_t start = s.find("(", at) + 1;
+            int amount = atoi(s.substr(start).c_str());
+            if (amount <= 0)
+                return NULL;
+            return NEW TrExpend(observer, id, card, amount, foe, once);
+        }
+    }
     //A card leaves a graveyard (TrCardLeftGraveyard). Checked first: "...graveyard(" must not
     //reach the movedto/from parsing below.
     {

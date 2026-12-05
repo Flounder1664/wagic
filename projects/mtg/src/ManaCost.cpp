@@ -1681,13 +1681,14 @@ int ManaPool::pay(ManaCost * _cost)
     int result = ManaCost::pay(_cost);
     SAFE_DELETE(steered);
     reconcileTags(&before[0]);
+    bool forSpell = spender && spenderIsSpell; //read before it is cleared: expend counts spell mana only
     spender = NULL;
     for (int i = 0; i < Constants::NB_Colors; i++)
     {
         int value = current[i] - cost[i];
         for (int j = 0; j < value; j++)
         {
-            WEvent * e = NEW WEventConsumeMana(i, this);
+            WEvent * e = NEW WEventConsumeMana(i, this, forSpell);
             player->getObserver()->receiveEvent(e);
 
         }

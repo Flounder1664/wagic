@@ -158,6 +158,8 @@ class GameObserver{
   int getPlayersNumber() {return players.size();};
 
   int receiveEvent(WEvent * event);
+  //Feeds the per-turn history counters on Player (leftBattlefieldThisTurn and friends).
+  void countTurnHistory(WEvent * event);
   bool connectRule;
   bool LPWeffect;
 

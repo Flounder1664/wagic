@@ -246,8 +246,8 @@ WEventEngageMana::WEventEngageMana(int color, MTGCardInstance* card, ManaPool * 
     if((color == 0 || color == 6) && card->controller()->opponent()->getManaPool() == destination && card->hasType("snow"))
         card->controller()->opponent()->snowManaC += 1;
 }
-WEventConsumeMana::WEventConsumeMana(int color, ManaPool * source) :
-    WEvent(), color(color), source(source)
+WEventConsumeMana::WEventConsumeMana(int color, ManaPool * source, bool forSpell) :
+    WEvent(), color(color), source(source), forSpell(forSpell)
 {
 }
 WEventEmptyManaPool::WEventEmptyManaPool(ManaPool * source) :
@@ -320,6 +320,11 @@ WEventplayerPoisoned::WEventplayerPoisoned(Player * player, int nb_count) :
 
 WEventplayerEnergized::WEventplayerEnergized(Player * player, int nb_count) :
     player(player), nb_count(nb_count)
+{
+}
+
+WEventExpend::WEventExpend(Player * player, int total) :
+    player(player), total(total)
 {
 }
 

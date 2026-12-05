@@ -1497,6 +1497,32 @@ public:
 //<types> is a card selector without a zone (creature, *[instant;sorcery], artifact,creature).
 //"oneormore": "whenever one or more cards leave" - one trigger per resolving effect, not one per card
 //(Delve exiling five cards is one trigger), grouped by observer->resolveCount as for @discarded.
+//"Whenever you expend N" (Bloomburrow): the mana you have spent this turn reaches N.
+//@expend(N) watches the source's controller, @expendfoe(N) its opponent.
+class TrExpend: public Trigger
+{
+public:
+    int amount;
+    bool foe;
+    TrExpend(GameObserver* observer, int id, MTGCardInstance * source, int amount, bool foe, bool once = false) :
+        Trigger(observer, id, source, once, NULL), amount(amount), foe(foe)
+    {
+    }
+
+    int triggerOnEventImpl(WEvent * event)
+    {
+        WEventExpend * e = dynamic_cast<WEventExpend *> (event);
+        if (!e || !e->player || e->total != amount) return 0;
+        Player * watched = foe ? source->controller()->opponent() : source->controller();
+        return (e->player == watched) ? 1 : 0;
+    }
+
+    TrExpend * clone() const
+    {
+        return NEW TrExpend(*this);
+    }
+};
+
 class TrCardLeftGraveyard: public Trigger
 {
 public:
