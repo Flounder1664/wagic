@@ -1,0 +1,22 @@
+#Rust Harvester: {2}, T, exile Ornithopter from the graveyard: +1/+1 counter, then 2 damage (its new power) to the opponent.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Rust Harvester
+graveyard:Ornithopter
+manapool:{2}
+[PLAYER2]
+life:20
+[DO]
+Rust Harvester
+Ornithopter
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Rust Harvester
+pt:Rust Harvester=2/2
+exile:Ornithopter
+[PLAYER2]
+life:18
+[END]

@@ -161786,6 +161786,88 @@ mana={2}{U}
 type=Instant
 [/card]
 [card]
+name=Agent Bishop, Man in Black
+auto=@each my combatbegins:target(<upto:2>creature) counter(1/1)
+text=At the beginning of combat on your turn, put a +1/+1 counter on each of up to two target creatures.
+mana={2}{W}
+type=Legendary Creature
+subtype=Human Soldier
+power=1
+toughness=2
+[/card]
+[card]
+name=EPF Point Squad
+auto=@movedTo(other creature|mybattlefield):counter(1/1)
+text=Alliance — Whenever another creature you control enters, put a +1/+1 counter on this creature.
+mana={1}{R/W}{R/W}
+type=Creature
+subtype=Human Soldier
+power=2
+toughness=1
+[/card]
+[card]
+name=Mighty Mutanimals
+auto=token(Mutant,Creature Mutant,2/2,red)
+auto=@movedTo(other creature|mybattlefield):target(creature|mybattlefield) counter(1/1)
+text=When this creature enters, create a 2/2 red Mutant creature token. -- Alliance — Whenever another creature you control enters, put a +1/+1 counter on target creature you control.
+mana={2}{W}{W}
+type=Creature
+subtype=Mutant Rebel
+power=2
+toughness=1
+[/card]
+[card]
+name=Slash, Reptile Rampager
+auto=@movedTo(other creature|mybattlefield):damage:2 opponent
+auto=_ATTACKING_token(Mutant,Creature Mutant,2/2,red)
+text=Alliance — Whenever another creature you control enters, Slash deals 2 damage to each opponent. -- Whenever Slash attacks, create a 2/2 red Mutant creature token.
+mana={3}{R}{R}
+type=Legendary Creature
+subtype=Mutant Berserker Turtle
+power=7
+toughness=5
+[/card]
+[card]
+name=Savanti Romero, Time's Exile
+abilities=trample
+auto=@each my combatbegins:counter(1/1) && draw:hascntanycnt controller && life:-hascntanycnt controller
+text=Trample -- At the beginning of combat on your turn, put a +1/+1 counter on Savanti Romero. Then you draw X cards and lose X life, where X is the number of counters on Savanti Romero.
+mana={3}{B}{B}
+type=Legendary Creature
+subtype=Demon Wizard
+power=4
+toughness=4
+[/card]
+[card]
+name=Relm's Sketching
+target=*[artifact;creature;land]
+auto=clone
+text=Create a token that's a copy of target artifact, creature, or land.
+mana={2}{U}{U}
+type=Sorcery
+[/card]
+[card]
+name=Rust Harvester
+abilities=menace
+auto={2}{T}{E(artifact|mygraveyard)}:all(this) counter(1/1) && damage:power target(anytarget)
+text=Menace -- {2}, {T}, Exile an artifact card from your graveyard: Put a +1/+1 counter on this creature, then it deals damage equal to its power to any target.
+mana={R}
+type=Artifact Creature
+subtype=Robot
+power=1
+toughness=1
+[/card]
+[card]
+name=Ouroboroid
+auto=@each my combatbegins:thisforeach(variable{power}) all(creature|mybattlefield) counter(1/1)
+text=At the beginning of combat on your turn, put X +1/+1 counters on each creature you control, where X is this creature's power.
+mana={2}{G}{G}
+type=Creature
+subtype=Plant Wurm
+power=1
+toughness=3
+[/card]
+[card]
 name=Chief Engineer
 auto=lord(artifact[-land]|mycastingzone) grantconvoke
 text=Artifact spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting an artifact spell pays for {1} or one mana of that creature's color.)

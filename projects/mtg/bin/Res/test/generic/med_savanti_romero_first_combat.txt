@@ -1,0 +1,19 @@
+#Savanti Romero: at the beginning of combat, a +1/+1 counter, then draw 1 and lose 1 (one counter on it).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:1520072
+library:Forest,Forest,Forest
+life:20
+[PLAYER2]
+[DO]
+next
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+inplay:1520072
+hand:*
+library:*,*
+life:19
+[PLAYER2]
+[END]

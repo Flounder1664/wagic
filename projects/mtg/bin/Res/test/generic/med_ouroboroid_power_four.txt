@@ -1,0 +1,21 @@
+#Ouroboroid after Giant Growth (power 4): four counters on each creature you control.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Ouroboroid,Grizzly Bears
+hand:Giant Growth
+manapool:{G}
+[PLAYER2]
+[DO]
+Giant Growth
+Ouroboroid
+next
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+inplay:Ouroboroid,Grizzly Bears
+graveyard:Giant Growth
+pt:Ouroboroid=8/10
+pt:Grizzly Bears=6/6
+[PLAYER2]
+[END]
