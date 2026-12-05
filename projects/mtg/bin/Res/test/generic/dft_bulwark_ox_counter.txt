@@ -1,5 +1,7 @@
 #Bulwark Ox, saddled by Llanowar Elves: "Whenever it attacks while saddled, put a +1/+1 counter on
 #target creature." The Elves are named as the target.
+#Since the Ox gained its sacrifice ability, clicking it opens a menu: choice 0 is Saddle in main
+#phase and Attack in declare attackers.
 [INIT]
 FIRSTMAIN
 [PLAYER1]
@@ -7,10 +9,12 @@ inplay:Bulwark Ox,Llanowar Elves
 [PLAYER2]
 [DO]
 Bulwark Ox
+choice 0
 Llanowar Elves
 next
 next
 Bulwark Ox
+choice 0
 next
 Llanowar Elves
 next
