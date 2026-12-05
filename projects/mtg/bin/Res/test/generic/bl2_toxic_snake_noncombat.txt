@@ -1,0 +1,23 @@
+#Toxic Snake: noncombat damage to a player gives a poison counter too. Soul's Fire makes the Snake deal 1 to the opponent.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Toxic Snake
+hand:Soul's Fire
+manapool:{2}{R}
+[PLAYER2]
+life:20
+[DO]
+Soul's Fire
+Toxic Snake
+choice 1
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Toxic Snake
+graveyard:Soul's Fire
+[PLAYER2]
+life:19
+poisoncount:1
+[END]
