@@ -1,0 +1,23 @@
+#Negative twin: cast as Prop Room (door 2), the Theater door stays locked; Hill Giant stays in hand.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+hand:673408,Hill Giant
+manapool:{2}{W}{2}{R}
+[PLAYER2]
+[DO]
+673408
+choice 1
+Hill Giant
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:673408,Grizzly Bears
+hand:Hill Giant
+tappedinplay:0
+manapool:{2}{R}
+[PLAYER2]
+[END]

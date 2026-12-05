@@ -1,0 +1,19 @@
+#Chief Engineer grants convoke to artifact spells: Juggernaut ({4}) cast from {3} plus tapping Grizzly Bears.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Chief Engineer,Grizzly Bears
+hand:Juggernaut
+manapool:{3}
+[PLAYER2]
+[DO]
+Juggernaut
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Chief Engineer,Grizzly Bears,Juggernaut
+tappedinplay:1
+[PLAYER2]
+[END]

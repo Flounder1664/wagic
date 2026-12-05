@@ -280,7 +280,10 @@ const char* Constants::MTGBasicAbilities[] = {
     "crewtoughness", //Crews and saddles using its toughness rather than its power
     "altflash", //The ALTERNATIVE cost may be paid at instant speed; the normal cost is unaffected
     "doublelifelossopponent", //During your turn, opponents lose twice the life they would
-    "airbent" //Exiled by airbend: castable from exile for {2} rather than its mana cost
+    "airbent", //Exiled by airbend: castable from exile for {2} rather than its mana cost
+    "grantconvoke", //Granted by another card: may be cast with convoke (only if it has no alternative cost of its own)
+    "grantimprovise", //Granted by another card: may be cast with improvise
+    "grantdelve" //Granted by another card: may be cast with delve
 };
 
 map<string,int> Constants::MTGBasicAbilitiesMap;

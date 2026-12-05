@@ -1,0 +1,21 @@
+#Negative twin: Chief Engineer gives no convoke to a nonartifact spell; Hill Giant stays in hand from {2}{R}.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Chief Engineer,Grizzly Bears
+hand:Hill Giant
+manapool:{2}{R}
+[PLAYER2]
+[DO]
+Hill Giant
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Chief Engineer,Grizzly Bears
+hand:Hill Giant
+tappedinplay:0
+manapool:{2}{R}
+[PLAYER2]
+[END]

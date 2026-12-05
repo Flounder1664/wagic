@@ -35,8 +35,48 @@ static bool airbentInExile(MTGCardInstance * card)
 //The exiled instance carries its own ManaCost copy, so the {2} is set on it lazily and only there:
 //the card gets its printed cost back as soon as it moves to the stack. Also used by the AI, which
 //must judge an airbent card on the {2} (AIPlayerBaka::FindCardToPlay).
+//Granted cost keywords ("Creature spells you cast have convoke", Inspiring Statuary's improvise,
+//Teval's delve). The granting card gives grantconvoke / grantimprovise / grantdelve through a
+//lord(); here, like airbend, the matching alternative cost ({convoke} etc., which pays the
+//card's own mana cost) is set lazily on the instance's ManaCost copy, and taken away again
+//once the ability is gone. A card with a printed alternative cost keeps it: the instance holds
+//one alternative only, so the granted one is not offered there.
+static const int grantedAltAbilities[] = { Constants::GRANTCONVOKE, Constants::GRANTIMPROVISE, Constants::GRANTDELVE };
+static const char * grantedAltCosts[] = { "{convoke}", "{improvise}", "{delve}" };
+static const char * grantedAltNames[] = { "Convoke", "Improvise", "Delve" };
+
+static void setGrantedAltCost(MTGCardInstance * card)
+{
+    if (!card || !card->model || !card->model->data || card->model->data->getManaCost()->getAlternative())
+        return;
+    if (airbentInExile(card))
+        return;
+    ManaCost * alt = card->getManaCost()->getAlternative();
+    int current = -1;
+    for (int i = 0; alt && i < 3; i++)
+        if (alt->alternativeName == grantedAltNames[i])
+            current = i;
+    if (alt && current < 0)
+        return; //some other lazily set alternative
+    int wanted = -1;
+    for (int i = 0; i < 3 && wanted < 0; i++)
+        if (card->has(grantedAltAbilities[i]))
+            wanted = i;
+    if (wanted == current)
+        return;
+    if (wanted < 0)
+    {
+        card->getManaCost()->setAlternative(NULL);
+        return;
+    }
+    ManaCost * granted = ManaCost::parseManaCost(grantedAltCosts[wanted], NULL, card);
+    granted->alternativeName = grantedAltNames[wanted];
+    card->getManaCost()->setAlternative(granted);
+}
+
 void setAirbendCost(MTGCardInstance * card)
 {
+    setGrantedAltCost(card);
     if (!airbentInExile(card))
         return;
     ManaCost * alt = card->getManaCost()->getAlternative();
@@ -1016,6 +1056,8 @@ int MTGAlternativeCostRule::isReactingToClick(MTGCardInstance * card, ManaCost *
         alternativeName = "Alternate Cast From Library";
     else if(card->model->data->getManaCost()->getAlternative() && card->model->data->getManaCost()->getAlternative()->alternativeName.size())
         alternativeName = card->model->data->getManaCost()->getAlternative()->alternativeName;
+    else if(card->getManaCost()->getAlternative() && card->getManaCost()->getAlternative()->alternativeName.size())
+        alternativeName = card->getManaCost()->getAlternative()->alternativeName; //granted convoke/improvise/delve
 
     if (card->isLand())
     {

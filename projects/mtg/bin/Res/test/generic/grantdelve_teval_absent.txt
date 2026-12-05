@@ -1,0 +1,20 @@
+#Negative twin: without Teval, Hill Giant cannot be cast from {2}{R}; Grizzly Bears stays in the graveyard.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hill Giant
+graveyard:Grizzly Bears
+manapool:{2}{R}
+[PLAYER2]
+[DO]
+Hill Giant
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hill Giant
+graveyard:Grizzly Bears
+manapool:{2}{R}
+[PLAYER2]
+[END]
