@@ -1,0 +1,21 @@
+#Michelangelo gets a +1/+1 counter at your end step after Grizzly Bears died this turn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+inplay:1520118,Grizzly Bears
+manapool:{R}
+[PLAYER2]
+[DO]
+Shock
+Grizzly Bears
+goto end
+goto end
+[ASSERT]
+ENDOFTURN
+[PLAYER1]
+inplay:1520118
+graveyard:Shock,Grizzly Bears
+pt:1520118=4/4
+[PLAYER2]
+[END]

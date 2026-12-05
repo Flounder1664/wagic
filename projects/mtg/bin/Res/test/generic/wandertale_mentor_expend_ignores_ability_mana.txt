@@ -1,0 +1,20 @@
+#Negative twin: 2 mana on a spell plus 2 on Shivan Dragon's ability is not expend 4; Mentor stays 2/2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Grizzly Bears
+inplay:Wandertale Mentor,Shivan Dragon
+manapool:{1}{G}{R}{R}
+[PLAYER2]
+[DO]
+Grizzly Bears
+Shivan Dragon
+Shivan Dragon
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Wandertale Mentor,Grizzly Bears,Shivan Dragon
+pt:Wandertale Mentor=2/2
+pt:Shivan Dragon=7/5
+[PLAYER2]
+[END]

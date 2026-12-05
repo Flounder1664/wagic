@@ -160893,3 +160893,229 @@ subtype=Cat God
 power=4
 toughness=4
 [/card]
+[card]
+name=Bakersbane Duo
+auto=_FOOD_
+auto=@expend(4):1/1 ueot
+text=When this creature enters, create a Food token. -- Whenever you expend 4, this creature gets +1/+1 until end of turn. (You expend 4 as you spend your fourth total mana to cast spells during a turn.)
+mana={1}{G}
+type=Creature
+subtype=Squirrel Raccoon
+power=2
+toughness=2
+[/card]
+[card]
+name=Bark-Knuckle Boxer
+auto=@expend(4):indestructible ueot
+text=Whenever you expend 4, this creature gains indestructible until end of turn. (You expend 4 as you spend your fourth total mana to cast spells during a turn.)
+mana={1}{G}
+type=Creature
+subtype=Raccoon Berserker
+power=3
+toughness=2
+[/card]
+[card]
+name=Brambleguard Veteran
+auto=@expend(4):all(raccoon|mybattlefield) 1/1 ueot && vigilance ueot
+text=Whenever you expend 4, Raccoons you control get +1/+1 and gain vigilance until end of turn. (You expend 4 as you spend your fourth total mana to cast spells during a turn.)
+mana={1}{G}{G}
+type=Creature
+subtype=Raccoon Warrior
+power=3
+toughness=4
+[/card]
+[card]
+name=Byway Barterer
+abilities=menace
+auto=@expend(4):may name(Discard hand and draw two) reject all(*|myhand) && draw:2 controller
+text=Menace -- Whenever you expend 4, you may discard your hand. If you do, draw two cards. (You expend 4 as you spend your fourth total mana to cast spells during a turn.)
+mana={2}{R}
+type=Creature
+subtype=Raccoon Rogue
+power=3
+toughness=3
+[/card]
+[card]
+name=Hoarder's Overflow
+auto=counter(0/0,1,Stash)
+auto=@expend(4):counter(0/0,1,Stash)
+auto={1}{R}{S}:name(Discard hand and draw) reject all(*|myhand) && draw:hascntstash controller
+text=When this enchantment enters and whenever you expend 4, put a stash counter on it. (You expend 4 as you spend your fourth total mana to cast spells during a turn.) -- {1}{R}, Sacrifice this enchantment: Discard your hand, then draw cards equal to the number of stash counters on this enchantment.
+mana={1}{R}
+type=Enchantment
+[/card]
+[card]
+name=Junkblade Bruiser
+abilities=trample
+auto=@expend(4):2/1 ueot
+text=Trample -- Whenever you expend 4, this creature gets +2/+1 until end of turn. (You expend 4 as you spend your fourth total mana to cast spells during a turn.)
+mana={3}{R/G}{R/G}
+type=Creature
+subtype=Raccoon Berserker
+power=4
+toughness=5
+[/card]
+[card]
+name=Muerra, Trash Tactician
+auto=@each my firstmain:ability$!name(Choose a color) choice name(Add red for each Raccoon) foreach(raccoon|mybattlefield) add{R} _ choice name(Add green for each Raccoon) foreach(raccoon|mybattlefield) add{G}!$ controller
+auto=@expend(4):life:3 controller
+auto=@expend(8):all(*[zpos<=2]|mylibrary) moveto(exile) and!( transforms((,newability[canplayfromexile uent])) uent )!
+text=At the beginning of your first main phase, add {R} or {G} for each Raccoon you control. -- Whenever you expend 4, you gain 3 life. -- Whenever you expend 8, exile the top two cards of your library. Until the end of your next turn, you may play those cards. (You expend 4 as you spend your fourth total mana to cast spells during a turn.)
+mana={1}{R}{G}
+type=Legendary Creature
+subtype=Raccoon Warrior
+power=2
+toughness=4
+[/card]
+[card]
+name=Roughshod Duo
+abilities=trample
+auto=@expend(4):target(creature|mybattlefield) 1/1 ueot && trample ueot
+text=Trample -- Whenever you expend 4, target creature you control gets +1/+1 and gains trample until end of turn. (You expend 4 as you spend your fourth total mana to cast spells during a turn.)
+mana={2}{R}
+type=Creature
+subtype=Mouse Raccoon
+power=3
+toughness=2
+[/card]
+[card]
+name=Teapot Slinger
+abilities=menace
+auto=@expend(4):damage:2 opponent
+text=Menace -- Whenever you expend 4, this creature deals 2 damage to each opponent. (You expend 4 as you spend your fourth total mana to cast spells during a turn.)
+mana={3}{R}
+type=Creature
+subtype=Raccoon Warrior
+power=3
+toughness=4
+[/card]
+[card]
+name=Wandertale Mentor
+auto=@expend(4):counter(1/1,1)
+auto={T}:add{R}
+auto={T}:add{G}
+text=Whenever you expend 4, put a +1/+1 counter on this creature. (You expend 4 as you spend your fourth total mana to cast spells during a turn.) -- {T}: Add {R} or {G}.
+mana={R}{G}
+type=Creature
+subtype=Raccoon Bard
+power=2
+toughness=2
+[/card]
+[card]
+name=Pyreswipe Hawk
+abilities=flying,haste
+auto=@combat(attacking) source(this):convertedcost:highest:artifact:myBattlefield/0 ueot
+auto=@expend(6):steal target(<upto:1>artifact)
+text=Flying, haste -- Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the greatest mana value among artifacts you control. -- Whenever you expend 6, gain control of up to one target artifact for as long as you control this creature. (You expend 6 as you spend your sixth total mana to cast spells during a turn.)
+mana={3}{R}{R}
+type=Creature
+subtype=Elemental Bird
+power=4
+toughness=4
+[/card]
+[card]
+name=Trailtracker Scout
+auto={T}:add{W}
+auto={T}:add{U}
+auto={T}:add{B}
+auto={T}:add{R}
+auto={T}:add{G}
+auto=@expend(8):target(<upto:1>*[-instant;-sorcery]|mygraveyard) moveto(hand)
+text={T}: Add one mana of any color. -- Whenever you expend 8, return up to one target permanent card from your graveyard to your hand. (You expend 8 as you spend your eighth total mana to cast spells during a turn.)
+mana={1}{G}
+type=Creature
+subtype=Raccoon Scout
+power=1
+toughness=3
+[/card]
+[card]
+name=Foot Mystic
+abilities=lifelink
+auto=if compare(pleftbattlefield)~morethan~0 then token(Ninja,Creature Ninja,1/1,black)
+text=Lifelink -- Disappear - When this creature enters, if a permanent left the battlefield under your control this turn, create a 1/1 black Ninja creature token.
+mana={3}{B}
+type=Creature
+subtype=Human Ninja Warlock
+power=2
+toughness=4
+[/card]
+[card]
+name=Insectoid Exterminator
+abilities=flying
+auto=@each my end restriction{compare(pleftbattlefield)~morethan~0}:_SCRY1_
+text=Flying -- Disappear - At the beginning of your end step, if a permanent left the battlefield under your control this turn, scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+mana={2}{B}
+type=Creature
+subtype=Insect Mutant
+power=2
+toughness=2
+[/card]
+[card]
+name=Lord Dregg, Insect Invader
+abilities=flying
+auto=@each my end restriction{compare(pleftbattlefield)~morethan~0}:token(Insect Warrior,Creature Insect Warrior,1/1,black,flying)
+auto={3}{G}{S(*[token]|myBattlefield)}:draw:1 controller
+text=Flying -- Disappear - At the beginning of your end step, if a permanent left the battlefield under your control this turn, create a 1/1 black Insect Warrior creature token with flying. -- {3}{G}, Sacrifice a token: Draw a card.
+mana={3}{B}
+type=Legendary Creature
+subtype=Insect Warrior
+power=3
+toughness=2
+[/card]
+[card]
+name=Michelangelo, Game Master
+auto=@each my end restriction{compare(pleftbattlefield)~morethan~0}:counter(1/1,1)
+text=Disappear - At the beginning of your end step, if a permanent left the battlefield under your control this turn, put a +1/+1 counter on Michelangelo.
+mana={2}{G}
+type=Legendary Creature
+subtype=Mutant Ninja Turtle
+power=3
+toughness=3
+[/card]
+[card]
+name=Pizza Face, Gastromancer
+auto=_FOOD_
+auto=@each my end restriction{compare(pleftbattlefield)~morethan~0}:target(<upto:1>other *[artifact;creature]) transforms((,newability[counter(1/1.3)],newability[if cantargetcard(*[-creature]|*) then becomes(Mutant Creature,0/0) forever])) oneshot
+auto={10}{T}{S}:life:15 controller
+text=When Pizza Face enters, create a Food token. -- Disappear - At the beginning of your end step, if a permanent left the battlefield under your control this turn, put three +1/+1 counters on up to one other target artifact or creature. If it isn't a creature, it becomes a 0/0 Mutant creature in addition to its other types. -- {10}, {T}, Sacrifice Pizza Face: You gain 15 life.
+mana={3}{B}{G}
+type=Legendary Artifact Creature
+subtype=Food Mutant
+power=2
+toughness=4
+[/card]
+[card]
+name=Putrid Pals
+abilities=deathtouch
+auto=if compare(pleftbattlefield)~morethan~0 then counter(1/1,2)
+text=Deathtouch -- Disappear - This creature enters with two +1/+1 counters on it if a permanent left the battlefield under your control this turn.
+mana={2}{B/G}{B/G}
+type=Creature
+subtype=Human Ooze Mutant
+power=3
+toughness=3
+[/card]
+[card]
+name=Rat King, Verminister
+auto=@each my end restriction{compare(pleftbattlefield)~morethan~0}:transforms((,newability[token(Rat,Creature Rat,1/1,black)],newability[counter(1/1.1)])) oneshot
+auto={T}{S(rat|myBattlefield)}{S(rat|myBattlefield)}{S(rat|myBattlefield)}:name(Return creatures) target(creature|mygraveyard) transforms((,newability[all(other creature[share!name!]|mygraveyard) moveto(mybattlefield) and!(tap(noevent))!],newability[moveto(mybattlefield) and!(tap(noevent))!])) oneshot
+text=Disappear - At the beginning of your end step, if a permanent left the battlefield under your control this turn, create a 1/1 black Rat creature token and put a +1/+1 counter on Rat King. -- {T}, Sacrifice three Rats: Return target creature card and all other cards with the same name as that card from your graveyard to the battlefield tapped.
+mana={1}{B}
+type=Legendary Creature
+subtype=Rat Avatar
+power=1
+toughness=1
+[/card]
+[card]
+name=West Wind Avatar
+abilities=trample
+auto=may name(Sacrifice a token or land) target(*[token;land]|mybattlefield) sacrifice and!( life:3 controller )!
+auto=@combat(attacking) source(this):may name(Sacrifice a token or land) target(*[token;land]|mybattlefield) sacrifice and!( life:3 controller )!
+auto=@each my end restriction{compare(pleftbattlefield)~morethan~0}:draw:1 controller
+text=Trample -- Whenever this creature enters or attacks, you may sacrifice a token or a land. If you do, you gain 3 life. -- Disappear - At the beginning of your end step, if a permanent left the battlefield under your control this turn, draw a card.
+mana={5}{G}{G}
+type=Creature
+subtype=Cat Spirit Avatar
+power=7
+toughness=7
+[/card]

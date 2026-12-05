@@ -1,0 +1,21 @@
+#Negative twin: the permanent that left was the OPPONENT's, so Putrid Pals stays 3/3.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock,Putrid Pals
+manapool:{R}{2}{B}{G}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Shock
+Grizzly Bears
+Putrid Pals
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Putrid Pals
+graveyard:Shock
+pt:Putrid Pals=3/3
+[PLAYER2]
+graveyard:Grizzly Bears
+[END]
