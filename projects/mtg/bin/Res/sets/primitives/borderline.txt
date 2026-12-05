@@ -161642,3 +161642,72 @@ power=2
 toughness=2
 missing={T}: The next time target creature adapts this turn, it adapts as though it had no +1/+1 counters on it.
 [/card]
+[card]
+name=Dionus, Elvish Archdruid
+auto=lord(elf|mybattlefield) transforms((,newability[@tapped(this) turnlimited restriction{myturnonly}:name(Untap and counter) untap && counter(1/1)]))
+text=Elves you control have "Whenever this creature becomes tapped during your turn, untap it and put a +1/+1 counter on it. This ability triggers only once each turn."
+mana={3}{G}
+type=Legendary Creature
+subtype=Elf Druid
+power=3
+toughness=3
+[/card]
+[card]
+name=Tale of Katara and Toph
+auto=lord(creature|mybattlefield) transforms((,newability[@tapped(this) turnlimited restriction{myturnonly}:name(+1/+1 counter) counter(1/1)]))
+text=Creatures you control have "Whenever this creature becomes tapped for the first time during each of your turns, put a +1/+1 counter on it."
+mana={2}{G}
+type=Enchantment
+[/card]
+[card]
+name=Aang and Katara
+auto=token(Ally,Creature Ally,1/1,white)*type:*[artifact;creature;tapped]:mybattlefield
+auto=_ATTACKING_token(Ally,Creature Ally,1/1,white)*type:*[artifact;creature;tapped]:mybattlefield
+text=Whenever Aang and Katara enter or attack, create X 1/1 white Ally creature tokens, where X is the number of tapped artifacts and/or creatures you control.
+mana={3}{G}{W}{U}
+type=Legendary Creature
+subtype=Human Avatar Ally
+power=5
+toughness=5
+[/card]
+[card]
+name=Casey Jones, Back Alley Brute
+abilities=menace
+auto=_ATTACKING_counter(1/1) target(creature[attacking])
+auto=@totalcounteradded(1/1) from(creature|mybattlefield):name(Deal that much damage) damage:thatmuch opponent
+text=Menace -- Whenever Casey Jones attacks, put a +1/+1 counter on target attacking creature. -- Whenever you put one or more +1/+1 counters on a creature you control, Casey Jones deals that much damage to target opponent.
+mana={3}{R}
+type=Legendary Creature
+subtype=Human Berserker
+power=4
+toughness=2
+[/card]
+[card]
+name=Terrasymbiosis
+auto=@totalcounteradded(1/1) from(creature|mybattlefield) turnlimited:may name(Draw that many) draw:thatmuch controller
+text=Whenever you put one or more +1/+1 counters on a creature you control, you may draw that many cards. Do this only once each turn.
+mana={2}{G}
+type=Enchantment
+[/card]
+[card]
+name=Sokka and Suki
+auto=@movedTo(ally|myBattlefield):all(trigger[to]) transforms((,newability[may target(equipment|mybattlefield) newhook])) oneshot
+auto=@movedTo(equipment|myBattlefield):token(Ally,Creature Ally,1/1,white)
+text=Whenever Sokka and Suki or another Ally you control enters, attach up to one target Equipment you control to that creature. -- Whenever an Equipment you control enters, create a 1/1 white Ally creature token.
+mana={U}{R}{W}
+type=Legendary Creature
+subtype=Human Warrior Ally
+power=3
+toughness=3
+[/card]
+[card]
+name=Invisible Woman, Sue Storm
+abilities=lifelink
+auto=@totalcounteradded(1/1) from(other hero|mybattlefield):may name(Create a 0/4 Wall) token(Wall,Creature Wall,0/4,defender)
+text=Lifelink -- Whenever you put one or more +1/+1 counters on one or more other Heroes you control, you may create a 0/4 colorless Wall creature token with defender.
+mana={4}{W}
+type=Legendary Creature
+subtype=Human Hero
+power=2
+toughness=5
+[/card]

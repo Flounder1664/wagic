@@ -1,0 +1,26 @@
+#Terrasymbiosis: two Battlegrowths on Grizzly Bears; only the first draws (once each turn).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Terrasymbiosis,Grizzly Bears
+hand:Battlegrowth,Battlegrowth
+library:Island,Island,Island
+manapool:{G}{G}
+[PLAYER2]
+[DO]
+Battlegrowth
+Grizzly Bears
+choice 0
+Battlegrowth
+Grizzly Bears
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Terrasymbiosis,Grizzly Bears
+graveyard:Battlegrowth,Battlegrowth
+hand:*
+library:*,*
+pt:Grizzly Bears=4/4
+[PLAYER2]
+[END]
