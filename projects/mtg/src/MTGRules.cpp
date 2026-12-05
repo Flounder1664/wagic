@@ -1073,6 +1073,16 @@ int MTGAlternativeCostRule::isReactingToClick(MTGCardInstance * card, ManaCost *
         {
             return 1;
         }
+        //harmonize: affordable once the most powerful creature that could be tapped takes its power off
+        if (Harmonize * h = Harmonize::find(alternateManaCost))
+        {
+            h->setSource(card);
+            ManaCost * cheaper = Harmonize::reduced(alternateManaCost, Harmonize::bestPower(h));
+            bool ok = canAffordCast(card, playerMana, cheaper, card->has(Constants::ANYTYPEOFMANA));
+            SAFE_DELETE(cheaper);
+            if (ok)
+                return 1;
+        }
     }
     return 0;//dont play if you cant afford it.
 }
@@ -1106,6 +1116,11 @@ int MTGAlternativeCostRule::reactToClick(MTGCardInstance * card, ManaCost *alter
     {
         vector<MTGAbility*>selection;
         int options = alternateCost->hasSpecificX()? 20 : (playerMana->getConvertedCost() - alternateCost->getConvertedCost()) + 1;
+        if (Harmonize * harmonizeX = Harmonize::find(alternateCost))
+        {
+            harmonizeX->setSource(card);
+            options += Harmonize::bestPower(harmonizeX);
+        }
         int discountx = 0; //Try to calculate the correct cost reduction for X.
         if(card->getReducedManaCost()->getManaSymbols(Constants::MTG_COLOR_ARTIFACT) > 0){ 
             MTGCard * tmpcard = MTGCollection()->getCardByName(card->name);
@@ -1150,7 +1165,11 @@ int MTGAlternativeCostRule::reactToClick(MTGCardInstance * card, ManaCost *alter
     //////the announced value.While an activated ability is on the stack, any X in   //////
     //////its activation cost equals the announced value.                            //////
     ///////////////////////////////////////////////////////////////////////////////////////
-    if (card->setX > -1)
+    //An alternative cost with an extra cost ({harmonize}, {convoke}...) comes back here once the extra
+    //payment is chosen; its X is already generic mana by then, and adding it again doubled X.
+    if (card->setX > -1 && !(alternateCost->hasX() || alternateCost->hasSpecificX()))
+        card->X = card->setX;
+    else if (card->setX > -1)
     {
         ManaCost * Xcost = NEW ManaCost();
         Xcost->copy(alternateCost);
@@ -1171,7 +1190,16 @@ int MTGAlternativeCostRule::reactToClick(MTGCardInstance * card, ManaCost *alter
             }
         }
         Xcost->remove(Constants::MTG_COLOR_ARTIFACT, discountx); //Try to Apply cost reduction to X.
-        if (canAffordCast(card, playerMana, Xcost,card->has(Constants::ANYTYPEOFMANA)))
+        Harmonize * harmonizeX = Harmonize::find(alternateCost);
+        ManaCost * XcostCheck = NULL;
+        if (harmonizeX)
+        {
+            harmonizeX->setSource(card);
+            XcostCheck = Harmonize::reduced(Xcost, Harmonize::bestPower(harmonizeX));
+        }
+        bool XcostOk = canAffordCast(card, playerMana, XcostCheck ? XcostCheck : Xcost, card->has(Constants::ANYTYPEOFMANA));
+        SAFE_DELETE(XcostCheck);
+        if (XcostOk)
         {
             alternateCost->copy(Xcost);
             SAFE_DELETE(Xcost);
@@ -1215,6 +1243,16 @@ int MTGAlternativeCostRule::reactToClick(MTGCardInstance * card, ManaCost *alter
     }
     if(!hasOffering)
         player->getManaPool()->setSpender(card, true);
+    //harmonize: the chosen creature's power comes off the generic part before the mana is paid
+    Harmonize * harmonize = Harmonize::find(alternateCost);
+    if (harmonize && harmonize->tc && harmonize->tc->getNbTargets())
+    {
+        MTGCardInstance * tapped = dynamic_cast<MTGCardInstance*>(harmonize->tc->getTargetsFrom()[0]);
+        ManaCost * cheaper = Harmonize::reduced(alternateCost, tapped ? tapped->power : 0);
+        playerMana->pay(cheaper);
+        SAFE_DELETE(cheaper);
+    }
+    else
         playerMana->pay(alternateCost);
     alternateCost->doPayExtra();
     ManaCost *spellCost = previousManaPool->Diff(player->getManaPool());

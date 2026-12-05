@@ -315,6 +315,22 @@ public:
     virtual int doPay();
     virtual Convoke * clone() const;
 };
+//harmonize (TDM): "you may tap an untapped creature you control to reduce that cost by {X},
+//where X is its power". Written {harmonize} inside the cost it reduces (flashback=). The extra cost
+//only chooses and taps the creature; MTGAlternativeCostRule pays the cost less its power.
+class Harmonize : public ExtraCost
+{
+public:
+    Harmonize(TargetChooser *_tc = NULL);
+    static Harmonize * find(ManaCost * cost);
+    static int bestPower(Harmonize * h);
+    static ManaCost * reduced(ManaCost * cost, int power);
+    ManaCost * owningCost();
+    virtual int canPay();
+    virtual int isPaymentSet();
+    virtual int doPay();
+    virtual Harmonize * clone() const;
+};
 //delve
 class Delve : public ExtraCost
 {
