@@ -1,0 +1,22 @@
+#Synchronized Charge from hand: one +1/+1 counter on each of two creatures.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Synchronized Charge
+inplay:Grizzly Bears,Llanowar Elves
+manapool:{1}{G}
+[PLAYER2]
+[DO]
+Synchronized Charge
+Grizzly Bears
+Llanowar Elves
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Llanowar Elves
+pt:Grizzly Bears=3/3
+pt:Llanowar Elves=2/2
+graveyard:Synchronized Charge
+manapool:{0}
+[PLAYER2]
+[END]

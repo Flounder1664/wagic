@@ -149694,7 +149694,7 @@ type=Instant
 name=Countersculpt
 #VERIFIED IN GAME 2026-10-12 (John, scenario queue): counters a spell when cast for its normal cost. The behold-a-Jace cost is NOT checked.
 other={U}{U} name(Behold a Jace)
-otherrestriction=type(*[jace]|mybattlefield,myhand)~morethan~0
+otherrestriction=type(*[jace]|mybattlefieldhand)~morethan~0
 target=*|stack
 auto=fizzle
 auto=_EMPOWERJACE1_
@@ -161277,4 +161277,106 @@ auto=alternative damage:8
 text=Tiered (Choose one additional cost.) -- * Thunder - {0} - Thunder Magic deals 2 damage to target creature. -- * Thundara - {3} - Thunder Magic deals 4 damage to target creature. -- * Thundaga - {5}{R} - Thunder Magic deals 8 damage to target creature.
 mana={R}
 type=Instant
+[/card]
+[card]
+name=Wild Ride
+target=creature
+auto=3/0 ueot
+auto=haste ueot
+flashback={4}{R}{harmonize}
+text=Target creature gets +3/+0 and gains haste until end of turn. -- Harmonize {4}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)
+mana={R}
+type=Sorcery
+[/card]
+[card]
+name=Channeled Dragonfire
+target=anytarget
+auto=damage:2
+flashback={5}{R}{R}{harmonize}
+text=Channeled Dragonfire deals 2 damage to any target. -- Harmonize {5}{R}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)
+mana={R}
+type=Sorcery
+[/card]
+[card]
+name=Glacial Dragonhunt
+auto=draw:1
+auto=choice name(Discard a nonland card) reject notatarget(*[-land]|myhand) and!( damage:3 target(creature) )!
+auto=choice name(Discard a land card) reject notatarget(land|myhand)
+auto=choice name(Don't discard) donothing
+flashback={4}{U}{R}{harmonize}
+text=Draw a card, then you may discard a card. When you discard a nonland card this way, Glacial Dragonhunt deals 3 damage to target creature. -- Harmonize {4}{U}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)
+mana={U}{R}
+type=Sorcery
+[/card]
+[card]
+name=Mammoth Bellow
+auto=token(Elephant,creature elephant,5/5,green)
+flashback={5}{G}{U}{R}{harmonize}
+text=Create a 5/5 green Elephant creature token. -- Harmonize {5}{G}{U}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)
+mana={2}{G}{U}{R}
+type=Sorcery
+[/card]
+[card]
+name=Nature's Rhythm
+aicode=activate moveTo(myBattlefield) target(creature[manacost<=X]|myLibrary)
+auto=name(search card) reveal:plibrarycount optionone name(choose card) target(creature[manacost<=X]|reveal) moveto(ownerlibrary) and!( becomes(tobecast) ueot )! optiononeend optiontwo name(put back) target(<1>*|reveal) moveto(ownerlibrary) and!( all(*|reveal) moveto(ownerlibrary) and!(shuffle)! )! optiontwoend afterrevealed all(tobecast|mylibrary) moveto(ownerlibrary) and!(moveTo(myBattlefield))! afterrevealedend revealend
+flashback={X}{G}{G}{G}{G}{harmonize}
+text=Search your library for a creature card with mana value X or less, put it onto the battlefield, then shuffle. -- Harmonize {X}{G}{G}{G}{G} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by an amount of generic mana equal to its power. Then exile this spell.)
+mana={X}{G}{G}
+type=Sorcery
+[/card]
+[card]
+name=Roamer's Routine
+aicode=activate moveTo(myBattlefield) and!(tap(noevent))! target(land[basic]|myLibrary)
+auto=name(search card) reveal:plibrarycount optionone name(choose card) target(land[basic]|reveal) moveto(ownerlibrary) and!( becomes(tobecast) ueot )! optiononeend optiontwo name(put back) target(<1>*|reveal) moveto(ownerlibrary) and!( all(*|reveal) moveto(ownerlibrary) and!(shuffle)! )! optiontwoend afterrevealed all(tobecast|mylibrary) moveto(ownerlibrary) and!(moveTo(myBattlefield) and!(tap(noevent))!)! afterrevealedend revealend
+flashback={4}{G}{harmonize}
+text=Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. -- Harmonize {4}{G} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)
+mana={2}{G}
+type=Sorcery
+[/card]
+[card]
+name=Synchronized Charge
+target=creature|mybattlefield
+auto=counter(1/1)
+auto=counter(1/1) target(creature|mybattlefield)
+auto=all(creature[counter{any}]|mybattlefield) vigilance ueot
+auto=all(creature[counter{any}]|mybattlefield) trample ueot
+flashback={4}{G}{harmonize}
+text=Distribute two +1/+1 counters among one or two target creatures you control. Creatures you control with counters on them gain vigilance and trample until end of turn. -- Harmonize {4}{G} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)
+mana={1}{G}
+type=Sorcery
+[/card]
+[card]
+name=Unending Whisper
+auto=draw:1
+flashback={5}{U}{harmonize}
+text=Draw a card. -- Harmonize {5}{U} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)
+mana={U}
+type=Sorcery
+[/card]
+[card]
+name=Ureni's Rebuff
+target=creature
+auto=moveto(ownerhand)
+flashback={5}{U}{harmonize}
+text=Return target creature to its owner's hand. -- Harmonize {5}{U} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)
+mana={1}{U}
+type=Sorcery
+[/card]
+[card]
+name=Winternight Stories
+auto=draw:3
+auto=transforms((,newability[choice name(discard 2 cards) reject notaTarget(<2>*|myhand)],newability[aslongas(creature|myHand) choice name(discard a creature card) reject notaTarget(creature|myhand)]))
+flashback={4}{U}{harmonize}
+text=Draw three cards. Then discard two cards unless you discard a creature card. -- Harmonize {4}{U} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile this spell.)
+mana={2}{U}
+type=Sorcery
+[/card]
+[card]
+name=Zenith Festival
+auto=all(*[zpos<=X]|mylibrary) moveto(exile) and!( transforms((,newability[canplayfromexile uent])) uent )!
+flashback={X}{R}{R}{harmonize}
+text=Exile the top X cards of your library. You may play them until the end of your next turn. -- Harmonize {X}{R}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by an amount of generic mana equal to its power. Then exile this spell.)
+mana={X}{R}{R}
+type=Sorcery
 [/card]
