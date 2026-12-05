@@ -140432,9 +140432,6 @@ toughness=5
 [card]
 name=Lakeshore Apothecary
 abilities=vigilance
-# REMOVED 2026-08-03: invented trigger (zero uses in mtg.txt, unknown to the parser) -- auto=@seconddrawofturn:counter(1/1) this
-grade=unsupported
-# REVIEW 2026-08-02 [P:low] HOB preview build; second-draw-each-turn trigger unverified keyword
 #"Whenever you draw your second card each turn". The old note said @seconddrawofturn is not
 #a real trigger, which is true but beside the point: the attested form is @drawof(player)
 #with a pdrewcount restriction, and three cards already use it at ~equalto~3 and ~equalto~5.
@@ -141424,9 +141421,6 @@ auto={T}:name(Add X green) thisforeach(variable{p}>0) add{G} spendspells(elf) sp
 [card]
 name=Bard the Bowman
 abilities=reach
-# REMOVED 2026-08-03: invented trigger (zero uses in mtg.txt, unknown to the parser) -- auto=@seconddrawofturn:target(creature) counter(1/1) && transforms((,lifelink)) ueot
-grade=unsupported
-# REVIEW 2026-08-02 [P:low] HOB preview build; second-draw trigger unverified
 #"Whenever you draw your second card each turn". The old note said @seconddrawofturn is not
 #a real trigger, which is true but beside the point: the attested form is @drawof(player)
 #with a pdrewcount restriction, and three cards already use it at ~equalto~3 and ~equalto~5.
@@ -161277,4 +161271,86 @@ auto=alternative damage:8
 text=Tiered (Choose one additional cost.) -- * Thunder - {0} - Thunder Magic deals 2 damage to target creature. -- * Thundara - {3} - Thunder Magic deals 4 damage to target creature. -- * Thundaga - {5}{R} - Thunder Magic deals 8 damage to target creature.
 mana={R}
 type=Instant
+[/card]
+[card]
+name=Cryogenic Stasis
+target=creature
+auto=tap
+auto=counter(0/0,1,stun)
+auto=draw:1 controller
+text=Tap target creature and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.) -- Draw a card.
+mana={1}{U}
+type=Instant
+[/card]
+[card]
+name=Shipwreck Patrol
+auto=target(creature|opponentbattlefield) tap and!( counter(0/0,1,stun) )!
+text=When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+mana={3}{U}
+type=Creature
+subtype=Merfolk Warrior
+power=3
+toughness=3
+[/card]
+[card]
+name=Alchemax Slayer-Bots
+auto=target(creature|opponentbattlefield) tap and!( counter(0/0,1,stun) )!
+text=When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+mana={2}{U}
+type=Artifact Creature
+subtype=Robot Villain
+power=2
+toughness=2
+[/card]
+[card]
+name=T'Pol, Vulcan Representative
+auto=target(creature|opponentbattlefield) tap and!( counter(0/0,2,stun) )!
+text=When T'Pol enters, tap target creature an opponent controls and put two stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+mana={4}{U}
+type=Legendary Creature
+subtype=Vulcan Scientist
+power=4
+toughness=3
+[/card]
+[card]
+name=Utrom Scientists
+auto=target(<upto:1>creature) tap and!( counter(0/0,1,stun) )!
+text=When this creature enters, tap up to one target creature and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+mana={2}{U}
+type=Artifact Creature
+subtype=Utrom Robot Scientist
+power=2
+toughness=2
+[/card]
+[card]
+name=Donatello, Rad Scientist
+abilities=vigilance
+auto=target(<upto:3>creature|opponentbattlefield) tap and!( counter(0/0,1,stun) )!
+text=Vigilance (Attacking doesn't cause this creature to tap.) -- When Donatello enters, tap up to three target creatures your opponents control. Put a stun counter on each of them. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+mana={5}{U}
+type=Legendary Creature
+subtype=Mutant Ninja Turtle
+power=5
+toughness=6
+[/card]
+[card]
+name=Storm, Shaker of Skies
+abilities=flying
+auto=choice name(Destroy target artifact) destroy target(artifact) restriction{type(artifact)~morethan~0}
+auto=choice name(Destroy target enchantment) destroy target(enchantment) restriction{type(enchantment)~morethan~0}
+auto=choice name(Destroy target creature with flying) destroy target(creature[flying]) restriction{type(creature[flying])~morethan~0}
+auto=choice name(Don't destroy anything) donothing
+text=Flying -- When Storm enters, destroy up to one target artifact, enchantment, or creature with flying.
+mana={4}{G}{G}
+type=Legendary Creature
+subtype=Mutant Hero
+power=4
+toughness=3
+[/card]
+[card]
+name=Storm of Steel
+auto=damage:2 target(<upto:2>anytarget)
+text=Storm of Steel deals 2 damage to each of one or two targets.
+mana={3}{R}
+type=Sorcery
 [/card]

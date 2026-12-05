@@ -1,0 +1,22 @@
+#Cryogenic Stasis taps Hill Giant, stuns it and draws a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Cryogenic Stasis
+library:Island
+manapool:{1}{U}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Cryogenic Stasis
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Cryogenic Stasis
+hand:Island
+[PLAYER2]
+inplay:Hill Giant
+tappedinplay:1
+counter:Hill Giant=stun:1
+[END]

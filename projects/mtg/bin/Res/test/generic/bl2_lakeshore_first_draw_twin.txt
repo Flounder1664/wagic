@@ -1,0 +1,21 @@
+#Twin: a single draw (the first of the turn) does not put a counter on Lakeshore Apothecary.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Lakeshore Apothecary
+hand:Think Twice
+library:Island,Island,Island,Island
+manapool:{1}{U}
+[PLAYER2]
+[DO]
+Think Twice
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Lakeshore Apothecary
+graveyard:Think Twice
+hand:*
+library:*,*,*
+pt:Lakeshore Apothecary=1/2
+[PLAYER2]
+[END]

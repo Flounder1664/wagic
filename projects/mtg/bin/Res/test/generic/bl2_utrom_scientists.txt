@@ -1,0 +1,20 @@
+#Utrom Scientists enters: taps and stuns up to one target creature (Hill Giant).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Utrom Scientists
+manapool:{2}{U}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Utrom Scientists
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Utrom Scientists
+[PLAYER2]
+inplay:Hill Giant
+tappedinplay:1
+counter:Hill Giant=stun:1
+[END]

@@ -1,0 +1,24 @@
+#Rime Chill taps and stuns two creatures and draws a card (the old "tap target() && counter" form did nothing).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Rime Chill
+library:Island
+manapool:{6}{U}
+[PLAYER2]
+inplay:Hill Giant,Grizzly Bears
+[DO]
+Rime Chill
+Hill Giant
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Rime Chill
+hand:Island
+[PLAYER2]
+inplay:Hill Giant,Grizzly Bears
+tappedinplay:2
+counter:Hill Giant=stun:1
+counter:Grizzly Bears=stun:1
+[END]
