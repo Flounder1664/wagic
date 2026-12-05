@@ -1,0 +1,21 @@
+#Swift Demise: Shock damages Hill Giant, Swift Demise pings Craw Wurm; both die, the undamaged Grizzly Bears lives.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock,Swift Demise
+manapool:{R}{2}{B}
+[PLAYER2]
+inplay:Hill Giant,Craw Wurm,Grizzly Bears
+[DO]
+Shock
+Hill Giant
+Swift Demise
+Craw Wurm
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Shock,Swift Demise
+[PLAYER2]
+inplay:Grizzly Bears
+graveyard:Hill Giant,Craw Wurm
+[END]

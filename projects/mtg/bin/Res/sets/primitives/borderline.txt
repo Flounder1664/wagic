@@ -160737,3 +160737,103 @@ subtype=Vampire Shapeshifter
 power=2
 toughness=2
 [/card]
+[card]
+name=Slime Against Humanity
+auto=token(Ooze,Creature Ooze,0/0,green,trample) and!( counter(1/1,2) && foreach(ooze|mygraveyard) counter(1/1) && foreach(ooze|myexile) counter(1/1) && foreach(slime against humanity|mygraveyard) counter(1/1) && foreach(slime against humanity|myexile) counter(1/1) )!
+text=Create a 0/0 green Ooze creature token with trample. Put X +1/+1 counters on it, where X is two plus the total number of cards you own in exile and in your graveyard that are Oozes or are named Slime Against Humanity. -- A deck can have any number of cards named Slime Against Humanity.
+mana={2}{G}
+type=Sorcery
+[/card]
+[card]
+name=Soul Search
+target=*[-land]|opponenthand
+auto=moveto(exile) and!( if cantargetcard(*[manacost<=1]|*) then token(Spirit,Creature Spirit,1/1,white,black,flying) controller )!
+text=Target opponent reveals their hand. You choose a nonland card from it. Exile that card. If the card's mana value is 1 or less, create a 1/1 white and black Spirit creature token with flying.
+mana={W}{B}
+type=Sorcery
+[/card]
+[card]
+name=Madame Null, Power Broker
+abilities=deathtouch
+auto=@movedTo(other creature|mybattlefield):may name(Pay life for counters) all(trigger[to]) transforms((,newability[life:-power controller],newability[counter(1/1.power)])) oneshot
+text=Deathtouch -- Whenever another creature you control enters, you may pay life equal to its power. If you do, put that many +1/+1 counters on it.
+mana={2}{B}
+type=Legendary Creature
+subtype=Demon Advisor
+power=1
+toughness=3
+[/card]
+[card]
+name=Venus, Torn Between Worlds
+auto=_ENRAGE_counter(1/1,thatmuch)
+auto=@combatdamaged(player) from(creature[counter{any}]|mybattlefield):pay({U}) draw:1 controller
+text=Whenever Venus is dealt damage, put that many +1/+1 counters on her. (She must survive the damage to get the counters.) -- Whenever a creature you control with a counter on it deals combat damage to a player, you may pay {U}. If you do, draw a card.
+mana={4}{G}
+type=Legendary Creature
+subtype=Mutant Frog Turtle
+power=5
+toughness=5
+[/card]
+[card]
+name=Abomination, Irradiated Brute
+abilities=trample
+auto=@combatdamaged(player) from(gamma,villain|mybattlefield):counter(1/1,thatmuch) all(this)
+text=Trample -- Whenever a Gamma or Villain you control deals combat damage to a player, put that many +1/+1 counters on Abomination.
+mana={2}{G}{G}
+type=Legendary Creature
+subtype=Gamma Villain
+power=4
+toughness=4
+[/card]
+[card]
+name=Ultron's Auxiliary
+abilities=menace
+auto=@movedTo(other artifact|mygraveyard):counter(1/1)
+text=Menace -- Whenever another artifact is put into your graveyard from the battlefield or an artifact card is put into your graveyard from anywhere other than the battlefield, put a +1/+1 counter on this creature.
+mana={1}{B}
+type=Artifact Creature
+subtype=Robot Villain
+power=1
+toughness=1
+[/card]
+[card]
+name=War Machine, Avenging Arsenal
+abilities=flying
+auto=_ATTACKING_all(creature[attacking;modified]|mybattlefield) double strike ueot
+text=Flying -- Whenever War Machine attacks, attacking modified creatures you control gain double strike until end of turn. (Equipment, Auras you control, and counters are modifications.)
+mana={4}{R}
+type=Legendary Artifact Creature
+subtype=Human Hero
+power=3
+toughness=5
+[/card]
+[card]
+name=Kirk, Enterprising Captain
+abilities=menace
+auto=@combat(attacking) source(this) restriction{compare(powertotalinplay)~morethan~7}:name(Exile top card) all(*[zpos=1]|mylibrary) moveto(myexile) and!( transforms((,newability[canplayfromexile ueot])) ueot )!
+text=Menace (This creature can't be blocked except by two or more creatures.) -- Whenever Kirk attacks while creatures you control have total power 8 or greater, exile the top card of your library. You may play that card this turn.
+mana={3}{R}
+type=Legendary Creature
+subtype=Human Officer
+power=4
+toughness=3
+[/card]
+[card]
+name=Swift Demise
+target=creature
+auto=damage:1
+auto=destroy all(creature[damaged]|opponentbattlefield)
+text=Swift Demise deals 1 damage to target creature. Then destroy each creature you don't control that was dealt damage this turn.
+mana={2}{B}
+type=Instant
+[/card]
+[card]
+name=Pipsqueak, Rebel Strongarm
+auto=this(variable{hascnt11}<1) nosolo
+text=Pipsqueak can't attack alone unless he has a +1/+1 counter on him.
+mana={2}{W}
+type=Legendary Creature
+subtype=Human Rebel Ally
+power=4
+toughness=4
+[/card]

@@ -1,0 +1,20 @@
+#Soul Search exiles Memnite (mana value 0) from the opponent's hand, so a Spirit is made for the caster.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Soul Search
+manapool:{W}{B}
+[PLAYER2]
+hand:Memnite,Forest
+[DO]
+Soul Search
+Memnite
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:*
+graveyard:Soul Search
+[PLAYER2]
+hand:Forest
+exile:Memnite
+[END]
