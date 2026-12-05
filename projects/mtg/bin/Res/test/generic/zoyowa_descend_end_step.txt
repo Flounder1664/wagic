@@ -1,0 +1,22 @@
+#Zoyowa: your Grizzly Bears died (descend); the opponent, with no cards or permanents, takes 3 at your end step.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+inplay:Zoyowa Lava-Tongue,Grizzly Bears
+manapool:{R}
+[PLAYER2]
+[DO]
+Shock
+Grizzly Bears
+goto end
+choice 0
+goto end
+[ASSERT]
+ENDOFTURN
+[PLAYER1]
+inplay:Zoyowa Lava-Tongue
+graveyard:Shock,Grizzly Bears
+[PLAYER2]
+life:17
+[END]

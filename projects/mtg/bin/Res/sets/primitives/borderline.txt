@@ -143564,8 +143564,7 @@ toughness=3
 [/card]
 [card]
 name=Misty Knight, Hero for Hire
-grade=unsupported
-missing={2}, {T}, discard a card: draw a card for each card discarded this turn
+auto={2}{T}{D(*|myhand)}:name(Draw for each discard) draw:pdiscardedthisturn controller
 text={2}, {T}, Discard a card: Draw a card for each card you've discarded this turn.
 mana={1}{R}
 type=Legendary Creature
@@ -147236,8 +147235,8 @@ restriction=compare(isflipped)~equalto~0
 anyzone={0}:doubleside(backside)
 auto=may name(Discard any number of cards) target(<anyamount>*|myhand) reject && draw:1 controller
 auto=draw:1 controller
-auto=@each my end:if type(*[-instant;-sorcery;fresh]|mygraveyard)~morethan~0 then counter(0/0,1,Bore) && if compare(counter{0%0.1.Bore})~morethan~2 then flip(backside)
-missing=descended is read from permanent cards that entered your graveyard this turn and are still there; the bore counters are not removed on transforming
+auto=@each my end:if compare(pdescended)~morethan~0 then counter(0/0,1,Bore) && if compare(counter{0%0.1.Bore})~morethan~2 then flip(backside)
+missing=the bore counters are not removed on transforming
 text=When Brass's Tunnel-Grinder enters, discard any number of cards, then draw that many cards plus one. -- At the beginning of your end step, if you descended this turn, put a bore counter on Brass's Tunnel-Grinder. Then if there are three or more bore counters on it, remove those counters and transform it.
 mana={2}{R}
 type=Legendary Artifact
@@ -147272,8 +147271,7 @@ type=Enchantment
 name=Zoyowa Lava-Tongue
 #VERIFIED IN GAME 2026-11-07 (John, scenario queue): end step: opponent chooses discard, sacrifice, or 3 damage after you descended.
 abilities=deathtouch
-auto=@each my end:if type(*[-instant;-sorcery;fresh]|mygraveyard)~morethan~0 then ability$!if type(*|myhand)~morethan~0 then choice name(Discard a card) reject notaTarget(*|myhand) _ if type(*|mybattlefield)~morethan~0 then choice name(Sacrifice a permanent) sacrifice notaTarget(*|mybattlefield) _ choice name(Take 3 damage) damage:3 controller!$ opponent
-missing=descended is read from permanent cards that entered your graveyard this turn and are still there
+auto=@each my end:if compare(pdescended)~morethan~0 then ability$!if type(*|myhand)~morethan~0 then choice name(Discard a card) reject notaTarget(*|myhand) _ if type(*|mybattlefield)~morethan~0 then choice name(Sacrifice a permanent) sacrifice notaTarget(*|mybattlefield) _ choice name(Take 3 damage) damage:3 controller!$ opponent
 text=Deathtouch -- At the beginning of your end step, if you descended this turn, each opponent may discard a card or sacrifice a permanent of their choice. Zoyowa deals 3 damage to each opponent who didn't. (You descended if a permanent card was put into your graveyard from anywhere.)
 mana={B}{R}
 type=Legendary Creature

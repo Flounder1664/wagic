@@ -1,0 +1,22 @@
+#Negative twin: no creature entered this turn, so Thoughtweft Charge only pumps.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Thoughtweft Charge
+inplay:Grizzly Bears
+library:Forest
+manapool:{1}{G}
+[PLAYER2]
+[DO]
+Thoughtweft Charge
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+hand:
+library:Forest
+graveyard:Thoughtweft Charge
+pt:Grizzly Bears=5/5
+[PLAYER2]
+[END]

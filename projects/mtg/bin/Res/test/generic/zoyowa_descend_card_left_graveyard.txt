@@ -1,0 +1,26 @@
+#Zoyowa: Grizzly Bears died (you descended), then Tormod's Crypt exiled your graveyard. You still
+#descended this turn, so the opponent (no cards, no permanents) takes 3 at your end step.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+inplay:Zoyowa Lava-Tongue,Grizzly Bears,Tormod's Crypt
+manapool:{R}
+[PLAYER2]
+[DO]
+Shock
+Grizzly Bears
+Tormod's Crypt
+p1
+goto end
+choice 0
+goto end
+[ASSERT]
+ENDOFTURN
+[PLAYER1]
+inplay:Zoyowa Lava-Tongue
+exile:Shock,Grizzly Bears,Tormod's Crypt
+graveyard:
+[PLAYER2]
+life:17
+[END]

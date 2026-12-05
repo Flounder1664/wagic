@@ -1,0 +1,24 @@
+#Negative twin: the card that died was the opponent's, so you did not descend; the opponent stays at 20.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+inplay:Zoyowa Lava-Tongue
+manapool:{R}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Shock
+Grizzly Bears
+goto end
+choice 0
+goto end
+[ASSERT]
+ENDOFTURN
+[PLAYER1]
+inplay:Zoyowa Lava-Tongue
+graveyard:Shock
+[PLAYER2]
+graveyard:Grizzly Bears
+life:20
+[END]

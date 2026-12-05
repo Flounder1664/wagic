@@ -66923,11 +66923,11 @@ toughness=1
 [/card]
 [card]
 name=Kinbinding
+auto=lord(creature|mybattlefield) pcreaturesentered/pcreaturesentered nonstatic
 auto=@each my combatbegins:token(Kithkin,creature kithkin,1/1,,green white)
 mana={3}{W}{W}
 type=Enchantment
 text=Creatures you control get +X/+X, where X is the number of creatures that entered the battlefield under your control this turn. -- At the beginning of combat on your turn, create a 1/1 green and white Kithkin creature token.
-missing=Creatures you control get +X/+X, where X is the number of creatures that entered under your control this turn.
 [/card]
 [card]
 name=Kindercatch
@@ -128430,11 +128430,10 @@ type=Sorcery
 name=Thoughtweft Charge
 target=creature
 auto=3/3 ueot
-auto=draw:1 controller
+auto=if compare(pcreaturesentered)~morethan~0 then draw:1 controller
 mana={1}{G}
 type=Instant
 text=Target creature gets +3/+3 until end of turn. If a creature entered the battlefield under your control this turn, draw a card.
-missing=The draw is unconditional; should need a creature to have entered under your control this turn.
 [/card]
 [card]
 name=Thoughtweft Gambit

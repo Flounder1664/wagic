@@ -1,0 +1,23 @@
+#Negative twin: a token dying is not descending (it is not a card); the opponent stays at 20.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock,Raise the Alarm
+inplay:Zoyowa Lava-Tongue
+manapool:{R}{1}{W}
+[PLAYER2]
+[DO]
+Raise the Alarm
+Shock
+Soldier
+goto end
+choice 0
+goto end
+[ASSERT]
+ENDOFTURN
+[PLAYER1]
+inplay:Zoyowa Lava-Tongue,*
+graveyard:Shock,Raise the Alarm
+[PLAYER2]
+life:20
+[END]
