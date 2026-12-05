@@ -1,0 +1,25 @@
+#Conjured Currency: at your upkeep, exchange it for the opponent's Hill Giant.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Conjured Currency
+library:Forest,Forest
+[PLAYER2]
+inplay:Hill Giant
+library:Island,Island
+[DO]
+eot
+eot
+next
+choice 0
+Hill Giant
+[ASSERT]
+UPKEEP
+[PLAYER1]
+inplay:Hill Giant
+library:*,*
+[PLAYER2]
+inplay:Conjured Currency
+hand:*
+library:*
+[END]

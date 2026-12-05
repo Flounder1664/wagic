@@ -1,0 +1,24 @@
+#Tribal Forcemage (renamed back from "Kindred Forcemage", which no set registered): cast face down, turned face up,
+#Bear chosen - Grizzly Bears gets +2/+2; Llanowar Elves (an Elf) does not.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Llanowar Elves
+hand:Tribal Forcemage
+manapool:{3}{1}{G}
+[PLAYER2]
+[DO]
+Tribal Forcemage
+choice 1
+Tribal Forcemage
+menu Choose a type
+menu Choose a type
+menu Bear
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Llanowar Elves,Tribal Forcemage
+pt:Grizzly Bears=4/4
+pt:Llanowar Elves=1/1
+[PLAYER2]
+[END]

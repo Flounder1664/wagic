@@ -1,0 +1,18 @@
+#Tribal Golem twin: no Zombie, no regeneration - Murder kills it (the {B} stays unspent).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Tribal Golem,Grizzly Bears
+hand:Murder
+manapool:{1}{B}{B}
+[PLAYER2]
+[DO]
+Murder
+Tribal Golem
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:Murder,Tribal Golem
+[PLAYER2]
+[END]
