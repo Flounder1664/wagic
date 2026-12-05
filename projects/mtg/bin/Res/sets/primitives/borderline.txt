@@ -162035,3 +162035,17 @@ text=At the beginning of your upkeep, you may exchange control of Conjured Curre
 mana={5}{U}
 type=Enchantment
 [/card]
+[card]
+name=Sokka, Tenacious Tactician
+# No separate self prowess trigger: with one, Sokka got +2/+2 per noncreature spell (test med_sokka_tactician_noncreature pins +1).
+abilities=menace,prowess
+auto=lord(other ally|mybattlefield) menace
+auto=lord(other ally|mybattlefield) transforms((,newability[prowess],newability[@movedTo(*[-creature]|mystack):1/1 ueot]))
+auto=@movedTo(*[-creature]|mystack):token(Ally,Creature Ally,1/1,white)
+text=Menace, prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.) -- Other Allies you control have menace and prowess. -- Whenever you cast a noncreature spell, create a 1/1 white Ally creature token.
+mana={1}{U}{R}{W}
+type=Legendary Creature
+subtype=Human Warrior Ally
+power=3
+toughness=3
+[/card]
