@@ -1279,6 +1279,114 @@ int Convoke::doPay()
     return 0;
 }
 
+//HARMONIZE
+Harmonize * Harmonize::clone() const
+{
+    Harmonize * ec = NEW Harmonize(*this);
+    if (tc)
+        ec->tc = tc->clone();
+    return ec;
+}
+
+Harmonize::Harmonize(TargetChooser *_tc) :
+    ExtraCost("Tap a creature to Harmonize", _tc)
+{
+}
+
+Harmonize * Harmonize::find(ManaCost * cost)
+{
+    if (!cost || !cost->extraCosts)
+        return NULL;
+    for (size_t i = 0; i < cost->extraCosts->costs.size(); i++)
+        if (Harmonize * h = dynamic_cast<Harmonize*>(cost->extraCosts->costs[i]))
+            return h;
+    return NULL;
+}
+
+//The cost this {harmonize} sits in: the source's flashback cost, else its alternative cost.
+ManaCost * Harmonize::owningCost()
+{
+    if (!source || !source->getManaCost())
+        return NULL;
+    ManaCost * owners[] = { source->getManaCost()->getFlashback(), source->getManaCost()->getAlternative() };
+    for (int i = 0; i < 2; i++)
+        if (owners[i] && find(owners[i]) == this)
+            return owners[i];
+    return NULL;
+}
+
+//The greatest power among the creatures that could be tapped for it right now; 0 if none.
+int Harmonize::bestPower(Harmonize * h)
+{
+    if (!h || !h->tc || !h->source)
+        return 0;
+    int best = 0;
+    MTGGameZone * zone = h->source->controller()->game->inPlay;
+    for (size_t i = 0; i < zone->cards.size(); i++)
+    {
+        MTGCardInstance * c = zone->cards[i];
+        if (c && !c->isTapped() && h->tc->canTarget(c) && c->power > best)
+            best = c->power;
+    }
+    return best;
+}
+
+//A new cost: the mana of cost (X already announced as generic) less up to power generic.
+ManaCost * Harmonize::reduced(ManaCost * cost, int power)
+{
+    ManaCost * r = NEW ManaCost();
+    r->copyManaOnly(cost);
+    if (power > 0)
+        r->remove(Constants::MTG_COLOR_ARTIFACT, min(power, r->getCost(Constants::MTG_COLOR_ARTIFACT)));
+    return r;
+}
+
+int Harmonize::canPay()
+{
+    return isPaymentSet();
+}
+
+//Tapping is optional in the rules, but a cost the engine can skip is never offered: when there is a
+//creature to tap, one must be chosen (it can only make the spell cheaper). With none, the full cost.
+int Harmonize::isPaymentSet()
+{
+    if (target && target->isTapped())
+    {
+        tc->removeTarget(target);
+        target->isExtraCostTarget = false;
+        target = NULL;
+        return 0;
+    }
+    ManaCost * full = owningCost();
+    if (!target && bestPower(this) > 0)
+        return 0;
+    if (!full)
+        return 1;
+    ManaCost * toPay = reduced(full, target ? target->power : 0);
+    int ok = source->controller()->getManaPool()->canAfford(toPay, source->has(Constants::ANYTYPEOFMANAABILITY));
+    SAFE_DELETE(toPay);
+    if (!ok && target)
+    {
+        tc->removeTarget(target);
+        target->isExtraCostTarget = false;
+        target = NULL;
+    }
+    return ok;
+}
+
+int Harmonize::doPay()
+{
+    if (target)
+    {
+        source->storedCard = target->createSnapShot();
+        target->tap();
+        target = NULL;
+    }
+    if (tc)
+        tc->initTargets();
+    return 1;
+}
+
 //DELVE
 Delve * Delve::clone() const
 {

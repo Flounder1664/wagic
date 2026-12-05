@@ -205,7 +205,14 @@ ManaCost * ManaCost::parseManaCost(string s, ManaCost * _manaCost, MTGCardInstan
                         //Exile
                         manaCost->addExtraCost(NEW ExileTargetCost(tc));
                         break;
-                    case 'h': //bounce (move to Hand)
+                    case 'h': //bounce (move to Hand), or harmonize
+                        if (value.substr(0,9) == "harmonize")
+                        {
+                            if (!tc)
+                                tc = tcf.createTargetChooser("creature[-tapped]|mybattlefield", c);
+                            manaCost->addExtraCost(NEW Harmonize(tc));
+                        }
+                        else
                         manaCost->addExtraCost(NEW BounceTargetCost(tc));
                         break;
                     case 'l':

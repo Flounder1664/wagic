@@ -67091,7 +67091,9 @@ toughness=2
 [card]
 name=Kinsbaile Aspirant
 auto=@movedTo(creature[-this]|mybattlefield):1/1 ueot
-text=As an additional cost to cast this spell, behold a Kithkin or pay {2}. (Behold not supported; {2} cost enforced.) -- Whenever another creature you control enters, this creature gets +1/+1 until end of turn.
+text=As an additional cost to cast this spell, behold a Kithkin or pay {2}. (To behold a Kithkin, choose a Kithkin you control or reveal a Kithkin card from your hand.) -- Whenever another creature you control enters, this creature gets +1/+1 until end of turn.
+other={W} name(Behold a Kithkin)
+otherrestriction=type(other kithkin|mybattlefieldhand)~morethan~0
 mana={2}{W}
 type=Creature
 subtype=Kithkin Citizen
@@ -73796,8 +73798,10 @@ toughness=2
 [card]
 name=Lys Alana Dignitary
 auto={T}:if type(elf|mygraveyard)~morethan~0 then Add{G}{G}
-text=As an additional cost to cast this spell, behold an Elf or pay {2}. (Behold not enforced.) -- {T}: Add {G}{G}. Activate only if there is an Elf card in your graveyard.
-mana={1}{G}
+text=As an additional cost to cast this spell, behold an Elf or pay {2}. (To behold an Elf, choose an Elf you control or reveal an Elf card from your hand.) -- {T}: Add {G}{G}. Activate only if there is an Elf card in your graveyard.
+other={1}{G} name(Behold an Elf)
+otherrestriction=type(other elf|mybattlefieldhand)~morethan~0
+mana={3}{G}
 type=Creature
 subtype=Elf Advisor
 power=2
@@ -82049,13 +82053,14 @@ toughness=1
 name=Mudbutton Cursetosser
 abilities=cantblock
 auto=_DIES_:destroy target(creature[power<=2]|opponentbattlefield)
-mana={B}
+other={B} name(Behold a Goblin)
+otherrestriction=type(other goblin|mybattlefieldhand)~morethan~0
+mana={2}{B}
 type=Creature
 text=As an additional cost to cast this spell, behold a Goblin or pay {2}. (To behold a Goblin, choose a Goblin you control or reveal a Goblin card from your hand.) -- This creature can't block. -- When this creature dies, destroy target creature an opponent controls with power 2 or less.
 subtype=Goblin Warlock
 power=2
 toughness=1
-missing=As an additional cost, behold a Goblin or pay {2}.
 [/card]
 [card]
 name=Mudbutton Torchrunner
@@ -112301,13 +112306,14 @@ toughness=1
 [card]
 name=Silvergill Mentor
 auto=token(Merfolk,creature merfolk,1/1,white blue)
-mana={1}{U}
+other={1}{U} name(Behold a Merfolk)
+otherrestriction=type(other merfolk|mybattlefieldhand)~morethan~0
+mana={3}{U}
 type=Creature
 text=As an additional cost to cast this spell, behold a Merfolk or pay {2}. (To behold a Merfolk, choose a Merfolk you control or reveal a Merfolk card from your hand.) -- When this creature enters, create a 1/1 white and blue Merfolk creature token.
 subtype=Merfolk Wizard
 power=2
 toughness=1
-missing=As an additional cost, behold a Merfolk or pay {2}.
 [/card]
 [card]
 name=Silvergill Peddler
@@ -116611,13 +116617,15 @@ toughness=1
 [card]
 name=Soulbright Seeker
 auto={R}:trample ueot target(creature|mybattlefield)
-mana={R}
+other={R} name(Behold an Elemental)
+otherrestriction=type(other elemental|mybattlefieldhand)~morethan~0
+mana={2}{R}
 type=Creature
 text=As an additional cost to cast this spell, behold an Elemental or pay {2}. (To behold an Elemental, choose an Elemental you control or reveal an Elemental card from your hand.) -- {R}: Target creature you control gains trample until end of turn. If this is the third time this ability has resolved this turn, add {R}{R}{R}{R}.
 subtype=Elemental Sorcerer
 power=2
 toughness=1
-missing=As an additional cost, behold an Elemental or pay {2}; the third resolution each turn doesn't add {R}{R}{R}{R}.
+missing=The third resolution of the {R} ability each turn doesn't add {R}{R}{R}{R}.
 [/card]
 [card]
 name=Soulcage Fiend

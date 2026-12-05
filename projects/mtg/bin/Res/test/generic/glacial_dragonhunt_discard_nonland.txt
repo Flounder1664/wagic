@@ -1,0 +1,23 @@
+#Glacial Dragonhunt: draw, discard a nonland card (Lightning Bolt), and it deals 3 to Hill Giant.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Glacial Dragonhunt,Lightning Bolt
+manapool:{U}{R}
+library:Forest
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Glacial Dragonhunt
+choice 0
+Lightning Bolt
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Forest
+graveyard:Glacial Dragonhunt,Lightning Bolt
+manapool:{0}
+[PLAYER2]
+graveyard:Hill Giant
+[END]
