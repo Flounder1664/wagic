@@ -161721,3 +161721,31 @@ subtype=Ooze
 power=2
 toughness=2
 [/card]
+[card]
+name=Autumn Willow, Harmony
+abilities=hexproof
+auto=token(Forest Dryad,Land Creature Forest Dryad,1/1,green)
+auto=@tappedformana(land[creature]|myBattlefield):Add{G}
+text=Hexproof -- When Autumn Willow enters, create a 1/1 green Forest Dryad land creature token. (It's affected by summoning sickness.) -- Whenever you tap a land creature for mana, add an additional {G}.
+mana={3}{G}{G}
+type=Legendary Creature
+subtype=Avatar
+power=3
+toughness=3
+[/card]
+[card]
+name=Stunning Shot
+auto=ability$!name(Two +1/+1 counters) may target(creature|mybattlefield) counter(1/1,2)!$ controller
+auto=ability$!name(Tap and stun) may target(creature|opponentbattlefield) tap and!( counter(0/0,1,stun) )!!$ controller
+text=Put two +1/+1 counters on up to one target creature you control. Tap up to one target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+mana={1}{W}
+type=Sorcery
+[/card]
+[card]
+name=Mind into Matter
+auto=draw:X controller
+auto=may name(Put a permanent card onto the battlefield tapped) target(*[-instant;-sorcery;manacost<=X]|myhand) moveto(mybattlefield) and!( tap(noevent) )!
+text=Draw X cards. Then you may put a permanent card with mana value X or less from your hand onto the battlefield tapped.
+mana={X}{G}{U}
+type=Sorcery
+[/card]

@@ -1,0 +1,26 @@
+#Stunning Shot: two +1/+1 counters on Grizzly Bears; taps and stuns the opponent's Hill Giant.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+hand:Stunning Shot
+manapool:{1}{W}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Stunning Shot
+choice 0
+Grizzly Bears
+choice 0
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:Stunning Shot
+pt:Grizzly Bears=4/4
+[PLAYER2]
+inplay:Hill Giant
+tappedinplay:1
+counter:Hill Giant=stun:1
+[END]

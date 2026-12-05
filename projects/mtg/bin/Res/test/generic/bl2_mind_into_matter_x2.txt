@@ -1,0 +1,23 @@
+#Mind into Matter X=2: draw two, then put Grizzly Bears (mana value 2) from hand onto the battlefield tapped.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Mind into Matter,Grizzly Bears
+library:Island,Island,Island
+manapool:{2}{G}{U}
+[PLAYER2]
+[DO]
+Mind into Matter
+choice 2
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+tappedinplay:1
+graveyard:Mind into Matter
+hand:*,*
+library:*
+[PLAYER2]
+[END]

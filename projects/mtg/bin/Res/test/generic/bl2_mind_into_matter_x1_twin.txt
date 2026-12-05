@@ -1,0 +1,21 @@
+#Twin: X=1 draws one and cannot put Grizzly Bears (mana value 2) onto the battlefield.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Mind into Matter,Grizzly Bears
+library:Island,Island,Island
+manapool:{1}{G}{U}
+[PLAYER2]
+[DO]
+Mind into Matter
+choice 1
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Mind into Matter
+hand:Grizzly Bears,*
+library:*,*
+[PLAYER2]
+[END]
