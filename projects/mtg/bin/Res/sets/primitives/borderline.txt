@@ -161854,3 +161854,24 @@ text=Create a token that's a copy of target artifact, creature, or land.
 mana={2}{U}{U}
 type=Sorcery
 [/card]
+[card]
+name=Rust Harvester
+abilities=menace
+auto={2}{T}{E(artifact|mygraveyard)}:all(this) counter(1/1) && damage:power target(anytarget)
+text=Menace -- {2}, {T}, Exile an artifact card from your graveyard: Put a +1/+1 counter on this creature, then it deals damage equal to its power to any target.
+mana={R}
+type=Artifact Creature
+subtype=Robot
+power=1
+toughness=1
+[/card]
+[card]
+name=Ouroboroid
+auto=@each my combatbegins:thisforeach(variable{power}) all(creature|mybattlefield) counter(1/1)
+text=At the beginning of combat on your turn, put X +1/+1 counters on each creature you control, where X is this creature's power.
+mana={2}{G}{G}
+type=Creature
+subtype=Plant Wurm
+power=1
+toughness=3
+[/card]

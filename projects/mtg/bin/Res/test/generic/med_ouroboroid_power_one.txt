@@ -1,0 +1,19 @@
+#Ouroboroid (1/3): at the beginning of combat, one +1/+1 counter on each creature you control.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Ouroboroid,Grizzly Bears
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+next
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+inplay:Ouroboroid,Grizzly Bears
+pt:Ouroboroid=2/4
+pt:Grizzly Bears=3/3
+[PLAYER2]
+inplay:Hill Giant
+pt:Hill Giant=3/3
+[END]

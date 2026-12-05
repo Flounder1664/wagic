@@ -1,0 +1,22 @@
+#Rust Harvester at a creature: the counter lands first, so it deals 2 and Grizzly Bears dies (1 would not kill it).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Rust Harvester
+graveyard:Ornithopter
+manapool:{2}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Rust Harvester
+Ornithopter
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Rust Harvester
+pt:Rust Harvester=2/2
+exile:Ornithopter
+[PLAYER2]
+graveyard:Grizzly Bears
+[END]
