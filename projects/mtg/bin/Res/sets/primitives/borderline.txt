@@ -7946,9 +7946,8 @@ toughness=2
 [/card]
 [card]
 name=Barbarian Class
-#Ignore the lowest roll is not available ATM.
+abilities=rollextradie
 auto=counter(0/0,1,Level)
-auto=@dierolled(*[-Barbarian Class]|battlefield) from(controller):name(Roll again) rolld20 20 winability donothing winabilityend loseability donothing loseabilityend rolld20end
 auto=this(variable{hascntlevel}=1) {1}{R}:name(Level 2) counter(0/0,1,Level) asSorcery
 auto=@dierolled(*|battlefield) from(controller) restriction{compare(hascntlevel)~morethan~1}:name(Creature gets 2/0) target(creature|myBattlefield) transforms((,newability[2/0],menace)) ueot
 auto=this(variable{hascntlevel}=2) {2}{R}:name(Level 3) counter(0/0,1,Level) asSorcery
@@ -85483,9 +85482,7 @@ toughness=2
 [/card]
 [card]
 name=Pixie Guide
-#Ignore the lowest roll is not available ATM.
-abilities=flying
-auto=@dierolled(*[-Pixie Guide]|battlefield) from(controller):name(Roll again) rolld20 20 winability donothing winabilityend loseability donothing loseabilityend rolld20end
+abilities=flying,rollextradie
 text=Flying -- Grant an Advantage - if you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.
 mana={1}{U}
 type=Creature
@@ -131809,10 +131806,8 @@ toughness=2
 [/card]
 [card]
 name=Wyll, Blade of Frontiers
-#Ignore the lowest roll is not available ATM.
-abilities=backgroundpartner
-auto=@dierolled(*|mybattlefield) from(controller):name(Put 1/1 counter) all(trigger[to]) counter(1/1)
-auto=@dierolled(*[-Wyll^ Blade of Frontiers]|battlefield) from(controller):name(Roll again) rolld20 20 winability donothing winabilityend loseability donothing loseabilityend rolld20end
+abilities=backgroundpartner,rollextradie
+auto=@dierolled(*|battlefield,stack) result(1) from(controller):name(Rolled a 1: +1/+1 counter) counter(1/1)
 text=If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll. -- Whenever you roll one or more dice, put a +1/+1 counter on Wyll, Blade of Frontiers. -- Choose a Background (You can have a Background as a second commander.)
 mana={1}{R}
 type=Legendary Creature
