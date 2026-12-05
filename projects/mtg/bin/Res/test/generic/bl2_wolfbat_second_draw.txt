@@ -1,0 +1,23 @@
+#Wolfbat: the second single draw lets its controller pay {B} to return it from the graveyard with a finality counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Wolfbat
+hand:Think Twice,Think Twice
+library:Island,Island,Island,Island
+manapool:{1}{U}{1}{U}{B}
+[PLAYER2]
+[DO]
+Think Twice
+Think Twice
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Wolfbat
+graveyard:Think Twice,Think Twice
+hand:*,*
+library:*,*
+counter:Wolfbat=finality:1
+[PLAYER2]
+[END]

@@ -1,0 +1,20 @@
+#Imperial Cosmographer: Unsummon returns Grizzly Bears (leaves without dying), so it gets two +1/+1 counters.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Imperial Cosmographer,Grizzly Bears
+hand:Unsummon
+manapool:{U}
+[PLAYER2]
+[DO]
+Unsummon
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Imperial Cosmographer
+hand:Grizzly Bears
+graveyard:Unsummon
+pt:Imperial Cosmographer=4/5
+[PLAYER2]
+[END]

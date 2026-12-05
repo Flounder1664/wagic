@@ -1,0 +1,21 @@
+#Aphetto Runecaster: turning Exalted Angel face up lets its controller draw a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Aphetto Runecaster
+hand:Exalted Angel
+library:Island
+manapool:{3}{2}{W}{W}
+[PLAYER2]
+[DO]
+Exalted Angel
+choice 1
+Exalted Angel
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Aphetto Runecaster,Exalted Angel
+hand:Island
+[PLAYER2]
+[END]

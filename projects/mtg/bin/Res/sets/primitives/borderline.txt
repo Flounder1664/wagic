@@ -161354,3 +161354,88 @@ text=Storm of Steel deals 2 damage to each of one or two targets.
 mana={3}{R}
 type=Sorcery
 [/card]
+[card]
+name=Aven Farseer
+abilities=flying
+auto=@facedup(*|battlefield):counter(1/1) all(this)
+text=Flying -- Whenever a permanent is turned face up, put a +1/+1 counter on Aven Farseer.
+mana={1}{W}
+type=Creature
+subtype=Bird Soldier
+power=1
+toughness=1
+[/card]
+[card]
+name=Aphetto Runecaster
+auto=@facedup(*|battlefield):may draw:1 controller
+text=Whenever a permanent is turned face up, you may draw a card.
+mana={3}{U}
+type=Creature
+subtype=Human Wizard
+power=2
+toughness=3
+[/card]
+[card]
+name=Bonethorn Valesk
+auto=@facedup(*|battlefield):damage:1 target(anytarget)
+text=Whenever a permanent is turned face up, Bonethorn Valesk deals 1 damage to target creature or player.
+mana={4}{R}
+type=Creature
+subtype=Beast
+power=4
+toughness=2
+[/card]
+[card]
+name=Imperial Cosmographer
+abilities=vigilance
+auto=@movedTo(other creature|hand,library,exile) from(myBattlefield):counter(1/1,2) all(this)
+text=Vigilance -- Whenever another creature you control leaves the battlefield without dying, put two +1/+1 counters on this creature.
+mana={2}{U}
+type=Creature
+subtype=Kree Scientist
+power=2
+toughness=3
+[/card]
+[card]
+name=Istvan, Butcher of Eln
+abilities=mustattack
+auto=preventalldamage to(this) from(creature)
+auto=@movedTo(creature|graveyard) from(opponentbattlefield):counter(1/1,2) all(this)
+text=Istvan attacks each combat if able. -- Prevent all damage that would be dealt to Istvan by creatures. -- Whenever a creature an opponent controls dies, put two +1/+1 counters on Istvan.
+mana={1}{B}{B}{B}
+type=Legendary Creature
+subtype=Human
+power=1
+toughness=3
+[/card]
+[card]
+name=Wolfbat
+abilities=flying
+autograveyard=@drawof(player) restriction{compare(pdrewcount)~equalto~2}:pay({B}) name(Return Wolfbat) moveTo(mybattlefield) _FINALITY_COUNTER_
+text=Flying -- Whenever you draw your second card each turn, you may pay {B}. If you do, return this card from your graveyard to the battlefield with a finality counter on it. (If a creature with a finality counter on it would die, exile it instead.)
+mana={2}{B}
+type=Creature
+subtype=Wolf Bat
+power=2
+toughness=2
+[/card]
+[card]
+name=Mjölnir's Might
+auto=damage:4 target(player)
+auto=all(*[zpos=1]|mylibrary) moveto(exile) and!( transforms((,newability[canplayfromexile uent])) uent )!
+text=Mjölnir's Might deals 4 damage to target player. -- Exile the top card of your library. Until the end of your next turn, you may play that card.
+mana={3}{R}
+type=Sorcery
+[/card]
+[card]
+name=Singer of Swift Rivers
+abilities=flash
+auto=counter(0/0,1,Shield) target(other creature|mybattlefield)
+auto=lord(merfolk|mycastingzone) asflash
+text=Flash -- When this creature enters, put a shield counter on another target creature you control. (If it would be dealt damage or destroyed, remove a shield counter from it instead.) -- You may cast Merfolk spells as though they had flash.
+mana={1}{G}{U}
+type=Creature
+subtype=Merfolk Shaman
+power=3
+toughness=2
+[/card]
