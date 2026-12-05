@@ -138184,14 +138184,13 @@ type=Enchantment
 [/card]
 [card]
 name=Territory Culler
-abilities=reach
+abilities=reach,devoid
 grade=borderline
 auto=@movedTo(land|myBattlefield):name(look) reveal:1 optionone name(take creature) target(creature|reveal) moveto(hand) optiononeend optiontwo name(put in graveyard) target(<1>*|reveal) moveto(ownergraveyard) optiontwoend revealend
 text=Devoid -- Reach -- Landfall - Whenever a land you control enters, look at the top card of your library. If it's a creature card, you may reveal it and put it into your hand. If you don't put the card into your hand this way, put it into your graveyard.
 mana={4}{G}
 type=Creature
 subtype=Eldrazi
-missing=devoid - the card should be colorless despite its green cost.
 power=7
 toughness=5
 [/card]
@@ -142942,8 +142941,8 @@ type=Instant
 [card]
 name=Wrath of Leknif
 grade=borderline
-auto=all(creature|battlefield) destroy
-missing=they can't be regenerated, and untap up to four lands you control
+auto=bury all(creature)
+auto=untap target(<upto:4>land|mybattlefield)
 text=Destroy all creatures. They can't be regenerated. Untap up to four lands you control.
 mana={1}{W}{W}{U}
 type=Sorcery

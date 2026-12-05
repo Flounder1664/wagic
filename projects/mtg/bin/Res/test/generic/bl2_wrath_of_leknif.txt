@@ -1,0 +1,22 @@
+#Wrath of Leknif destroys all creatures (no regeneration) and untaps the Forest tapped to pay for it.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Forest
+hand:Wrath of Leknif
+manapool:{W}{W}{U}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Forest
+Wrath of Leknif
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Forest
+graveyard:Grizzly Bears,Wrath of Leknif
+tappedinplay:0
+[PLAYER2]
+graveyard:Hill Giant
+[END]
