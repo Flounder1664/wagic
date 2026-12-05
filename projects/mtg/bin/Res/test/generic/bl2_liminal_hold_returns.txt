@@ -1,0 +1,22 @@
+#Liminal Hold: exiles Hill Giant until it leaves; Disenchant on the Hold brings Hill Giant back. You gain 2 life.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Liminal Hold,Disenchant
+manapool:{3}{W}{1}{W}
+life:20
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Liminal Hold
+Hill Giant
+Disenchant
+Liminal Hold
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Liminal Hold,Disenchant
+life:22
+[PLAYER2]
+inplay:Hill Giant
+[END]

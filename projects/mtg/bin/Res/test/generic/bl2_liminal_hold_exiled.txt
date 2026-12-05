@@ -1,0 +1,20 @@
+#Liminal Hold twin: while the Hold stays, Hill Giant stays in exile.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Liminal Hold
+manapool:{3}{W}
+life:20
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Liminal Hold
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Liminal Hold
+life:22
+[PLAYER2]
+exile:Hill Giant
+[END]

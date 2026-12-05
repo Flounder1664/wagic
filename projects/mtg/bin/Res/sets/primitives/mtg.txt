@@ -71771,11 +71771,11 @@ toughness=4
 [/card]
 [card]
 name=Liminal Hold
-auto=moveto(exile) target(*[-land]|opponentbattlefield) && life:2 controller
+auto=(blink)forsrc target(<upto:1>*[-land]|opponentbattlefield)
+auto=life:2 controller
 mana={3}{W}
 type=Enchantment
 text=When this enchantment enters, exile up to one target nonland permanent an opponent controls until this enchantment leaves the battlefield. You gain 2 life.
-missing=The exile is permanent (should last until this enchantment leaves the battlefield) and the target isn't optional.
 [/card]
 [card]
 name=Lin Sivvi, Defiant Hero
@@ -78331,11 +78331,10 @@ toughness=3
 [/card]
 [card]
 name=Midnight Tilling
-auto=deplete:4 && moveto(hand) target(*|mygraveyard)
+auto=millchoose(4,*[-instant&-sorcery])
 mana={1}{G}
 type=Instant
 text=Mill four cards, then you may return a permanent card from among them to your hand. (To mill four cards, put the top four cards of your library into your graveyard.)
-missing=Returns any card from the whole graveyard, and not optionally; should be a permanent card from among the four milled.
 [/card]
 [card]
 name=Midsummer Revel
@@ -126723,11 +126722,10 @@ type=Instant
 [/card]
 [card]
 name=Tend the Sprigs
-auto=moveto(mybattlefield) target(land[basic]|mylibrary) && token(Treefolk,creature treefolk,3/4,reach green)
+auto=moveto(mybattlefield) target(land[basic]|mylibrary) and!( tap(noevent) && if type(*[land;treefolk]|mybattlefield)~morethan~6 then token(Treefolk,Creature Treefolk,3/4,reach,green) )!
 mana={2}{G}
 type=Sorcery
 text=Search your library for a basic land card, put it onto the battlefield tapped, then shuffle. Then if you control seven or more lands and/or Treefolk, create a 3/4 green Treefolk creature token with reach. (It can block creatures with flying.)
-missing=The land enters untapped, and the Treefolk is created without the seven-or-more lands and/or Treefolk check.
 [/card]
 [card]
 name=Tendo Ice Bridge

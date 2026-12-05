@@ -1,0 +1,23 @@
+#Bulwark Ox: sacrifice it, creatures you control with counters gain indestructible. Wrath of God then kills
+#Hill Giant (no counter) but not the Grizzly Bears with a +1/+1 counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Bulwark Ox,Grizzly Bears,Hill Giant
+hand:Battlegrowth,Wrath of God
+manapool:{G}{2}{W}{W}
+[PLAYER2]
+[DO]
+Battlegrowth
+Grizzly Bears
+Bulwark Ox
+choice 1
+Wrath of God
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+pt:Grizzly Bears=3/3
+graveyard:Battlegrowth,Wrath of God,Bulwark Ox,Hill Giant
+[PLAYER2]
+[END]

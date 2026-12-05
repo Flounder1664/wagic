@@ -1,0 +1,20 @@
+#Tend the Sprigs twin: two Forests + Plains = three lands, no Treefolk; the Plains still enters tapped.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Forest,Forest
+hand:Tend the Sprigs
+library:Plains
+manapool:{2}{G}
+[PLAYER2]
+[DO]
+Tend the Sprigs
+Plains
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Forest,Forest,Plains
+tappedinplay:1
+graveyard:Tend the Sprigs
+[PLAYER2]
+[END]
