@@ -257,15 +257,7 @@ void GameObserver::nextGamePhase()
         currentPlayer->sacrificedThisTurn = 0;
         currentPlayer->opponent()->sacrificedThisTurn = 0;
         for (int p = 0; p < 2; ++p)
-        {
-            Player * pl = players[p];
-            pl->leftBattlefieldThisTurn = 0;
-            pl->toGraveyardThisTurn = 0;
-            pl->descendedThisTurn = 0;
-            pl->discardedThisTurn = 0;
-            pl->creaturesEnteredThisTurn = 0;
-            pl->manaSpentThisTurn = 0;
-        }
+            players[p]->resetTurnHistory();
         currentPlayer->drawCounter = 0;
         currentPlayer->raidcount = 0;
         currentPlayer->cycledCount = 0;

@@ -80,6 +80,7 @@ public:
     int discardedThisTurn;       //cards this player discarded
     int creaturesEnteredThisTurn;//creatures that entered this player's battlefield
     int manaSpentThisTurn;       //mana this player spent casting spells (expend; WEventExpend fires as it rises)
+    void resetTurnHistory();     //zero the six counts above (turn start; the test harness after its setup)
     int devotionOffset;
     int lastShuffleTurn;
     //Number of cards this player exiled via Serum Powder's redraw. The

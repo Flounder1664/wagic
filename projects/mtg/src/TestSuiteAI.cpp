@@ -1862,6 +1862,10 @@ void TestSuiteGame::initGame()
                            << " | " << ActionStack::triggerOrderLabel(gta) << " | " << ActionStack::triggerOrderLabel(gta, false));
         }
     }
+    //The setup above is not this turn's history: Grizzly Bears listed in inplay: did not enter
+    //this turn (Kinbinding, Thoughtweft Charge), and nothing it moved left or descended.
+    for (int i = 0; i < 2; i++)
+        observer->players[i]->resetTurnHistory();
     //"opening": the hands above are the opening hands; the test's [DO] answers the menus
     if (opening)
         observer->startOpening();
