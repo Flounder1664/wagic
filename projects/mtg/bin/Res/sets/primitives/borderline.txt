@@ -161089,8 +161089,10 @@ toughness=3
 [/card]
 [card]
 name=Rat King, Verminister
+#Returned cards are tapped by a second step that taps same-name cards that are [fresh] on your battlefield, so a
+#same-name creature that entered earlier this turn is tapped too. and!(tap)! after all(*[share!name!]) does not run.
 auto=@each my end restriction{compare(pleftbattlefield)~morethan~0}:transforms((,newability[token(Rat,Creature Rat,1/1,black)],newability[counter(1/1.1)])) oneshot
-auto={T}{S(rat|myBattlefield)}{S(rat|myBattlefield)}{S(rat|myBattlefield)}:name(Return creatures) target(creature|mygraveyard) transforms((,newability[all(other creature[share!name!]|mygraveyard) moveto(mybattlefield) and!(tap(noevent))!],newability[moveto(mybattlefield) and!(tap(noevent))!])) oneshot
+auto={T}{S(rat|myBattlefield)}{S(rat|myBattlefield)}{S(rat|myBattlefield)}:name(Return creatures) target(creature|mygraveyard) transforms((,newability[all(*[share!name!]|mygraveyard) moveto(mybattlefield)],newability[all(*[share!name!;fresh]|mybattlefield) tap(noevent)])) oneshot
 text=Disappear - At the beginning of your end step, if a permanent left the battlefield under your control this turn, create a 1/1 black Rat creature token and put a +1/+1 counter on Rat King. -- {T}, Sacrifice three Rats: Return target creature card and all other cards with the same name as that card from your graveyard to the battlefield tapped.
 mana={1}{B}
 type=Legendary Creature

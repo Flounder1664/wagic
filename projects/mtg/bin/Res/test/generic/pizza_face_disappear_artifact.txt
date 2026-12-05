@@ -1,0 +1,22 @@
+#Pizza Face (1520163): Grizzly Bears died, so at the end step three +1/+1 counters go on the chosen target, Sol Ring, which becomes a 3/3 creature.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+inplay:Sol Ring,Grizzly Bears,1520163
+manapool:{R}
+[PLAYER2]
+[DO]
+Shock
+Grizzly Bears
+goto end
+Sol Ring
+goto end
+[ASSERT]
+ENDOFTURN
+[PLAYER1]
+inplay:Sol Ring,1520163,*
+graveyard:Shock,Grizzly Bears
+pt:Sol Ring=3/3
+[PLAYER2]
+[END]

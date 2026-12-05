@@ -1,0 +1,20 @@
+#Negative twin: Serra Angel is only five mana, no expend 6; Sol Ring stays with the opponent.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Serra Angel
+inplay:Pyreswipe Hawk
+manapool:{3}{W}{W}
+[PLAYER2]
+inplay:Sol Ring
+[DO]
+Serra Angel
+Sol Ring
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Pyreswipe Hawk,Serra Angel
+manapool:{0}
+[PLAYER2]
+inplay:Sol Ring
+[END]
