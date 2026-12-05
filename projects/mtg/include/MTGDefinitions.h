@@ -380,7 +380,8 @@ class Constants
       GRANTCONVOKE = 250,   //a spell without its own alternative cost may be cast with convoke (Chief Engineer: lord(...) grantconvoke)
       GRANTIMPROVISE = 251, //likewise improvise (Inspiring Statuary)
       GRANTDELVE = 252,     //likewise delve (Teval)
-      NB_BASIC_ABILITIES = 253,
+      ROLLEXTRADIE = 253,   //its controller rolls one more die and ignores the lowest (Barbarian Class, Wyll, Pixie Guide)
+      NB_BASIC_ABILITIES = 254,
 
     RARITY_S = 'S',   //Special Rarity
     RARITY_M = 'M',   //Mythics

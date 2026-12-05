@@ -2671,6 +2671,8 @@ public:
         MTGCardInstance * newcard = _target;
         Spell * spell = NULL;
         if(_target->currentZone != _target->controller()->game->battlefield){ // If the card is already in play no need to recast a spell (e.g. "Olivia, Crimson Bride").
+            if(ninjutsu)
+                _target->ninjutsuTurn = game->turn; //before it enters, so its own ETB can ask "sneaked" (Leonardo, Turncoat Kunoichi)
             MTGCardInstance * copy = _target->controller()->game->putInZone(_target, _target->currentZone, source->controller()->game->temp);
             spell = NEW Spell(game, copy);
             spell->resolve();
@@ -2680,6 +2682,7 @@ public:
         newcard->tap();
         newcard->setAttacker(1);
         if(ninjutsu){
+            newcard->ninjutsuTurn = game->turn;
             WEvent * e = NEW WEventCardNinja(newcard);
             game->receiveEvent(e);
         }

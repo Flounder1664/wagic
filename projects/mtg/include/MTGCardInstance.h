@@ -139,6 +139,9 @@ public:
     int CountedObjectsB;
     int kicked;
     int caveManaSpent; //mana from Caves spent to cast this card (Bat Colony)
+    int treasureManaSpent; //mana from Treasures spent to cast this card (Smaug)
+    int treasureManaActivating; //mana from Treasures spent on this card's last ability activation (Jetmir's Fixer)
+    int ninjutsuTurn; //turn this card was put onto the battlefield by ninjutsu, Wagic's form of sneak; -1 if never
     int dredge;
     int zpos;
     bool isDualWielding;

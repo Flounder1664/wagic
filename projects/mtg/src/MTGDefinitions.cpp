@@ -283,7 +283,8 @@ const char* Constants::MTGBasicAbilities[] = {
     "airbent", //Exiled by airbend: castable from exile for {2} rather than its mana cost
     "grantconvoke", //Granted by another card: may be cast with convoke (only if it has no alternative cost of its own)
     "grantimprovise", //Granted by another card: may be cast with improvise
-    "grantdelve" //Granted by another card: may be cast with delve
+    "grantdelve", //Granted by another card: may be cast with delve
+    "rollextradie" //Its controller rolls one more die and ignores the lowest roll
 };
 
 map<string,int> Constants::MTGBasicAbilitiesMap;

@@ -4875,6 +4875,23 @@ int AASetDie::resolve()
     _target->dieSide = side;
 
     int roll = 1 + game->getRandomGenerator()->random() % diefaces;
+    //"If you would roll one or more dice, instead roll that many dice plus one and ignore the
+    //lowest roll": one extra die per such permanent the roller controls, all inside this one
+    //roll. These used to be "whenever you roll, roll again" triggers, and two of them (Barbarian
+    //Class and Wyll) set each other off forever (John, 2026-12-05).
+    {
+        int extraDice = 0;
+        MTGGameZone * bf = source->controller()->game->battlefield;
+        for (size_t i = 0; i < bf->cards.size(); i++)
+            if (bf->cards[i]->has(Constants::ROLLEXTRADIE))
+                extraDice++;
+        for (int i = 0; i < extraDice; i++)
+        {
+            int extra = 1 + game->getRandomGenerator()->random() % diefaces;
+            if (extra > roll)
+                roll = extra;
+        }
+    }
     _target->lastRollResult = roll;
     _target->dieNumFaces = diefaces;
     WEvent * e = NEW WEventCardRollDie(_target, source->controller()->getDisplayName());

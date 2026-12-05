@@ -669,6 +669,7 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
     
     ManaCost * previousManaPool = NEW ManaCost(player->getManaPool());
     int caveManaBefore = player->caveMana;
+    int treasureManaBefore = player->treasureMana;
     int poolBeforeCast = previousManaPool->getConvertedCost();
     player->getManaPool()->setSpender(card, true);
     int payResult = player->getManaPool()->pay(card->getManaCost());
@@ -749,6 +750,11 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
                 spentNow = 0;
             card->caveManaSpent = (spentNow < caveManaBefore) ? spentNow : caveManaBefore;
             player->caveMana -= card->caveManaSpent;
+            //Treasure mana the same way: the pool does not say which mana went where, so it is
+            //taken to be spent first.
+            card->treasureManaSpent = (spentNow < treasureManaBefore) ? spentNow : treasureManaBefore;
+            player->lastCastManaSpent = spentNow; //read by "whenever you cast" triggers, which fire as it moves to the stack
+            player->treasureMana -= card->treasureManaSpent;
         }
         MTGCardInstance * copy = player->game->putInZone(card, card->currentZone, player->game->stack);
         if (game->targetChooser)
@@ -873,6 +879,7 @@ int MTGKickerRule::reactToClick(MTGCardInstance * card)
 
     ManaCost * previousManaPool = NEW ManaCost(player->getManaPool());
     int caveManaBefore = player->caveMana;
+    int treasureManaBefore = player->treasureMana;
     int poolBeforeCast = previousManaPool->getConvertedCost();
     player->getManaPool()->setSpender(card, true);
     int payResult = player->getManaPool()->pay(card->getManaCost());
@@ -952,6 +959,11 @@ int MTGKickerRule::reactToClick(MTGCardInstance * card)
                 spentNow = 0;
             card->caveManaSpent = (spentNow < caveManaBefore) ? spentNow : caveManaBefore;
             player->caveMana -= card->caveManaSpent;
+            //Treasure mana the same way: the pool does not say which mana went where, so it is
+            //taken to be spent first.
+            card->treasureManaSpent = (spentNow < treasureManaBefore) ? spentNow : treasureManaBefore;
+            player->lastCastManaSpent = spentNow; //read by "whenever you cast" triggers, which fire as it moves to the stack
+            player->treasureMana -= card->treasureManaSpent;
         }
         MTGCardInstance * copy = player->game->putInZone(card, card->currentZone, player->game->stack);
         if (game->targetChooser)

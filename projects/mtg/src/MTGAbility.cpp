@@ -8270,6 +8270,19 @@ int ActivatedAbility::isReactingToClick(MTGCardInstance * card, ManaCost * mana)
     return 0;
 }
 
+//Treasure mana spent on an activation (Jetmir's Fixer): what left the pool, capped by the
+//Treasure mana in it, as for a spell's cave/treasure mana in MTGRules.
+static void noteTreasureManaActivating(Player * player, MTGCardInstance * source, int spent)
+{
+    if (!player || !source)
+        return;
+    if (spent < 0)
+        spent = 0;
+    int t = (spent < player->treasureMana) ? spent : player->treasureMana;
+    source->treasureManaActivating = t;
+    player->treasureMana -= t;
+}
+
 int ActivatedAbility::reactToClick(MTGCardInstance * card)
 {
     if (!isReactingToClick(card))
@@ -8304,6 +8317,7 @@ int ActivatedAbility::reactToClick(MTGCardInstance * card)
         SAFE_DELETE(lessCost);
         SAFE_DELETE(abilityCost);
         abilityCost = previousManaPool->Diff(player->getManaPool());
+        noteTreasureManaActivating(player, source, previousManaPool->getConvertedCost() - player->getManaPool()->getConvertedCost());
         delete previousManaPool;
     }
     return ActivatedAbility::activateAbility();
@@ -8345,6 +8359,7 @@ int ActivatedAbility::reactToTargetClick(Targetable * object)
         SAFE_DELETE(lessCost);
         SAFE_DELETE(abilityCost);
         abilityCost = previousManaPool->Diff(player->getManaPool());
+        noteTreasureManaActivating(player, source, previousManaPool->getConvertedCost() - player->getManaPool()->getConvertedCost());
         delete previousManaPool;
     }
     return ActivatedAbility::activateAbility();

@@ -1,0 +1,19 @@
+#Barbarian Class and Wyll both add a die to your rolls: Adorable Kitten rolls once, three d6 with the highest kept (2, then a 5 among the extras with seed 1: life 25), Wyll gets one +1/+1 counter for the roll, and the game goes on - the old roll-again triggers set each other off forever.
+seed 1
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Barbarian Class,563091
+hand:Adorable Kitten
+manapool:{W}
+[PLAYER2]
+[DO]
+Adorable Kitten
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Barbarian Class,563091,Adorable Kitten
+life:25
+pt:563091=2/2
+[PLAYER2]
+[END]

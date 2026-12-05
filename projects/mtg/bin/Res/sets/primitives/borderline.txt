@@ -7946,9 +7946,8 @@ toughness=2
 [/card]
 [card]
 name=Barbarian Class
-#Ignore the lowest roll is not available ATM.
+abilities=rollextradie
 auto=counter(0/0,1,Level)
-auto=@dierolled(*[-Barbarian Class]|battlefield) from(controller):name(Roll again) rolld20 20 winability donothing winabilityend loseability donothing loseabilityend rolld20end
 auto=this(variable{hascntlevel}=1) {1}{R}:name(Level 2) counter(0/0,1,Level) asSorcery
 auto=@dierolled(*|battlefield) from(controller) restriction{compare(hascntlevel)~morethan~1}:name(Creature gets 2/0) target(creature|myBattlefield) transforms((,newability[2/0],menace)) ueot
 auto=this(variable{hascntlevel}=2) {2}{R}:name(Level 3) counter(0/0,1,Level) asSorcery
@@ -85483,9 +85482,7 @@ toughness=2
 [/card]
 [card]
 name=Pixie Guide
-#Ignore the lowest roll is not available ATM.
-abilities=flying
-auto=@dierolled(*[-Pixie Guide]|battlefield) from(controller):name(Roll again) rolld20 20 winability donothing winabilityend loseability donothing loseabilityend rolld20end
+abilities=flying,rollextradie
 text=Flying -- Grant an Advantage - if you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll.
 mana={1}{U}
 type=Creature
@@ -131809,10 +131806,8 @@ toughness=2
 [/card]
 [card]
 name=Wyll, Blade of Frontiers
-#Ignore the lowest roll is not available ATM.
-abilities=backgroundpartner
-auto=@dierolled(*|mybattlefield) from(controller):name(Put 1/1 counter) all(trigger[to]) counter(1/1)
-auto=@dierolled(*[-Wyll^ Blade of Frontiers]|battlefield) from(controller):name(Roll again) rolld20 20 winability donothing winabilityend loseability donothing loseabilityend rolld20end
+abilities=backgroundpartner,rollextradie
+auto=@dierolled(*|battlefield,stack) from(controller):name(+1/+1 counter) counter(1/1)
 text=If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll. -- Whenever you roll one or more dice, put a +1/+1 counter on Wyll, Blade of Frontiers. -- Choose a Background (You can have a Background as a second commander.)
 mana={1}{R}
 type=Legendary Creature
@@ -134216,8 +134211,9 @@ toughness=1
 [/card]
 [card]
 name=Adrenaline Jockey
+auto=@movedTo(*|mystack) restriction{opponentturnonly}:name(4 damage to its caster) damage:4 controller
+auto=@movedTo(*|opponentstack) restriction{myturnonly}:name(4 damage to its caster) damage:4 opponent
 auto=@counteradded(0/0.1.exhaust) from(*|myBattlefield):counter(1/1)
-missing=Whenever a player casts a spell, if it's not their turn, this creature deals 4 damage to them (off-turn cast trigger unsupported)
 text=Whenever a player casts a spell, if it's not their turn, this creature deals 4 damage to them. -- Whenever you activate an exhaust ability, put a +1/+1 counter on this creature.
 mana={2}{R}
 type=Creature
@@ -134292,10 +134288,11 @@ toughness=5
 [/card]
 [card]
 name=Karai, Future of the Foot
+#Sneak is Wagic's ninjutsu here; "sneaked" is 1 the turn she was put onto the battlefield by it.
 autohand={2}{W}{B}{N}:ninjutsu
-auto=@combatdamaged(player) from(this):may target(creature|mygraveyard) moveto(hand)
-missing=if her sneak cost was paid this turn, return the card to the battlefield instead (sneak-paid detection unsupported)
-text=Sneak {2}{W}{B} -- Whenever Karai deals combat damage to a player, return target creature card from your graveyard to your hand. If her sneak cost was paid this turn, instead return that card to the battlefield.
+auto=@combatdamaged(player) from(this) restriction{compare(sneaked)~equalto~0}:may target(creature|mygraveyard) moveto(hand)
+auto=@combatdamaged(player) from(this) restriction{compare(sneaked)~morethan~0}:may target(creature|mygraveyard) moveto(mybattlefield)
+text=Sneak {2}{W}{B} (You may cast this spell for {2}{W}{B} if you also return an unblocked attacker you control to hand during the declare blockers step. She enters tapped and attacking.) -- Whenever Karai deals combat damage to a player, return target creature card from your graveyard to your hand. If her sneak cost was paid this turn, instead return that card to the battlefield.
 mana={1}{W}{B}
 type=Legendary Creature
 subtype=Human Ninja
@@ -134328,9 +134325,9 @@ toughness=1
 [card]
 name=Leonardo, Leader in Blue
 autohand={3}{W}{W}{N}:ninjutsu
+auto=if compare(sneaked)~morethan~0 then all(creature|mybattlefield) 2/0 ueot
 auto={1}{W}:first strike ueot
-missing=When Leonardo enters, if his sneak cost was paid, creatures you control get +2/+0 until end of turn (sneak-paid detection unsupported)
-text=Sneak {3}{W}{W} -- When Leonardo enters, if his sneak cost was paid, creatures you control get +2/+0 until end of turn. -- {1}{W}: Leonardo gains first strike until end of turn.
+text=Sneak {3}{W}{W} (You may cast this spell for {3}{W}{W} if you also return an unblocked attacker you control to hand during the declare blockers step. He enters tapped and attacking.) -- When Leonardo enters, if his sneak cost was paid, creatures you control get +2/+0 until end of turn. -- {1}{W}: Leonardo gains first strike until end of turn.
 mana={W}
 type=Legendary Creature
 subtype=Mutant Ninja Turtle
@@ -134413,9 +134410,9 @@ toughness=3
 [card]
 name=Turncoat Kunoichi
 autohand={2}{W}{B}{N}:ninjutsu
-auto=(blink)forsrc target(creature|opponentbattlefield)
-missing=if this creature's sneak cost was paid, exile the chosen creature permanently instead (sneak-paid detection unsupported)
-text=Sneak {2}{W}{B} -- When this creature enters, choose target creature an opponent controls. Exile that creature until this creature leaves the battlefield. If this creature's sneak cost was paid, instead exile the chosen creature.
+auto=if compare(sneaked)~equalto~0 then (blink)forsrc target(creature|opponentbattlefield)
+auto=if compare(sneaked)~morethan~0 then target(creature|opponentbattlefield) moveto(exile)
+text=Sneak {2}{W}{B} (You may cast this spell for {2}{W}{B} if you also return an unblocked attacker you control to hand during the declare blockers step. It enters tapped and attacking.) -- When this creature enters, choose target creature an opponent controls. Exile that creature until this creature leaves the battlefield. If this creature's sneak cost was paid, instead exile the chosen creature.
 mana={2}{W}
 type=Creature
 subtype=Mutant Ninja Fox
@@ -152914,9 +152911,13 @@ toughness=5
 [card]
 name=Rakish Revelers
 auto=_CITIZENTOKEN_
-autohand={2}{E}:name(Exile it: a land taps for R, G or W) target(land|mybattlefield) transforms((,newability[{T}:add{R}],newability[{T}:add{G}],newability[{T}:add{W}])) forever
+autohand={2}{E}:name(Exile it: a land taps for R, G or W) target(land|mybattlefield) counter(0/0,1,Revelers)
+#The land's new ability is granted from exile, so it ends when this card leaves exile (is cast).
+#Approximation: canplayfromexile lets it be cast from exile however it got there.
+autoexile=lord(land[counter{0/0.1.Revelers}]|mybattlefield) {T}:Add{R}
+autoexile=lord(land[counter{0/0.1.Revelers}]|mybattlefield) {T}:Add{G}
+autoexile=lord(land[counter{0/0.1.Revelers}]|mybattlefield) {T}:Add{W}
 autoexile=canplayfromexile
-missing=the land keeps its new mana ability after this card is cast, and the card can be cast from exile however it got there
 text=When this creature enters, create a 1/1 green and white Citizen creature token. -- {2}, Exile this card from your hand: Target land gains "{T}: Add {R}, {G}, or {W}" until this card is cast from exile. You may cast this card for as long as it remains exiled.
 mana={2}{R}{G}{W}
 type=Creature
@@ -152953,8 +152954,8 @@ toughness=4
 [/card]
 [card]
 name=Jetmir's Fixer
-auto={R}{G}:1/1 ueot
-missing=if Treasure mana paid for it, a +1/+1 counter instead of the pump
+#Treasure mana is counted as it enters the pool and taken to be spent first (treasuremanaactivated).
+auto={R}{G}:name(Pump, or a counter if Treasure mana paid) if compare(treasuremanaactivated)~morethan~0 then counter(1/1) else 1/1 ueot
 text={R}{G}: This creature gets +1/+1 until end of turn. If mana from a Treasure was spent to activate this ability, put a +1/+1 counter on this creature instead.
 mana={R}{G}
 type=Creature
@@ -161986,6 +161987,18 @@ text=Dazzling Theater (Door 1, {3}{W}): Creature spells you cast have convoke. -
 mana={3}{W}
 type=Enchantment
 subtype=Room
+[/card]
+[card]
+name=Molten-Core Maestro
+abilities=menace
+auto=@movedTo(*[instant;sorcery]|mystack):name(Opus) counter(1/1)
+auto=@movedTo(*[instant;sorcery]|mystack) restriction{compare(lastcastmanaspent)~morethan~4}:name(Opus - add R equal to power) thisforeach(variable{power}>0) add{R}
+text=Menace -- Opus - Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. If five or more mana was spent to cast that spell, add an amount of {R} equal to this creature's power.
+mana={1}{R}
+type=Creature
+subtype=Goblin Bard
+power=2
+toughness=2
 [/card]
 [card]
 name=Printlifter Ooze

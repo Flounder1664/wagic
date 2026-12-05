@@ -1,0 +1,20 @@
+#Jetmir's Fixer: Treasure mana paid for the ability, so a +1/+1 counter instead of the pump; still 3/3 at the opponent's untap.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Jetmir's Fixer,Treasure
+manapool:{R}
+[PLAYER2]
+[DO]
+Treasure
+choice 4
+Jetmir's Fixer
+goto untap
+[ASSERT]
+UNTAP
+[PLAYER1]
+inplay:Jetmir's Fixer
+graveyard:Treasure
+pt:Jetmir's Fixer=3/3
+[PLAYER2]
+[END]

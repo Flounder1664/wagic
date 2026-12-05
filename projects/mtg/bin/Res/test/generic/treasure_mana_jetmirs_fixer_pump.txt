@@ -1,0 +1,17 @@
+#Negative twin: no Treasure mana, so only the pump; back to 2/2 at the opponent's untap.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Jetmir's Fixer
+manapool:{R}{G}
+[PLAYER2]
+[DO]
+Jetmir's Fixer
+goto untap
+[ASSERT]
+UNTAP
+[PLAYER1]
+inplay:Jetmir's Fixer
+pt:Jetmir's Fixer=2/2
+[PLAYER2]
+[END]

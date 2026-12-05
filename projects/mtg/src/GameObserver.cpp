@@ -765,6 +765,10 @@ void GameObserver::gameStateBasedEffects()
                 players[d]->caveMana = poolTotal;
             if (players[d]->caveMana < 0)
                 players[d]->caveMana = 0;
+            if (players[d]->treasureMana > poolTotal)
+                players[d]->treasureMana = poolTotal;
+            if (players[d]->treasureMana < 0)
+                players[d]->treasureMana = 0;
         }
 
         MTGGameZone * dzones[] = { players[d]->game->inPlay, players[d]->game->graveyard, players[d]->game->hand, players[d]->game->library, players[d]->game->exile, players[d]->game->stack, players[d]->game->commandzone, players[d]->game->sideboard, players[d]->game->reveal };

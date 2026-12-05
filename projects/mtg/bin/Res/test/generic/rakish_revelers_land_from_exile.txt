@@ -1,0 +1,20 @@
+#Rakish Revelers: exiled from hand for {2}, the chosen Forest gets a Revelers mark, and the card sits in exile.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Rakish Revelers
+inplay:Forest
+manapool:{2}
+[PLAYER2]
+[DO]
+Rakish Revelers
+choice 1
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Forest
+exile:Rakish Revelers
+counter:Forest=Revelers:1
+[PLAYER2]
+[END]
