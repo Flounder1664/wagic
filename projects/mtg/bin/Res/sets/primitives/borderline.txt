@@ -160837,3 +160837,59 @@ subtype=Human Rebel Ally
 power=4
 toughness=4
 [/card]
+[card]
+name=Icefall Regent
+abilities=flying
+auto=target(creature|opponentbattlefield) transforms((,doesnotuntap,newability[tap]))
+#The {2} tax is the Kopala form: the opponent pays {2} as the spell resolves or it is
+#countered, rather than paying it as part of the casting cost.
+auto=@targeted(this) from(*|opponentstack):name(This spell costs 2 more) target(*|opponentstack) transforms((,newability[pay[[{2}]] name(pay 2 mana) donothing?fizzle])) oneshot
+text=Flying -- When Icefall Regent enters the battlefield, tap target creature an opponent controls. That creature doesn't untap during its controller's untap step for as long as you control Icefall Regent. -- Spells your opponents cast that target Icefall Regent cost {2} more to cast.
+mana={3}{U}{U}
+type=Creature
+subtype=Dragon
+power=4
+toughness=3
+[/card]
+[card]
+name=The Sentry, Golden Guardian
+abilities=flying,vigilance,indestructible
+auto=token(The Void,Legendary Creature Horror Villain,5/5,black,flying,indestructible,mustattack) opponent
+text=Flying, vigilance, indestructible -- When The Sentry enters, target opponent creates The Void, a legendary 5/5 black Horror Villain creature token with flying, indestructible, and "The Void attacks each combat if able."
+mana={3}{W}
+type=Legendary Creature
+subtype=Human Hero
+power=5
+toughness=5
+[/card]
+[card]
+name=Ka-Zar of the Savage Land
+abilities=showfromtoplibrary,canplaylandlibrarytop
+auto=token(Zabu,Legendary Creature Cat,2/2,green) and!( transforms((,newability[@movedTo(land|mybattlefield):counter(1/1)])) forever )!
+text=You may look at the top card of your library any time. -- You may play lands from the top of your library. -- When Ka-Zar enters, create Zabu, a legendary 2/2 green Cat creature token with "Landfall - Whenever a land you control enters, put a +1/+1 counter on Zabu."
+mana={4}{G}
+type=Legendary Creature
+subtype=Human Barbarian Hero
+power=3
+toughness=2
+[/card]
+[card]
+name=Weapons Manufacturing
+auto=@movedTo(artifact[-token]|mybattlefield):token(Munitions,Artifact,0/0) and!( transforms((,newability[@movedTo(this|nonbattlezone) from(battlefield):damage:2 target(anytarget)])) forever )!
+text=Whenever a nontoken artifact you control enters, create a colorless artifact token named Munitions with "When this token leaves the battlefield, it deals 2 damage to any target."
+mana={1}{R}
+type=Enchantment
+[/card]
+[card]
+name=Bast, Panther Goddess
+abilities=reach,trample,indestructible
+auto=aslongas(creature|myBattlefield) cantattack <3
+auto=aslongas(creature|myBattlefield) cantblock <3
+auto=@each my blockers restriction{type(creature[attacking]|myBattlefield)~morethan~0}:name(Pump attacker) target(creature[attacking]|myBattlefield) type:creature:mybattlefield/type:creature:mybattlefield ueot
+text=Reach, trample, indestructible -- Bast can't attack or block unless you control three or more creatures. -- Whenever you attack, target attacking creature gets +X/+X until end of turn, where X is the number of creatures you control.
+mana={2}{G}{W}
+type=Legendary Creature
+subtype=Cat God
+power=4
+toughness=4
+[/card]
