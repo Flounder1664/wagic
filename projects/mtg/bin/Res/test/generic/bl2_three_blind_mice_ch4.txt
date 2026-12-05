@@ -1,0 +1,38 @@
+#Three Blind Mice chapter IV: creatures you control get +1/+1 and vigilance until end of turn, then the Saga is sacrificed.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Three Blind Mice,Grizzly Bears
+library:Hill Giant,Hill Giant,Hill Giant,Hill Giant,Hill Giant,Hill Giant
+[PLAYER2]
+library:Hill Giant,Hill Giant,Hill Giant,Hill Giant
+[DO]
+eot
+eot
+next
+next
+next
+Mouse
+eot
+eot
+next
+next
+next
+Mouse
+eot
+eot
+next
+next
+next
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:*,*,*
+library:*,*,*
+inplay:Grizzly Bears,*,*,*
+pt:Grizzly Bears=3/3
+graveyard:Three Blind Mice
+[PLAYER2]
+hand:*,*,*
+library:*
+[END]

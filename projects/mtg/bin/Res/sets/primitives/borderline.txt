@@ -145155,8 +145155,9 @@ auto=@each my firstmain:counter(0/0,1,Lore)
 auto=create(Mouse:creature mouse:1/1:white)
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.2.Lore}=2) clone target(*[token]|mybattlefield)
 auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}=3) clone target(*[token]|mybattlefield)
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.4.Lore}) all(creature|mybattlefield) 1/1 ueot
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.4.Lore}) all(creature|mybattlefield) vigilance ueot
 auto=@counteradded(0/0,1,Lore) from(this) turnlimited:this(counter{0/0.4.Lore}) sacrifice(this)
-missing=chapter IV ("creatures you control get +1/+1 and gain vigilance until end of turn") - a lord() pump carrying a ueot duration is not attested, so it was not guessed at.
 text=(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.) -- I — Create a 1/1 white Mouse creature token. -- II, III — Create a token that's a copy of target token you control. -- IV — Creatures you control get +1/+1 and gain vigilance until end of turn.
 mana={2}{W}
 type=Enchantment
@@ -152668,8 +152669,8 @@ name=Cut Your Losses
 other={4}{U}{U}{S(creature[power>=2]|myBattlefield)} name(Casualty 2)
 otherrestriction=type(creature[power>=2]|myBattlefield)~morethan~0
 auto=alternative ability$!name(Copy Cut Your Losses) activate castcard(copied noevent named!:Cut Your Losses:!)!$ controller
-auto=deplete:halfdowntype:*:opponentlibrary opponent
-missing=always mills the opponent (the target player is not chosen)
+target=player
+auto=deplete:halfdowntype:*:targetedpersonslibrary
 text=Casualty 2 (As you cast this spell, you may sacrifice a creature with power 2 or greater. When you do, copy this spell and you may choose a new target for the copy.) -- Target player mills half their library, rounded down.
 mana={4}{U}{U}
 type=Sorcery

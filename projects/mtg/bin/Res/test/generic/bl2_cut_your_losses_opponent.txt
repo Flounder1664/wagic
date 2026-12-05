@@ -1,0 +1,22 @@
+#Cut Your Losses twin: targeting the opponent mills them (4 -> 2) and leaves your library alone.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Cut Your Losses
+library:Forest,Island,Plains,Swamp,Mountain
+manapool:{4}{U}{U}
+[PLAYER2]
+library:Forest,Island,Plains,Swamp
+[DO]
+Cut Your Losses
+choice 0
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Cut Your Losses
+library:*,*,*,*,*
+[PLAYER2]
+graveyard:*,*
+library:*,*
+[END]
