@@ -1,0 +1,21 @@
+#Printlifter Ooze cast face down (disguise), turned face up for {3}{G}: an Ooze token with one +1/+1 counter per
+#OTHER creature you control - the Printlifter and Grizzly Bears - so 2/2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+hand:Printlifter Ooze
+manapool:{3}{3}{G}
+[PLAYER2]
+[DO]
+Printlifter Ooze
+choice 1
+Printlifter Ooze
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Printlifter Ooze,*
+pt:Ooze=2/2
+pt:Printlifter Ooze=2/2
+[PLAYER2]
+[END]
