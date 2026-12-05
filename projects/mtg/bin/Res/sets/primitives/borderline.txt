@@ -162015,3 +162015,15 @@ subtype=Elf Lizard Warrior
 power=4
 toughness=4
 [/card]
+[card]
+name=Barrin's Unmaking
+target=*|battlefield
+auto=if compare(commonwhite)~morethan~0 then if cantargetcard(*[white]|*) then moveto(ownerhand)
+auto=if compare(commonblue)~morethan~0 then if cantargetcard(*[blue;-white]|*) then moveto(ownerhand)
+auto=if compare(commonblack)~morethan~0 then if cantargetcard(*[black;-white;-blue]|*) then moveto(ownerhand)
+auto=if compare(commonred)~morethan~0 then if cantargetcard(*[red;-white;-blue;-black]|*) then moveto(ownerhand)
+auto=if compare(commongreen)~morethan~0 then if cantargetcard(*[green;-white;-blue;-black;-red]|*) then moveto(ownerhand)
+text=Return target permanent to its owner's hand if that permanent shares a color with the most common color among all permanents or a color tied for most common.
+mana={1}{U}
+type=Instant
+[/card]
