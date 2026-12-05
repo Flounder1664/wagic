@@ -161205,3 +161205,51 @@ mana={1}{U}
 type=Instant
 subtype=Arcane
 [/card]
+[card]
+name=Go Nuts!
+abilities=hasotherkicker
+other={G}{crew3(creature|myBattlefield)} name(Teamwork: choose both)
+auto=ifnot paid(alternative) then choice name(+1/+1 counter on target creature) target(creature) counter(1/1,1)
+auto=ifnot paid(alternative) then choice name(Your creature fights an opponent's creature) target(creature|mybattlefield) _FIGHT_
+auto=alternative ability$!name(+1/+1 counter on target creature) target(creature) counter(1/1,1)!$ controller
+auto=alternative ability$!name(Your creature fights an opponent's creature) target(creature|mybattlefield) _FIGHT_!$ controller
+text=Teamwork 3 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 3 or more.) -- Choose one. If this spell was cast using teamwork, choose both instead. -- * Put a +1/+1 counter on target creature. -- * Target creature you control fights target creature an opponent controls.
+mana={G}
+type=Sorcery
+[/card]
+[card]
+name=HULK SMASH!
+abilities=hasotherkicker
+other={1}{R}{crew4(creature|myBattlefield)} name(Teamwork: choose both)
+auto=ifnot paid(alternative) then choice name(Destroy target noncreature artifact) target(artifact[-creature]) destroy
+auto=ifnot paid(alternative) then choice name(Your creature deals damage equal to its power) target(creature|mybattlefield) _PUNCH_
+auto=alternative ability$!name(Destroy target noncreature artifact) target(artifact[-creature]) destroy!$ controller
+auto=alternative ability$!name(Your creature deals damage equal to its power) target(creature|mybattlefield) _PUNCH_!$ controller
+text=Teamwork 4 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 4 or more.) -- Choose one. If this spell was cast using teamwork, choose both instead. -- * Destroy target noncreature artifact. -- * Target creature you control deals damage equal to its power to target creature an opponent controls.
+mana={1}{R}
+type=Instant
+[/card]
+[card]
+name=Murdock's Crusade
+abilities=hasotherkicker
+other={1}{W}{crew4(creature|myBattlefield)} name(Teamwork: choose both)
+auto=ifnot paid(alternative) then choice name(Street Justice) target(creature[toughness>=4]) moveto(exile)
+auto=ifnot paid(alternative) then choice name(Legal Justice) target(enchantment[manacost>=4]) moveto(exile)
+auto=alternative ability$!name(Street Justice) target(creature[toughness>=4]) moveto(exile)!$ controller
+auto=alternative ability$!name(Legal Justice) target(enchantment[manacost>=4]) moveto(exile)!$ controller
+text=Teamwork 4 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 4 or more.) -- Choose one. If this spell was cast using teamwork, choose both instead. -- * Street Justice - Exile target creature with toughness 4 or greater. -- * Legal Justice - Exile target enchantment with mana value 4 or greater.
+mana={1}{W}
+type=Sorcery
+[/card]
+[card]
+name=Widow's Bite
+abilities=hasotherkicker
+other={1}{B}{crew3(creature|myBattlefield)} name(Teamwork: choose both)
+auto=ifnot paid(alternative) then choice name(Target creature gains deathtouch) target(creature) deathtouch ueot
+auto=ifnot paid(alternative) then choice name(Target creature gets -2/-2) target(creature) -2/-2 ueot
+auto=alternative ability$!name(Target creature gains deathtouch) target(creature) deathtouch ueot!$ controller
+auto=alternative ability$!name(Target creature gets -2/-2) target(creature) -2/-2 ueot!$ controller
+text=Teamwork 3 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 3 or more.) -- Choose one. If this spell was cast using teamwork, choose both instead. -- * Target creature gains deathtouch until end of turn. -- * Target creature gets -2/-2 until end of turn.
+mana={1}{B}
+type=Instant
+[/card]

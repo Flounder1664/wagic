@@ -1,0 +1,23 @@
+#Negative twin: without teamwork Murdock's Crusade is one mode; Air Elemental is exiled, Moat stays.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Murdock's Crusade
+inplay:Craw Wurm
+manapool:{1}{W}
+[PLAYER2]
+inplay:Air Elemental,Moat
+[DO]
+Murdock's Crusade
+choice 0
+choice 0
+Air Elemental
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Craw Wurm
+graveyard:Murdock's Crusade
+[PLAYER2]
+inplay:Moat
+exile:Air Elemental
+[END]
