@@ -131825,7 +131825,7 @@ name=Wyrm's Crossing Patrol
 #Myriad only does anything with THREE or more players: it copies the attacker for each opponent
 #OTHER than the defending player. In a two-player duel it is a no-op by the rules, so this 1/1
 #is playing correctly as a vanilla 1/1 here, not failing.
-missing=myriad is not implemented (it would only matter in a multiplayer game; in a duel the keyword does nothing by the rules)
+# Myriad copies the creature for each opponent OTHER than the defending player, so in a two-player game it never does anything: complete as written.
 text=Myriad (Whenever this creature attacks, for each opponent other than defending player, you may create a token that's a copy of this creature that's tapped and attacking that player or a planeswalker they control. Exile the tokens at end of combat.)
 mana={W}
 type=Creature
@@ -161748,5 +161748,14 @@ auto=draw:X controller
 auto=may name(Put a permanent card onto the battlefield tapped) target(*[-instant;-sorcery;manacost<=X]|myhand) moveto(mybattlefield) and!( tap(noevent) )!
 text=Draw X cards. Then you may put a permanent card with mana value X or less from your hand onto the battlefield tapped.
 mana={X}{G}{U}
+type=Sorcery
+[/card]
+[card]
+name=Pull Through the Weft
+target=<upto:2>*[-land&-instant&-sorcery]|mygraveyard
+auto=moveto(myhand)
+auto=target(<upto:2>land|mygraveyard) moveto(mybattlefield) and!( tap(noevent) )!
+text=Return up to two target nonland permanent cards from your graveyard to your hand, then return up to two target land cards from your graveyard to the battlefield tapped.
+mana={3}{G}{G}
 type=Sorcery
 [/card]

@@ -1,0 +1,24 @@
+#Pull Through the Weft: two nonland permanent cards to hand, then two lands to the battlefield tapped.
+#Shock (an instant) stays in the graveyard.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Pull Through the Weft
+graveyard:Grizzly Bears,Ornithopter,Shock,Plains,Island
+manapool:{3}{G}{G}
+[PLAYER2]
+[DO]
+Pull Through the Weft
+Grizzly Bears
+Ornithopter
+Plains
+Island
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Grizzly Bears,Ornithopter
+inplay:Plains,Island
+tappedinplay:2
+graveyard:Pull Through the Weft,Shock
+[PLAYER2]
+[END]
