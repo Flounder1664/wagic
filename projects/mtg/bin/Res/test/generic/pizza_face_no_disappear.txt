@@ -1,0 +1,17 @@
+#Negative twin: nothing left the battlefield, so no end-step trigger; Hill Giant stays 3/3.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Hill Giant,1520163
+[PLAYER2]
+[DO]
+goto end
+Hill Giant
+goto end
+[ASSERT]
+ENDOFTURN
+[PLAYER1]
+inplay:Hill Giant,1520163,*
+pt:Hill Giant=3/3
+[PLAYER2]
+[END]

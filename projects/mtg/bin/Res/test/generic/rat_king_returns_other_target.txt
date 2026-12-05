@@ -1,0 +1,21 @@
+#Negative twin: target Hill Giant instead, and only Hill Giant returns; both Grizzly Bears stay in the graveyard.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:1520071,Typhoid Rats,Plague Rats,Nezumi Cutthroat
+graveyard:Grizzly Bears,Grizzly Bears,Hill Giant
+[PLAYER2]
+[DO]
+1520071
+Typhoid Rats
+Plague Rats
+Nezumi Cutthroat
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:1520071,Hill Giant
+tappedinplay:2
+graveyard:Grizzly Bears,Grizzly Bears,Typhoid Rats,Plague Rats,Nezumi Cutthroat
+[PLAYER2]
+[END]

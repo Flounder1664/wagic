@@ -1,0 +1,22 @@
+#Pizza Face: after Grizzly Bears died, the chosen target Hill Giant gets three +1/+1 counters (6/6).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+inplay:Hill Giant,Grizzly Bears,1520163
+manapool:{R}
+[PLAYER2]
+[DO]
+Shock
+Grizzly Bears
+goto end
+Hill Giant
+goto end
+[ASSERT]
+ENDOFTURN
+[PLAYER1]
+inplay:Hill Giant,1520163,*
+graveyard:Shock,Grizzly Bears
+pt:Hill Giant=6/6
+[PLAYER2]
+[END]

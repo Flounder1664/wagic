@@ -1,0 +1,19 @@
+#Pyreswipe Hawk: casting Craw Wurm spends the sixth mana (expend 6), and the trigger takes the chosen target, the opponent's Sol Ring.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Craw Wurm
+inplay:Pyreswipe Hawk
+manapool:{4}{G}{G}
+[PLAYER2]
+inplay:Sol Ring
+[DO]
+Craw Wurm
+Sol Ring
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Pyreswipe Hawk,Craw Wurm,Sol Ring
+manapool:{0}
+[PLAYER2]
+[END]
