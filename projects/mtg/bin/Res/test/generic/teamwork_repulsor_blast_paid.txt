@@ -1,0 +1,23 @@
+#Repulsor Blast with teamwork (tap Grizzly Bears, power 2): 5 to Hill Giant and 2 to its controller.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Repulsor Blast
+inplay:Grizzly Bears
+manapool:{3}{R}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Repulsor Blast
+choice 1
+Grizzly Bears
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:Repulsor Blast
+[PLAYER2]
+graveyard:Hill Giant
+life:18
+[END]

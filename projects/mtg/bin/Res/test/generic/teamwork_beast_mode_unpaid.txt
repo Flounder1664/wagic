@@ -1,0 +1,21 @@
+#Negative twin: Beast Mode without teamwork gives +2/+2 only (4/4) and taps nothing.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Beast Mode
+inplay:Grizzly Bears
+manapool:{1}{G}
+[PLAYER2]
+[DO]
+Beast Mode
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+tappedinplay:0
+graveyard:Beast Mode
+pt:Grizzly Bears=4/4
+[PLAYER2]
+[END]

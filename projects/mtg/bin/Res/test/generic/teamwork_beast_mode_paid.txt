@@ -1,0 +1,23 @@
+#Beast Mode cast using teamwork (tap Grizzly Bears, power 2 >= 1): Bears get +2/+2 and a +1/+1 counter, 5/5, tapped.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Beast Mode
+inplay:Grizzly Bears
+manapool:{1}{G}
+[PLAYER2]
+[DO]
+Beast Mode
+choice 1
+Grizzly Bears
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+tappedinplay:1
+graveyard:Beast Mode
+pt:Grizzly Bears=5/5
+manapool:{0}
+[PLAYER2]
+[END]

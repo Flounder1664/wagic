@@ -1,0 +1,22 @@
+#Negative twin: Repulsor Blast without teamwork kills Hill Giant but the opponent stays at 20.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Repulsor Blast
+inplay:Grizzly Bears
+manapool:{3}{R}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Repulsor Blast
+choice 0
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:Repulsor Blast
+[PLAYER2]
+graveyard:Hill Giant
+life:20
+[END]
