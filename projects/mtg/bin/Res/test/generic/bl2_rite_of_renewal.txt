@@ -1,0 +1,28 @@
+#Rite of Renewal: Grizzly Bears and Ornithopter to hand (Shock, an instant, is not a permanent card), then four cards
+#from the opponent's graveyard are shuffled into their library, and the Rite is exiled.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Rite of Renewal
+graveyard:Grizzly Bears,Ornithopter,Shock
+manapool:{3}{G}
+[PLAYER2]
+graveyard:Hill Giant,Craw Wurm,Mind Rot,Juggernaut
+[DO]
+Rite of Renewal
+Grizzly Bears
+Ornithopter
+choice 1
+Hill Giant
+Craw Wurm
+Mind Rot
+Juggernaut
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Grizzly Bears,Ornithopter
+graveyard:Shock
+exile:Rite of Renewal
+[PLAYER2]
+library:*,*,*,*
+[END]

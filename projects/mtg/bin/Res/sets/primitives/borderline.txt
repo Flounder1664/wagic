@@ -161759,3 +161759,25 @@ text=Return up to two target nonland permanent cards from your graveyard to your
 mana={3}{G}{G}
 type=Sorcery
 [/card]
+[card]
+name=Bebop & Rocksteady
+auto=@combat(attacking,blocking) source(this) restriction{type(*|myhand)~morethan~0}:transforms((,newability[choice name(Discard a card) reject notaTarget(*|myhand)],newability[choice name(Sacrifice a permanent) sacrifice notaTarget(*|mybattlefield)])) oneshot
+auto=@combat(attacking,blocking) source(this) restriction{type(*|myhand)~equalto~0}:sacrifice notaTarget(*|mybattlefield)
+text=Whenever Bebop & Rocksteady attack or block, sacrifice a permanent unless you discard a card.
+mana={1}{B/G}{B/G}
+type=Legendary Creature
+subtype=Boar Rhino Mutant
+power=7
+toughness=5
+[/card]
+[card]
+name=Rite of Renewal
+abilities=exiledeath
+target=<upto:2>*[-instant&-sorcery]|mygraveyard
+auto=moveto(myhand)
+auto=choice name(Your graveyard) target(<upto:4>*|mygraveyard) moveto(ownerlibrary) and!( shuffle )!
+auto=choice name(Opponent's graveyard) target(<upto:4>*|opponentgraveyard) moveto(ownerlibrary) and!( shuffle )!
+text=Return up to two target permanent cards from your graveyard to your hand. Target player shuffles up to four target cards from their graveyard into their library. Exile Rite of Renewal.
+mana={3}{G}
+type=Sorcery
+[/card]

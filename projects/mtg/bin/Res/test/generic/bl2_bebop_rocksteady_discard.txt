@@ -1,0 +1,25 @@
+#Bebop & Rocksteady attack: discard a card (Grizzly Bears) instead of sacrificing; the Forest stays. 7 damage.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Bebop & Rocksteady,Forest
+hand:Grizzly Bears
+[PLAYER2]
+life:20
+[DO]
+next
+next
+Bebop & Rocksteady
+next
+choice 0
+Grizzly Bears
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Bebop & Rocksteady,Forest
+graveyard:Grizzly Bears
+[PLAYER2]
+life:13
+[END]

@@ -1,0 +1,26 @@
+#Bebop & Rocksteady twin: choose to sacrifice (the Forest) and keep the card in hand.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Bebop & Rocksteady,Forest
+hand:Grizzly Bears
+[PLAYER2]
+life:20
+[DO]
+next
+next
+Bebop & Rocksteady
+next
+choice 1
+Forest
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Bebop & Rocksteady
+hand:Grizzly Bears
+graveyard:Forest
+[PLAYER2]
+life:13
+[END]
