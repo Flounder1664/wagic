@@ -1,0 +1,21 @@
+#Negative twin: without Chief Engineer, Juggernaut cannot be cast from {3}; Grizzly Bears stays untapped.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+hand:Juggernaut
+manapool:{3}
+[PLAYER2]
+[DO]
+Juggernaut
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+hand:Juggernaut
+tappedinplay:0
+manapool:{3}
+[PLAYER2]
+[END]

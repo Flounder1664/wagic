@@ -133326,7 +133326,7 @@ subtype=Room
 name=Restricted Office // Lecture Hall
 other={5}{U}{U} name(Lecture Hall)
 auto=@counteradded(0/0.1.door1) from(this|battlefield):name(Restricted Office ETB) all(creature[power>=3]|battlefield) destroy
-auto=this(compare(hascntdoor2)~equalto~1) lord(other *|mybattlefield) hexproof
+auto=this(variable{hascntdoor2}>0) lord(other *|mybattlefield) hexproof
 auto={5}{U}{U} restriction{compare(hascntdoor2)~equalto~0}:name(Unlock Lecture Hall) name(Unlock Lecture Hall) unlockdoor:2 asSorcery
 auto={2}{W}{W} restriction{compare(hascntdoor1)~equalto~0}:name(Unlock Restricted Office) name(Unlock Restricted Office) unlockdoor:1 asSorcery
 auto=ifnot paid(alternative) then unlockdoor:1
@@ -138588,13 +138588,16 @@ subtype=Lesson
 [/card]
 [card]
 name=Temporal Firestorm
-grade=borderline
-kicker={1}{W}
-auto=damage:5 all(creature)
-auto=if paid(kicker) then all(creature|mybattlefield) phaseout
-missing=the second, independent {1}{U} kicker and the "up to X where X is times kicked"
-#count; Wagic supports one kicker cost per card.
-text=Kicker {1}{W} and/or {1}{U} -- Choose up to X creatures and/or planeswalkers you control, where X is the number of times this spell was kicked. Those permanents phase out. (Approximated: if kicked, your creatures phase out.) -- Temporal Firestorm deals 5 damage to each creature and each planeswalker.
+abilities=hasotherkicker
+kicker={1}{W} name(Kicker once)
+other={3}{R}{R}{1}{W}{1}{U} name(Both kickers)
+#Kicked once (X=1) is offered as the {1}{W} kicker; the {1}{U}-only payment is not offered, as it
+#does the same thing. Both kickers = the other cost (X=2). The phase-out happens as the spell is
+#cast (autostack), not on resolution: on resolution it queued behind the damage.
+autostack=if paid(kicker) then name(Phase out up to one) target(<upto:1>creature,planeswalker|mybattlefield) phaseout
+autostack=if paid(alternative) then name(Phase out up to two) target(<upto:2>creature,planeswalker|mybattlefield) phaseout
+auto=damage:5 all(creature,planeswalker)
+text=Kicker {1}{W} and/or {1}{U} (You may pay an additional {1}{W} and/or {1}{U} as you cast this spell.) -- Choose up to X creatures and/or planeswalkers you control, where X is the number of times this spell was kicked. Those permanents phase out. -- Temporal Firestorm deals 5 damage to each creature and each planeswalker.
 mana={3}{R}{R}
 type=Sorcery
 [/card]
@@ -138610,12 +138613,13 @@ type=Instant
 [/card]
 [card]
 name=Wastescape Battlemage
-grade=borderline
-kicker={G}
-auto=if paid(kicker) then moveTo(exile) target(artifact,enchantment|opponentbattlefield)
-missing=the second, independent {1}{U} kicker (bounce a creature); Wagic supports one
-#kicker cost per card, so only the {G} half is here.
-text=Kicker {G} and/or {1}{U} -- When you cast this spell, if it was kicked with its {G} kicker, exile target artifact or enchantment an opponent controls. -- When you cast this spell, if it was kicked with its {1}{U} kicker, return target creature an opponent controls to its owner's hand. (Second kicker not implemented.)
+abilities=hasotherkicker
+other={2}{C}{U} name(Kicker Blue)
+kicker={G} name(Kicker Green or both)
+autostack=if paid(alternative) then target(creature|opponentbattlefield) moveto(ownerhand)
+autostack=if paid(kicker) then target(artifact,enchantment|opponentbattlefield) moveto(exile)
+autostack=if paid(kicker) then pay({1}{U}) name(Pay also kicker blue) target(creature|opponentbattlefield) moveto(ownerhand)
+text=Kicker {G} and/or {1}{U} -- When you cast this spell, if it was kicked with its {G} kicker, exile target artifact or enchantment an opponent controls. -- When you cast this spell, if it was kicked with its {1}{U} kicker, return target creature an opponent controls to its owner's hand.
 mana={1}{C}
 type=Creature
 subtype=Eldrazi Wizard
@@ -139863,18 +139867,6 @@ type=Creature
 subtype=Phyrexian Scout
 power=3
 toughness=1
-[/card]
-[card]
-name=Chief Engineer
-grade=unsupported
-missing="artifact spells you cast have convoke" - granting convoke to other spells has no
-#route; convoke is a printed keyword only.
-text=Artifact spells you cast have convoke. (Not implemented.)
-mana={1}{U}
-type=Creature
-subtype=Vedalken Artificer
-power=1
-toughness=3
 [/card]
 [card]
 name=Transdimensional Bovine
@@ -161792,4 +161784,100 @@ auto=choice name(No player draws) donothing
 text=Tap up to two target creatures. Up to two target players each draw a card.
 mana={2}{U}
 type=Instant
+[/card]
+[card]
+name=Chief Engineer
+auto=lord(artifact[-land]|mycastingzone) grantconvoke
+text=Artifact spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting an artifact spell pays for {1} or one mana of that creature's color.)
+mana={1}{U}
+type=Creature
+subtype=Vedalken Artificer
+power=1
+toughness=3
+[/card]
+[card]
+name=Fallaji Wayfarer
+auto=lord(*[multicolor;-land]|mycastingzone) grantconvoke
+text=Fallaji Wayfarer is all colors. This ability doesn't affect its color identity. (It can be in any deck whose commander's color identity includes green.) -- Multicolored spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting a multicolored spell pays for {1} or one mana of a color that creature is.)
+mana={2}{G}
+color=black,white,green,red,blue
+type=Creature
+subtype=Human Scout
+power=2
+toughness=4
+[/card]
+[card]
+name=We Ride at Dawn
+auto=lord(creature[legendary]|mycastingzone) grantconvoke
+auto=@combat(attacking) source(*[iscommander]|mybattlefield):name(Create Mercenary) _MERCENARYTOKEN_
+text=Legendary creature spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting a legendary creature spell pays for {1} or one mana of that creature's color.) -- Whenever your commander attacks, create a 1/1 red Mercenary creature token with "{T}: Target creature you control gets +1/+0 until end of turn. Activate only as a sorcery."
+mana={2}{W}
+type=Enchantment
+[/card]
+[card]
+name=Inspiring Statuary
+auto=lord(*[-artifact;-land]|mycastingzone) grantimprovise
+text=Nonartifact spells you cast have improvise. (Your artifacts can help cast those spells. Each artifact you tap after you're done activating mana abilities pays for {1}.)
+mana={3}
+type=Artifact
+[/card]
+[card]
+name=Ironheart, Clever Champion
+abilities=flying
+other={improvise} name(Improvise)
+auto=lord(*[-creature;-land]|mycastingzone) grantimprovise
+text=Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.) -- Flying -- Noncreature spells you cast have improvise.
+mana={4}{U}
+type=Legendary Artifact Creature
+subtype=Human Hero
+power=3
+toughness=4
+[/card]
+[card]
+name=Teval, Arbiter of Virtue
+abilities=flying,lifelink
+auto=lord(*[-land]|mycastingzone) grantdelve
+auto=@movedTo(*|mystack):name(Lose life) all(trigger[to]) transforms((,newability[life:-manacost controller])) oneshot
+text=Flying, lifelink -- Spells you cast have delve. (Each card you exile from your graveyard while casting those spells pays for {1}.) -- Whenever you cast a spell, you lose life equal to its mana value.
+mana={2}{B}{G}{U}
+type=Legendary Creature
+subtype=Spirit Dragon
+power=6
+toughness=6
+[/card]
+[card]
+name=Sami, Wildcat Captain
+abilities=double strike,vigilance
+auto=lord(*[-land]|mycastingzone) affinityartifacts
+text=Double strike, vigilance -- Spells you cast have affinity for artifacts. (They cost {1} less to cast for each artifact you control.)
+mana={4}{R}{W}
+type=Legendary Creature
+subtype=Human Artificer Rogue
+power=4
+toughness=4
+[/card]
+[card]
+name=Witherbloom, the Balancer
+abilities=affinitycontrollercreatures,flying,deathtouch
+auto=lord(instant,sorcery|mycastingzone) affinitycontrollercreatures
+text=Affinity for creatures (This spell costs {1} less to cast for each creature you control.) -- Flying, deathtouch -- Instant and sorcery spells you cast have affinity for creatures.
+mana={6}{B}{G}
+type=Legendary Creature
+subtype=Elder Dragon
+power=5
+toughness=5
+[/card]
+[card]
+name=Dazzling Theater // Prop Room
+other={2}{W} name(Prop Room)
+auto=this(variable{hascntdoor1}>0) lord(creature|mycastingzone) grantconvoke
+auto=@each opponent untap restriction{compare(hascntdoor2)~equalto~1}:name(Prop Room untap) untap all(creature|myBattlefield)
+auto={2}{W} restriction{compare(hascntdoor2)~equalto~0}:name(Unlock Prop Room) name(Unlock Prop Room) unlockdoor:2 asSorcery
+auto={3}{W} restriction{compare(hascntdoor1)~equalto~0}:name(Unlock Dazzling Theater) name(Unlock Dazzling Theater) unlockdoor:1 asSorcery
+auto=ifnot paid(alternative) then unlockdoor:1
+auto=alternative unlockdoor:2
+text=Dazzling Theater (Door 1, {3}{W}): Creature spells you cast have convoke. -- Prop Room (Door 2, {2}{W}): Untap each creature you control during each other player's untap step.
+mana={3}{W}
+type=Enchantment
+subtype=Room
 [/card]

@@ -1,0 +1,21 @@
+#Wastescape Battlemage kicked with {G} only: exile the opponent's Juggernaut; Grizzly Bears stays.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Wastescape Battlemage
+manapool:{C}{C}{G}
+[PLAYER2]
+inplay:Juggernaut,Grizzly Bears
+[DO]
+Wastescape Battlemage
+Juggernaut
+choice 1
+next
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+inplay:Wastescape Battlemage
+[PLAYER2]
+inplay:Grizzly Bears
+exile:Juggernaut
+[END]

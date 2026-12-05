@@ -1,0 +1,21 @@
+#Dazzling Theater (door 1 unlocked by casting it) grants convoke to creature spells: Hill Giant cast from {2}{R} plus tapping Grizzly Bears.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+hand:673408,Hill Giant
+manapool:{3}{W}{2}{R}
+[PLAYER2]
+[DO]
+673408
+choice 0
+Hill Giant
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:673408,Grizzly Bears,Hill Giant
+tappedinplay:1
+[PLAYER2]
+[END]

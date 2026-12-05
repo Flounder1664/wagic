@@ -1,0 +1,21 @@
+#Wastescape Battlemage kicked with {1}{U} only (the other cost): Grizzly Bears returns to its owner's hand; Juggernaut stays.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Wastescape Battlemage
+manapool:{C}{C}{C}{U}
+[PLAYER2]
+inplay:Juggernaut,Grizzly Bears
+[DO]
+Wastescape Battlemage
+choice 1
+Grizzly Bears
+next
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+inplay:Wastescape Battlemage
+[PLAYER2]
+inplay:Juggernaut
+hand:Grizzly Bears
+[END]
