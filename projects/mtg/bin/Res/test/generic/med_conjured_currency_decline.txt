@@ -1,0 +1,24 @@
+#Conjured Currency twin: decline the exchange; nothing changes hands.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Conjured Currency
+library:Forest,Forest
+[PLAYER2]
+inplay:Hill Giant
+library:Island,Island
+[DO]
+eot
+eot
+next
+choice 1
+[ASSERT]
+UPKEEP
+[PLAYER1]
+inplay:Conjured Currency
+library:*,*
+[PLAYER2]
+inplay:Hill Giant
+hand:*
+library:*
+[END]

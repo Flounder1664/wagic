@@ -162027,3 +162027,11 @@ text=Return target permanent to its owner's hand if that permanent shares a colo
 mana={1}{U}
 type=Instant
 [/card]
+[card]
+name=Conjured Currency
+# The target filter cannot exclude a permanent you OWN that the opponent controls (owner-vs-controller); in a duel that only arises after an earlier exchange.
+auto=@each my upkeep:may moveto(mybattlefield) target(*|opponentbattlefield) && moveto(opponentbattlefield) all(this)
+text=At the beginning of your upkeep, you may exchange control of Conjured Currency and target permanent you neither own nor control.
+mana={5}{U}
+type=Enchantment
+[/card]
