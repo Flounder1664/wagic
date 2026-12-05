@@ -1200,6 +1200,24 @@ int Convoke::isPaymentSet()
     return 0;
 }
 
+//One convoking creature pays one mana of a colour it has that the spell still needs, else {1}.
+//It used to give up after looking at green only, so a white creature could never pay {W}
+//(Isamaru under We Ride at Dawn, 2026-12-05).
+static void convokeOne(ManaCost * toReduce, MTGCardInstance * targetCard)
+{
+    if (!targetCard)
+        return;
+    for (int i = Constants::MTG_COLOR_GREEN; i <= Constants::MTG_COLOR_WHITE; ++i)
+    {
+        if ((targetCard->getManaCost()->hasColor(i) || targetCard->hasColor(i)) && toReduce->hasColor(i))
+        {
+            toReduce->remove(i, 1);
+            return;
+        }
+    }
+    toReduce->remove(Constants::MTG_COLOR_ARTIFACT, 1);
+}
+
 ManaCost * Convoke::getReduction()
 {
     ManaCost * toReduce = NEW ManaCost(source->getManaCost());
@@ -1209,23 +1227,7 @@ ManaCost * Convoke::getReduction()
         vector<Targetable*>targetlist = tc->getTargetsFrom();
         for (vector<Targetable*>::iterator it = targetlist.begin(); it != targetlist.end(); it++)
         {
-            bool next = false;
-            for (int i = Constants::MTG_COLOR_GREEN; i <= Constants::MTG_COLOR_WHITE; ++i)
-            {
-                if (next == true)
-                    break;
-                MTGCardInstance * targetCard = dynamic_cast<MTGCardInstance*>(*it);
-                if ((targetCard->getManaCost()->hasColor(i) || targetCard->hasColor(i)) && toReduce->hasColor(i))
-                {
-                    toReduce->remove(i, 1);
-                    next = true;
-                }
-                else
-                {
-                    toReduce->remove(Constants::MTG_COLOR_ARTIFACT, 1);
-                    next = true;
-                }
-            }
+            convokeOne(toReduce, dynamic_cast<MTGCardInstance*>(*it));
         }
         //if we didnt find it payable one way, lets try again backwards.
         if (!source->controller()->getManaPool()->canAfford(toReduce,source->has(Constants::ANYTYPEOFMANAABILITY)))
@@ -1234,23 +1236,7 @@ ManaCost * Convoke::getReduction()
             toReduce = NEW ManaCost(source->getManaCost());
             for (vector<Targetable*>::reverse_iterator it = targetlist.rbegin(); it != targetlist.rend(); it++)
             {
-                bool next = false;
-                for (int i = Constants::MTG_COLOR_GREEN; i <= Constants::MTG_COLOR_WHITE; ++i)
-                {
-                    if (next == true)
-                        break;
-                    MTGCardInstance * targetCard = dynamic_cast<MTGCardInstance*>(*it);
-                    if ((targetCard->getManaCost()->hasColor(i) || targetCard->hasColor(i)) && toReduce->hasColor(i))
-                    {
-                        toReduce->remove(i, 1);
-                        next = true;
-                    }
-                    else
-                    {
-                        toReduce->remove(Constants::MTG_COLOR_ARTIFACT, 1);
-                        next = true;
-                    }
-                }
+                convokeOne(toReduce, dynamic_cast<MTGCardInstance*>(*it));
             }
         }
     }

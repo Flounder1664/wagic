@@ -377,7 +377,10 @@ class Constants
                             //normal cost keeps the card's own timing (Sneak)
       DOUBLELIFELOSSOPPONENT = 248, //during your turn, opponents lose twice the life they would (Bloodletter of Aclazotz)
       AIRBENT = 249,        //exiled by airbend: while exiled its owner may cast it for {2} rather than its mana cost (TLA)
-      NB_BASIC_ABILITIES = 250,
+      GRANTCONVOKE = 250,   //a spell without its own alternative cost may be cast with convoke (Chief Engineer: lord(...) grantconvoke)
+      GRANTIMPROVISE = 251, //likewise improvise (Inspiring Statuary)
+      GRANTDELVE = 252,     //likewise delve (Teval)
+      NB_BASIC_ABILITIES = 253,
 
     RARITY_S = 'S',   //Special Rarity
     RARITY_M = 'M',   //Mythics
