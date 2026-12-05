@@ -1454,6 +1454,22 @@ void WParsedInt::extendedParse(string s, Spell * spell, MTGCardInstance * card)
     {
         intValue = card->caveManaSpent;
     }
+    else if (s == "lastcastmanaspent")//mana spent on the last spell this card's controller cast (Opus)
+    {
+        intValue = card->controller()->lastCastManaSpent;
+    }
+    else if (s == "treasuremanaspent")//mana from Treasures spent to cast this card (Smaug)
+    {
+        intValue = card->treasureManaSpent;
+    }
+    else if (s == "treasuremanaactivated")//mana from Treasures spent on this card's last activation (Jetmir's Fixer)
+    {
+        intValue = card->treasureManaActivating;
+    }
+    else if (s == "sneaked")//1 if this card was put onto the battlefield by ninjutsu (sneak) this turn
+    {
+        intValue = (card->ninjutsuTurn >= 0 && card->ninjutsuTurn == card->getObserver()->turn) ? 1 : 0;
+    }
     else if (s == "mygravepermanents" || s == "oppgravepermanents")//Fathomless descent: number of permanent cards in a graveyard
     {
         //A bracket-free count, so it can sit inside a filter: *[manacost<=mygravepermanents] (Squirming Emergence).

@@ -128,6 +128,8 @@ public:
     int snowManaW;
     int snowManaC;
     int caveMana; //mana produced by Caves that is still in the pool (Bat Colony)
+    int lastCastManaSpent; //mana spent on the last spell this player cast (Opus: Molten-Core Maestro)
+    int treasureMana; //mana produced by Treasures that is still in the pool (Jetmir's Fixer, Smaug)
     string lastChosenName;
     vector<string> prowledTypes;
     Player(GameObserver *observer, string deckFile, string deckFileSmall, MTGDeck * deck = NULL);

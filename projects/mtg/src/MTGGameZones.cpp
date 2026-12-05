@@ -473,6 +473,8 @@ MTGCardInstance * MTGPlayerCards::putInZone(MTGCardInstance * card, MTGGameZone 
     GameObserver *g = owner->getObserver();
     if (!from || !to)
         return card; //Error check
+    if (from == g->players[0]->game->inPlay || from == g->players[1]->game->inPlay)
+        card->ninjutsuTurn = -1; //"sneaked" belongs to that trip onto the battlefield only
 
     int doCopy = 1;
     bool shufflelibrary = false;
@@ -943,6 +945,8 @@ MTGCardInstance * MTGGameZone::removeCard(MTGCardInstance * card, int createCopy
                 copy->castX = card->castX;
                 copy->kicked = card->kicked;
                 copy->caveManaSpent = card->caveManaSpent;
+                copy->treasureManaSpent = card->treasureManaSpent;
+                copy->ninjutsuTurn = card->ninjutsuTurn;
                 copy->storedCard = card->storedCard;
                 copy->storedSourceCard = card->storedSourceCard;
                 copy->lastController = card->controller();

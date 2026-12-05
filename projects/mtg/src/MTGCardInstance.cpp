@@ -282,6 +282,9 @@ void MTGCardInstance::initMTGCI()
     stillNeeded = true;
     kicked = 0;
     caveManaSpent = 0;
+    treasureManaSpent = 0;
+    treasureManaActivating = 0;
+    ninjutsuTurn = -1;
     dredge = 0;
     zpos = 0;
     chooseacolor = -1;

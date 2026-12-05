@@ -183,6 +183,14 @@ WEventEngageManaExtra::WEventEngageManaExtra(int color, MTGCardInstance* card, M
         else if(card->controller()->opponent()->getManaPool() == destination)
             card->controller()->opponent()->caveMana += 1;
     }
+    //Treasure mana, counted the same way (Jetmir's Fixer, Smaug).
+    if(card && card->hasType("treasure"))
+    {
+        if(card->controller()->getManaPool() == destination)
+            card->controller()->treasureMana += 1;
+        else if(card->controller()->opponent()->getManaPool() == destination)
+            card->controller()->opponent()->treasureMana += 1;
+    }
     if(color == 1 && card->controller()->getManaPool() == destination && card->hasType("snow"))
         card->controller()->snowManaG += 1;
     if(color == 2 && card->controller()->getManaPool() == destination && card->hasType("snow"))
@@ -219,6 +227,14 @@ WEventEngageMana::WEventEngageMana(int color, MTGCardInstance* card, ManaPool * 
             card->controller()->caveMana += 1;
         else if(card->controller()->opponent()->getManaPool() == destination)
             card->controller()->opponent()->caveMana += 1;
+    }
+    //Treasure mana, counted the same way (Jetmir's Fixer, Smaug).
+    if(card && card->hasType("treasure"))
+    {
+        if(card->controller()->getManaPool() == destination)
+            card->controller()->treasureMana += 1;
+        else if(card->controller()->opponent()->getManaPool() == destination)
+            card->controller()->opponent()->treasureMana += 1;
     }
     if(color == 1 && card->controller()->getManaPool() == destination && card->hasType("snow"))
         card->controller()->snowManaG += 1;
