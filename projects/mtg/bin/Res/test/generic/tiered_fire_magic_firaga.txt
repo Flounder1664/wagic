@@ -1,0 +1,21 @@
+#Fire Magic, Firaga tier ({R} plus {5}, the alternative cost): 3 to each creature; all three die, Craw Wurm (6/4) lives.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Fire Magic
+inplay:Craw Wurm
+manapool:{5}{R}
+[PLAYER2]
+inplay:Llanowar Elves,Grizzly Bears,Hill Giant
+[DO]
+Fire Magic
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Craw Wurm
+graveyard:Fire Magic
+manapool:{0}
+[PLAYER2]
+graveyard:Llanowar Elves,Grizzly Bears,Hill Giant
+[END]

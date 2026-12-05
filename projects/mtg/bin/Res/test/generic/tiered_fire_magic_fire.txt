@@ -1,0 +1,22 @@
+#Fire Magic, Fire tier (only {R} available, so no Fira kicker): 1 to each creature; Llanowar Elves dies, Bears and Hill Giant live.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Fire Magic
+inplay:Craw Wurm
+manapool:{R}
+[PLAYER2]
+inplay:Llanowar Elves,Grizzly Bears,Hill Giant
+[DO]
+Fire Magic
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Craw Wurm
+graveyard:Fire Magic
+manapool:{0}
+[PLAYER2]
+inplay:Grizzly Bears,Hill Giant
+graveyard:Llanowar Elves
+[END]

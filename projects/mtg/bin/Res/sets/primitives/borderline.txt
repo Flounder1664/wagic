@@ -161253,3 +161253,28 @@ text=Teamwork 3 (As an additional cost to cast this spell, you may tap any numbe
 mana={1}{B}
 type=Instant
 [/card]
+[card]
+name=Fire Magic
+abilities=hasotherkicker
+kicker={2} name(Fira)
+other={5}{R} name(Firaga)
+auto=ifnot paid(kicker) then ifnot paid(alternative) then damage:1 all(creature)
+auto=if paid(kicker) then damage:2 all(creature)
+auto=alternative damage:3 all(creature)
+text=Tiered (Choose one additional cost.) -- * Fire - {0} - Fire Magic deals 1 damage to each creature. -- * Fira - {2} - Fire Magic deals 2 damage to each creature. -- * Firaga - {5} - Fire Magic deals 3 damage to each creature.
+mana={R}
+type=Instant
+[/card]
+[card]
+name=Thunder Magic
+abilities=hasotherkicker
+kicker={3} name(Thundara)
+other={5}{R}{R} name(Thundaga)
+target=creature
+auto=ifnot paid(kicker) then ifnot paid(alternative) then damage:2
+auto=if paid(kicker) then damage:4
+auto=alternative damage:8
+text=Tiered (Choose one additional cost.) -- * Thunder - {0} - Thunder Magic deals 2 damage to target creature. -- * Thundara - {3} - Thunder Magic deals 4 damage to target creature. -- * Thundaga - {5}{R} - Thunder Magic deals 8 damage to target creature.
+mana={R}
+type=Instant
+[/card]

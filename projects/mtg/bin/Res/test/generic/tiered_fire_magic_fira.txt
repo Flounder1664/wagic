@@ -1,0 +1,22 @@
+#Fire Magic, Fira tier ({R} plus the {2} kicker, which the harness seat pays when it can): 2 to each creature; Elves and Bears die, Hill Giant lives.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Fire Magic
+inplay:Craw Wurm
+manapool:{2}{R}
+[PLAYER2]
+inplay:Llanowar Elves,Grizzly Bears,Hill Giant
+[DO]
+Fire Magic
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Craw Wurm
+graveyard:Fire Magic
+manapool:{0}
+[PLAYER2]
+inplay:Hill Giant
+graveyard:Llanowar Elves,Grizzly Bears
+[END]
