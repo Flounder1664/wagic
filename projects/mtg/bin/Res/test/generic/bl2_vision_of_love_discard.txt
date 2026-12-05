@@ -1,0 +1,20 @@
+#Vision of Love: discard a card, draw two.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Vision of Love,Grizzly Bears
+library:Forest,Forest,Forest
+manapool:{1}{R}
+[PLAYER2]
+[DO]
+Vision of Love
+choice 1
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Vision of Love,Grizzly Bears
+hand:*,*
+library:*
+[PLAYER2]
+[END]

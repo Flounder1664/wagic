@@ -133683,7 +133683,7 @@ toughness=1
 [card]
 name=Provisions Merchant
 auto=_FOOD_
-missing=attack trigger: you may sacrifice a Food; if you do, attacking creatures get +1/+1 and gain trample until end of turn
+auto=_ATTACKING_may sacrifice notaTarget(Food|mybattlefield) and!( all(creature[attacking]) 1/1 ueot && all(creature[attacking]) trample ueot )!
 text=When this creature enters, create a Food token. -- Whenever this creature attacks, you may sacrifice a Food. If you do, attacking creatures get +1/+1 and gain trample until end of turn.
 mana={2}{G}{G}
 type=Creature
@@ -141823,7 +141823,8 @@ abilities=deathtouch
 # REVIEW 2026-08-02 [P:low] HOB preview build; player-loses-life-mills-that-many and draw-per-7-card-graveyard both approximated, keywords unverified
 auto=_DIES_if type(*|mygraveyard)~morethan~6 then draw:1 controller
 auto=_DIES_if type(*|opponentgraveyard)~morethan~6 then draw:1 controller
-missing="whenever a player loses life, that player mills that many cards"
+auto=@lifelostof(player):deplete:thatmuch controller
+auto=@lifelostfoeof(player):deplete:thatmuch opponent
 text=Deathtouch -- Whenever a player loses life, that player mills that many cards. -- When The Master of Lake-town dies, draw a card for each graveyard with seven or more cards in it.
 mana={1}{B}{B}
 type=Legendary Creature
@@ -143483,8 +143484,8 @@ toughness=3
 [card]
 name=Fogwell's Gym
 grade=borderline
-auto={T}:Add{R}
-missing=the 1 damage to you from the mana ability, and the {2}{R} discard-to-draw ability
+auto={T}:Add{R} and!( damage:1 controller )!
+auto={2}{R}{T}{D(*|myhand)}:draw:1 controller
 text={T}: Add {R}. This land deals 1 damage to you. -- {2}{R}, {T}, Discard a card: Draw a card.
 type=Land
 [/card]
@@ -143578,8 +143579,9 @@ toughness=10
 [/card]
 [card]
 name=Vision of Love
-grade=unsupported
-missing=you may sacrifice an artifact or discard a card; if you do, draw two cards
+auto=choice name(sacrifice an artifact) sacrifice notaTarget(artifact|mybattlefield) and!( draw:2 controller )!
+auto=choice name(discard a card) reject notaTarget(*|myhand) and!( draw:2 controller )!
+auto=choice name(do neither) donothing
 text=You may sacrifice an artifact or discard a card. If you do, draw two cards.
 mana={1}{R}
 type=Instant

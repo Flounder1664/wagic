@@ -1,0 +1,23 @@
+#Provisions Merchant twin: decline the sacrifice, the Food stays and the Merchant deals 3.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Provisions Merchant
+[PLAYER2]
+life:20
+[DO]
+next
+next
+Provisions Merchant
+next
+choice 1
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Provisions Merchant,*
+pt:Provisions Merchant=3/3
+[PLAYER2]
+life:17
+[END]

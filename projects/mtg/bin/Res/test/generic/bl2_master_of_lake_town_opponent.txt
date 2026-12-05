@@ -1,0 +1,25 @@
+#The Master of Lake-town: Shock the opponent, they lose 2 and mill 2; your library is untouched.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:The Master of Lake-town
+hand:Shock
+library:Forest,Forest,Forest
+manapool:{R}
+[PLAYER2]
+library:Forest,Forest,Forest
+life:20
+[DO]
+Shock
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:The Master of Lake-town
+graveyard:Shock
+library:*,*,*
+[PLAYER2]
+graveyard:*,*
+library:*
+life:18
+[END]
