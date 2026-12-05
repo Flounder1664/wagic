@@ -162094,3 +162094,14 @@ subtype=Robot
 power=3
 toughness=3
 [/card]
+[card]
+name=Sandbender Scavengers
+auto=@sacrificed(other *|mybattlefield):counter(1/1)
+auto=@movedTo(this|graveyard) from(battlefield):may name(Exile it) all(trigger[to]) moveto(myexile) and!( target(creature[manacost<=power]|mygraveyard) moveto(mybattlefield) )!
+text=Whenever you sacrifice another permanent, put a +1/+1 counter on this creature. -- When this creature dies, you may exile it. When you do, return target creature card with mana value less than or equal to this creature's power from your graveyard to the battlefield.
+mana={W}{B}
+type=Creature
+subtype=Human Rogue
+power=1
+toughness=1
+[/card]

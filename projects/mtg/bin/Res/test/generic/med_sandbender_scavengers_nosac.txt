@@ -1,0 +1,19 @@
+#Sandbender twin: Bottle Gnomes dying to Lightning Bolt (not a sacrifice) gives no counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Sandbender Scavengers,Bottle Gnomes
+hand:Lightning Bolt
+manapool:{R}
+[PLAYER2]
+[DO]
+Lightning Bolt
+Bottle Gnomes
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Sandbender Scavengers
+graveyard:Bottle Gnomes,Lightning Bolt
+pt:Sandbender Scavengers=1/1
+[PLAYER2]
+[END]

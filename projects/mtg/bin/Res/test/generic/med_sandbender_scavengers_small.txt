@@ -1,0 +1,22 @@
+#Sandbender twin: dying as a 1/1 (no Battlegrowth) leaves Centaur Courser (mana value 3) in the graveyard.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Sandbender Scavengers
+hand:Lightning Bolt
+graveyard:Centaur Courser
+manapool:{R}
+[PLAYER2]
+[DO]
+Lightning Bolt
+Sandbender Scavengers
+choice 0
+Centaur Courser
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:
+graveyard:Lightning Bolt,Centaur Courser
+exile:Sandbender Scavengers
+[PLAYER2]
+[END]

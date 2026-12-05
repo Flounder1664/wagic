@@ -1,0 +1,26 @@
+#Sandbender twin: died as a 3/3, so Craw Wurm (mana value 6) is not a legal return - it stays in the graveyard.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Sandbender Scavengers
+hand:Battlegrowth,Battlegrowth,Lightning Bolt
+graveyard:Craw Wurm
+manapool:{G}{G}{R}
+[PLAYER2]
+[DO]
+Battlegrowth
+Sandbender Scavengers
+Battlegrowth
+Sandbender Scavengers
+Lightning Bolt
+Sandbender Scavengers
+choice 0
+Craw Wurm
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:
+graveyard:Battlegrowth,Battlegrowth,Lightning Bolt,Craw Wurm
+exile:Sandbender Scavengers
+[PLAYER2]
+[END]
