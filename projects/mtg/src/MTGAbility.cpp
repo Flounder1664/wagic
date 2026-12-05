@@ -5811,6 +5811,22 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         return NEW AVanishing(observer, id, card, NULL, restrictions, nb, "fade");
     }
 
+    //Activated abilities cost less (Training Grounds): abilitycostless(N) or abilitycostless(N,nonmana)
+    vector<string> splitCostLess = parseBetween(s, "abilitycostless(", ")", false);
+    if (splitCostLess.size())
+    {
+        string amount = splitCostLess[1];
+        bool nonMana = false;
+        size_t comma = amount.find(",");
+        if (comma != string::npos)
+        {
+            nonMana = amount.substr(comma + 1).find("nonmana") != string::npos;
+            amount = amount.substr(0, comma);
+        }
+        MTGCardInstance * t = dynamic_cast<MTGCardInstance *>(target);
+        return NEW AAbilityCostLess(observer, id, card, t ? t : card, amount, nonMana);
+    }
+
     //Alter cost
     if (s.find("altercost(") != string::npos)
         return getManaReduxAbility(s.substr(s.find("altercost(") + 10), id, spell, card, target);
@@ -8229,17 +8245,24 @@ int ActivatedAbility::isReactingToClick(MTGCardInstance * card, ManaCost * mana)
         }
         if (!mana)
             mana = player->getManaPool();
+        ManaCost * lessCost = reducedActivationCost(cost);
+        ManaCost * manaCost = lessCost ? lessCost : cost;
         //Tagged mana the sources ability may not spend doesnt count (Lilypad Villages creature-only {U}).
         if (mana == player->getManaPool() && player->getManaPool()->tags.size())
         {
             ManaCost * spendable = player->getManaPool()->spendableFor(mana, source, false);
-            bool ok = spendable->canAfford(cost,card->has(Constants::ANYTYPEOFMANAABILITY));
+            bool ok = spendable->canAfford(manaCost,card->has(Constants::ANYTYPEOFMANAABILITY));
             delete spendable;
+            SAFE_DELETE(lessCost);
             if (!ok)
                 return 0;
         }
-        else if (!mana->canAfford(cost,card->has(Constants::ANYTYPEOFMANAABILITY)))
+        else if (!mana->canAfford(manaCost,card->has(Constants::ANYTYPEOFMANAABILITY)))
+        {
+            SAFE_DELETE(lessCost);
             return 0;
+        }
+        SAFE_DELETE(lessCost);
         if (!cost->canPayExtra())
             return 0;
         return 1;
@@ -8276,7 +8299,9 @@ int ActivatedAbility::reactToClick(MTGCardInstance * card)
         game->receiveEvent(NEW WEventCardActivating(source)); //for @activated triggers, before a cost can move the card
         cost->doPayExtra(); // Bring here brefore the normal payment to solve Snow Mana payment bug.
         game->currentlyActing()->getManaPool()->setSpender(source, false);
-        game->currentlyActing()->getManaPool()->pay(cost);
+        ManaCost * lessCost = reducedActivationCost(cost);
+        game->currentlyActing()->getManaPool()->pay(lessCost ? lessCost : cost);
+        SAFE_DELETE(lessCost);
         SAFE_DELETE(abilityCost);
         abilityCost = previousManaPool->Diff(player->getManaPool());
         delete previousManaPool;
@@ -8315,12 +8340,34 @@ int ActivatedAbility::reactToTargetClick(Targetable * object)
         game->receiveEvent(NEW WEventCardActivating(source)); //for @activated triggers, before a cost can move the card
         cost->doPayExtra(); // Bring here brefore the normal payment to solve Snow Mana payment bug.
         game->currentlyActing()->getManaPool()->setSpender(source, false);
-        game->currentlyActing()->getManaPool()->pay(cost);
+        ManaCost * lessCost = reducedActivationCost(cost);
+        game->currentlyActing()->getManaPool()->pay(lessCost ? lessCost : cost);
+        SAFE_DELETE(lessCost);
         SAFE_DELETE(abilityCost);
         abilityCost = previousManaPool->Diff(player->getManaPool());
         delete previousManaPool;
     }
     return ActivatedAbility::activateAbility();
+}
+
+ManaCost * ActivatedAbility::reducedActivationCost(ManaCost * cost)
+{
+    if (!cost || !source || !source->abilityCostReducers.size())
+        return NULL;
+    AbilityFactory af(game);
+    MTGAbility * core = af.getCoreAbility(this);
+    bool manaAbility = dynamic_cast<AManaProducer *>(this) || dynamic_cast<AManaProducer *>(core);
+    int less = source->abilityCostReduction(manaAbility);
+    int generic = cost->getCost(Constants::MTG_COLOR_ARTIFACT);
+    int take = less < generic ? less : generic;
+    if (cost->getConvertedCost() - take < 1) //can't reduce the mana in that cost to less than one mana
+        take = cost->getConvertedCost() - 1;
+    if (take <= 0)
+        return NULL;
+    ManaCost * reduced = NEW ManaCost();
+    reduced->copyManaOnly(cost);
+    reduced->remove(Constants::MTG_COLOR_ARTIFACT, take);
+    return reduced;
 }
 
 int ActivatedAbility::activateAbility()
@@ -9417,7 +9464,9 @@ int AManaProducer::reactToClick(MTGCardInstance * _card)
         game->receiveEvent(NEW WEventCardActivating(source)); //for @activated triggers, before a cost can move the card
         cost->doPayExtra(); // Bring here brefore the normal payment to solve Snow Mana payment bug.
         game->currentlyActing()->getManaPool()->setSpender(source, false);
-        game->currentlyActing()->getManaPool()->pay(cost);
+        ManaCost * lessCost = reducedActivationCost(cost);
+        game->currentlyActing()->getManaPool()->pay(lessCost ? lessCost : cost);
+        SAFE_DELETE(lessCost);
     }
 
     if (options[Options::SFXVOLUME].number > 0)

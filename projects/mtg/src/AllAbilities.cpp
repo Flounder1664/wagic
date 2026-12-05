@@ -9304,6 +9304,48 @@ GenericTargetAbility::~GenericTargetAbility()
 }
 
 //Alter Cost
+//abilitycostless
+AAbilityCostLess::AAbilityCostLess(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target, string amount, bool nonMana) :
+    MTGAbility(observer, id, source, target), amount(amount), nonMana(nonMana), granter(source)
+{
+}
+
+int AAbilityCostLess::currentAmount()
+{
+    WParsedInt parsed(amount, NULL, granter ? granter : (MTGCardInstance *) source);
+    return parsed.getValue() > 0 ? parsed.getValue() : 0;
+}
+
+int AAbilityCostLess::addToGame()
+{
+    MTGCardInstance * card = dynamic_cast<MTGCardInstance *>(target);
+    if (card)
+        card->abilityCostReducers.push_back(this);
+    return MTGAbility::addToGame();
+}
+
+int AAbilityCostLess::destroy()
+{
+    MTGCardInstance * card = dynamic_cast<MTGCardInstance *>(target);
+    if (card)
+    {
+        vector<MTGAbility *>::iterator it = std::find(card->abilityCostReducers.begin(), card->abilityCostReducers.end(), (MTGAbility *) this);
+        if (it != card->abilityCostReducers.end())
+            card->abilityCostReducers.erase(it);
+    }
+    return 1;
+}
+
+const string AAbilityCostLess::getMenuText()
+{
+    return "Abilities Cost Less";
+}
+
+AAbilityCostLess * AAbilityCostLess::clone() const
+{
+    return NEW AAbilityCostLess(*this);
+}
+
 AAlterCost::AAlterCost(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target, int amount, int type) :
 MTGAbility(observer, id, source, target), amount(amount), type(type)
 {
