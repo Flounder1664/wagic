@@ -1,0 +1,21 @@
+#Sumala Sentry: Exalted Angel cast face down, then turned face up ({2}{W}{W}): a +1/+1 counter on the Angel (5/6)
+#and on the Sentry (2/4).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Sumala Sentry
+hand:Exalted Angel
+manapool:{3}{2}{W}{W}
+[PLAYER2]
+[DO]
+Exalted Angel
+choice 1
+Exalted Angel
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Sumala Sentry,Exalted Angel
+pt:Exalted Angel=5/6
+pt:Sumala Sentry=2/4
+[PLAYER2]
+[END]
