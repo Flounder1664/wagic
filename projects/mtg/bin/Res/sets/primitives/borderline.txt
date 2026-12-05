@@ -161439,3 +161439,47 @@ subtype=Merfolk Shaman
 power=3
 toughness=2
 [/card]
+[card]
+name=Honor the Past
+target=creature[manacost<=6]|mygraveyard
+auto=moveTo(myBattlefield) and!( transforms((removetypes,newability[becomes(Artifact)])) forever )!
+text=Return target creature card with mana value 6 or less from your graveyard to the battlefield. It's an artifact. (It's no longer a creature.)
+mana={2}{W}
+type=Sorcery
+[/card]
+[card]
+name=Fear of Immobility
+auto=target(<upto:1>creature) tap and!( if cantargetcard(*|opponentbattlefield) then counter(0/0,1,stun) )!
+text=When this creature enters, tap up to one target creature. If an opponent controls that creature, put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+mana={4}{W}
+type=Enchantment Creature
+subtype=Nightmare
+power=4
+toughness=4
+[/card]
+[card]
+name=Heartflame Duelist // Heartflame Slash
+abilities=adventure,asflash
+restriction=can play creature
+other={2}{R} name(Adventure)
+auto=alternative name(Deal 3 damage) damage:3 target(anytarget)
+auto=alternative _ADVENTURE_
+auto=@damaged(creature) from(*[instant;sorcery]|mystack,mygraveyard):life:thatmuch controller
+auto=@damageof(player) from(*[instant;sorcery]|mystack,mygraveyard):life:thatmuch controller
+auto=@damagefoeof(player) from(*[instant;sorcery]|mystack,mygraveyard):life:thatmuch controller
+text=Instant and sorcery spells you control have lifelink. // Heartflame Slash deals 3 damage to any target. (Then exile this card. You may cast the creature later from exile.)
+mana={1}{W}
+type=Creature
+subtype=Human Knight
+power=3
+toughness=1
+[/card]
+[card]
+name=Lost in the Maze
+abilities=flash
+auto=target(<castx>creature) tap and!( if cantargetcard(*|opponentbattlefield) then counter(0/0,1,stun) )!
+auto=lord(creature[tapped]|mybattlefield) hexproof
+text=Flash -- When this enchantment enters, tap X target creatures. Put a stun counter on each of those creatures you don't control. (If a permanent with a stun counter would become untapped, remove one from it instead.) -- Tapped creatures you control have hexproof.
+mana={X}{U}{U}
+type=Enchantment
+[/card]

@@ -1,0 +1,19 @@
+#Twin: Fear of Immobility taps its controller's own Grizzly Bears but puts no stun counter on it.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+hand:Fear of Immobility
+manapool:{4}{W}
+[PLAYER2]
+[DO]
+Fear of Immobility
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Fear of Immobility
+tappedinplay:1
+counter:Grizzly Bears=stun:0
+[PLAYER2]
+[END]

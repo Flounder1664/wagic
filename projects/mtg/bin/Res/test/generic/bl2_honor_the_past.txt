@@ -1,0 +1,19 @@
+#Honor the Past returns Hill Giant from the graveyard; it is an artifact and no longer a creature.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Honor the Past
+graveyard:Hill Giant
+manapool:{2}{W}
+[PLAYER2]
+[DO]
+Honor the Past
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Hill Giant
+graveyard:Honor the Past
+type:Hill Giant=artifact,-creature
+[PLAYER2]
+[END]

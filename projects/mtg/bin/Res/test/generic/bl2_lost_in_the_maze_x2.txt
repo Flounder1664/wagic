@@ -1,0 +1,23 @@
+#Lost in the Maze X=2 taps two opposing creatures and stuns both.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Lost in the Maze
+manapool:{2}{U}{U}
+[PLAYER2]
+inplay:Hill Giant,Grizzly Bears
+[DO]
+Lost in the Maze
+choice 2
+Hill Giant
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Lost in the Maze
+[PLAYER2]
+inplay:Hill Giant,Grizzly Bears
+tappedinplay:2
+counter:Hill Giant=stun:1
+counter:Grizzly Bears=stun:1
+[END]
