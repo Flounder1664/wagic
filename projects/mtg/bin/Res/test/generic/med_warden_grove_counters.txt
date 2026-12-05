@@ -1,0 +1,24 @@
+#Warden of the Grove: two Battlegrowths give it 2 counters, then Grizzly Bears enters and endures 2 as counters - 4/4.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Warden of the Grove
+hand:Battlegrowth,Battlegrowth,Grizzly Bears
+manapool:{G}{G}{1}{G}
+[PLAYER2]
+[DO]
+Battlegrowth
+Warden of the Grove
+Battlegrowth
+Warden of the Grove
+Grizzly Bears
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Warden of the Grove,Grizzly Bears
+graveyard:Battlegrowth,Battlegrowth
+pt:Grizzly Bears=4/4
+pt:Warden of the Grove=4/4
+[PLAYER2]
+[END]

@@ -1,0 +1,24 @@
+#Warden twin: the other choice makes a 2/2 white Spirit token and leaves the Bears 2/2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Warden of the Grove
+hand:Battlegrowth,Battlegrowth,Grizzly Bears
+manapool:{G}{G}{1}{G}
+[PLAYER2]
+[DO]
+Battlegrowth
+Warden of the Grove
+Battlegrowth
+Warden of the Grove
+Grizzly Bears
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Warden of the Grove,Grizzly Bears,*
+graveyard:Battlegrowth,Battlegrowth
+pt:Grizzly Bears=2/2
+pt:Spirit=2/2
+[PLAYER2]
+[END]
