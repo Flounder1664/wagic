@@ -162142,3 +162142,14 @@ subtype=Turtle Ninja
 power=4
 toughness=5
 [/card]
+[card]
+name=Urdnan, Dromoka Warrior
+auto=counter(1/1) target(creature)
+auto=@combat(attacking) source(creature|mybattlefield) turnlimited:name(Attacker gains first strike) target(creature[attacking;counter{1/1.1}]) transforms((,first strike,newability[if compare(hascnt11)~morethan~1 then double strike ueot])) ueot
+text=When Urdnan enters, put a +1/+1 counter on target creature. -- Whenever you attack, target attacking creature with a +1/+1 counter on it gains first strike until end of turn. If that creature has two or more +1/+1 counters on it, it gains double strike until end of turn instead.
+mana={1}{W}
+type=Legendary Creature
+subtype=Human Warrior
+power=1
+toughness=1
+[/card]

@@ -1,0 +1,30 @@
+#Urdnan: Battlegrowth adds a second counter to the Bears, so the attack trigger gives double strike - 4 twice.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+hand:680934,Battlegrowth
+manapool:{1}{W}{G}
+[PLAYER2]
+[DO]
+680934
+Grizzly Bears
+Battlegrowth
+Grizzly Bears
+next
+next
+Grizzly Bears
+next
+Grizzly Bears
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:680934,Grizzly Bears
+graveyard:Battlegrowth
+type:Grizzly Bears=double strike
+[PLAYER2]
+life:12
+[END]
