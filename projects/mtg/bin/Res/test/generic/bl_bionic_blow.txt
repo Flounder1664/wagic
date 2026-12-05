@@ -1,0 +1,25 @@
+#Bionic Blow X=1: Grizzly Bears becomes 3/2 and deals 3 to Hill Giant, which dies.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Bionic Blow
+inplay:Grizzly Bears
+manapool:{1}{R}{R}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Bionic Blow
+choice 1
+Grizzly Bears
+next
+Bionic Blow
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+pt:Grizzly Bears=3/2
+inplay:Grizzly Bears
+graveyard:Bionic Blow
+[PLAYER2]
+graveyard:Hill Giant
+[END]

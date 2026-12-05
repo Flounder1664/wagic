@@ -1,0 +1,21 @@
+#Salt Vampire: the opponent's Grizzly Bears is exiled from hand and they draw a card; the land stays.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Salt Vampire
+manapool:{1}{B}
+[PLAYER2]
+hand:Grizzly Bears,Forest
+library:Swamp,Island
+[DO]
+Salt Vampire
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Salt Vampire
+[PLAYER2]
+hand:Forest,*
+library:Swamp
+exile:Grizzly Bears
+[END]

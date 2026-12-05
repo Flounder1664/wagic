@@ -1,0 +1,25 @@
+#Nova Flame X=1: Grizzly Bears becomes 3/3 and deals 3 to every other creature; Hill Giant and Craw Wurm's ally Llanowar Elves die, Craw Wurm (6/4) lives.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Nova Flame
+inplay:Grizzly Bears,Llanowar Elves
+manapool:{1}{2}{R}{R}
+[PLAYER2]
+inplay:Hill Giant,Craw Wurm
+[DO]
+Nova Flame
+choice 1
+Grizzly Bears
+next
+Nova Flame
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+pt:Grizzly Bears=3/3
+inplay:Grizzly Bears
+graveyard:Nova Flame,Llanowar Elves
+[PLAYER2]
+inplay:Craw Wurm
+graveyard:Hill Giant
+[END]

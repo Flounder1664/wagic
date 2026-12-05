@@ -1,0 +1,22 @@
+#Star Pupil: enters with a counter; when it dies its counter goes on Grizzly Bears (3/3).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Star Pupil,Shock
+inplay:Grizzly Bears
+manapool:{W}{R}
+[PLAYER2]
+[DO]
+Star Pupil
+Shock
+Star Pupil
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+pt:Grizzly Bears=3/3
+inplay:Grizzly Bears
+graveyard:Star Pupil,Shock
+[PLAYER2]
+[END]

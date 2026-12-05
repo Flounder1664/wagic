@@ -1,0 +1,25 @@
+#Thought Sponge: the opponent draws 2 (Inspiration), so it enters 3/3; Lightning Bolt kills it and it draws 3.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Inspiration,Thought Sponge,Lightning Bolt
+library:Forest,Island,Mountain,Plains
+manapool:{3}{U}{3}{U}{R}
+[PLAYER2]
+library:Swamp,Swamp,Swamp
+[DO]
+Inspiration
+p2
+Thought Sponge
+Lightning Bolt
+Thought Sponge
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:*,*,*
+library:Forest
+graveyard:Inspiration,Thought Sponge,Lightning Bolt
+[PLAYER2]
+hand:*,*
+library:Swamp
+[END]

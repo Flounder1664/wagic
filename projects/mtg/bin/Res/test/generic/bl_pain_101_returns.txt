@@ -1,0 +1,20 @@
+#Pain 101: Grizzly Bears gains deathtouch and returns tapped after dying to Shock.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Pain 101,Shock
+inplay:Grizzly Bears
+manapool:{1}{B}{R}
+[PLAYER2]
+[DO]
+Pain 101
+Grizzly Bears
+Shock
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:Pain 101,Shock
+[PLAYER2]
+[END]

@@ -1,0 +1,20 @@
+#Thought Sponge enters with 0 counters (opponent drew nothing), dies to Shock, draws 1.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Thought Sponge,Shock
+library:Forest,Island,Mountain
+manapool:{3}{U}{R}
+[PLAYER2]
+[DO]
+Thought Sponge
+Shock
+Thought Sponge
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:*
+library:Forest,Island
+graveyard:Thought Sponge,Shock
+[PLAYER2]
+[END]

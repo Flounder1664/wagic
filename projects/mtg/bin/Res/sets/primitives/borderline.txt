@@ -160611,3 +160611,129 @@ auto={T}:add{C}{C}{C} spendspells(*[tokenmaker]) spendabilities(*[tokenmaker])
 text={T}: Add {C}{C}{C}. Spend this mana only on spells and abilities that put tokens onto the battlefield. Use toys to represent the tokens.
 type=Land
 [/card]
+[card]
+name=Star Pupil
+auto=counter(1/1)
+auto=_DIES_choice thisforeach(counter{1/1}) counter(1/1) target(creature|mybattlefield)
+text=Star Pupil enters the battlefield with a +1/+1 counter on it. -- When Star Pupil dies, put its counters on target creature you control.
+mana={W}
+type=Creature
+subtype=Human Wizard
+power=0
+toughness=0
+[/card]
+[card]
+name=Spiteful Squad
+abilities=deathtouch
+auto=counter(1/1,2)
+auto=_DIES_choice thisforeach(counter{1/1}) counter(1/1) target(creature|mybattlefield)
+text=Deathtouch -- Spiteful Squad enters the battlefield with two +1/+1 counters on it. -- When Spiteful Squad dies, put its counters on target creature you control.
+mana={2}{W}{B}
+type=Creature
+subtype=Human Warlock
+power=0
+toughness=0
+[/card]
+[card]
+name=Pain 101
+target=creature
+auto=transforms((,deathtouch,newability[inplaytapdeath])) ueot
+text=Until end of turn, target creature gains deathtouch and "When this creature dies, return it to the battlefield tapped under its owner's control."
+mana={1}{B}
+type=Instant
+[/card]
+[card]
+name=Wisdom of Ages
+auto=moveTo(exile)
+auto=moveto(hand) all(*[instant;sorcery]|mygraveyard)
+autoexile=emblem transforms((,newability[lord(*|myBattlefield) nomaxhand])) forever dontremove
+text=Return all instant and sorcery cards from your graveyard to your hand. You have no maximum hand size for the rest of the game. -- Exile Wisdom of Ages.
+mana={4}{U}{U}{U}
+type=Sorcery
+[/card]
+[card]
+name=Firebird, Blazing Ranger
+abilities=flying
+auto=_ATTACKING_all(other creature[attacking]|myBattlefield) dynamicability<!powerpumppow!> ueot
+text=Flying -- Whenever Firebird attacks, other attacking creatures get +X/+0 until end of turn, where X is Firebird's power.
+mana={2}{R}
+type=Legendary Creature
+subtype=Human Ranger Hero
+power=1
+toughness=3
+[/card]
+[card]
+name=Black Panther, Claws of Bast
+abilities=lifelink
+auto=@combat(attackedalone) source(creature|mybattlefield):all(trigger[to]) counter(1/1)
+text=Lifelink (Damage dealt by this creature also causes you to gain that much life.) -- Whenever a creature you control attacks alone, put a +1/+1 counter on it.
+mana={2}{W}
+type=Legendary Creature
+subtype=Human Warrior Hero
+power=3
+toughness=3
+[/card]
+[card]
+name=White Widow, Yelena Belova
+abilities=deathtouch
+auto=@combatdamaged(player) from(creature[deathtouch]|myBattlefield):all(trigger[from]) counter(1/1)
+text=Deathtouch -- Whenever a creature you control with deathtouch deals combat damage to a player, put a +1/+1 counter on it.
+mana={1}{B}
+type=Legendary Creature
+subtype=Human Assassin Villain
+power=1
+toughness=2
+[/card]
+[card]
+name=Thought Sponge
+abilities=flash
+auto=counter(1/1,odrewcount)
+#Death draw counts the base 1 power plus its +1/+1 counters (the engine has no
+#last-known power); a pump or anthem on it at death is not counted.
+auto=_DIES_draw:1 controller
+auto=_DIES_thisforeach(counter{1/1}) draw:1 controller
+text=Flash -- Thought Sponge enters the battlefield with a number of +1/+1 counters on it equal to the greatest number of cards an opponent has drawn this turn. -- When Thought Sponge dies, draw cards equal to its power.
+mana={3}{U}
+type=Creature
+subtype=Sponge
+power=1
+toughness=1
+[/card]
+[card]
+name=Venom Blast
+target=creature|mybattlefield
+auto=counter(1/1,2)
+auto=transforms((,newability[target(<upto:1>other creature) dynamicability<!powerstrike!>])) oneshot
+text=Put two +1/+1 counters on target creature you control. It deals damage equal to its power to up to one other target creature.
+mana={2}{G}{G}
+type=Sorcery
+[/card]
+[card]
+name=Bionic Blow
+target=creature|mybattlefield
+auto=X/0 ueot
+auto=transforms((,newability[target(<upto:1>other creature) dynamicability<!powerstrike!>])) oneshot
+text=Target creature you control gets +X/+0 until end of turn. Then it deals damage equal to its power to up to one other target creature.
+mana={X}{R}{R}
+type=Sorcery
+[/card]
+[card]
+name=Nova Flame
+target=creature|mybattlefield
+auto=counter(1/1,X)
+auto=transforms((,newability[all(other creature) dynamicability<!powerstrike!>])) forever
+text=Put X +1/+1 counters on target creature you control. It deals damage equal to its power to each other creature.
+mana={X}{2}{R}{R}
+type=Sorcery
+[/card]
+[card]
+name=Salt Vampire
+abilities=lifelink
+auto=target(*[-land]|opponenthand) moveto(exile) and!( draw:1 opponent )!
+text=Lifelink -- When this creature enters, look at target opponent's hand. You may choose a nonland card from it. If you do, that player exiles that card, then draws a card.
+mana={1}{B}
+type=Creature
+subtype=Vampire Shapeshifter
+power=2
+toughness=2
+[/card]
