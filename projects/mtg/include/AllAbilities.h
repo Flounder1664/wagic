@@ -6083,6 +6083,23 @@ public:
 };
 
 //reduce or increase manacost of target by color:amount------------------------------------------
+//abilitycostless(N[,nonmana]) - on its target card: activated abilities of that card cost {N} less,
+//never below one mana (Training Grounds, Heartstone, Zirda). N is read when the cost is paid, so
+//abilitycostless(power) follows Agatha's power. nonmana leaves mana abilities alone.
+class AAbilityCostLess: public MTGAbility
+{
+public:
+    string amount;
+    bool nonMana;
+    MTGCardInstance * granter; //the card the effect comes from: a lord repoints source to each card it covers
+    AAbilityCostLess(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target, string amount, bool nonMana);
+    int currentAmount();
+    int addToGame();
+    int destroy();
+    const string getMenuText();
+    AAbilityCostLess * clone() const;
+};
+
 class AAlterCost: public MTGAbility
 {
 public:

@@ -14,6 +14,7 @@
 
 
 #include "AIPlayerBaka.h"
+#include "AllAbilities.h"
 
 using namespace std;
 
@@ -295,6 +296,7 @@ void MTGCardInstance::initMTGCI()
     isAttacking = NULL;
     storedCard = NULL;
     convokedSpell = NULL;
+    abilityCostReducers.clear();
     storedSourceCard = NULL;
     myPair = NULL;
     shackled = NULL;
@@ -436,6 +438,19 @@ void MTGCardInstance::setSubtype(const string& value)
     int id = MTGAllCards::findType(value);
     addType(id);
 }
+//Total of the abilitycostless effects on this card that apply to a mana (or a non-mana) ability.
+int MTGCardInstance::abilityCostReduction(bool manaAbility)
+{
+    int total = 0;
+    for (size_t i = 0; i < abilityCostReducers.size(); i++)
+    {
+        AAbilityCostLess * r = dynamic_cast<AAbilityCostLess *>(abilityCostReducers[i]);
+        if (r && !(manaAbility && r->nonMana))
+            total += r->currentAmount();
+    }
+    return total;
+}
+
 int MTGCardInstance::removeType(const string& value, int removeAll)
 {
     int id = MTGAllCards::findType(value);

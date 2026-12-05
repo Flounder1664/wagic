@@ -133524,7 +133524,7 @@ name=Forensic Gadgeteer
 grade=borderline
 # REVIEW 2026-07-19 [P:med] 
 auto=@movedTo(*[artifact]|mystack):_CLUE_
-missing=Activated abilities of artifacts you control cost {1} less to activate
+auto=lord(artifact|mybattlefield) abilitycostless(1)
 text=Whenever you cast an artifact spell, investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.") -- Activated abilities of artifacts you control cost {1} less to activate. This effect can't reduce the mana in that cost to less than one mana.
 mana={2}{U}
 type=Creature
@@ -161585,4 +161585,60 @@ flashback={X}{R}{R}{harmonize}
 text=Exile the top X cards of your library. You may play them until the end of your next turn. -- Harmonize {X}{R}{R} (You may cast this card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by an amount of generic mana equal to its power. Then exile this spell.)
 mana={X}{R}{R}
 type=Sorcery
+[/card]
+[card]
+name=Training Grounds
+auto=lord(creature|mybattlefield) abilitycostless(2)
+text=Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana.
+mana={U}
+type=Enchantment
+[/card]
+[card]
+name=Heartstone
+auto=lord(creature) abilitycostless(1)
+text=Activated abilities of creatures cost {1} less to activate. This effect can't reduce the mana in that cost to less than one mana.
+mana={3}
+type=Artifact
+[/card]
+[card]
+name=Power Artifact
+target=artifact
+auto=abilitycostless(2)
+text=Enchant artifact -- Enchanted artifact's activated abilities cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana.
+mana={U}{U}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Zirda, the Dawnwaker
+auto=lord(*|mybattlefield) abilitycostless(2,nonmana)
+auto={1}{T}:target(creature) cantblock ueot
+text=Companion - Each permanent card in your starting deck has an activated ability. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.) -- Abilities you activate that aren't mana abilities cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana. -- {1}, {T}: Target creature can't block this turn.
+mana={1}{RW}{RW}
+type=Legendary Creature
+subtype=Elemental Fox
+power=3
+toughness=3
+[/card]
+[card]
+name=Agatha of the Vile Cauldron
+auto=lord(creature|mybattlefield) abilitycostless(power)
+auto={4}{R}{G}:name(Other creatures +1/+1, trample, haste) all(other creature|mybattlefield) 1/1 ueot && all(other creature|mybattlefield) trample ueot && all(other creature|mybattlefield) haste ueot
+text=Activated abilities of creatures you control cost {X} less to activate, where X is Agatha's power. This effect can't reduce the mana in that cost to less than one mana. -- {4}{R}{G}: Other creatures you control get +1/+1 and gain trample and haste until end of turn.
+mana={R}{G}
+type=Legendary Creature
+subtype=Human Warlock
+power=1
+toughness=1
+[/card]
+[card]
+name=Biomancer's Familiar
+auto=lord(creature|mybattlefield) abilitycostless(2)
+text=Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana. -- {T}: The next time target creature adapts this turn, it adapts as though it had no +1/+1 counters on it.
+mana={G}{U}
+type=Creature
+subtype=Mutant
+power=2
+toughness=2
+missing={T}: The next time target creature adapts this turn, it adapts as though it had no +1/+1 counters on it.
 [/card]

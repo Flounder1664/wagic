@@ -214,6 +214,10 @@ public:
     //On a creature: the spell (as it was in hand) this creature was tapped to convoke.
     //Matched by the [convoked] filter against the resolving spell's previous chain. Pointer only.
     MTGCardInstance * convokedSpell;
+    //abilitycostless(N) effects on this card (Training Grounds, Heartstone): its activated abilities cost
+    //that much less, never below one mana. Pointers to live AAbilityCostLess objects, which unregister.
+    vector<MTGAbility *> abilityCostReducers;
+    int abilityCostReduction(bool manaAbility);
     MTGCardInstance * myPair;
     MTGCardInstance * createSnapShot();
     MTGCardInstance * storedSourceCard;
