@@ -161781,3 +161781,15 @@ text=Return up to two target permanent cards from your graveyard to your hand. T
 mana={3}{G}
 type=Sorcery
 [/card]
+[card]
+name=Donatello's Science Lesson
+target=<upto:2>creature
+auto=tap
+auto=choice name(You draw) draw:1 controller
+auto=choice name(Opponent draws) draw:1 opponent
+auto=choice name(Both draw) draw:1 controller && draw:1 opponent
+auto=choice name(No player draws) donothing
+text=Tap up to two target creatures. Up to two target players each draw a card.
+mana={2}{U}
+type=Instant
+[/card]
