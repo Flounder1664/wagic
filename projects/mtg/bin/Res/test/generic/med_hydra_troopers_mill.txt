@@ -1,0 +1,21 @@
+#HYDRA Troopers twin: only one creature card in my graveyard - mill two instead, no token.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712093
+graveyard:Grizzly Bears
+library:Island,Forest,Swamp
+manapool:{2}{B}
+[PLAYER2]
+
+[DO]
+712093
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712093
+graveyard:Grizzly Bears,Forest,Swamp
+library:Island
+[PLAYER2]
+
+[END]

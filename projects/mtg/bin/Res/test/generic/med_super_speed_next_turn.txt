@@ -1,0 +1,22 @@
+#Super Speed twin: the first strike ends with the turn; haste and +1/+0 stay.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+hand:Super Speed
+manapool:{R}
+[PLAYER2]
+
+[DO]
+Super Speed
+Grizzly Bears
+goto upkeep
+[ASSERT]
+UPKEEP
+[PLAYER1]
+inplay:Grizzly Bears,Super Speed
+pt:Grizzly Bears=3/2
+type:Grizzly Bears=haste,-first strike
+[PLAYER2]
+
+[END]

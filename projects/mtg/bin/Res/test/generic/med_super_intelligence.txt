@@ -1,0 +1,24 @@
+#Super Intelligence on the opponent's Grizzly Bears: at their upkeep they draw an extra card (two in hand after their draw).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Super Intelligence
+manapool:{U}
+[PLAYER2]
+inplay:Grizzly Bears
+library:Island,Forest,Swamp
+[DO]
+Super Intelligence
+Grizzly Bears
+eot
+next
+next
+[ASSERT]
+DRAW
+[PLAYER1]
+inplay:Super Intelligence
+[PLAYER2]
+inplay:Grizzly Bears
+hand:*,*
+library:Island
+[END]

@@ -162690,3 +162690,56 @@ mana={2}{U}
 type=Enchantment
 subtype=Aura
 [/card]
+[card]
+name=HYDRA Troopers
+auto=if type(creature|mygraveyard)~morethan~1 then token(Villain,Creature Villain,2/1,black,menace) and!( tap(noevent) )!
+auto=if type(creature|mygraveyard)~lessthan~2 then deplete:2 controller
+text=When this creature enters, create a tapped 2/1 black Villain creature token with menace if there are two or more creature cards in your graveyard. Otherwise, mill two cards. (Put the top two cards of your library into your graveyard.)
+mana={2}{B}
+type=Creature
+subtype=Human Soldier Villain
+power=3
+toughness=2
+[/card]
+[card]
+name=Super Intelligence
+target=creature
+auto=teach(creature) transforms((,newability[@each my upkeep:draw:1 controller]))
+text=Enchant creature -- At the beginning of the upkeep of enchanted creature's controller, that player draws a card.
+mana={U}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Super Speed
+target=creature
+abilities=flash
+auto=teach(creature) 1/0
+auto=teach(creature) haste
+auto=transforms((,first strike)) ueot
+text=Flash -- Enchant creature -- When this Aura enters, enchanted creature gains first strike until end of turn. -- Enchanted creature gets +1/+0 and has haste.
+mana={R}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Wakandan Royal Guard
+#"Another Hero" is checked by name inside the target's own ability (mysource there is the target), so a
+#SECOND Wakandan Royal Guard targeted by this one gets one counter instead of two.
+abilities=vigilance
+auto=target(creature) transforms((,newability[counter(1/1)],newability[if cantargetcard(*[hero]|*) then ifnot cantargetcard(Wakandan Royal Guard|*) then counter(1/1)])) oneshot
+text=Vigilance -- When this creature enters, put a +1/+1 counter on target creature. If that creature is another Hero, put two +1/+1 counters on it instead.
+mana={4}{G}
+type=Creature
+subtype=Human Soldier Hero
+power=4
+toughness=4
+[/card]
+[card]
+name=Training Regimen
+auto=lord(creature[counter{1/1}]|mybattlefield) trample
+auto=@each my combatbegins:counter(1/1) target(creature|mybattlefield)
+text=Creatures you control with +1/+1 counters on them have trample. -- At the beginning of combat on your turn, put a +1/+1 counter on target creature you control.
+mana={3}{G}
+type=Enchantment
+[/card]
