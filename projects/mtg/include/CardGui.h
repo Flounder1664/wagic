@@ -54,6 +54,9 @@ protected:
     // #31: overlay small icons/badges for the keyword abilities a card currently has
     // (including granted ones). Shown on the big preview only, to avoid board clutter.
     static void RenderAbilityIconsBig(MTGCard * card, const Pos& pos);
+    //what a mutated or augmented creature is made of, listed across the bottom of the big card
+    static void RenderComponentsBig(MTGCard * card, const Pos& pos);
+    static vector<string> componentLines(MTGCardInstance * card);
     static void AlternateRender(MTGCard * card, const Pos& pos);
     static void TinyCropRender(MTGCard * card, const Pos& pos, JQuad * quad);
     static string FormattedData (string data, string replace, string value);

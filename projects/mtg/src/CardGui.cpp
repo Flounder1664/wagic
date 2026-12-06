@@ -1473,6 +1473,7 @@ void CardGui::TinyCropRender(MTGCard * card, const Pos& pos, JQuad * quad)
     font->SetScale(backup_scale);
 
     RenderCountersBig(card, pos);
+    RenderComponentsBig(card, pos);
 }
 
 //Renders a big card on screen. Defaults to the "alternate" rendering if no image is found
@@ -1609,6 +1610,7 @@ void CardGui::RenderBig(MTGCard* card, const Pos& pos, bool thumb, bool noborder
 
         RenderCountersBig(card, pos);
         RenderAbilityIconsBig(card, pos);
+        RenderComponentsBig(card, pos);
         return;
     }
 
@@ -2364,6 +2366,99 @@ void CardGui::RenderCountersBig(MTGCard * mtgcard, const Pos& pos, int drawMode)
         }
     }
 
+}
+
+//The cards a mutated or augmented creature is made of. The top card (the host, for augment) keeps
+//the battlefield identity; the others sit under it as "Mutated" components linked by
+//parentCards/childrenCards. Focusing either the top card or a component lists the whole pile.
+vector<string> CardGui::componentLines(MTGCardInstance * card)
+{
+    vector<string> lines;
+    if (!card)
+        return lines;
+    MTGCardInstance * top = card;
+    //a component: show the pile of the creature it belongs to
+    if (card->mutation && card->parentCards.size() && card->hasType("mutated"))
+        top = card->parentCards[0];
+    if (!top)
+        return lines;
+    vector<MTGCardInstance *> parts;
+    for (size_t i = 0; i < top->childrenCards.size(); ++i)
+    {
+        MTGCardInstance * c = top->childrenCards[i];
+        if (!c || !c->mutation || !c->hasType("mutated"))
+            continue;
+        bool linked = false;
+        for (size_t j = 0; j < c->parentCards.size(); ++j)
+            if (c->parentCards[j] == top)
+                linked = true;
+        if (linked)
+            parts.push_back(c);
+    }
+    if (!parts.size())
+        return lines;
+    bool augmented = false;
+    for (size_t i = 0; i < parts.size(); ++i)
+        if (parts[i]->has(Constants::AUGMENT))
+            augmented = true;
+    if (augmented)
+    {
+        //the host keeps its own object; its printed name is the model's
+        string hostName = (top->model && top->model->data) ? top->model->data->name : top->name;
+        lines.push_back(_("Combined creature:"));
+        lines.push_back(string("  ") + hostName + _(" (host)"));
+        for (size_t i = 0; i < parts.size(); ++i)
+        {
+            string n = (parts[i]->model && parts[i]->model->data) ? parts[i]->model->data->name : parts[i]->name;
+            lines.push_back(string("  ") + n + (parts[i]->has(Constants::AUGMENT) ? _(" (augment)") : ""));
+        }
+    }
+    else
+    {
+        lines.push_back(_("Mutated pile:"));
+        lines.push_back(string("  ") + top->name + _(" (top)"));
+        for (size_t i = 0; i < parts.size(); ++i)
+            lines.push_back(string("  ") + parts[i]->name);
+    }
+    return lines;
+}
+
+void CardGui::RenderComponentsBig(MTGCard * mtgcard, const Pos& pos)
+{
+    MTGCardInstance * card = dynamic_cast<MTGCardInstance*>(mtgcard);
+    if (!card || !card->getObserver())
+        return;
+    if (!card->getObserver()->isInPlay(card))
+        return;
+    vector<string> lines = componentLines(card);
+    if (!lines.size())
+        return;
+
+    JRenderer * renderer = JRenderer::GetInstance();
+    WFont * font = WResourceManager::Instance()->GetWFont(Fonts::MAIN_FONT);
+    const float oldFontScale = font->GetScale();
+    font->SetScale(DEFAULT_MAIN_FONT_SCALE * 0.85f * pos.actZ);
+    const float lineH = font->GetHeight() * font->GetScale();
+    const float pad = 3.f * pos.actZ;
+    float w = 0;
+    for (size_t i = 0; i < lines.size(); ++i)
+        w = std::max(w, font->GetStringWidth(lines[i].c_str()));
+    const float maxW = (BigWidth - 16) * pos.actZ;
+    if (w > maxW)
+        w = maxW;
+    const float boxW = w + 2 * pad;
+    const float boxH = lineH * lines.size() + 2 * pad;
+    //across the bottom of the card, over the text box, clear of the power/toughness corner
+    float x = pos.actX + (-BigWidth / 2 + 8) * pos.actZ;
+    float y = pos.actY + (BigHeight / 2 - 26) * pos.actZ - boxH;
+    renderer->FillRoundRect(x, y, boxW, boxH, 2.f * pos.actZ, ARGB((int)(pos.actA * 0.85f), 10, 10, 40));
+    renderer->DrawRoundRect(x, y, boxW, boxH, 2.f * pos.actZ, ARGB((int)pos.actA, 120, 140, 255));
+    for (size_t i = 0; i < lines.size(); ++i)
+    {
+        font->SetColor(i == 0 ? ARGB((int)pos.actA, 160, 180, 255) : ARGB((int)pos.actA, 245, 245, 250));
+        font->DrawString(lines[i].c_str(), x + pad, y + pad + i * lineH);
+    }
+    font->SetScale(oldFontScale);
 }
 
 void CardGui::RenderAbilityIconsBig(MTGCard * mtgcard, const Pos& pos)
