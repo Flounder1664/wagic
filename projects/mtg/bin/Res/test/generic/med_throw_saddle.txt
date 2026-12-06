@@ -1,0 +1,22 @@
+#Throw from the Saddle: Grizzly Bears becomes 3/3 until end of turn and deals 3 to Hill Giant.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+hand:Throw from the Saddle
+manapool:{1}{G}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Throw from the Saddle
+Grizzly Bears
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:Throw from the Saddle
+pt:Grizzly Bears=3/3
+[PLAYER2]
+graveyard:Hill Giant
+[END]

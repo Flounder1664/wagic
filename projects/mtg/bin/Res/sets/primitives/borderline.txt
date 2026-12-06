@@ -162153,3 +162153,35 @@ subtype=Human Warrior
 power=1
 toughness=1
 [/card]
+[card]
+name=Copy Catchers
+abilities=flying
+auto=@surveiled(*|mybattlefield,mystack):pay({1}{U}) name(Pay and copy) clone all(this)
+text=Flying -- Whenever you surveil, you may pay {1}{U}. If you do, create a token that's a copy of this creature.
+mana={1}{U}
+type=Creature
+subtype=Faerie
+power=2
+toughness=1
+[/card]
+[card]
+name=Nurturing Pixie
+abilities=flying
+auto=target(<upto:1>*[-faerie;-land]|mybattlefield) moveto(ownerhand) and!( all(this) counter(1/1) )!
+text=Flying -- When this creature enters, return up to one target non-Faerie, nonland permanent you control to its owner's hand. If a permanent was returned this way, put a +1/+1 counter on this creature.
+mana={W}
+type=Creature
+subtype=Faerie Rogue
+power=1
+toughness=1
+[/card]
+[card]
+name=Throw from the Saddle
+target=creature|mybattlefield
+auto=if cantargetcard(*[-mount]) then 1/1 ueot
+auto=if cantargetcard(*[mount]) then counter(1/1)
+auto=transforms((,newability[name(Damage creature) damage:power target(creature|opponentbattlefield)])) ueot
+text=Target creature you control gets +1/+1 until end of turn. Put a +1/+1 counter on it instead if it's a Mount. Then it deals damage equal to its power to target creature you don't control.
+mana={1}{G}
+type=Sorcery
+[/card]

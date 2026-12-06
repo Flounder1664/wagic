@@ -1,0 +1,23 @@
+#Throw from the Saddle twin: on a Mount (Alacrian Jaguar 4/4) it is a +1/+1 counter instead - 5/5 still at the next upkeep, and 5 damage kills Craw Wurm (6/4).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Alacrian Jaguar
+hand:Throw from the Saddle
+manapool:{1}{G}
+[PLAYER2]
+inplay:Craw Wurm
+[DO]
+Throw from the Saddle
+Alacrian Jaguar
+Craw Wurm
+goto upkeep
+[ASSERT]
+UPKEEP
+[PLAYER1]
+inplay:Alacrian Jaguar
+graveyard:Throw from the Saddle
+pt:Alacrian Jaguar=5/5
+[PLAYER2]
+graveyard:Craw Wurm
+[END]
