@@ -1,0 +1,23 @@
+#Ultima Weapon twin: an unequipped Grizzly Bears attacks - no trigger, so Hill Giant survives and blocks it to death.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Ultima Weapon,Grizzly Bears
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+next
+next
+Grizzly Bears
+next
+Hill Giant
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Ultima Weapon
+graveyard:Grizzly Bears
+[PLAYER2]
+inplay:Hill Giant
+[END]

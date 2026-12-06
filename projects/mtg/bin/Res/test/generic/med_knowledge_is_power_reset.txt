@@ -1,0 +1,23 @@
+#Knowledge Is Power twin: next turn the count resets - after the opponent's turn, Grizzly Bears is back to 2/2 before my draw.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Knowledge Is Power,Grizzly Bears
+hand:Divination
+library:Island,Forest,Swamp
+manapool:{2}{U}
+[PLAYER2]
+[DO]
+Divination
+eot
+eot
+[ASSERT]
+UNTAP
+[PLAYER1]
+inplay:Knowledge Is Power,Grizzly Bears
+hand:Forest,Swamp
+graveyard:Divination
+library:Island
+pt:Grizzly Bears=2/2
+[PLAYER2]
+[END]

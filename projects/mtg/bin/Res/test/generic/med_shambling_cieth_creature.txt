@@ -1,0 +1,21 @@
+#Shambling Cie'th twin: casting a creature spell does not offer the return (the Swamp just makes {B}, which floats).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Shambling Cie'th
+hand:Grizzly Bears
+inplay:Swamp
+manapool:{1}{G}
+[PLAYER2]
+[DO]
+Grizzly Bears
+choice 0
+Swamp
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Shambling Cie'th
+inplay:Swamp,Grizzly Bears
+manapool:{B}
+[PLAYER2]
+[END]

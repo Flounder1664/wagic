@@ -1,0 +1,27 @@
+#Ultima Weapon equipped to Grizzly Bears (9/9): it attacks, the trigger destroys the opponent's Hill Giant, 9 damage goes through.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Ultima Weapon,Grizzly Bears
+manapool:{7}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Ultima Weapon
+Grizzly Bears
+next
+next
+Grizzly Bears
+next
+Hill Giant
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Ultima Weapon,Grizzly Bears
+pt:Grizzly Bears=9/9
+[PLAYER2]
+graveyard:Hill Giant
+life:11
+[END]
