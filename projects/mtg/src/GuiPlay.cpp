@@ -60,10 +60,12 @@ void GuiPlay::HorzStack::Render(CardView* card, iterator begin, iterator end)
 
 void GuiPlay::HorzStack::Enstack(CardView* card)
 {
-    card->x = x + baseX;
+    //an augmented creature's picture is wider than one card (CardGui::AugmentExtraWidth)
+    float extra = CardGui::AugmentExtraWidth(card->card) * CARD_WIDTH;
+    card->x = x + baseX + extra / 2;
     card->y = y + baseY;
     if (total < 8)
-        x += CARD_WIDTH;
+        x += CARD_WIDTH + extra;
     else if (total < 16)
         x += (SCREEN_WIDTH - 200 - baseX) / total;
     else
