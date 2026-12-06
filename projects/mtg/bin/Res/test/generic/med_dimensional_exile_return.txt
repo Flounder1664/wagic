@@ -1,0 +1,23 @@
+#Dimensional Exile twin: Disenchant on the Aura returns Grizzly Bears.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:1520004,Disenchant
+inplay:Plains
+manapool:{1}{W}{1}{W}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+1520004
+Plains
+Grizzly Bears
+Disenchant
+1520004
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Plains
+graveyard:1520004,Disenchant
+[PLAYER2]
+inplay:Grizzly Bears
+[END]
