@@ -1,9 +1,11 @@
-#Negative twin for Ninja: Rhino- (sorcery-speed augment) cannot be activated in the beginning-of-combat step.
+#Negative twin for Ninja: Rhino- (sorcery-speed augment) is refused in the beginning-of-combat step,
+#then works in the second main phase with other lands. Had the first try worked, the Rhino would not
+#be in hand for the second and that mana would be left in the pool.
 [INIT]
 FIRSTMAIN
 [PLAYER1]
 hand:439407
-inplay:439537,Plains,Sol Ring,Swamp
+inplay:439537,Plains,Sol Ring,Swamp,Thran Dynamo,Snow-Covered Plains
 [PLAYER2]
 [DO]
 next
@@ -12,11 +14,17 @@ Sol Ring
 Plains
 439407
 439537
+next
+next
+next
+Thran Dynamo
+Snow-Covered Plains
+439407
+439537
 [ASSERT]
-COMBATBEGIN
+SECONDMAIN
 [PLAYER1]
-hand:439407
-inplay:439537,Plains,Sol Ring,Swamp,*
-manapool:{B}{C}{C}{W}
+inplay:439537,439407,Plains,Sol Ring,Swamp,Thran Dynamo,Snow-Covered Plains,*
+pt:439537=3/6
 [PLAYER2]
 [END]
