@@ -1,0 +1,23 @@
+#Containment Protocol taps the opponent's Grizzly Bears and it stays tapped through their untap step.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Containment Protocol
+manapool:{2}{U}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Containment Protocol
+Grizzly Bears
+eot
+next
+next
+next
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Containment Protocol
+[PLAYER2]
+inplay:Grizzly Bears
+tappedinplay:1
+[END]
