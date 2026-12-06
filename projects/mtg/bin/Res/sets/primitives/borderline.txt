@@ -163539,3 +163539,45 @@ subtype=Human Bard Ally
 power=2
 toughness=2
 [/card]
+[card]
+name=Flood the Engine
+target=creature,vehicle
+auto=tap
+auto=teach(creature,vehicle) loseabilities
+auto=teach(creature,vehicle) doesnotuntap
+text=Enchant creature or Vehicle -- When this Aura enters, tap enchanted permanent. -- Enchanted permanent loses all abilities and doesn't untap during its controller's untap step.
+mana={2}{U}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Tractor Beam
+target=creature,spacecraft
+alias=1194
+auto=tap
+auto=teach(creature,spacecraft) doesnotuntap
+text=Enchant creature or Spacecraft -- When this Aura enters, tap enchanted permanent. -- You control enchanted permanent. -- Enchanted permanent doesn't untap during its controller's untap step.
+mana={2}{U}{U}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Inventor's Axe
+abilities=flash
+auto=alterenergy:2 controller
+auto=name(Attach to creature) rehook target(creature|mybattlefield)
+auto=teach(creature) 2/0
+auto={e:2}:equip
+text=Flash -- When this Equipment enters, you get {E}{E} (two energy counters). -- When this Equipment enters, attach it to target creature you control. -- Equipped creature gets +2/+0. -- Equip—Pay {E}{E}.
+mana={R}
+type=Artifact
+subtype=Equipment
+[/card]
+[card]
+name=Come Back Wrong
+target=creature
+auto=destroy and!( if cantargetcard(creature|graveyard) then moveto(mybattlefield) and!( transforms((,newability[phaseaction[end once] sacrifice])) forever )! )!
+text=Destroy target creature. If a creature card is put into a graveyard this way, return it to the battlefield under your control. Sacrifice it at the beginning of your next end step.
+mana={2}{B}
+type=Sorcery
+[/card]
