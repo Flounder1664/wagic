@@ -162149,6 +162149,51 @@ power=1
 toughness=1
 [/card]
 [card]
+name=Copy Catchers
+abilities=flying
+auto=@surveiled(*|mybattlefield,mystack):pay({1}{U}) name(Pay and copy) clone all(this)
+text=Flying -- Whenever you surveil, you may pay {1}{U}. If you do, create a token that's a copy of this creature.
+mana={1}{U}
+type=Creature
+subtype=Faerie
+power=2
+toughness=1
+[/card]
+[card]
+name=Nurturing Pixie
+abilities=flying
+auto=target(<upto:1>*[-faerie;-land]|mybattlefield) moveto(ownerhand) and!( all(this) counter(1/1) )!
+text=Flying -- When this creature enters, return up to one target non-Faerie, nonland permanent you control to its owner's hand. If a permanent was returned this way, put a +1/+1 counter on this creature.
+mana={W}
+type=Creature
+subtype=Faerie Rogue
+power=1
+toughness=1
+[/card]
+[card]
+name=Throw from the Saddle
+target=creature|mybattlefield
+auto=if cantargetcard(*[-mount]) then 1/1 ueot
+auto=if cantargetcard(*[mount]) then counter(1/1)
+auto=transforms((,newability[name(Damage creature) damage:power target(creature|opponentbattlefield)])) ueot
+text=Target creature you control gets +1/+1 until end of turn. Put a +1/+1 counter on it instead if it's a Mount. Then it deals damage equal to its power to target creature you don't control.
+mana={1}{G}
+type=Sorcery
+[/card]
+[card]
+name=Patient Naturalist
+#The engine offers the milled land as a choice (with "Take nothing"); the card makes taking it mandatory.
+#The Treasure line must stay first: it reads the top three before millchoose mills them.
+auto=if type(land[zpos<=3]|mylibrary)~equalto~0 then _TREASURE_
+auto=millchoose(3,land)
+text=When this creature enters, mill three cards. Put a land card from among the milled cards into your hand. If you can't, create a Treasure token. (To mill three cards, put the top three cards of your library into your graveyard.)
+mana={2}{G}
+type=Creature
+subtype=Human Scout
+power=2
+toughness=3
+[/card]
+[card]
 name=Emissary Green
 #Votes: each player answers a menu; each vote's share is applied as it is cast, which totals
 #the same as counting the votes (twice the profit votes in Treasures, a counter per security vote).
@@ -162332,4 +162377,51 @@ type=Legendary Creature
 subtype=Elf Ooze Wizard
 power=3
 toughness=4
+[/card]
+[card]
+name=Bruse Tarl, Roving Rancher
+auto=lord(ox|mybattlefield) double strike
+#The land check reads the top card before it is exiled. Static lines resolve in listed order, so it comes
+#first for the enters ability; triggers resolve in reverse, so for the attack it comes second.
+auto=if type(land[zpos=1]|mylibrary)~morethan~0 then token(Ox,Creature Ox,2/2,white)
+auto=name(Exile top card) all(*[zpos=1]|mylibrary) moveto(exile) and!( transforms((,newability[if cantargetcard(*[-land]|*) then transforms((,canplayfromexile)) uent])) oneshot )!
+auto=_ATTACKING_name(Exile top card) all(*[zpos=1]|mylibrary) moveto(exile) and!( transforms((,newability[if cantargetcard(*[-land]|*) then transforms((,canplayfromexile)) uent])) oneshot )!
+auto=_ATTACKING_if type(land[zpos=1]|mylibrary)~morethan~0 then token(Ox,Creature Ox,2/2,white)
+text=Oxen you control have double strike. -- Whenever Bruse Tarl enters or attacks, exile the top card of your library. If it's a land card, create a 2/2 white Ox creature token. Otherwise, you may cast it until the end of your next turn.
+mana={2}{R}{W}
+type=Legendary Creature
+subtype=Human Warrior
+power=4
+toughness=3
+[/card]
+[card]
+name=Dinosaur Egg
+auto=evolve
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~1}:may name(Discover 1) discover:1
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~2}:may name(Discover 2) discover:2
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~3}:may name(Discover 3) discover:3
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~4}:may name(Discover 4) discover:4
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~5}:may name(Discover 5) discover:5
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~6}:may name(Discover 6) discover:6
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~7}:may name(Discover 7) discover:7
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~8}:may name(Discover 8) discover:8
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~9}:may name(Discover 9) discover:9
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~10}:may name(Discover 10) discover:10
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~11}:may name(Discover 11) discover:11
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~12}:may name(Discover 12) discover:12
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~13}:may name(Discover 13) discover:13
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~14}:may name(Discover 14) discover:14
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~15}:may name(Discover 15) discover:15
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~16}:may name(Discover 16) discover:16
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~17}:may name(Discover 17) discover:17
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~18}:may name(Discover 18) discover:18
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~19}:may name(Discover 19) discover:19
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~equalto~20}:may name(Discover 20) discover:20
+auto=@movedTo(this|graveyard) from(battlefield) restriction{compare(toughness)~morethan~20}:may name(Discover 20) discover:20
+text=Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.) -- When this creature dies, you may discover X, where X is its toughness.
+mana={1}{G}
+type=Creature
+subtype=Dinosaur Egg
+power=0
+toughness=3
 [/card]
