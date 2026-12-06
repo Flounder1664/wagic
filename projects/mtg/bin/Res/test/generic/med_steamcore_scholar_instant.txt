@@ -1,0 +1,21 @@
+#Steamcore Scholar: draws Grizzly Bears and Lightning Bolt, discards only the Bolt.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:646633
+library:Island,Lightning Bolt,Grizzly Bears
+manapool:{2}{U}
+[PLAYER2]
+[DO]
+646633
+choice 1
+Lightning Bolt
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:646633
+hand:Grizzly Bears
+graveyard:Lightning Bolt
+library:Island
+[PLAYER2]
+[END]

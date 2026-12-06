@@ -5,6 +5,7 @@
 
 class MTGGuiHand;
 class MTGGuiPlay;
+class GuiPlay;
 class ActionLayer;
 class ActionStack;
 class DamageResolverLayer;
@@ -47,6 +48,7 @@ public:
     ActionLayer * actionLayer();
     ActionStack * stackLayer();
     GuiCombat * combatLayer();
+    GuiPlay * playLayer();
     GuiAvatars * GetAvatars();
     MTGGamePhase* getPhaseHandler() {return phaseHandler;};
     virtual void Update(float dt, Player * player);

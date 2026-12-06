@@ -172,6 +172,10 @@ private:
 public:
     //[ASSERT]-only: expected number of tapped battlefield cards (-1 = don't check)
     int expectedTappedInPlay;
+    //[ASSERT]-only: hiddenonbattlefield:<n> - how many of this player's battlefield cards the
+    //battlefield layout leaves out (GuiPlay::HidesCard: an augment card combined with its host).
+    //-1 = don't check.
+    int expectedHiddenInPlay;
     //[ASSERT]-only: expected speed (-1 = don't check). In [INIT], speed: seeds speedCount.
     int expectedSpeed;
     //[ASSERT]-only: expected energy (-1 = don't check). In [INIT], energy: seeds energyCount.

@@ -1,0 +1,25 @@
+#Half-Squirrel, Half- augments Shaggy Camel. The augment card is on the battlefield as part of the
+#combined creature, whose picture shows it on the host, so the battlefield layout leaves it out:
+#exactly one hidden card for player 1 (not the Camel, not the Forest). Player 2's Grizzly Bears is
+#an ordinary creature and stays shown.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:439500
+inplay:439411,Forest
+manapool:{G}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+439500
+439411
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:439411,439500,Forest
+type:439411=squirrel
+hiddenonbattlefield:1
+[PLAYER2]
+inplay:Grizzly Bears
+hiddenonbattlefield:0
+[END]

@@ -1,0 +1,25 @@
+#Threadbind Clique's adventure, Rip the Seams, destroys the tapped Hill Giant (tapped by Pressure Point).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Pressure Point,629740
+library:Island
+manapool:{1}{W}{2}{W}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Pressure Point
+Hill Giant
+629740
+choice 1
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Island
+graveyard:Pressure Point
+exile:629740
+manapool:{0}
+[PLAYER2]
+graveyard:Hill Giant
+[END]

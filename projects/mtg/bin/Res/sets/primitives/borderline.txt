@@ -163800,3 +163800,157 @@ text=Creatures you control get +1/+1. -- Whenever you attack with one or more le
 mana={1}{W}{W}
 type=Enchantment
 [/card]
+[card]
+name=Steamcore Scholar
+abilities=flying,vigilance
+auto=ability$!draw:2 _ choice name(Discard two cards) target(<2>*|myhand) reject _ if type(*[instant;sorcery]|myhand)~morethan~0 then name(Discard an instant or sorcery) choice name(Discard an instant or sorcery) target(*[instant;sorcery]|myhand) reject _ if type(creature[flying]|myhand)~morethan~0 then name(Discard a flying creature) choice name(Discard a flying creature) target(creature[flying]|myhand) reject!$ controller
+text=Flying, vigilance -- When this creature enters, draw two cards. Then discard two cards unless you discard an instant or sorcery card or a creature card with flying.
+mana={2}{U}
+type=Creature
+subtype=Weird Detective
+power=2
+toughness=2
+[/card]
+[card]
+name=K'un-Lun Warrior
+auto=choice name(sacrifice an artifact) sacrifice notaTarget(artifact|mybattlefield) and!( draw:1 controller )!
+auto=choice name(discard a card) reject notaTarget(*|myhand) and!( draw:1 controller )!
+auto=choice name(do neither) donothing
+text=When this creature enters, you may sacrifice an artifact or discard a card. If you do, draw a card.
+mana={1}{R}
+type=Creature
+subtype=Human Warrior Hero
+power=2
+toughness=2
+[/card]
+[card]
+name=Grakk the Pacifist
+abilities=cantattack,cantblock
+auto=@targeted(creature|opponentbattlefield) from(aura|mycastingzone) turnlimited:draw:1 controller
+text=Grakk can't attack or block. -- Whenever you cast an Aura spell that targets a creature an opponent controls, draw a card. This ability triggers only once each turn.
+mana={1}{W}
+type=Legendary Creature
+subtype=Orc
+power=4
+toughness=3
+[/card]
+[card]
+name=Amazing Spider-Girl
+other={2}{W}{h(creature[tapped]|myBattlefield)} name(Web-slinging)
+otherrestriction=type(creature[tapped]|mybattlefield)~morethan~0
+abilities=flying,vigilance
+text=Web-slinging {2}{W} (You may cast this spell for {2}{W} if you also return a tapped creature you control to its owner's hand.) -- Flying, vigilance
+mana={3}{W}{W}
+type=Legendary Creature
+subtype=Spider Human Hero
+power=5
+toughness=4
+[/card]
+[card]
+name=Crowd of True Believers
+auto={T}:name(Pump lone attacker) target(creature[attacking]|mybattlefield) 1/0 ueot && life:1 controller restriction{type(creature[attacking]|myBattlefield)~equalto~1}
+text={T}: Target creature you control that's attacking alone gets +1/+0 until end of turn. You gain 1 life.
+mana={W}
+type=Creature
+subtype=Human Citizen
+power=1
+toughness=2
+[/card]
+[card]
+name=Threadbind Clique // Rip the Seams
+abilities=adventure,asflash,flying
+other={2}{W} name(Adventure)
+auto=alternative name(Destroy tapped creature) destroy target(creature[tapped])
+auto=alternative _ADVENTURE_
+text=Flying // Destroy target tapped creature. (Then exile this card. You may cast the creature later from exile.)
+mana={3}{U}
+type=Creature
+subtype=Faerie
+power=3
+toughness=3
+[/card]
+[card]
+name=Beluna's Gatekeeper // Entry Denied
+abilities=adventure
+other={1}{U} name(Adventure)
+auto=alternative name(Return creature) moveto(ownerhand) target(creature[manacost<=3]|opponentbattlefield)
+auto=alternative _ADVENTURE_
+text= // Return target creature you don't control with mana value 3 or less to its owner's hand. (Then exile this card. You may cast the creature later from exile.)
+mana={5}{U}
+type=Creature
+subtype=Giant Soldier
+power=6
+toughness=5
+[/card]
+[card]
+name=Stormkeld Vanguard // Bear Down
+abilities=adventure
+other={1}{G} name(Adventure)
+auto=cantbeblockedby(creature[power<=2])
+auto=alternative name(Destroy artifact or enchantment) destroy target(artifact,enchantment)
+auto=alternative _ADVENTURE_
+text=This creature can't be blocked by creatures with power 2 or less. // Destroy target artifact or enchantment. (Then exile this card. You may cast the creature later from exile.)
+mana={4}{G}{G}
+type=Creature
+subtype=Giant Warrior
+power=6
+toughness=7
+[/card]
+[card]
+name=Pollen-Shield Hare // Hare Raising
+abilities=adventure
+other={G} name(Adventure)
+auto=lord(creature[token]|mybattlefield) 1/1
+auto=alternative name(Pump creature) target(creature|mybattlefield) transforms((,newability[type:creature:mybattlefield/type:creature:mybattlefield ueot],vigilance)) ueot
+auto=alternative _ADVENTURE_
+text=Creature tokens you control get +1/+1. // Target creature you control gains vigilance and gets +X/+X until end of turn, where X is the number of creatures you control.
+mana={1}{W}
+type=Creature
+subtype=Rabbit
+power=2
+toughness=2
+[/card]
+[card]
+name=Capital Guard
+mana={1}{R}
+type=Creature
+subtype=Human Soldier
+power=2
+toughness=2
+[/card]
+[card]
+name=Kyoshi Warrior Guard
+mana={1}{W}
+type=Creature
+subtype=Human Warrior Ally
+power=2
+toughness=3
+[/card]
+[card]
+name=Warship Scout
+mana={R}
+type=Creature
+subtype=Human Scout
+power=2
+toughness=1
+[/card]
+[card]
+name=Erode
+target=creature,planeswalker
+auto=destroy and!( transforms((,newability[may name(Search a basic land) target(land[basic]|myLibrary) moveto(myBattlefield) and!( tap(noevent) and!(shuffle)! )!])) oneshot )!
+text=Destroy target creature or planeswalker. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.
+mana={W}
+type=Instant
+[/card]
+[card]
+name=Stuck in Summoner's Sanctum
+abilities=flash
+target=artifact,creature
+auto=tap
+auto=doesnotuntap
+auto=noactivatedability
+text=Flash -- Enchant artifact or creature -- When this Aura enters, tap enchanted permanent. -- Enchanted permanent doesn't untap during its controller's untap step and its activated abilities can't be activated.
+mana={2}{U}
+type=Enchantment
+subtype=Aura
+[/card]
