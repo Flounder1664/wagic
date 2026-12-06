@@ -163056,3 +163056,62 @@ subtype=Human Assassin Hero
 power=3
 toughness=3
 [/card]
+[card]
+name=Stature, Young Avenger
+abilities=reach
+auto=@movedTo(*[-creature;-land]|mystack):transforms((,setpower=4,settoughness=4)) ueot
+text=Reach (This creature can block creatures with flying.) -- Whenever you cast a noncreature spell, Stature has base power and toughness 4/4 until end of turn.
+mana={1}{R/G}
+type=Legendary Creature
+subtype=Human Hero
+power=2
+toughness=2
+[/card]
+[card]
+name=Captain America's Shield
+abilities=indestructible
+auto={2}:equip
+auto=teach(creature) 0/8
+auto=teach(creature) vigilance
+auto=@combat(attacking) source(mytgt):tap target(creature|opponentbattlefield)
+text=Indestructible -- Equipped creature gets +0/+8 and has vigilance. -- Whenever equipped creature attacks, tap target creature defending player controls. -- Equip {2}
+mana={2}
+type=Legendary Artifact
+subtype=Equipment
+[/card]
+[card]
+name=Luke Cage, Power Man
+auto=@combat(attackedalone) source(this):all(this) 2/0 ueot && all(this) indestructible ueot
+text=Unbreakable Skin — Whenever Luke Cage attacks alone, he gets +2/+0 and gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy him.)
+mana={3}{W}
+type=Legendary Creature
+subtype=Human Hero
+power=2
+toughness=5
+[/card]
+[card]
+name=Madame Hydra
+auto=@movedTo(villain|mystack):token(Villain,Creature Villain,2/1,black,menace)
+text=Whenever you cast a Villain spell, create a 2/1 black Villain creature token with menace. (It can't be blocked except by two or more creatures.)
+mana={2}{B}{R}
+type=Legendary Creature
+subtype=Human Villain
+power=2
+toughness=3
+[/card]
+[card]
+name=Undercover Skrull
+auto=aslongas(creature|mygraveyard) 2/2 >1
+auto=aslongas(creature|mygraveyard) changeling >1
+auto={T}:Add{W}
+auto={T}:Add{U}
+auto={T}:Add{B}
+auto={T}:Add{R}
+auto={T}:Add{G}
+text=As long as there are two or more creature cards in your graveyard, this creature gets +2/+2 and is all creature types. -- {T}: Add one mana of any color.
+mana={1}{G}
+type=Creature
+subtype=Skrull Shapeshifter Villain
+power=1
+toughness=1
+[/card]
