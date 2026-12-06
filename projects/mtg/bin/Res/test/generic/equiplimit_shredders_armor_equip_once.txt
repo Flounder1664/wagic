@@ -1,0 +1,27 @@
+#Shredder's Armor: equip by sacrificing another nonland permanent (Ornithopter) moves it to Savannah Lions.
+#A second equip that turn is refused: Memnite is not sacrificed and Grizzly Bears stays 2/2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shredder's Armor
+inplay:Grizzly Bears,Savannah Lions,Ornithopter,Memnite
+manapool:{1}{B}
+[PLAYER2]
+[DO]
+Shredder's Armor
+Grizzly Bears
+Shredder's Armor
+Ornithopter
+Savannah Lions
+Shredder's Armor
+Memnite
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Shredder's Armor,Grizzly Bears,Savannah Lions,Memnite
+graveyard:Ornithopter
+pt:Savannah Lions=4/2
+pt:Grizzly Bears=2/2
+[PLAYER2]
+[END]

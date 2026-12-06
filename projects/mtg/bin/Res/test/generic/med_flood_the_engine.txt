@@ -1,0 +1,24 @@
+#Flood the Engine on the opponent's Serra Angel: tapped, no flying, stays tapped through their untap step.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:690479
+manapool:{2}{U}
+[PLAYER2]
+inplay:Serra Angel
+[DO]
+690479
+Serra Angel
+eot
+next
+next
+next
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:690479
+[PLAYER2]
+inplay:Serra Angel
+tappedinplay:1
+type:Serra Angel=-flying
+[END]

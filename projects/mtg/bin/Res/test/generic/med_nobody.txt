@@ -1,0 +1,23 @@
+#Nobody enters: I return Ornithopter to my hand, then scry 1 bottoms Swamp.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:1520161
+inplay:Ornithopter
+library:Island,Swamp
+manapool:{1}{U}{R}
+[PLAYER2]
+[DO]
+1520161
+choice 0
+Ornithopter
+choice 0
+Swamp
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:1520161
+hand:Ornithopter
+library:Swamp,Island
+[PLAYER2]
+[END]

@@ -1,0 +1,22 @@
+#Moku: I cast Giant Growth on Moku and pay {1} - 2/2 +3/+3 +2/+1 = 7/6, and Grizzly Bears gains haste.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:726122,Grizzly Bears,Mountain
+hand:Giant Growth
+manapool:{G}
+[PLAYER2]
+[DO]
+Giant Growth
+726122
+choice 0
+Mountain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:726122,Grizzly Bears,Mountain
+graveyard:Giant Growth
+pt:726122=7/6
+type:Grizzly Bears=haste
+[PLAYER2]
+[END]

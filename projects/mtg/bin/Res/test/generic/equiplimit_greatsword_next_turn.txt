@@ -1,0 +1,37 @@
+#Twin: the once-each-turn limit resets, so on your next turn the Greatsword moves from Grizzly Bears to Savannah Lions.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Dark Knight's Greatsword,Grizzly Bears,Savannah Lions
+library:Forest,Forest,Forest
+life:20
+[PLAYER2]
+library:Forest,Forest,Forest
+life:20
+[DO]
+choice 0
+Hero Fin
+Dark Knight's Greatsword
+Grizzly Bears
+eot
+next
+eot
+next
+next
+next
+Dark Knight's Greatsword
+Savannah Lions
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Dark Knight's Greatsword,Grizzly Bears,Savannah Lions,*
+pt:Grizzly Bears=2/2
+pt:Savannah Lions=5/1
+hand:*
+library:*,*
+life:14
+[PLAYER2]
+hand:*
+library:*,*
+life:20
+[END]

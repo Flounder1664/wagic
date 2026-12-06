@@ -163493,3 +163493,210 @@ subtype=Gnome
 power=1
 toughness=1
 [/card]
+[card]
+name=Mockingbird, Ace Agent
+abilities=double strike
+auto=@targeted(creature|myBattlefield) from(*|mycastingzone):counter(1/1)
+text=Double strike -- Whenever you cast a spell that targets a creature you control, put a +1/+1 counter on Mockingbird.
+mana={3}{W}
+type=Legendary Creature
+subtype=Human Spy Hero
+power=2
+toughness=2
+[/card]
+[card]
+name=Ant-Man, Elusive Avenger
+abilities=skulk
+auto=@combatdamaged(player) from(this):_TREASURE_*thatmuch
+text=Ant-Man can't be blocked by creatures with greater power. -- Whenever Ant-Man deals combat damage to a player, create that many Treasure tokens.
+mana={1}{U}{R}
+type=Legendary Creature
+subtype=Human Rogue Hero
+power=1
+toughness=2
+[/card]
+[card]
+name=Iceman and Firestar
+abilities=flying
+auto=@movedTo(*[blue]|mystack):tap target(<upto:1>creature)
+auto=@movedTo(*[red]|mystack):may name(Discard and draw) _DISCARD&DRAW_
+text=Flying -- Whenever you cast a blue spell, tap up to one target creature. -- Whenever you cast a red spell, you may discard a card. If you do, draw a card.
+mana={2}{U/R}{U/R}
+type=Legendary Creature
+subtype=Mutant Hero
+power=3
+toughness=3
+[/card]
+[card]
+name=Colleen Wing, Street Samurai
+auto=@targeted(creature|myBattlefield) from(*|mycastingzone):counter(1/1)
+auto=@targeted(creature|myBattlefield) from(*|mycastingzone):_SCRY1_
+text=Whenever you cast a spell that targets a creature you control, put a +1/+1 counter on Colleen Wing. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+mana={1}{W}
+type=Legendary Creature
+subtype=Human Samurai Hero
+power=2
+toughness=2
+[/card]
+[card]
+name=Moku, Meandering Drummer
+auto=@movedTo(*[-creature;-land]|mystack):pay({1}) name(Pay 1) all(this) 2/1 ueot && all(creature|mybattlefield) haste ueot
+text=Whenever you cast a noncreature spell, you may pay {1}. If you do, Moku gets +2/+1 and creatures you control gain haste until end of turn.
+mana={1}{R}
+type=Legendary Creature
+subtype=Human Bard Ally
+power=2
+toughness=2
+[/card]
+[card]
+name=Flood the Engine
+target=creature,vehicle
+auto=tap
+auto=teach(creature,vehicle) loseabilities
+auto=teach(creature,vehicle) doesnotuntap
+text=Enchant creature or Vehicle -- When this Aura enters, tap enchanted permanent. -- Enchanted permanent loses all abilities and doesn't untap during its controller's untap step.
+mana={2}{U}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Tractor Beam
+target=creature,spacecraft
+alias=1194
+auto=tap
+auto=teach(creature,spacecraft) doesnotuntap
+text=Enchant creature or Spacecraft -- When this Aura enters, tap enchanted permanent. -- You control enchanted permanent. -- Enchanted permanent doesn't untap during its controller's untap step.
+mana={2}{U}{U}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Inventor's Axe
+abilities=flash
+auto=alterenergy:2 controller
+auto=name(Attach to creature) rehook target(creature|mybattlefield)
+auto=teach(creature) 2/0
+auto={e:2}:equip
+text=Flash -- When this Equipment enters, you get {E}{E} (two energy counters). -- When this Equipment enters, attach it to target creature you control. -- Equipped creature gets +2/+0. -- Equip—Pay {E}{E}.
+mana={R}
+type=Artifact
+subtype=Equipment
+[/card]
+[card]
+name=Come Back Wrong
+target=creature
+auto=destroy and!( if cantargetcard(creature|graveyard) then moveto(mybattlefield) and!( transforms((,newability[phaseaction[end once] sacrifice])) forever )! )!
+text=Destroy target creature. If a creature card is put into a graveyard this way, return it to the battlefield under your control. Sacrifice it at the beginning of your next end step.
+mana={2}{B}
+type=Sorcery
+[/card]
+[card]
+name=Stop Cold
+abilities=flash
+target=artifact,creature
+auto=tap
+auto=teach(artifact,creature) loseabilities
+auto=teach(artifact,creature) doesnotuntap
+text=Flash -- Enchant artifact or creature -- When this Aura enters, tap enchanted permanent. -- Enchanted permanent loses all abilities and doesn't untap during its controller's untap step.
+mana={3}{U}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Nobody
+auto=may name(Return an artifact) target(other artifact|mybattlefield) moveto(ownerhand)
+auto=_SCRY1_
+text=When this creature enters, return up to one other target artifact you control to its owner's hand. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+mana={1}{U/R}{U/R}
+type=Artifact Creature
+subtype=Human Hero
+power=3
+toughness=2
+[/card]
+[card]
+name=Comforting Counsel
+auto=@lifeof(player) from(*[-lifefaker]|*):counter(0/0,1,Growth)
+auto=this(counter{0/0.5.Growth}) lord(creature|mybattlefield) 3/3
+text=Whenever you gain life, put a growth counter on this enchantment. -- As long as there are five or more growth counters on this enchantment, creatures you control get +3/+3.
+mana={1}{G}
+type=Enchantment
+[/card]
+[card]
+name=Hawkeye, Bowslinger
+abilities=reach,vigilance
+auto=@targeted(creature) from(*|mycastingzone):counter(1/1)
+auto=@targeted(creature) from(*|mycastingzone):_SCRY1_
+text=Reach, vigilance -- Whenever you cast a spell that targets a creature, put a +1/+1 counter on Hawkeye. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+mana={2}{W}
+type=Legendary Creature
+subtype=Human Archer Hero
+power=3
+toughness=3
+[/card]
+[card]
+name=Iron Lad, Young Avenger
+abilities=flying
+auto=lord(*[-creature]|myhand) altercost(colorless,-1)
+text=Flying (This creature can't be blocked except by creatures with flying or reach.) -- Noncreature spells you cast cost {1} less to cast.
+mana={2}{U/R}
+type=Legendary Artifact Creature
+subtype=Human Hero
+power=2
+toughness=2
+[/card]
+[card]
+name=The Wasp, Winsome Avenger
+abilities=flash,flying
+auto=target(hero|mybattlefield) hexproof ueot
+auto=@combat(attacking) source(this):tap target(creature|opponentbattlefield)
+text=Flash -- Flying -- When The Wasp enters, target Hero gains hexproof until end of turn. -- Whenever The Wasp attacks, tap target creature defending player controls.
+mana={1}{U}
+type=Legendary Creature
+subtype=Human Hero
+power=2
+toughness=1
+[/card]
+[card]
+name=Longshot, Rebel Bowman
+abilities=reach
+auto=lord(*[-creature]|myhand) altercost(colorless,-1)
+auto=@movedTo(*[-creature;-land]|mystack):damage:2 opponent
+text=Reach (This creature can block creatures with flying.) -- Noncreature spells you cast cost {1} less to cast. -- Whenever you cast a noncreature spell, Longshot deals 2 damage to each opponent.
+mana={3}{R}
+type=Legendary Creature
+subtype=Human Rebel Ally
+power=3
+toughness=3
+[/card]
+[card]
+name=Valeria Richards, Precocious
+auto=lord(*[-creature]|myhand) altercost(colorless,-1)
+auto=@movedTo(*[-creature;-land]|mystack) turnlimited:draw:1 controller
+text=Noncreature spells you cast cost {1} less to cast. -- Whenever you cast your first noncreature spell each turn, draw a card.
+mana={3}{U}
+type=Legendary Creature
+subtype=Human Scientist Hero
+power=3
+toughness=3
+[/card]
+[card]
+name=Patriot, Young Avenger
+abilities=prowess
+auto=this(gear > 0) lord(other creature|mybattlefield) 1/0
+text=Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.) -- As long as Patriot is equipped, other creatures you control get +1/+0.
+mana={2}{R/W}
+type=Legendary Creature
+subtype=Human Hero
+power=3
+toughness=2
+[/card]
+[card]
+name=Shredder's Armor
+auto=name(Attach to creature) rehook target(creature|mybattlefield)
+auto=teach(creature) 2/1
+auto={S(other *[-land]|mybattlefield)}:equip limit:1
+text=Equipped creature gets +2/+1. -- When this Equipment enters, attach it to target creature you control. -- Equip - Sacrifice another nonland permanent. Activate only once each turn.
+mana={1}{B}
+type=Artifact
+subtype=Equipment
+[/card]

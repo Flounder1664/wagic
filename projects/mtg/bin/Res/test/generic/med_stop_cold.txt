@@ -1,0 +1,24 @@
+#Stop Cold on the opponent's Serra Angel: tapped, loses flying, stays tapped through their untap step.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:655013
+manapool:{3}{U}
+[PLAYER2]
+inplay:Serra Angel
+[DO]
+655013
+Serra Angel
+eot
+next
+next
+next
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:655013
+[PLAYER2]
+inplay:Serra Angel
+tappedinplay:1
+type:Serra Angel=-flying
+[END]
