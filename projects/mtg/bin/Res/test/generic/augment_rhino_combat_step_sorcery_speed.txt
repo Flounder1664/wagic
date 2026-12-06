@@ -1,0 +1,22 @@
+#Negative twin for Ninja: Rhino- (sorcery-speed augment) cannot be activated in the beginning-of-combat step.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:439407
+inplay:439537,Plains,Sol Ring,Swamp
+[PLAYER2]
+[DO]
+next
+Swamp
+Sol Ring
+Plains
+439407
+439537
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+hand:439407
+inplay:439537,Plains,Sol Ring,Swamp,*
+manapool:{B}{C}{C}{W}
+[PLAYER2]
+[END]

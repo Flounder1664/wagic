@@ -1,0 +1,26 @@
+#Monkey- on Gnome-Made Engine: 4/4. Shocking my own Grizzly Bears makes a Gnome; shocking the
+#opponent's Raging Goblin makes none (not a creature I control).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:439504,Shock,Lightning Bolt
+inplay:439537,Grizzly Bears
+manapool:{2}{G}{R}{R}
+[PLAYER2]
+inplay:Raging Goblin
+[DO]
+439504
+439537
+Lightning Bolt
+Raging Goblin
+Shock
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:439537,439504,*,*
+graveyard:Grizzly Bears,Shock,Lightning Bolt
+pt:439537=4/4
+[PLAYER2]
+graveyard:Raging Goblin
+[END]

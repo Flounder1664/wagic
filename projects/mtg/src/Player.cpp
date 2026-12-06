@@ -42,6 +42,7 @@ Player::Player(GameObserver *observer, string file, string fileSmall, MTGDeck * 
     skippingTurn = 0;
     extraTurn = 0;
     drawCounter = 0;
+    diceRolledThisTurn = 0;
     energyCount = 0;
     lastClashWon = 0;
     experienceCount = 0;

@@ -284,7 +284,8 @@ const char* Constants::MTGBasicAbilities[] = {
     "grantconvoke", //Granted by another card: may be cast with convoke (only if it has no alternative cost of its own)
     "grantimprovise", //Granted by another card: may be cast with improvise
     "grantdelve", //Granted by another card: may be cast with delve
-    "rollextradie" //Its controller rolls one more die and ignores the lowest roll
+    "rollextradie", //Its controller rolls one more die and ignores the lowest roll
+    "augment" //An Unstable augment card: it can combine with a host creature
 };
 
 map<string,int> Constants::MTGBasicAbilitiesMap;

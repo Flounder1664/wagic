@@ -178,6 +178,11 @@ public:
     {
         WEventZoneChange * e = dynamic_cast<WEventZoneChange*> (event);
         if (!e) return 0;
+        //An augment card combining with a host, or following it out of play, is not a creature
+        //entering or dying: only the combined creature moves (Unstable). The moved copy has its
+        //real types again by the time this runs, so look at the instance it was made from.
+        if (e->card && e->card->previous && e->card->previous->mutation && e->card->previous->has(Constants::AUGMENT))
+            return 0;
         if(sourceUntapped && source->isTapped() == 1)
             return 0;
         if (limitOnceATurn && triggeredTurn == game->turn)
@@ -927,6 +932,29 @@ public:
     TrCardMutated * clone() const
     {
         return NEW TrCardMutated(*this);
+    }
+};
+
+//@augmented(tc): an augment card was combined with a host that matches tc (Unstable)
+class TrCardAugmented: public Trigger
+{
+public:
+    TrCardAugmented(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false) :
+        Trigger(observer, id, source, once, tc)
+    {
+    }
+
+    int triggerOnEventImpl(WEvent * event)
+    {
+        WEventCardAugmented * e = dynamic_cast<WEventCardAugmented *> (event);
+        if (!e) return 0;
+        if (!tc->canTarget(e->card)) return 0;
+        return 1;
+    }
+
+    TrCardAugmented * clone() const
+    {
+        return NEW TrCardAugmented(*this);
     }
 };
 
@@ -5719,6 +5747,35 @@ public:
     int resolve();
     const string getMenuText();
     AANewTarget * clone() const;
+};
+/* Augment (Unstable): "combinehost". The source is an augment card (in hand, graveyard or exile);
+   the target is a host creature. The augment card goes onto the battlefield under the host as a
+   hidden component (the same parent/child pile mutate uses), and the host becomes the combined
+   creature: names joined, power and toughness added, the augment's types, colours and keywords
+   added, and each of the augment's autoaugment= trigger halves completed with the host's
+   enters effect. */
+class AAAugment: public ActivatedAbility
+{
+public:
+    AAAugment(GameObserver* observer, int id, MTGCardInstance * card, MTGCardInstance * _target, ManaCost * _cost = NULL);
+    int resolve();
+    const string getMenuText();
+    AAAugment * clone() const;
+    //the host's enters effects: its auto= lines that are not triggers, activated abilities or statics
+    static vector<string> hostEffects(MTGCardInstance * host);
+    //"Half-Squirrel, Half-" + "Eager Beaver" -> "Half-Squirrel, Half-Eager Beaver"; "Ninja" + "Mer Man" -> "Ninja Mer Man"
+    static string combinedName(const string& augmentName, const string& hostName);
+};
+/* An augment component (source) follows its host: when the host leaves the battlefield the
+   component goes to its owner's zone of the same kind (graveyard, hand, library, exile...).
+   ParentChildRule would do part of this, but it only exists once a card asks for connectrule. */
+class AAugmentFollow: public MTGAbility
+{
+public:
+    MTGCardInstance * host;
+    AAugmentFollow(GameObserver* observer, int id, MTGCardInstance * component, MTGCardInstance * host);
+    int receiveEvent(WEvent * event);
+    AAugmentFollow * clone() const;
 };
 /* morph*/
 class AAMorph: public ActivatedAbility

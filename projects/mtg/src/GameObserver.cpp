@@ -259,6 +259,8 @@ void GameObserver::nextGamePhase()
         for (int p = 0; p < 2; ++p)
             players[p]->resetTurnHistory();
         currentPlayer->drawCounter = 0;
+        currentPlayer->diceRolledThisTurn = 0;
+        currentPlayer->opponent()->diceRolledThisTurn = 0;
         currentPlayer->raidcount = 0;
         currentPlayer->cycledCount = 0;
         currentPlayer->dealsdamagebycombat = 0; //clear check for restriction
@@ -297,6 +299,8 @@ void GameObserver::nextGamePhase()
         }
         mLayers->actionLayer()->Update(0);
         currentPlayer->drawCounter = 0;
+        currentPlayer->diceRolledThisTurn = 0;
+        currentPlayer->opponent()->diceRolledThisTurn = 0;
         currentPlayer->prowledTypes.clear();
         currentPlayer->lifeLostThisTurn = 0;
         currentPlayer->opponent()->lifeLostThisTurn = 0;

@@ -53,6 +53,7 @@ public:
     int skippingTurn;
     int extraTurn;
     int drawCounter;
+    int diceRolledThisTurn; //dice this player rolled this turn ("if you rolled a die this turn": Multi-Headed); cleared at cleanup
     int energyCount;
     //1 if this player's most recent clash was a win, 0 if not (read as "lastclashwon").
     int lastClashWon;

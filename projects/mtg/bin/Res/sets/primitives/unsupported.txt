@@ -641,14 +641,6 @@ power=3
 toughness=3
 [/card]
 [card]
-name=Bat-
-text=Flying -- At the beginning of each end step, if an opponent lost 3 or more life this turn, -- Augment {1}{B} ({1}{B}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
-type=Creature
-subtype=Bat
-power=+1
-toughness=+1
-[/card]
-[card]
 name=Baton of Morale
 missing=banding is not implemented. The keyword parses and Constants::BANDING exists, but the only code that reads it - MTGCardInstance::getNextPartner() - is never called from anywhere, and the banding member is only ever set to NULL. Measured 2026-09-08. Same root cause as "can block an additional creature": the combat model pairs one blocker with one attacker. See https://github.com/Flounder1664/wagic/issues/38
 text={2}: Target creature gains banding until end of turn. (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding a player controls are blocking or being blocked by a creature, that player divides that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)
@@ -1842,15 +1834,6 @@ text=Enchant creature -- Enchanted creature can't attack or block unless its con
 mana={W}
 type=Enchantment
 subtype=Aura
-[/card]
-[card]
-name=Crafty Octopus
-text=When this creature enters the battlefield, this creature assembles a Contraption. (Put the top card of your Contraption deck face up onto one of your sprockets.)
-mana={2}{U}
-type=Host Creature
-subtype=Octopus Rigger
-power=1
-toughness=3
 [/card]
 [card]
 name=Cramped Bunker
@@ -4086,38 +4069,6 @@ power=6
 toughness=1
 [/card]
 [card]
-name=Half-Kitten, Half-
-text=Whenever you're dealt damage, -- Augment {2}{W} ({2}{W}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
-type=Creature
-subtype=Cat
-power=+1
-toughness=+2
-[/card]
-[card]
-name=Half-Orc, Half-
-text=Trample -- At the beginning of each end step, if an opponent was dealt damage this turn, -- Augment {1}{R}{R} ({1}{R}{R}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
-type=Creature
-subtype=Orc Warrior
-power=+3
-toughness=+1
-[/card]
-[card]
-name=Half-Shark, Half-
-text=At the beginning of your upkeep, -- Augment {5}{U} ({5}{U}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
-type=Creature
-subtype=Fish
-power=+3
-toughness=+3
-[/card]
-[card]
-name=Half-Squirrel, Half-
-text=Whenever a nontoken creature enters the battlefield, -- Augment {G} ({G}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
-type=Creature
-subtype=Squirrel
-power=-1
-toughness=-0
-[/card]
-[card]
 name=Halfdane
 text=At the beginning of your upkeep, Halfdane's power and toughness become equal to the power and toughness of target creature other than Halfdane until the end of your next upkeep.
 mana={1}{W}{U}{B}
@@ -4379,14 +4330,6 @@ type=Creature
 subtype=Merfolk Pirate
 power=3
 toughness=2
-[/card]
-[card]
-name=Humming-
-text=Flying -- Whenever you attack with two or more creatures, -- Augment {3}{W} ({3}{W}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
-type=Creature
-subtype=Bird
-power=+2
-toughness=+3
 [/card]
 [card]
 name=Hurloon Wrangler
@@ -5346,15 +5289,6 @@ text=At the beginning of each end step, if a creature dealt damage by Krovikan V
 mana={3}{B}{B}
 type=Creature
 subtype=Vampire
-power=3
-toughness=3
-[/card]
-[card]
-name=Labro Bot
-text=When this creature enters the battlefield, return target host card or card with augment from your graveyard to your hand.
-mana={5}
-type=Host Artifact Creature
-subtype=Dog
 power=3
 toughness=3
 [/card]
@@ -6387,14 +6321,6 @@ power=1
 toughness=1
 [/card]
 [card]
-name=Monkey-
-text=Whenever a nontoken creature you control dies, -- Augment {2}{G} ({2}{G}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
-type=Creature
-subtype=Monkey
-power=+2
-toughness=+2
-[/card]
-[card]
 name=Mons's Goblin Waiters
 text=Sacrifice a creature or land: Add {HR} to your mana pool.
 mana={R}
@@ -6488,14 +6414,6 @@ name=Multani's Presence
 text=Whenever a spell you've cast is countered, draw a card.
 mana={G}
 type=Enchantment
-[/card]
-[card]
-name=Multi-Headed
-text=At the beginning of each end step, if you rolled a die this turn, -- Augment {4}{G} ({4}{G}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
-type=Creature
-subtype=Hydra
-power=+4
-toughness=+4
 [/card]
 [card]
 name=Muraganda Petroglyphs
@@ -6773,14 +6691,6 @@ text=Whenever a historic creature you control attacks, it gets +2/+2 until end o
 mana=null
 type=Plane
 subtype=Dominaria
-[/card]
-[card]
-name=Ninja
-text=You may activate Ninja's augment ability any time you could cast an instant. -- Whenever this creature deals combat damage to a player, -- Augment {2}{B} ({2}{B}, Reveal this card from your hand: Combine it with target host. Augment only as-oh, nevermind.)
-type=Creature
-subtype=Ninja
-power=+1
-toughness=+0
 [/card]
 [card]
 name=Nissa's Judgment
@@ -7170,15 +7080,6 @@ name=Order of Succession
 text=Choose left or right. Starting with you and proceeding in the chosen direction, each player chooses a creature controlled by the next player in that direction. Each player gains control of the creature he or she chose.
 mana={3}{U}
 type=Sorcery
-[/card]
-[card]
-name=Ordinary Pony
-text=When this creature enters the battlefield, you may exile target non-Horse creature you control that wasn't put onto the battlefield with this ability this turn, then return it to the battlefield under its owner's control.
-mana={2}{W}
-type=Host Creature
-subtype=Horse
-power=2
-toughness=3
 [/card]
 [card]
 name=Orochi Colony
@@ -8042,14 +7943,6 @@ type=Instant
 subtype=Arcane
 [/card]
 [card]
-name=Rhino-
-text=Whenever this creature blocks, -- Augment {3}{W} ({3}{W}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
-type=Creature
-subtype=Rhino
-power=+1
-toughness=+4
-[/card]
-[card]
 name=Rhystic Circle
 text={1}: Any player may pay {1}. If no one does, the next time a source of your choice would deal damage to you this turn, prevent that damage.
 mana={2}{W}{W}
@@ -8123,14 +8016,6 @@ type=Artifact Creature
 subtype=Cyborg Rigger
 power=2
 toughness=2
-[/card]
-[card]
-name=Robo-
-text=At the beginning of each end step, if an artifact entered the battlefield under your control this turn, -- Augment {2} ({2} , Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
-type=Artifact Creature
-subtype=Construct
-power=+1
-toughness=+1
 [/card]
 [card]
 name=Rocket-Powered Turbo Slug
@@ -8462,14 +8347,6 @@ type=Creature
 subtype=Human Monk
 power=0
 toughness=2
-[/card]
-[card]
-name=Serpentine
-text=Whenever a land enters the battlefield under your control, -- Augment {2}{G} ({2}{G}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
-type=Creature
-subtype=Wurm
-power=+3
-toughness=+3
 [/card]
 [card]
 name=Serra's Hymn
@@ -9352,14 +9229,6 @@ type=Enchantment
 subtype=Aura
 [/card]
 [card]
-name=Steam-Powered
-text={5}: Augment {4} ({4}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
-type=Artifact Creature
-subtype=Construct
-power=+0
-toughness=+4
-[/card]
-[card]
 name=Steamflogger Service Rep
 text=Whenever another Goblin enters the battlefield under your control, you may pay 1 . If you do, Steamflogger Service Rep assembles a Contraption. (Put the top card of your Contraption deck face up onto one of your sprockets.)
 mana={2}{G}
@@ -9540,15 +9409,6 @@ name=Struggle for Sanity
 text=Target opponent reveals his or her hand. That player exiles a card from it, then you exile a card from it. Repeat this process until all cards in that hand have been exiled. That player returns the cards he or she exiled this way to his or her hand and puts the rest into his or her graveyard.
 mana={2}{B}{B}
 type=Sorcery
-[/card]
-[card]
-name=Strutting Turkey
-text=When this creature enters the battlefield, exile target creature card with converted mana cost 2 or less from your graveyard. If it has augment, combine it with a host you control. Otherwise, put it onto the battlefield.
-mana={3}{W}
-type=Host Creature
-subtype=Bird
-power=2
-toughness=2
 [/card]
 [card]
 name=Stunning Reversal
@@ -11466,14 +11326,6 @@ type=Creature
 subtype=Zombie Gamer
 power=1
 toughness=1
-[/card]
-[card]
-name=Zombified
-text={4}{B}: Combine Zombified from your graveyard with target host. -- {2}{B}, Exile a creature card from your graveyard: -- Augment {4}{B} ({4}{B}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
-type=Creature
-subtype=Zombie
-power=+2
-toughness=+2
 [/card]
 [card]
 name=Zzzyxas's Abyss

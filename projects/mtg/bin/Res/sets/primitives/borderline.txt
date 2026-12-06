@@ -113096,7 +113096,7 @@ toughness=5
 [/card]
 [card]
 name=Surgeon General Commander
-#The augment trigger is not supported ATM
+auto=@augmented(creature|myBattlefield):name(Draw a card) draw:1 controller
 auto=@targeted(creature|myBattlefield) from(Aura|mycastingzone):name(Draw a card) draw:1 controller
 auto=@mutated(creature|myBattlefield):name(Draw a card) draw:1 controller
 auto={T}:add{W}
@@ -163188,6 +163188,228 @@ text=Flying, vigilance -- You may look at the top card of your library any time.
 mana={2}{U}
 type=Legendary Artifact Creature
 subtype=Human Hero
+power=2
+toughness=2
+[/card]
+[card]
+name=Bat-
+abilities=flying,augment
+autohand={1}{B}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
+autoaugment=@each end foelost(3):
+text=Flying -- At the beginning of each end step, if an opponent lost 3 or more life this turn, -- Augment {1}{B} ({1}{B}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
+color=black
+restriction=never
+type=Creature
+subtype=Bat
+power=+1
+toughness=+1
+[/card]
+[card]
+name=Half-Kitten, Half-
+abilities=augment
+autohand={2}{W}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
+autoaugment=@damageof(player):
+text=Whenever you're dealt damage, -- Augment {2}{W} ({2}{W}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
+color=white
+restriction=never
+type=Creature
+subtype=Cat
+power=+1
+toughness=+2
+[/card]
+[card]
+name=Half-Orc, Half-
+abilities=trample,augment
+autohand={1}{R}{R}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
+autoaugment=@each end restriction{compare(odcount)~morethan~0}:
+text=Trample -- At the beginning of each end step, if an opponent was dealt damage this turn, -- Augment {1}{R}{R} ({1}{R}{R}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
+color=red
+restriction=never
+type=Creature
+subtype=Orc Warrior
+power=+3
+toughness=+1
+[/card]
+[card]
+name=Half-Shark, Half-
+abilities=augment
+autohand={5}{U}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
+autoaugment=@each my upkeep:
+text=At the beginning of your upkeep, -- Augment {5}{U} ({5}{U}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
+color=blue
+restriction=never
+type=Creature
+subtype=Shark
+power=+3
+toughness=+3
+[/card]
+[card]
+name=Half-Squirrel, Half-
+abilities=augment
+autohand={G}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
+autoaugment=@movedTo(creature[-token]|battlefield):
+text=Whenever a nontoken creature enters, -- Augment {G} ({G}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
+color=green
+restriction=never
+type=Creature
+subtype=Squirrel
+power=-1
+toughness=-0
+[/card]
+[card]
+name=Humming-
+abilities=flying,augment
+autohand={3}{W}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
+autoaugment=@each my blockers restriction{type(creature[attacking]|myBattlefield)~morethan~1}:
+text=Flying -- Whenever you attack with two or more creatures, -- Augment {3}{W} ({3}{W}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
+color=white
+restriction=never
+type=Creature
+subtype=Bird
+power=+2
+toughness=+3
+[/card]
+[card]
+name=Monkey-
+abilities=augment
+autohand={2}{G}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
+autoaugment=@movedTo(creature[-token]|graveyard) from(mybattlefield):
+text=Whenever a nontoken creature you control dies, -- Augment {2}{G} ({2}{G}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
+color=green
+restriction=never
+type=Creature
+subtype=Monkey
+power=+2
+toughness=+2
+[/card]
+[card]
+name=Multi-Headed
+abilities=augment
+autohand={4}{G}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
+autoaugment=@each end restriction{compare(pdicerolled)~morethan~0}:
+text=At the beginning of each end step, if you rolled a die this turn, -- Augment {4}{G} ({4}{G}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
+color=green
+restriction=never
+type=Creature
+subtype=Hydra
+power=+4
+toughness=+4
+[/card]
+[card]
+name=Ninja
+abilities=augment
+autohand={2}{B}:name(Augment) target(creature[host]|mybattlefield) combinehost
+autoaugment=@combatdamaged(player) from(this):
+text=You may activate this card's augment ability any time you could cast an instant. -- Whenever this creature deals combat damage to a player, -- Augment {2}{B} ({2}{B}, Reveal this card from your hand: Combine it with target host. Augment only as-oh, never mind.)
+color=black
+restriction=never
+type=Creature
+subtype=Ninja
+power=+1
+toughness=+0
+[/card]
+[card]
+name=Rhino-
+abilities=augment
+autohand={3}{W}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
+autoaugment=@combat(blocking) source(this):
+text=Whenever this creature blocks, -- Augment {3}{W} ({3}{W}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
+color=white
+restriction=never
+type=Creature
+subtype=Rhino
+power=+1
+toughness=+4
+[/card]
+[card]
+name=Robo-
+abilities=augment
+autohand={2}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
+autoaugment=@each end restriction{type(artifact[fresh]|myBattlefield)~morethan~0}:
+text=At the beginning of each end step, if an artifact entered the battlefield under your control this turn, -- Augment {2} ({2}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
+restriction=never
+type=Artifact Creature
+subtype=Construct
+power=+1
+toughness=+1
+[/card]
+[card]
+name=Serpentine
+abilities=augment
+autohand={2}{G}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
+autoaugment=@movedTo(land|mybattlefield):
+text=Landfall - Whenever a land you control enters, -- Augment {2}{G} ({2}{G}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
+color=green
+restriction=never
+type=Creature
+subtype=Wurm
+power=+3
+toughness=+3
+[/card]
+[card]
+name=Steam-Powered
+abilities=augment
+autohand={4}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
+autoaugment={5}:
+text={5}: -- Augment {4} ({4}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
+restriction=never
+type=Artifact Creature
+subtype=Construct
+power=+0
+toughness=+4
+[/card]
+[card]
+name=Zombified
+abilities=augment
+autohand={4}{B}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
+autograveyard={4}{B}:name(Combine with a host) target(creature[host]|mybattlefield) combinehost
+autoaugment={2}{B}{E(creature|mygraveyard)}:
+text={4}{B}: Combine this card from your graveyard with target host. -- {2}{B}, Exile a creature card from your graveyard: -- Augment {4}{B} ({4}{B}, Reveal this card from your hand: Combine it with target host. Augment only as a sorcery.)
+color=black
+restriction=never
+type=Creature
+subtype=Zombie
+power=+2
+toughness=+2
+[/card]
+[card]
+name=Crafty Octopus
+text=When this creature enters, this creature assembles a Contraption. (Put the top card of your Contraption deck face up onto one of your sprockets.)
+missing=assembles a Contraption - not implemented: the engine has no Contraptions (no Contraption deck, sprockets or cranking), so no Contraption card is supported either. Crafty Octopus plays as a 1/3 Host with no enters effect, and an augment combined with it gets no completed ability.
+mana={2}{U}
+type=Host Creature
+subtype=Octopus Rigger
+power=1
+toughness=3
+[/card]
+[card]
+name=Labro Bot
+auto=choice name(Return a host card) target(host|mygraveyard) moveto(myhand)
+auto=choice name(Return a card with augment) target(*[augment]|mygraveyard) moveto(myhand)
+text=When this creature enters, return target host card or card with augment from your graveyard to your hand.
+mana={5}
+type=Host Artifact Creature
+subtype=Dog
+power=3
+toughness=3
+[/card]
+[card]
+name=Ordinary Pony
+auto=may name(Exile and return) target(creature[-horse&-ponyreturned]|mybattlefield) moveto(exile) and!( moveto(ownerbattlefield) and!( transforms((Ponyreturned)) ueot )! )!
+text=When this creature enters, you may exile target non-Horse creature you control that wasn't put onto the battlefield with this ability this turn, then return it to the battlefield under its owner's control.
+mana={2}{W}
+type=Host Creature
+subtype=Horse
+power=2
+toughness=3
+[/card]
+[card]
+name=Strutting Turkey
+auto=name(Exile creature card) target(creature[manacost<=2]|mygraveyard) moveto(myexile) and!( if cantargetcard(*[augment]|*) then transforms((,newability[name(Combine with a host) target(creature[host]|mybattlefield) combinehost])) forever else moveto(mybattlefield) )!
+text=When this creature enters, exile target creature card with mana value 2 or less from your graveyard. If it has augment, combine it with a host you control. Otherwise, put it onto the battlefield.
+mana={3}{W}
+type=Host Creature
+subtype=Bird
 power=2
 toughness=2
 [/card]

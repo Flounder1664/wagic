@@ -578,6 +578,12 @@ struct WEventCardMutated : public WEventCardUpdate {
     virtual Targetable * getTarget(int target);
 };
 
+//augment event: card is the combined creature (the host) an augment card was just combined with
+struct WEventCardAugmented : public WEventCardUpdate {
+    WEventCardAugmented(MTGCardInstance * card);
+    virtual Targetable * getTarget(int target);
+};
+
 //token creation event
 struct WEventTokenCreated : public WEventCardUpdate {
     WEventTokenCreated(MTGCardInstance * card);

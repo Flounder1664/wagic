@@ -683,6 +683,17 @@ Targetable * WEventCardMutated::getTarget(int target)
     return NULL;
 }
 
+WEventCardAugmented::WEventCardAugmented(MTGCardInstance * card) :
+    WEventCardUpdate(card)
+{
+}
+
+Targetable * WEventCardAugmented::getTarget(int target)
+{
+    if (target) return card;
+    return NULL;
+}
+
 Targetable * WEventCardActivated::getTarget(int target)
 {
     if (target) return card;

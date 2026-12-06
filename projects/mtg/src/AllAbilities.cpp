@@ -4914,6 +4914,8 @@ int AASetDie::resolve()
     }
     _target->lastRollResult = roll;
     _target->dieNumFaces = diefaces;
+    if (source->controller())
+        source->controller()->diceRolledThisTurn++;
     WEvent * e = NEW WEventCardRollDie(_target, source->controller()->getDisplayName());
     game->receiveEvent(e);
     vector<string>Win = parseBetween(abilityToAlter, "winability ", " winabilityend");
@@ -5933,6 +5935,232 @@ const string AANewTarget::getMenuText()
 AANewTarget * AANewTarget::clone() const
 {
     AANewTarget * a = NEW AANewTarget(*this);
+    a->oneShot = 1;
+    return a;
+}
+
+// Augment (Unstable): combine an augment card with a host
+AAAugment::AAAugment(GameObserver* observer, int id, MTGCardInstance * card, MTGCardInstance * _target, ManaCost * _cost) :
+ActivatedAbility(observer, id, card, _cost, 0)
+{
+    target = _target;
+}
+
+vector<string> AAAugment::hostEffects(MTGCardInstance * host)
+{
+    vector<string> effects;
+    if (!host)
+        return effects;
+    string text = (host->model && host->model->data) ? host->model->data->magicText : host->magicText;
+    vector<string> lines = split(text, '\n');
+    for (size_t i = 0; i < lines.size(); ++i)
+    {
+        string line = lines[i];
+        size_t b = line.find_first_not_of(" \t\r");
+        if (b == string::npos)
+            continue;
+        line = line.substr(b);
+        while (line.size() && (line[line.size() - 1] == '\r' || line[line.size() - 1] == ' '))
+            line.erase(line.size() - 1);
+        //triggers, activated abilities and statics are the host's own abilities, not its enters effect
+        if (line[0] == '@' || line[0] == '{')
+            continue;
+        if (line.find("aslongas") == 0 || line.find("lord(") == 0 || line.find("foreach(") == 0 || line.find("this(") == 0
+            || line.find("thisforeach(") == 0 || line.find("teach(") == 0)
+            continue;
+        effects.push_back(line);
+    }
+    return effects;
+}
+
+string AAAugment::combinedName(const string& augmentName, const string& hostName)
+{
+    if (!augmentName.size())
+        return hostName;
+    if (augmentName[augmentName.size() - 1] == '-')
+        return augmentName + hostName;
+    return augmentName + " " + hostName;
+}
+
+int AAAugment::resolve()
+{
+    MTGCardInstance * host = dynamic_cast<MTGCardInstance *>(target);
+    MTGCardInstance * aug = source;
+    if (!host || !aug || host == aug)
+        return 0;
+    if (!game->isInPlay(host) || !host->hasType("host") || !host->isCreature())
+        return 0;
+    if (!aug->has(Constants::AUGMENT) || game->isInPlay(aug))
+        return 0;
+    MTGGameZone * from = aug->currentZone;
+    if (!from)
+        return 0;
+
+    //what the augment brings, read from the card itself before it moves
+    MTGCard * augModel = aug->model;
+    string augName = (augModel && augModel->data) ? augModel->data->name : aug->name;
+    int augPower = (augModel && augModel->data) ? augModel->data->power : aug->power;
+    int augToughness = (augModel && augModel->data) ? augModel->data->toughness : aug->toughness;
+    uint8_t augColors = (augModel && augModel->data) ? augModel->data->colors : aug->colors;
+    vector<int> augTypes = aug->types;
+    string halves;
+    if (augModel && augModel->data && augModel->data->magicTexts.find("augment") != augModel->data->magicTexts.end())
+        halves = augModel->data->magicTexts["augment"];
+    else if (aug->magicTexts.find("augment") != aug->magicTexts.end())
+        halves = aug->magicTexts["augment"];
+
+    //Combining is not entering the battlefield: while it moves the card carries only the dummy
+    //Mutated type, so "whenever a creature enters" does not see it (putInZone restores the real
+    //types after the move event, and they are taken away again below).
+    for (int i = ((int)aug->types.size()) - 1; i >= 0; --i)
+        aug->removeType(aug->types[i]);
+    aug->setType("Mutated");
+    aug->mutation += 1; //zone triggers skip a moving augment component (TrCardAddedToZone)
+    Player * p = host->controller();
+    MTGCardInstance * comp = p->game->putInZone(aug, from, p->game->inPlay);
+    if (!comp)
+        return 0;
+
+    //the component: a hidden card that follows the host (ParentChildRule moves it with the host)
+    //no target: a card whose target left play is put into the graveyard by the attachment cleanup,
+    //but a component goes wherever the host went
+    comp->target = NULL;
+    comp->mutation += 1;
+    comp->parentCards.push_back(host);
+    host->childrenCards.push_back(comp);
+    comp->colors = 0;
+    for (int i = ((int)comp->types.size()) - 1; i >= 0; --i)
+        comp->removeType(comp->types[i]);
+    comp->setType("Mutated");
+    for (unsigned int i = 0; i < (unsigned int)Constants::NB_BASIC_ABILITIES; i++)
+        comp->basicAbilities[i] = 0;
+    comp->basicAbilities[(int)Constants::AUGMENT] = 1;
+    comp->basicAbilities[(int)Constants::INDESTRUCTIBLE] = 1;
+    comp->basicAbilities[(int)Constants::PROTECTIONBLACK] = 1;
+    comp->basicAbilities[(int)Constants::PROTECTIONBLUE] = 1;
+    comp->basicAbilities[(int)Constants::PROTECTIONGREEN] = 1;
+    comp->basicAbilities[(int)Constants::PROTECTIONRED] = 1;
+    comp->basicAbilities[(int)Constants::PROTECTIONWHITE] = 1;
+    comp->basicAbilities[(int)Constants::PROTECTIONFROMCOLOREDSPELLS] = 1;
+    TargetChooserFactory tcf(game);
+    TargetChooser * fromTc = tcf.createTargetChooser("*", comp);
+    if (fromTc)
+    {
+        fromTc->setAllZones();
+        game->addObserver(NEW ACantBeTargetFrom(game, game->mLayers->actionLayer()->getMaxId(), comp, comp, fromTc));
+    }
+    comp->mPropertiesChangedSinceLastUpdate = false;
+    game->addObserver(NEW AAugmentFollow(game, game->mLayers->actionLayer()->getMaxId(), comp, host));
+
+    //the combined creature: the host, changed in place
+    vector<string> effects = hostEffects(host);
+    host->setName(combinedName(augName, host->name));
+    host->power += augPower;
+    host->origpower += augPower;
+    host->basepower += augPower;
+    host->addToToughness(augToughness);
+    host->origtoughness += augToughness;
+    host->basetoughness += augToughness;
+    host->colors |= augColors;
+    host->removeType("host");
+    for (size_t i = 0; i < augTypes.size(); ++i)
+    {
+        if (augTypes[i] == Subtypes::TYPE_LEGENDARY)
+            continue;
+        if (!host->hasType(augTypes[i]))
+            host->addType(augTypes[i]);
+    }
+    if (augModel && augModel->data)
+    {
+        for (unsigned int i = 0; i < (unsigned int)Constants::NB_BASIC_ABILITIES; i++)
+            if (augModel->data->basicAbilities[i] && i != (unsigned int)Constants::AUGMENT)
+                host->basicAbilities[i] = 1;
+    }
+    host->mPropertiesChangedSinceLastUpdate = false;
+
+    //each trigger half of the augment, completed with each of the host's enters effects
+    AbilityFactory af(game);
+    vector<string> starts = split(halves, '\n');
+    for (size_t i = 0; i < starts.size(); ++i)
+    {
+        string start = starts[i];
+        while (start.size() && (start[start.size() - 1] == '\r' || start[start.size() - 1] == ' '))
+            start.erase(start.size() - 1);
+        if (!start.size())
+            continue;
+        for (size_t j = 0; j < effects.size(); ++j)
+        {
+            //host enters effects are often macros (_GNOMETOKEN_); expand them as getAbilities does
+            string line = AutoLineMacro::Process(start + effects[j]);
+            MTGAbility * a = af.parseMagicLine(line, game->mLayers->actionLayer()->getMaxId(), NULL, host);
+            if (a)
+            {
+                a->addToGame();
+                DebugTrace("AUGMENT: " << host->name << " gains \"" << line << "\"");
+            }
+        }
+    }
+
+    WEvent * e = NEW WEventCardAugmented(host);
+    game->receiveEvent(e);
+    return 1;
+}
+
+const string AAAugment::getMenuText()
+{
+    return "Augment";
+}
+
+AAugmentFollow::AAugmentFollow(GameObserver* observer, int id, MTGCardInstance * component, MTGCardInstance * _host) :
+MTGAbility(observer, id, component), host(_host)
+{
+}
+
+int AAugmentFollow::receiveEvent(WEvent * event)
+{
+    WEventZoneChange * z = dynamic_cast<WEventZoneChange *> (event);
+    if (!z || !z->card || !host)
+        return 0;
+    if (z->card != host && z->card->previous != host)
+        return 0;
+    if (!game->isInPlay(source))
+        return 0;
+    bool fromBattlefield = false, toBattlefield = false;
+    for (int i = 0; i < 2; ++i)
+    {
+        if (z->from == game->players[i]->game->inPlay) fromBattlefield = true;
+        if (z->to == game->players[i]->game->inPlay) toBattlefield = true;
+    }
+    if (!fromBattlefield || toBattlefield)
+        return 0;
+    MTGPlayerCards * og = source->owner->game;
+    MTGGameZone * dest = og->graveyard;
+    for (int i = 0; i < 2; ++i)
+    {
+        MTGPlayerCards * zg = game->players[i]->game;
+        if (z->to == zg->hand) dest = og->hand;
+        else if (z->to == zg->library) dest = og->library;
+        else if (z->to == zg->exile) dest = og->exile;
+        else if (z->to == zg->commandzone) dest = og->commandzone;
+        else if (z->to == zg->sideboard) dest = og->sideboard;
+    }
+    MTGCardInstance * component = source;
+    host = NULL;
+    forceDestroy = 1;
+    //component->mutation stays set on this old instance: zone triggers read it from the copy's previous
+    component->parentCards.clear();
+    component->controller()->game->putInZone(component, component->currentZone, dest);
+    return 1;
+}
+
+AAugmentFollow * AAugmentFollow::clone() const
+{
+    return NEW AAugmentFollow(*this);
+}
+
+AAAugment * AAAugment::clone() const
+{
+    AAAugment * a = NEW AAAugment(*this);
     a->oneShot = 1;
     return a;
 }

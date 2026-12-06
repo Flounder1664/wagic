@@ -1,0 +1,23 @@
+#Zombified combines from the graveyard for {4}{B} (Gnome-Made Engine becomes a 4/4 Zombie), then
+#"{2}{B}, exile a creature card from your graveyard" makes a Gnome, exiling Grizzly Bears.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:439464,Grizzly Bears
+inplay:439537
+manapool:{4}{B}{2}{B}
+[PLAYER2]
+[DO]
+439464
+439537
+439537
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:439537,439464,*,*
+exile:Grizzly Bears
+pt:439537=4/4
+type:439537=zombie
+[PLAYER2]
+[END]

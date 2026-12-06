@@ -381,7 +381,8 @@ class Constants
       GRANTIMPROVISE = 251, //likewise improvise (Inspiring Statuary)
       GRANTDELVE = 252,     //likewise delve (Teval)
       ROLLEXTRADIE = 253,   //its controller rolls one more die and ignores the lowest (Barbarian Class, Wyll, Pixie Guide)
-      NB_BASIC_ABILITIES = 254,
+      AUGMENT = 254,        //an Unstable augment card: combines with a host (combinehost); its autoaugment= lines are the trigger halves
+      NB_BASIC_ABILITIES = 255,
 
     RARITY_S = 'S',   //Special Rarity
     RARITY_M = 'M',   //Mythics

@@ -1740,6 +1740,10 @@ TriggeredAbility * AbilityFactory::parseTrigger(string s, string, int id, Spell 
     if (TargetChooser * tc = parseSimpleTC(s, "drawn", card))
         return NEW TrcardDrawn(observer, id, card, tc,once);
 
+    //An augment card was combined with this host (Unstable)
+    if (TargetChooser * tc = parseSimpleTC(s, "augmented", card))
+        return NEW TrCardAugmented(observer, id, card, tc, once);
+
     //Card is mutated
     if (TargetChooser * tc = parseSimpleTC(s, "mutated", card))
         return NEW TrCardMutated(observer, id, card, tc, once, limitOnceATurn);
@@ -6334,6 +6338,14 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         a->oneShot = 1;
         if(s.find("untp") != string::npos)
             ((AANewTarget*)a)->untap = true;
+        return a;
+    }
+
+    //augment: combine this augment card with the targeted host (Unstable)
+    if (s.find("combinehost") != string::npos)
+    {
+        MTGAbility * a = NEW AAAugment(observer, id, card, target);
+        a->oneShot = 1;
         return a;
     }
 

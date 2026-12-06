@@ -1,0 +1,28 @@
+#Ninja on Gnome-Made Engine: 3/2, augmented at instant speed in the beginning-of-combat step (a
+#sorcery-speed augment could not be activated there). Its combat damage to the opponent makes a Gnome.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:439450
+inplay:439537,Swamp,Sol Ring
+[PLAYER2]
+[DO]
+next
+Swamp
+Sol Ring
+439450
+439537
+endinterruption
+next
+439537
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:439537,439450,Swamp,Sol Ring,*,*
+pt:439537=3/2
+[PLAYER2]
+life:17
+[END]

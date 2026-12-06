@@ -1,0 +1,21 @@
+#Half-Squirrel, Half- on Gnome-Made Engine: 1/2. Casting Grizzly Bears (nontoken) makes a Gnome; that
+#Gnome is a token, so it does not trigger again. Exactly one new Gnome.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:439500,Grizzly Bears
+inplay:439537
+manapool:{G}{1}{G}
+[PLAYER2]
+[DO]
+439500
+439537
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:439537,439500,Grizzly Bears,*,*
+pt:439537=1/2
+type:439537=squirrel
+[PLAYER2]
+[END]

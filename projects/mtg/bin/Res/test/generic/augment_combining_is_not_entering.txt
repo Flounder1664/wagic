@@ -1,0 +1,22 @@
+#Combining is not entering: Half-Squirrel, Half-Gnome-Made Engine ("whenever a nontoken creature
+#enters, create a Gnome") watches Serpentine combine with Crafty Octopus, and makes no Gnome.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:439500,439509
+inplay:439537,439419
+manapool:{G}{2}{G}
+[PLAYER2]
+[DO]
+439500
+439537
+endinterruption
+439509
+439419
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:439537,439500,439419,439509,*
+pt:439419=4/6
+[PLAYER2]
+[END]

@@ -1,0 +1,26 @@
+#Half-Kitten, Half- on Gnome-Made Engine (3/4): Lava Axe aimed at myself deals me 5, and the combined
+#creature makes a Gnome. Lava Axe at the opponent first makes none.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:439398,Lava Axe,Shock
+inplay:439537
+manapool:{2}{W}{4}{R}{R}
+[PLAYER2]
+[DO]
+439398
+439537
+Shock
+p2
+Lava Axe
+p1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:439537,439398,*,*
+graveyard:Lava Axe,Shock
+pt:439537=3/4
+life:15
+[PLAYER2]
+life:18
+[END]

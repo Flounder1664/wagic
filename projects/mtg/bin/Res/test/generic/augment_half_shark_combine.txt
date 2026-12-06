@@ -1,0 +1,25 @@
+#Half-Shark, Half- augments Gnome-Made Engine (seeding the Engine makes one Gnome): one 5/5 Shark
+#Construct, no longer a Host, the augment card under it. At your next upkeep the combined creature
+#makes another Gnome: the Engine's enters effect, completed by the Shark's upkeep trigger.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:439424
+inplay:439537
+manapool:{5}{U}
+[PLAYER2]
+[DO]
+439424
+439537
+eot
+eot
+next
+next
+[ASSERT]
+DRAW
+[PLAYER1]
+inplay:439537,439424,*,*
+pt:439537=5/5
+type:439537=shark,construct,-host
+[PLAYER2]
+[END]

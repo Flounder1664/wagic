@@ -1,0 +1,25 @@
+#The combined creature is bounced: the host and the augment card both return to hand, and the host is
+#Gnome-Made Engine again (it can be cast and makes its own Gnome).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:439504,Unsummon
+inplay:439537
+manapool:{2}{G}{U}{4}
+[PLAYER2]
+[DO]
+439504
+439537
+Unsummon
+439537
+439537
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:439504
+inplay:439537,*,*
+graveyard:Unsummon
+pt:439537=2/2
+type:439537=host
+[PLAYER2]
+[END]
