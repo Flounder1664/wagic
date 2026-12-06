@@ -1,0 +1,28 @@
+#Widespread Thieving: hideaway exiles Lightning Bolt; casting Lightning Helix (multicolored) makes a Treasure, then paying WUBRG plays the Bolt free at player 2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Widespread Thieving
+hand:Lightning Helix
+library:Mountain,Island,Swamp,Plains,Forest,Lightning Bolt
+manapool:{R}{W}{W}{U}{B}{R}{G}
+[PLAYER2]
+[DO]
+choice 0
+Lightning Bolt
+revealdone
+Lightning Helix
+p2
+choice 0
+Lightning Bolt
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Widespread Thieving,Treasure
+graveyard:Lightning Helix,Lightning Bolt
+library:*,*,*,*,*
+life:23
+[PLAYER2]
+life:14
+[END]

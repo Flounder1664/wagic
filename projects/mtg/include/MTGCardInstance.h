@@ -102,6 +102,7 @@ public:
     bool exerted;
     bool turningOver;
     bool isMorphed;
+    bool exiledFaceDown; //exiled face down (hideaway): drawn as a card back, its owner may look
     int isFlipped;
     int isCommander;
     int isRingBearer;

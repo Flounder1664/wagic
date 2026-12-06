@@ -1,0 +1,20 @@
+#Frontline Heroism: Unsummon on an opponent's creature - not a creature you control, so no Soldier and no copy.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Frontline Heroism,Grizzly Bears
+hand:Unsummon
+manapool:{U}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Unsummon
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Frontline Heroism,Soldier,Grizzly Bears
+graveyard:Unsummon
+[PLAYER2]
+hand:Hill Giant
+[END]

@@ -1,0 +1,26 @@
+#Rabble Rousing: seven creatures, two attack - two Citizens make nine, so no offer: Ornithopter stays exiled.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Rabble Rousing,Grizzly Bears,Hill Giant,Memnite,Memnite,Memnite,Memnite,Memnite
+library:Island,Swamp,Plains,Forest,Ornithopter
+[PLAYER2]
+[DO]
+choice 0
+Ornithopter
+revealdone
+next
+next
+Grizzly Bears
+Hill Giant
+next
+choice 0
+Ornithopter
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:Rabble Rousing,Grizzly Bears,Hill Giant,Memnite,Memnite,Memnite,Memnite,Memnite,*,*
+exile:Ornithopter
+library:*,*,*,*
+[PLAYER2]
+[END]

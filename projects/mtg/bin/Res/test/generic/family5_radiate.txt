@@ -1,0 +1,29 @@
+#Radiate: player 2 answers player 1's Lightning Bolt at Hill Giant. One copy for each other creature and player the Bolt could target: Grizzly Bears and both players. Lands are not legal Bolt targets.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Lightning Bolt
+manapool:{R}
+inplay:Mountain
+[PLAYER2]
+inplay:Hill Giant,Grizzly Bears
+hand:Radiate
+manapool:{3}{R}{R}
+[DO]
+Lightning Bolt
+Hill Giant
+no
+yes
+Radiate
+Lightning Bolt
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Mountain
+graveyard:Lightning Bolt
+life:17
+[PLAYER2]
+graveyard:Hill Giant,Grizzly Bears,Radiate
+life:17
+[END]

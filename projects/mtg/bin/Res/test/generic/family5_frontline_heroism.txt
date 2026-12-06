@@ -1,0 +1,19 @@
+#Frontline Heroism: Unsummon on Grizzly Bears makes a Soldier, and the copy of Unsummon bounces that new Soldier (a token, so it is gone). The Soldier made when Frontline Heroism entered stays.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Frontline Heroism,Grizzly Bears
+hand:Unsummon
+manapool:{U}
+[PLAYER2]
+[DO]
+Unsummon
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Frontline Heroism,Soldier
+hand:Grizzly Bears
+graveyard:Unsummon
+[PLAYER2]
+[END]

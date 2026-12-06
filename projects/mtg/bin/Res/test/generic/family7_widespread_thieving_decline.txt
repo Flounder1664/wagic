@@ -1,0 +1,28 @@
+#Widespread Thieving: decline to pay WUBRG - the Treasure is still made and the Bolt stays exiled.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Widespread Thieving
+hand:Lightning Helix
+library:Mountain,Island,Swamp,Plains,Forest,Lightning Bolt
+manapool:{R}{W}{W}{U}{B}{R}{G}
+[PLAYER2]
+[DO]
+choice 0
+Lightning Bolt
+revealdone
+Lightning Helix
+p2
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Widespread Thieving,Treasure
+graveyard:Lightning Helix
+exile:Lightning Bolt
+library:*,*,*,*,*
+manapool:{W}{U}{B}{R}{G}
+life:23
+[PLAYER2]
+life:17
+[END]

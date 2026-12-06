@@ -277,6 +277,7 @@ void MTGCardInstance::initMTGCI()
     suspended = false;
     isBestowed = false;
     isFacedown = false;
+    exiledFaceDown = false;
     castMethod = Constants::NOT_CAST;
     mPropertiesChangedSinceLastUpdate = false;
     stillNeeded = true;
@@ -485,6 +486,10 @@ int MTGCardInstance::removeType(int id, int removeAll)
 
 string MTGCardInstance::faceDownKind()
 {
+    //a card exiled face down (hideaway) shows the plain card back; leaving exile makes a new
+    //instance, so the flag goes with it
+    if (exiledFaceDown)
+        return "morph";
     //a copy of a face-down creature is renamed "Morph" without the flag
     if (!isMorphed && !(isACopier && name == "Morph"))
         return "";

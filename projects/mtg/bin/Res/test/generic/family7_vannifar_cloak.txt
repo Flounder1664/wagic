@@ -1,0 +1,19 @@
+#Vannifar, Evolved Enigma: at the beginning of combat choose cloak - Hill Giant from hand goes onto the battlefield face down as a 2/2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:646795
+hand:Hill Giant
+[PLAYER2]
+[DO]
+next
+choice 0
+Hill Giant
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+inplay:646795,*
+type:Hill Giant=facedown:manifest
+pt:Hill Giant=2/2
+[PLAYER2]
+[END]
