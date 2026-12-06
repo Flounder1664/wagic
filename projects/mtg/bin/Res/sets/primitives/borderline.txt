@@ -131810,6 +131810,7 @@ toughness=2
 [/card]
 [card]
 name=Wyll, Blade of Frontiers
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): roll message lists each die and the kept one (35).
 #VERIFIED IN GAME 2026-12-06 (John, scenario queue): with Barbarian Class: one roll, one +1/+1 counter (12).
 abilities=backgroundpartner,rollextradie
 auto=@dierolled(*|battlefield,stack) from(controller):name(+1/+1 counter) counter(1/1)
@@ -152919,6 +152920,7 @@ toughness=5
 [/card]
 [card]
 name=Rakish Revelers
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): casting from exile clears the land's extra mana abilities (36).
 #VERIFIED IN GAME 2026-12-06 (John, scenario queue): exiled onto a land, the land taps for R/G/W (10); cast from exile, the land loses those abilities (11).
 auto=_CITIZENTOKEN_
 autohand={2}{E}:name(Exile it: a land taps for R, G or W) target(land|mybattlefield) counter(0/0,1,Revelers)
@@ -153425,6 +153427,7 @@ subtype=Nixilis
 [/card]
 [card]
 name=Rabble Rousing
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): hideaway exiles the card face down, shown as a card back (30).
 auto=name(Hideaway 5) reveal:5 optionone name(Exile a card face down) target(*|reveal) imprint facedown optiononeend optiontwo name(Put the rest on the bottom) all(*|reveal) bottomoflibrary optiontwoend revealend
 auto=@combat(attacking) source(creature|mybattlefield):name(Play the hidden card free) if type(creature|mybattlefield)~morethan~9 then transforms((,newability[may name(Play the hidden card free) target(*[evictname]|myexile) activate castcard(normal)])) ueot
 auto=@combat(attacking) source(creature|mybattlefield):name(Create a Citizen) _CITIZENTOKEN_
@@ -153455,6 +153458,7 @@ type=Enchantment
 [/card]
 [card]
 name=Widespread Thieving
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): declining WUBRG is labelled Don't pay (33).
 #VERIFIED IN GAME 2026-12-06 (John, scenario queue): face-down hideaway, Treasure on a multicolored spell, declining WUBRG keeps the card hidden (24).
 auto=name(Hideaway 5) reveal:5 optionone name(Exile a card face down) target(*|reveal) imprint facedown optiononeend optiontwo name(Put the rest on the bottom) all(*|reveal) bottomoflibrary optiontwoend revealend
 auto=@movedTo(*[multicolor]|mystack) restriction{compare(hasevict)~morethan~0}:pay[[{W}{U}{B}{R}{G}]] name(Pay WUBRG to play the hidden card) target(*[evictname]|myexile) activate castcard(normal)?name(Don't pay) donothing
@@ -162238,6 +162242,7 @@ type=Instant
 [/card]
 [card]
 name=Twins of Discord
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): menu options keep their labels (31).
 #VERIFIED IN GAME 2026-12-06 (John, scenario queue): Odd/Even menu, odd mana value creatures must block, even can't (16).
 auto=@combat(attacking) source(creature|mybattlefield) turnlimited:ability$!choice name(Odd: odd mana values can't block) all(creature[cmcodd]|battlefield) cantblock ueot _ choice name(Even: even mana values can't block) all(creature[cmceven]|battlefield) cantblock ueot!$ controller
 #Bloodthirst 2 for other colorless creatures: the two counters land as they enter (a trigger, not "enters with").
@@ -162252,6 +162257,7 @@ toughness=6
 [/card]
 [card]
 name=Zimone's Hypothesis
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): menu options keep their labels (32).
 #VERIFIED IN GAME 2026-12-06 (John, scenario queue): four-way menu, counter then odd returns odd creatures and keeps the countered one (17).
 #The counter and the odd/even choice are one menu, so the counter is on before the bounce.
 auto=ability$!choice name(Counter, then odd) target(creature) counter(1/1) && all(creature[powerodd]|battlefield) moveto(ownerhand) _ choice name(Counter, then even) target(creature) counter(1/1) && all(creature[powereven]|battlefield) moveto(ownerhand) _ choice name(No counter, odd) all(creature[powerodd]|battlefield) moveto(ownerhand) _ choice name(No counter, even) all(creature[powereven]|battlefield) moveto(ownerhand)!$ controller
@@ -162261,6 +162267,7 @@ type=Instant
 [/card]
 [card]
 name=Last Thoughts
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): encoded creature shows an Encoded counter (34).
 #VERIFIED IN GAME 2026-12-06 (John, scenario queue): cipher menu encodes on a creature, combat damage offers a free copy, card stays in exile (18).
 auto=draw:1 controller
 auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Last Thoughts) activate castcard(copied named!:Last Thoughts:!)])) forever && counter(0/0,1,Encoded Last Thoughts) && all(this|mygraveyard) moveto(exile)
@@ -162395,6 +162402,7 @@ type=Enchantment
 [/card]
 [card]
 name=Vannifar, Evolved Enigma
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): cloak mode labelled Cloak, the creature shows A Mysterious Creature (29).
 #VERIFIED IN GAME 2026-12-06 (John, scenario queue): counters mode puts +1/+1 only on colorless creatures (22).
 auto=@each my combatbegins:ability$!choice name(Cloak a card from your hand) target(*|myhand) cloak _ choice name(Put a +1/+1 counter on each colorless creature you control) all(creature[colorless]|mybattlefield) counter(1/1)!$ controller
 text=At the beginning of combat on your turn, choose one -- * Cloak a card from your hand. (Put it onto the battlefield face down as a 2/2 creature with ward {2}. Turn it face up any time for its mana cost if it's a creature card.) -- * Put a +1/+1 counter on each colorless creature you control.
@@ -163271,6 +163279,7 @@ toughness=+3
 [/card]
 [card]
 name=Half-Squirrel, Half-
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): augmented host drawn as one combined picture (28).
 #VERIFIED IN GAME 2026-12-06 (John, scenario queue): augmented Shaggy Camel from hand; preview lists the combined creature (scenario 25).
 abilities=augment
 autohand={G}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
