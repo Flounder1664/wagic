@@ -762,13 +762,14 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
     {
         intValue = (s == "lifegain")?target->controller()->lifeGainedThisTurn:target->controller()->opponent()->lifeGainedThisTurn;
     }
-    else if (s == "pdicerolled" || s == "odicerolled") //dice rolled this turn by you / your opponent
+    else if (s == "pdcount" || s == "odcount" || s == "pdicerolled" || s == "odicerolled")
     {
-        intValue = (s == "pdicerolled")?target->controller()->diceRolledThisTurn:target->controller()->opponent()->diceRolledThisTurn;
-    }
-    else if (s == "pdcount" || s == "odcount")
-    {
-        intValue = (s == "pdcount")?target->controller()->damageCount:target->controller()->opponent()->damageCount;
+        //pdicerolled/odicerolled: dice rolled this turn by you / your opponent (Multi-Headed).
+        //Folded into this branch so the else-if chain gets no deeper (MSVC C1061).
+        if (s == "pdicerolled" || s == "odicerolled")
+            intValue = (s == "pdicerolled")?target->controller()->diceRolledThisTurn:target->controller()->opponent()->diceRolledThisTurn;
+        else
+            intValue = (s == "pdcount")?target->controller()->damageCount:target->controller()->opponent()->damageCount;
     }
     else if (s == "pdnoncount" || s == "odnoncount")
     {
