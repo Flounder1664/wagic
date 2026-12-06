@@ -4569,6 +4569,7 @@ toughness=2
 [/card]
 [card]
 name=Archipelagore
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): mutated over Grizzly Bears; preview lists the mutated pile (scenario 26).
 abilities=mutate
 otherrestriction=type(creature[-human]|mybattlefield)~morethan~0
 auto=@movedTo(mytgt|graveyard) from(battlefield):all(this) moveTo(myGraveyard)
@@ -7946,6 +7947,7 @@ toughness=2
 [/card]
 [card]
 name=Barbarian Class
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): level 2 with Wyll: one roll only, no repeated die prompt (12).
 abilities=rollextradie
 auto=counter(0/0,1,Level)
 auto=this(variable{hascntlevel}=1) {1}{R}:name(Level 2) counter(0/0,1,Level) asSorcery
@@ -74877,6 +74879,7 @@ type=Enchantment
 [/card]
 [card]
 name=Molten Exhale
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): behold a Dragon from hand gives flash on the opponent's end step, Dragon stays in hand (02).
 abilities=asflash
 restriction=can play Sorcery
 other={1}{R} name(Behold a Dragon)
@@ -131807,6 +131810,7 @@ toughness=2
 [/card]
 [card]
 name=Wyll, Blade of Frontiers
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): with Barbarian Class: one roll, one +1/+1 counter (12).
 abilities=backgroundpartner,rollextradie
 auto=@dierolled(*|battlefield,stack) from(controller):name(+1/+1 counter) counter(1/1)
 text=If you would roll one or more dice, instead roll that many dice plus one and ignore the lowest roll. -- Whenever you roll one or more dice, put a +1/+1 counter on Wyll, Blade of Frontiers. -- Choose a Background (You can have a Background as a second commander.)
@@ -134210,6 +134214,7 @@ toughness=1
 [/card]
 [card]
 name=Adrenaline Jockey
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): casting a spell on the opponent's turn deals you 4 (09).
 auto=@movedTo(*|mystack) restriction{opponentturnonly}:name(4 damage to its caster) damage:4 controller
 auto=@movedTo(*|opponentstack) restriction{myturnonly}:name(4 damage to its caster) damage:4 opponent
 auto=@counteradded(0/0.1.exhaust) from(*|myBattlefield):counter(1/1)
@@ -134287,6 +134292,7 @@ toughness=5
 [/card]
 [card]
 name=Karai, Future of the Foot
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): sneaked, combat damage returns a creature card from graveyard to the battlefield (08).
 #Sneak is Wagic's ninjutsu here; "sneaked" is 1 the turn she was put onto the battlefield by it.
 autohand={2}{W}{B}{N}:ninjutsu
 auto=@combatdamaged(player) from(this) restriction{compare(sneaked)~equalto~0}:may target(creature|mygraveyard) moveto(hand)
@@ -134323,6 +134329,7 @@ toughness=1
 [/card]
 [card]
 name=Leonardo, Leader in Blue
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): sneak in declare blockers, +2/+0 to your creatures (06).
 autohand={3}{W}{W}{N}:ninjutsu
 auto=if compare(sneaked)~morethan~0 then all(creature|mybattlefield) 2/0 ueot
 auto={1}{W}:first strike ueot
@@ -134408,6 +134415,7 @@ toughness=3
 [/card]
 [card]
 name=Turncoat Kunoichi
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): sneaked, exiled card stays exiled after she dies (07).
 autohand={2}{W}{B}{N}:ninjutsu
 auto=if compare(sneaked)~equalto~0 then (blink)forsrc target(creature|opponentbattlefield)
 auto=if compare(sneaked)~morethan~0 then target(creature|opponentbattlefield) moveto(exile)
@@ -138609,6 +138617,7 @@ type=Instant
 [/card]
 [card]
 name=Wastescape Battlemage
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): both kickers paid, exile and bounce both happen (04).
 abilities=hasotherkicker
 other={2}{C}{U} name(Kicker Blue)
 kicker={G} name(Kicker Green or both)
@@ -146998,6 +147007,7 @@ subtype=Equipment
 [/card]
 [card]
 name=Deepfathom Echo
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): explore then copy menu, reverts at end of turn (20).
 auto=@each my combatbegins:explore:1 && transforms((,newability[may name(Become a copy of another creature) target(other creature|mybattlefield) copy options(untilend)])) oneshot
 text=At the beginning of combat on your turn, this creature explores. Then you may have it become a copy of another creature you control until end of turn. (To have this creature explore, reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)
 mana={2}{G}{U}
@@ -148380,6 +148390,7 @@ toughness=2
 [/card]
 [card]
 name=Lost Days
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): owner chooses where the card goes, you are not asked; Clue made (13).
 #The target's owner answers the menu ("!$ owner"); the menu's abilities act on the targeted card.
 target=*[creature;enchantment]
 auto=_CLUE_
@@ -152908,6 +152919,7 @@ toughness=5
 [/card]
 [card]
 name=Rakish Revelers
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): exiled onto a land, the land taps for R/G/W (10); cast from exile, the land loses those abilities (11).
 auto=_CITIZENTOKEN_
 autohand={2}{E}:name(Exile it: a land taps for R, G or W) target(land|mybattlefield) counter(0/0,1,Revelers)
 #The land's new ability is granted from exile, so it ends when this card leaves exile (is cast).
@@ -152916,6 +152928,8 @@ autoexile=lord(land[counter{0/0.1.Revelers}]|mybattlefield) {T}:Add{R}
 autoexile=lord(land[counter{0/0.1.Revelers}]|mybattlefield) {T}:Add{G}
 autoexile=lord(land[counter{0/0.1.Revelers}]|mybattlefield) {T}:Add{W}
 autoexile=canplayfromexile
+#Cast (from exile): the land's mark goes with the ability, or the land keeps reading "Revelers 1".
+autostack=all(land[counter{0/0.1.Revelers}]|mybattlefield) counter(0/0,-1,Revelers)
 text=When this creature enters, create a 1/1 green and white Citizen creature token. -- {2}, Exile this card from your hand: Target land gains "{T}: Add {R}, {G}, or {W}" until this card is cast from exile. You may cast this card for as long as it remains exiled.
 mana={2}{R}{G}{W}
 type=Creature
@@ -153441,8 +153455,9 @@ type=Enchantment
 [/card]
 [card]
 name=Widespread Thieving
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): face-down hideaway, Treasure on a multicolored spell, declining WUBRG keeps the card hidden (24).
 auto=name(Hideaway 5) reveal:5 optionone name(Exile a card face down) target(*|reveal) imprint facedown optiononeend optiontwo name(Put the rest on the bottom) all(*|reveal) bottomoflibrary optiontwoend revealend
-auto=@movedTo(*[multicolor]|mystack) restriction{compare(hasevict)~morethan~0}:pay[[{W}{U}{B}{R}{G}]] name(Pay WUBRG to play the hidden card) target(*[evictname]|myexile) activate castcard(normal)?donothing
+auto=@movedTo(*[multicolor]|mystack) restriction{compare(hasevict)~morethan~0}:pay[[{W}{U}{B}{R}{G}]] name(Pay WUBRG to play the hidden card) target(*[evictname]|myexile) activate castcard(normal)?name(Don't pay) donothing
 auto=@movedTo(*[multicolor]|mystack):name(Create a Treasure) _TREASURE_
 text=Hideaway 5 (When this enchantment enters, look at the top five cards of your library, exile one face down, then put the rest on the bottom in a random order.) -- Whenever you cast a multicolored spell, create a Treasure token. Then you may pay {W}{U}{B}{R}{G}. If you do, you may play the exiled card without paying its mana cost.
 mana={2}{R}
@@ -161240,6 +161255,7 @@ type=Instant
 [/card]
 [card]
 name=Fire Magic
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): tier menu lists Fire/Fira/Firaga, Fira asks {2} more (03).
 abilities=hasotherkicker
 kicker={2} name(Fira)
 other={5}{R} name(Firaga)
@@ -161552,6 +161568,7 @@ type=Sorcery
 [/card]
 [card]
 name=Ureni's Rebuff
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): harmonize offers both creatures to tap, cost drops to {2}{U}, bounce resolves (scenario 01).
 target=creature
 auto=moveto(ownerhand)
 flashback={5}{U}{harmonize}
@@ -161878,6 +161895,7 @@ toughness=3
 [/card]
 [card]
 name=Chief Engineer
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): granted Convoke option on an artifact spell, creature tapped to pay (05).
 auto=lord(artifact[-land]|mycastingzone) grantconvoke
 text=Artifact spells you cast have convoke. (Your creatures can help cast those spells. Each creature you tap while casting an artifact spell pays for {1} or one mana of that creature's color.)
 mana={1}{U}
@@ -162196,6 +162214,7 @@ toughness=3
 [/card]
 [card]
 name=Emissary Green
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): vote menu, profit vote gives two Treasures (15).
 #Votes: each player answers a menu; each vote's share is applied as it is cast, which totals
 #the same as counting the votes (twice the profit votes in Treasures, a counter per security vote).
 auto=@combat(attacking) source(this):ability$!choice name(Vote profit: two Treasures) token(Treasure)*2 controller _ choice name(Vote security: +1/+1 counter on each of your creatures) all(creature|mybattlefield) counter(1/1)!$ controller
@@ -162209,6 +162228,7 @@ toughness=3
 [/card]
 [card]
 name=Intrude on the Mind
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): pile window, opponent picks a pile, Thopter sized by cards in graveyard (14).
 #You split the five: the cards you pick are the first pile, the rest the second. Both wait in
 #exile, tagged, while the opponent's menu picks the pile that goes to your hand.
 auto=reveal:5 optionone name(Pick the first pile) target(<anyamount>*|reveal) moveto(myexile) and!( counter(0/0,1,IntrudePileA) )! optiononeend optiontwo name(The rest are the second pile) all(*|reveal) moveto(myexile) and!( counter(0/0,1,IntrudePileB) )! optiontwoend afterrevealed ability$!choice name(Give them the first pile) token(Thopter,Artifact Creature Thopter,0/0,colorless flying) controller and!( counter(1/1,type:*[counter{0/0.1.IntrudePileB}]:exile) )! && all(*[counter{0/0.1.IntrudePileA}]|exile) moveto(ownerhand) && all(*[counter{0/0.1.IntrudePileB}]|exile) moveto(ownergraveyard) _ choice name(Give them the second pile) token(Thopter,Artifact Creature Thopter,0/0,colorless flying) controller and!( counter(1/1,type:*[counter{0/0.1.IntrudePileA}]:exile) )! && all(*[counter{0/0.1.IntrudePileB}]|exile) moveto(ownerhand) && all(*[counter{0/0.1.IntrudePileA}]|exile) moveto(ownergraveyard)!$ opponent afterrevealedend revealend
@@ -162218,6 +162238,7 @@ type=Instant
 [/card]
 [card]
 name=Twins of Discord
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): Odd/Even menu, odd mana value creatures must block, even can't (16).
 auto=@combat(attacking) source(creature|mybattlefield) turnlimited:ability$!choice name(Odd: odd mana values can't block) all(creature[cmcodd]|battlefield) cantblock ueot _ choice name(Even: even mana values can't block) all(creature[cmceven]|battlefield) cantblock ueot!$ controller
 #Bloodthirst 2 for other colorless creatures: the two counters land as they enter (a trigger, not "enters with").
 #odcount is the damage dealt to the opponent this turn, the same count ABloodThirst reads.
@@ -162231,6 +162252,7 @@ toughness=6
 [/card]
 [card]
 name=Zimone's Hypothesis
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): four-way menu, counter then odd returns odd creatures and keeps the countered one (17).
 #The counter and the odd/even choice are one menu, so the counter is on before the bounce.
 auto=ability$!choice name(Counter, then odd) target(creature) counter(1/1) && all(creature[powerodd]|battlefield) moveto(ownerhand) _ choice name(Counter, then even) target(creature) counter(1/1) && all(creature[powereven]|battlefield) moveto(ownerhand) _ choice name(No counter, odd) all(creature[powerodd]|battlefield) moveto(ownerhand) _ choice name(No counter, even) all(creature[powereven]|battlefield) moveto(ownerhand)!$ controller
 text=You may put a +1/+1 counter on a creature. Then choose odd or even. Return each creature with power of the chosen quality to its owner's hand. (Zero is even.)
@@ -162239,8 +162261,9 @@ type=Instant
 [/card]
 [card]
 name=Last Thoughts
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): cipher menu encodes on a creature, combat damage offers a free copy, card stays in exile (18).
 auto=draw:1 controller
-auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Last Thoughts) activate castcard(copied named!:Last Thoughts:!)])) forever && all(this|mygraveyard) moveto(exile)
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Last Thoughts) activate castcard(copied named!:Last Thoughts:!)])) forever && counter(0/0,1,Encoded) && all(this|mygraveyard) moveto(exile)
 text=Draw a card. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
 mana={3}{U}
 type=Sorcery
@@ -162249,7 +162272,7 @@ type=Sorcery
 name=Shadow Slice
 target=opponent
 auto=life:-3
-auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Shadow Slice) activate castcard(copied named!:Shadow Slice:!)])) forever && all(this|mygraveyard) moveto(exile)
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Shadow Slice) activate castcard(copied named!:Shadow Slice:!)])) forever && counter(0/0,1,Encoded) && all(this|mygraveyard) moveto(exile)
 text=Target opponent loses 3 life. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
 mana={4}{B}
 type=Sorcery
@@ -162258,7 +162281,7 @@ type=Sorcery
 name=Mental Vapors
 target=player
 auto=ability$!name(Discard a card) target(*|myhand) reject!$ targetedplayer
-auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Mental Vapors) activate castcard(copied named!:Mental Vapors:!)])) forever && all(this|mygraveyard) moveto(exile)
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Mental Vapors) activate castcard(copied named!:Mental Vapors:!)])) forever && counter(0/0,1,Encoded) && all(this|mygraveyard) moveto(exile)
 text=Target player discards a card. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
 mana={3}{B}
 type=Sorcery
@@ -162267,7 +162290,7 @@ type=Sorcery
 name=Paranoid Delusions
 target=player
 auto=deplete:3
-auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Paranoid Delusions) activate castcard(copied named!:Paranoid Delusions:!)])) forever && all(this|mygraveyard) moveto(exile)
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Paranoid Delusions) activate castcard(copied named!:Paranoid Delusions:!)])) forever && counter(0/0,1,Encoded) && all(this|mygraveyard) moveto(exile)
 text=Target player mills three cards. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
 mana={U}{B}
 type=Sorcery
@@ -162276,7 +162299,7 @@ type=Sorcery
 name=Midnight Recovery
 target=creature|mygraveyard
 auto=moveto(hand)
-auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Midnight Recovery) activate castcard(copied named!:Midnight Recovery:!)])) forever && all(this|mygraveyard) moveto(exile)
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Midnight Recovery) activate castcard(copied named!:Midnight Recovery:!)])) forever && counter(0/0,1,Encoded) && all(this|mygraveyard) moveto(exile)
 text=Return target creature card from your graveyard to your hand. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
 mana={3}{B}
 type=Sorcery
@@ -162285,7 +162308,7 @@ type=Sorcery
 name=Writ of Return
 target=creature|mygraveyard
 auto=moveto(mybattlefield) and!(tap(noevent))!
-auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Writ of Return) activate castcard(copied named!:Writ of Return:!)])) forever && all(this|mygraveyard) moveto(exile)
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Writ of Return) activate castcard(copied named!:Writ of Return:!)])) forever && counter(0/0,1,Encoded) && all(this|mygraveyard) moveto(exile)
 text=Return target creature card from your graveyard to the battlefield tapped. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
 mana={3}{B}{B}
 type=Sorcery
@@ -162294,7 +162317,7 @@ type=Sorcery
 name=Hands of Binding
 target=creature|opponentbattlefield
 auto=freeze
-auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Hands of Binding) activate castcard(copied named!:Hands of Binding:!)])) forever && all(this|mygraveyard) moveto(exile)
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Hands of Binding) activate castcard(copied named!:Hands of Binding:!)])) forever && counter(0/0,1,Encoded) && all(this|mygraveyard) moveto(exile)
 text=Tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
 mana={1}{U}
 type=Sorcery
@@ -162303,7 +162326,7 @@ type=Sorcery
 name=Voidwalk
 target=creature
 auto=(blink)ueot
-auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Voidwalk) activate castcard(copied named!:Voidwalk:!)])) forever && all(this|mygraveyard) moveto(exile)
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Voidwalk) activate castcard(copied named!:Voidwalk:!)])) forever && counter(0/0,1,Encoded) && all(this|mygraveyard) moveto(exile)
 text=Exile target creature. Return it to the battlefield under its owner's control at the beginning of the next end step. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
 mana={3}{U}
 type=Sorcery
@@ -162311,7 +162334,7 @@ type=Sorcery
 [card]
 name=Call of the Nightwing
 auto=token(Horror,Creature Horror,1/1,blue,black,flying)
-auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Call of the Nightwing) activate castcard(copied named!:Call of the Nightwing:!)])) forever && all(this|mygraveyard) moveto(exile)
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Call of the Nightwing) activate castcard(copied named!:Call of the Nightwing:!)])) forever && counter(0/0,1,Encoded) && all(this|mygraveyard) moveto(exile)
 text=Create a 1/1 blue and black Horror creature token with flying. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
 mana={2}{U}{B}
 type=Sorcery
@@ -162320,7 +162343,7 @@ type=Sorcery
 name=Stolen Identity
 target=artifact,creature
 auto=clone
-auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Stolen Identity) activate castcard(copied named!:Stolen Identity:!)])) forever && all(this|mygraveyard) moveto(exile)
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Stolen Identity) activate castcard(copied named!:Stolen Identity:!)])) forever && counter(0/0,1,Encoded) && all(this|mygraveyard) moveto(exile)
 text=Create a token that's a copy of target artifact or creature. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
 mana={4}{U}{U}
 type=Sorcery
@@ -162331,13 +162354,14 @@ target=player
 auto=life:-1
 auto=ability$!name(Discard a card) target(*|myhand) reject!$ targetedplayer
 auto=ability$!name(Sacrifice a permanent) notaTarget(*|mybattlefield) sacrifice!$ targetedplayer
-auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Undercity Plague) activate castcard(copied named!:Undercity Plague:!)])) forever && all(this|mygraveyard) moveto(exile)
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Undercity Plague) activate castcard(copied named!:Undercity Plague:!)])) forever && counter(0/0,1,Encoded) && all(this|mygraveyard) moveto(exile)
 text=Target player loses 1 life, discards a card, then sacrifices a permanent of their choice. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
 mana={4}{B}{B}
 type=Sorcery
 [/card]
 [card]
 name=Radiate
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): Bolt copied to each other creature and player, original target skipped (19).
 target=*[instant;sorcery]|stack
 auto=castcard(copied noevent spreadto!:other:!)
 text=Choose target instant or sorcery spell that targets only a single permanent or player. Copy that spell for each other permanent or player the spell could target. Each copy targets a different one of those permanents and players.
@@ -162371,6 +162395,7 @@ type=Enchantment
 [/card]
 [card]
 name=Vannifar, Evolved Enigma
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): counters mode puts +1/+1 only on colorless creatures (22).
 auto=@each my combatbegins:ability$!choice name(Cloak a card from your hand) target(*|myhand) cloak _ choice name(Put a +1/+1 counter on each colorless creature you control) all(creature[colorless]|mybattlefield) counter(1/1)!$ controller
 text=At the beginning of combat on your turn, choose one -- * Cloak a card from your hand. (Put it onto the battlefield face down as a 2/2 creature with ward {2}. Turn it face up any time for its mana cost if it's a creature card.) -- * Put a +1/+1 counter on each colorless creature you control.
 mana={2}{G}{U}
@@ -163193,6 +163218,7 @@ toughness=2
 [/card]
 [card]
 name=Bat-
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): augment offers only host creatures as targets; combined creature has flying and +1/+1 (scenario 27).
 abilities=flying,augment
 autohand={1}{B}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
 autoaugment=@each end foelost(3):
@@ -163245,6 +163271,7 @@ toughness=+3
 [/card]
 [card]
 name=Half-Squirrel, Half-
+#VERIFIED IN GAME 2026-12-06 (John, scenario queue): augmented Shaggy Camel from hand; preview lists the combined creature (scenario 25).
 abilities=augment
 autohand={G}:name(Augment) target(creature[host]|mybattlefield) combinehost asSorcery
 autoaugment=@movedTo(creature[-token]|battlefield):

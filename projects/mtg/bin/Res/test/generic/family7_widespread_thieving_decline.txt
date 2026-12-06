@@ -1,4 +1,4 @@
-#Widespread Thieving: decline to pay WUBRG - the Treasure is still made and the Bolt stays exiled.
+#Widespread Thieving: decline to pay WUBRG (the option reads "Don't pay") - the Treasure is still made and the Bolt stays exiled.
 [INIT]
 FIRSTMAIN
 [PLAYER1]
@@ -13,13 +13,14 @@ Lightning Bolt
 revealdone
 Lightning Helix
 p2
-choice 1
+menu! don't pay
 [ASSERT]
 FIRSTMAIN
 [PLAYER1]
 inplay:Widespread Thieving,Treasure
 graveyard:Lightning Helix
 exile:Lightning Bolt
+type:Lightning Bolt=facedown:back
 library:*,*,*,*,*
 manapool:{W}{U}{B}{R}{G}
 life:23

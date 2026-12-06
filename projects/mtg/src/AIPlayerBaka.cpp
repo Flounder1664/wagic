@@ -2677,6 +2677,13 @@ int AIPlayerBaka::getEfficiency(MTGAbility * ability)
     return result;
 }
 
+//An "ability$!choice ... _ choice ...!$" menu is resolved on a nameless dummy card that keeps
+//the real source in storedSourceCard (ATargetedAbilityCreator): votes, piles, odd/even.
+static bool isChoiceMenuOption(MTGAbility * a)
+{
+    return a && a->source && a->source->storedSourceCard && a->source->name.empty();
+}
+
 int AIPlayerBaka::selectMenuOption()
 {
     ActionLayer * object = observer->mLayers->actionLayer();
@@ -2684,6 +2691,10 @@ int AIPlayerBaka::selectMenuOption()
     if (object->menuObject)
     {
         int checkedLast = 0;
+        //When no option of a choice menu rates as good, pick one at random rather than always
+        //the first: Intrude on the Mind's opponent gave you the first pile every time (John,
+        //scenario 14). The game's seeded generator keeps harness runs repeatable.
+        vector<int> choiceOptions;
         if(object->abilitiesMenu->isMultipleChoice && object->currentActionCard)
         {
             MenuAbility * currentMenu = NULL;
@@ -2706,6 +2717,8 @@ int AIPlayerBaka::selectMenuOption()
                         return  aftercost;
                     }
                     int checked = getEfficiency(currentMenu->abilities[mk]);
+                    if (isChoiceMenuOption(currentMenu->abilities[mk]))
+                        choiceOptions.push_back(mk);
                     if (checked > 60 && checked > checkedLast)
                     {
                         doThis = mk;
@@ -2722,6 +2735,8 @@ int AIPlayerBaka::selectMenuOption()
 
                 MTGAbility * checkEff = (MTGAbility *)object->mObjects[object->abilitiesMenu->mObjects[k]->GetId()];
                 int checked = getEfficiency(checkEff);
+                if (isChoiceMenuOption(checkEff))
+                    choiceOptions.push_back(k);
                 if(checked > 60 && checked > checkedLast)
                 {
                     doThis = k;
@@ -2729,6 +2744,8 @@ int AIPlayerBaka::selectMenuOption()
                 }
             }
         }
+        if (!checkedLast && choiceOptions.size() > 1)
+            doThis = choiceOptions[observer->getRandomGenerator()->random() % choiceOptions.size()];
     }
     return doThis;
 }

@@ -3949,11 +3949,20 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         if (storedAbilityString.size())
         {
             vector<string> splitName = parseBetween(storedAbilityString, "name(", ")");
+            //A menu body ("choice name(Odd) ... _ choice name(Even) ...") keeps its first name(:
+            //it is the first option's label. Taking it out left that option showing its raw
+            //text (Twins of Discord's "cantblock", John's scenarios 16 and 17). The ability
+            //itself is still called by that name, as before.
+            size_t firstChar = storedAbilityString.find_first_not_of(" ");
+            bool menuBody = firstChar != string::npos && storedAbilityString.find("choice ") == firstChar;
             if (splitName.size())
             {
                 newName = splitName[1];
-                storedAbilityString = splitName[0];
-                storedAbilityString.append(splitName[2]);
+                if (!menuBody)
+                {
+                    storedAbilityString = splitName[0];
+                    storedAbilityString.append(splitName[2]);
+                }
                 //we erase the name section from the string to avoid 
                 //accidently building an mtg ability with the text meant for menuText.
             }

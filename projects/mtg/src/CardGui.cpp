@@ -162,7 +162,8 @@ namespace
     // The face-down card image: morph.jpg is full size (672x936, like card art), morph_thumb.jpg
     // the 120x172 thumbnail; manifest.jpg / manifest_thumb.jpg are the same pair for cards put
     // face down by manifest or manifest dread, and disguise.jpg for disguise (see
-    // MTGCardInstance::faceDownKind). All resolve through graphicsFile, so a theme can override
+    // MTGCardInstance::faceDownKind); cloak uses the disguise pair, and a card exiled face down
+    // (hideaway) the plain card back, back.jpg / back_thumb.jpg. All resolve through graphicsFile, so a theme can override
     // them. Falls back from thumb to full, and to morph, if a file is missing.
     inline JQuadPtr FaceDownQuad(WResourceManager* resources, MTGCardInstance* card, bool full)
     {
@@ -170,6 +171,9 @@ namespace
         string base = card->faceDownKind();
         if (base.empty())
             base = "morph";
+        //a cloaked card is A Mysterious Creature, the same face-down card as disguise
+        if (base == "cloak")
+            base = "disguise";
         JQuadPtr q;
         if (!full)
             q = resources->RetrieveTempQuad(base + "_thumb.jpg");
@@ -312,6 +316,66 @@ void CardView::Render()
     }
 }
 
+//Unstable augment. A combined creature is drawn the way the two cards sit on the table: the
+//augment card whole, its right edge on the host's seam, and the host from that seam rightwards
+//(its right part, with the host's power/toughness box). The augment card covers the host's left part.
+//Host frames put the seam at the same place on every card: 250 of 646 pixels on Ordinary Pony.
+static const float kAugmentHostSeam = 0.387f;
+
+//the augment card combined with this creature, or NULL
+static MTGCardInstance * augmentOn(MTGCardInstance * card)
+{
+    if (!card || !card->getObserver() || !card->getObserver()->isInPlay(card))
+        return NULL;
+    if (card->mutation && card->hasType("mutated"))
+        return NULL; //a component itself, not the combined creature
+    MTGCardInstance * aug = NULL;
+    for (size_t i = 0; i < card->childrenCards.size(); ++i)
+    {
+        MTGCardInstance * c = card->childrenCards[i];
+        if (!c || !c->mutation || !c->has(Constants::AUGMENT) || !c->hasType("mutated"))
+            continue;
+        for (size_t j = 0; j < c->parentCards.size(); ++j)
+            if (c->parentCards[j] == card)
+                aug = c;
+    }
+    return aug;
+}
+
+//width of the host + augment picture, in host card widths
+static float augmentWidthFactor(JQuad * hostQ, JQuad * augQ)
+{
+    float augW = augQ->mWidth * hostQ->mHeight / augQ->mHeight;
+    return (augW + hostQ->mWidth * (1.f - kAugmentHostSeam)) / hostQ->mWidth;
+}
+
+//Draws the combined picture centred on (x, y), turned by angle, at the host picture's scale.
+static void renderAugmentPair(JQuad * hostQ, JQuad * augQ, float x, float y, float angle, float scale, PIXEL_TYPE color)
+{
+    JRenderer * renderer = JRenderer::GetInstance();
+    const float augScale = scale * hostQ->mHeight / augQ->mHeight;
+    const float augW = augScale * augQ->mWidth;
+    const float hostRightW = scale * hostQ->mWidth * (1.f - kAugmentHostSeam);
+    const float total = augW + hostRightW;
+    const float dxAug = -total / 2 + augW / 2;
+    const float dxHost = total / 2 - hostRightW / 2;
+    //RenderQuad turns clockwise on screen: an offset along the card's width moves by (cos, sin)
+    const float c = cosf(angle), s = sinf(angle);
+    JQuad hostRight(hostQ->mTex, hostQ->mX + hostQ->mWidth * kAugmentHostSeam, hostQ->mY,
+                    hostQ->mWidth * (1.f - kAugmentHostSeam), hostQ->mHeight);
+    hostRight.SetHotSpot(hostRight.mWidth / 2, hostRight.mHeight / 2);
+    hostRight.SetColor(color);
+    renderer->RenderQuad(&hostRight, x + dxHost * c, y + dxHost * s, angle, scale, scale);
+    augQ->SetColor(color);
+    renderer->RenderQuad(augQ, x + dxAug * c, y + dxAug * s, angle, augScale, augScale);
+}
+
+float CardGui::AugmentExtraWidth(MTGCardInstance * card)
+{
+    //the augment card is a whole card, so the host's right part is what is added
+    return augmentOn(card) ? 1.f - kAugmentHostSeam : 0.f;
+}
+
 void CardGui::Update(float dt)
 {
     PlayGuiObject::Update(dt);
@@ -389,6 +453,20 @@ void CardGui::Render()
         JQuadPtr fd = FaceDownQuad(resources, card, actZ > 1.2f);
         if (fd.get())
             quad = fd;
+    }
+    //augmented: the joined name matches no card, so take the host's own picture (by id) and the augment's
+    JQuadPtr augQuad;
+    if (MTGCardInstance * aug = augmentOn(card))
+    {
+        JQuadPtr hostQ = resources->RetrieveCard(card, cardStyle);
+        JQuadPtr augQ = resources->RetrieveCard(aug, cardStyle);
+        if (hostQ.get() && augQ.get() && hostQ->mHeight >= hostQ->mWidth && augQ->mHeight >= augQ->mWidth)
+        {
+            quad = hostQ;
+            augQuad = augQ;
+        }
+        else if (hostQ.get())
+            quad = hostQ;
     }
     if (quad.get())
         alternate = false;
@@ -562,7 +640,10 @@ void CardGui::Render()
             }
         }
         //draw the card image
-        renderer->RenderQuad(quad.get(), actX, actY, actT, scale, scale);
+        if (augQuad.get())
+            renderAugmentPair(quad.get(), augQuad.get(), actX, actY, actT, scale, ARGB(static_cast<unsigned char>(actA),255,255,255));
+        else
+            renderer->RenderQuad(quad.get(), actX, actY, actT, scale, scale);
     }
 
     if (alternate)
@@ -1514,6 +1595,22 @@ void CardGui::RenderBig(MTGCard* card, const Pos& pos, bool thumb, bool noborder
         quad = thumb ? WResourceManager::Instance()->RetrieveCardToken(tcard, RETRIEVE_THUMB, 1, abs(kcard->copiedID))
                      : WResourceManager::Instance()->RetrieveCardToken(tcard, RETRIEVE_NORMAL, 1, abs(kcard->copiedID));
     }
+    //augmented: the host's own picture (by id) with the augment card over its left part
+    JQuadPtr augQuad;
+    if (MTGCardInstance * aug = augmentOn(kcard))
+    {
+        JQuadPtr hostQ = thumb ? WResourceManager::Instance()->RetrieveCard(card, RETRIEVE_THUMB)
+                               : WResourceManager::Instance()->RetrieveCard(card);
+        JQuadPtr augQ = thumb ? WResourceManager::Instance()->RetrieveCard(aug, RETRIEVE_THUMB)
+                              : WResourceManager::Instance()->RetrieveCard(aug);
+        if (hostQ.get() && augQ.get() && hostQ->mHeight >= hostQ->mWidth && augQ->mHeight >= augQ->mWidth)
+        {
+            quad = hostQ;
+            augQuad = augQ;
+        }
+        else if (hostQ.get())
+            quad = hostQ;
+    }
     bool faceDown = kcard && FaceDown(kcard);
     //the face-down image, drawn as a small inset over the real card when its controller peeks
     JQuadPtr faceDownInset;
@@ -1539,6 +1636,16 @@ void CardGui::RenderBig(MTGCard* card, const Pos& pos, bool thumb, bool noborder
         }
         quad->SetColor(ARGB(255,255,255,255));
         float scale = pos.actZ * 250.f / quad->mHeight;
+        //the picture's centre and width: one card, or the wider host + augment picture, which grows
+        //toward the middle of the screen so it stays on it
+        float bx = x;
+        float bw = scale * quad->mWidth;
+        if (augQuad.get())
+        {
+            float total = bw * augmentWidthFactor(quad.get(), augQuad.get());
+            bx = (x > SCREEN_WIDTH_F / 2) ? x - (total - bw) / 2 : x + (total - bw) / 2;
+            bw = total;
+        }
         //init setname
         //a face-down card must not give its set away through the border style
         string cardsetname = faceDown ? "" : setlist[card->setId].c_str();
@@ -1570,13 +1677,13 @@ void CardGui::RenderBig(MTGCard* card, const Pos& pos, bool thumb, bool noborder
             if((cardsetname == "2ED"||cardsetname == "RV"||cardsetname == "4ED"||cardsetname == "5ED"||cardsetname == "6ED"||cardsetname == "7ED"||cardsetname == "8ED"||cardsetname == "9ED"||cardsetname == "S00"||cardsetname == "S99"||cardsetname == "PTK"||cardsetname == "BTD"||cardsetname == "ATH"||cardsetname == "BRB"||cardsetname == "CHR"||cardsetname == "DM")
                 && !options[Options::BLKBORDER].number)
             {//white border
-                renderer->FillRoundRect(pos.actX - (scale * quad->mWidth / 2)-6.f,pos.actY - (scale * quad->mHeight / 2)-5.8f, (scale * quad->mWidth)-0.02f, (scale * quad->mHeight)-0.02f, 5.8f,ARGB(255,248,248,255));
-                renderer->DrawRoundRect(pos.actX - (scale * quad->mWidth / 2)-6.f,pos.actY - (scale * quad->mHeight / 2)-5.8f, (scale * quad->mWidth)-0.02f, (scale * quad->mHeight)-0.02f, 5.8f,ARGB(150,20,20,20));
+                renderer->FillRoundRect(bx - (bw / 2)-6.f,pos.actY - (scale * quad->mHeight / 2)-5.8f, bw-0.02f, (scale * quad->mHeight)-0.02f, 5.8f,ARGB(255,248,248,255));
+                renderer->DrawRoundRect(bx - (bw / 2)-6.f,pos.actY - (scale * quad->mHeight / 2)-5.8f, bw-0.02f, (scale * quad->mHeight)-0.02f, 5.8f,ARGB(150,20,20,20));
             }
             else
             {//black border
-                renderer->FillRoundRect(pos.actX - (scale * quad->mWidth / 2)-6.f,pos.actY - (scale * quad->mHeight / 2)-5.8f, (scale * quad->mWidth)-0.02f, (scale * quad->mHeight)-0.02f, 5.8f,ARGB(255,5,5,5));
-                renderer->DrawRoundRect(pos.actX - (scale * quad->mWidth / 2)-6.f,pos.actY - (scale * quad->mHeight / 2)-5.8f, (scale * quad->mWidth)-0.02f, (scale * quad->mHeight)-0.02f, 5.8f,ARGB(50,240,240,240));
+                renderer->FillRoundRect(bx - (bw / 2)-6.f,pos.actY - (scale * quad->mHeight / 2)-5.8f, bw-0.02f, (scale * quad->mHeight)-0.02f, 5.8f,ARGB(255,5,5,5));
+                renderer->DrawRoundRect(bx - (bw / 2)-6.f,pos.actY - (scale * quad->mHeight / 2)-5.8f, bw-0.02f, (scale * quad->mHeight)-0.02f, 5.8f,ARGB(50,240,240,240));
             }
             //end new border
             //draw inner border
@@ -1594,7 +1701,10 @@ void CardGui::RenderBig(MTGCard* card, const Pos& pos, bool thumb, bool noborder
         float modxscale = (cardsetname =="UNH")?0.015f:0.0f;
         float modyscale = (cardsetname =="UNH")?0.010f:0.0f;
         float gdvadd = gdv?0.008f:0.0f;//scale add grid deck view
-        renderer->RenderQuad(quad.get(), x, pos.actY, pos.actT, (scale-0.005f)+modxscale+gdvadd, (scale-0.005f)+modyscale+gdvadd);
+        if (augQuad.get())
+            renderAugmentPair(quad.get(), augQuad.get(), bx, pos.actY, pos.actT, scale-0.005f, ARGB(255,255,255,255));
+        else
+            renderer->RenderQuad(quad.get(), x, pos.actY, pos.actT, (scale-0.005f)+modxscale+gdvadd, (scale-0.005f)+modyscale+gdvadd);
         if (faceDownInset.get())
         {
             //bottom-right corner, a third of the card's height, so it is plain the real card is
@@ -1610,7 +1720,9 @@ void CardGui::RenderBig(MTGCard* card, const Pos& pos, bool thumb, bool noborder
 
         RenderCountersBig(card, pos);
         RenderAbilityIconsBig(card, pos);
-        RenderComponentsBig(card, pos);
+        //the combined picture already shows both cards; the list is for a mutated pile, or no pictures
+        if (!augQuad.get())
+            RenderComponentsBig(card, pos);
         return;
     }
 

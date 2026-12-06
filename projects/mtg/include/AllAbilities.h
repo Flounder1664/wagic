@@ -8384,6 +8384,7 @@ public:
             copy->setPower(2);
             copy->setToughness(2);
             copy->isFacedown = true;
+            copy->isCloaked = cloak;
             AbilityFactory af(game);
             MTGAbility * aam = af.parseMagicLine("{mycost}:manafaceup", GetId(), NULL, copy);
             if(aam && isCreature)
@@ -8455,7 +8456,7 @@ public:
     }
     const string getMenuText()
     {
-        return "Manifest";
+        return cloak ? "Cloak" : "Manifest";
     }
     virtual ostream& toString(ostream& out) const
     {
