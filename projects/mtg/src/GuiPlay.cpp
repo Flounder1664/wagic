@@ -196,6 +196,34 @@ GuiPlay::~GuiPlay()
     }
 }
 
+bool GuiPlay::HidesCard(MTGCardInstance * card)
+{
+    if (!card || !card->mutation || !card->has(Constants::AUGMENT) || !card->hasType("mutated"))
+        return false;
+    GameObserver * g = card->getObserver();
+    if (!g || !g->isInPlay(card))
+        return false;
+    for (size_t i = 0; i < card->parentCards.size(); ++i)
+        if (card->parentCards[i] && g->isInPlay(card->parentCards[i]))
+            return true;
+    return false;
+}
+
+bool GuiPlay::isHidden(CardView* card)
+{
+    return std::find(hiddenCards.begin(), hiddenCards.end(), card->card) != hiddenCards.end();
+}
+
+int GuiPlay::HiddenCount(Player * player)
+{
+    Replace();
+    int n = 0;
+    for (size_t i = 0; i < hiddenCards.size(); ++i)
+        if (hiddenCards[i]->controller() == player)
+            ++n;
+    return n;
+}
+
 bool isSpell(CardView* c)
 {
     return c->card->isSpell() && !c->card->isCreature() && !c->card->hasType(Subtypes::TYPE_PLANESWALKER) && !c->card->hasType(Subtypes::TYPE_BATTLE);
@@ -205,10 +233,25 @@ void GuiPlay::Replace()
     unsigned opponentSpellsN = 0, selfSpellsN = 0, opponentLandsN = 0, opponentCreaturesN = 0, 
             battleFieldAttackersN = 0, battleFieldBlockersN = 0, selfCreaturesN = 0, selfLandsN = 0;
 
+    //cards the layout leaves out: faded out too, so the cursor (Closest.cpp skips actA < 32) and
+    //touch never land on them
+    vector<MTGCardInstance*> wasHidden = hiddenCards;
+    hiddenCards.clear();
+    for (iterator it = cards.begin(); it != cards.end(); ++it)
+    {
+        if (HidesCard((*it)->card))
+        {
+            hiddenCards.push_back((*it)->card);
+            (*it)->alpha = 0;
+        }
+        else if (std::find(wasHidden.begin(), wasHidden.end(), (*it)->card) != wasHidden.end())
+            (*it)->alpha = 255;
+    }
+
     end_spells = stable_partition(cards.begin(), cards.end(), &isSpell);
 
     for (iterator it = cards.begin(); it != end_spells; ++it)
-        if (!(*it)->card->target)
+        if (!(*it)->card->target && !isHidden(*it))
         {
             if((!(*it)->card->hasSubtype(Subtypes::TYPE_AURA)|| ((*it)->card->hasSubtype(Subtypes::TYPE_AURA) && (*it)->card->playerTarget)) && !(*it)->card->hasType(Subtypes::TYPE_PLANESWALKER) && !(*it)->card->hasType(Subtypes::TYPE_BATTLE))
             {
@@ -220,6 +263,8 @@ void GuiPlay::Replace()
         }
     for (iterator it = end_spells; it != cards.end(); ++it)
     {
+        if (isHidden(*it))
+            continue;
         if ((*it)->card->isCreature())
         {
             if ((*it)->card->isAttacker())
@@ -244,7 +289,7 @@ void GuiPlay::Replace()
     selfSpells.reset(selfSpellsN, 18, 215);
 
     for (iterator it = cards.begin(); it != end_spells; ++it)
-        if (!(*it)->card->target)
+        if (!(*it)->card->target && !isHidden(*it))
         {
             if((!(*it)->card->hasSubtype(Subtypes::TYPE_AURA)|| ((*it)->card->hasSubtype(Subtypes::TYPE_AURA) && (*it)->card->playerTarget)) && !(*it)->card->hasType(Subtypes::TYPE_PLANESWALKER) && !(*it)->card->hasType(Subtypes::TYPE_BATTLE))
             {
@@ -266,6 +311,8 @@ void GuiPlay::Replace()
 
     for (iterator it = end_spells; it != cards.end(); ++it)
     {
+        if (isHidden(*it))
+            continue;
         if ((*it)->card->isCreature())
         {
             if ((*it)->card->isAttacker())
@@ -289,7 +336,7 @@ void GuiPlay::Replace()
     //rerun the iter reattaching planes walkers to the back of the lands.
     for (iterator it = end_spells; it != cards.end(); ++it)
     {
-        if (((*it)->card->hasType(Subtypes::TYPE_PLANESWALKER) || (*it)->card->hasType(Subtypes::TYPE_BATTLE)) && !(*it)->card->isCreature())
+        if (((*it)->card->hasType(Subtypes::TYPE_PLANESWALKER) || (*it)->card->hasType(Subtypes::TYPE_BATTLE)) && !(*it)->card->isCreature() && !isHidden(*it))
         {
             if (mpDuelLayers->getRenderedPlayer() == (*it)->card->controller())
                 selfLands.Enstack(*it);
@@ -305,6 +352,9 @@ void GuiPlay::Render()
 
     for (iterator it = cards.begin(); it != cards.end(); ++it)
     {
+        //checked every frame: the augment links its card to the host after the move event's Replace()
+        if (HidesCard((*it)->card))
+            continue;
         //draw line when attacking planeswalker
         if((*it)->card && (*it)->card->isAttacker())
         {

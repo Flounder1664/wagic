@@ -210,6 +210,14 @@ GuiCombat * DuelLayers::combatLayer()
     return combat;
 }
 
+GuiPlay * DuelLayers::playLayer()
+{
+    for (size_t i = 0; i < objects.size(); ++i)
+        if (GuiPlay * gp = dynamic_cast<GuiPlay *>(objects[i]))
+            return gp;
+    return NULL;
+}
+
 ActionLayer * DuelLayers::actionLayer()
 {
     return action;

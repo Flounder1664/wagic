@@ -11,6 +11,7 @@
 #include <new>
 #include <typeinfo>
 #include "GuiCombat.h"
+#include "GuiPlay.h"
 #include "Rules.h"
 #include "GameObserver.h"
 #include "GameStateShop.h"
@@ -45,6 +46,7 @@ TestSuiteAI::TestSuiteAI(TestSuiteGame *tsGame, int playerId) :
     suite = tsGame;
     timer = 0;
     expectedTappedInPlay = -1;
+    expectedHiddenInPlay = -1;
     expectedSpeed = -1;
     expectedEnergy = -1;
     playMode = MODE_TEST_SUITE;
@@ -59,6 +61,12 @@ bool TestSuiteAI::parseLine(const string& s)
     if (s.compare(0, kTapped.size(), kTapped) == 0)
     {
         expectedTappedInPlay = atoi(s.c_str() + kTapped.size());
+        return true;
+    }
+    static const string kHidden = "hiddenonbattlefield:";
+    if (s.compare(0, kHidden.size(), kHidden) == 0)
+    {
+        expectedHiddenInPlay = atoi(s.c_str() + kHidden.size());
         return true;
     }
     static const string kPT = "pt:";
@@ -807,6 +815,18 @@ void TestSuiteGame::assertGame()
             {
                 sprintf(result, "<span class=\"error\">==tapped battlefield cards problem for player %i. Expected %i, got %i==</span><br />", i,
                                 endState.players[i]->expectedTappedInPlay, tapped);
+                Log(result);
+                error++;
+            }
+        }
+        if (endState.players[i]->expectedHiddenInPlay >= 0)
+        {
+            GuiPlay * gp = observer->mLayers ? observer->mLayers->playLayer() : NULL;
+            int hidden = gp ? gp->HiddenCount(p) : -1;
+            if (hidden != endState.players[i]->expectedHiddenInPlay)
+            {
+                sprintf(result, "<span class=\"error\">==hidden battlefield cards problem for player %i. Expected %i, got %i==</span><br />", i,
+                                endState.players[i]->expectedHiddenInPlay, hidden);
                 Log(result);
                 error++;
             }

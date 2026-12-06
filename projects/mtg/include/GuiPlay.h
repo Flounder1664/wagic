@@ -78,9 +78,17 @@ protected:
     iterator end_spells;
 
     vector<CardView*> cards;
+    //battlefield cards the last Replace() left out of the layout (see HidesCard)
+    vector<MTGCardInstance*> hiddenCards;
+    bool isHidden(CardView* card);
 
 public:
     int wave;
+    //An augment card combined with a host (Unstable): it is on the battlefield, but its picture
+    //is drawn on the host (CardGui), so the layout does not show it again on its own.
+    static bool HidesCard(MTGCardInstance * card);
+    //how many of this player's battlefield cards the layout leaves out (test harness)
+    int HiddenCount(Player * player);
     GuiPlay(DuelLayers*);
     ~GuiPlay();
     virtual void Render();
