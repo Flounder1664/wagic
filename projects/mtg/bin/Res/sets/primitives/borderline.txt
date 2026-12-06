@@ -134145,9 +134145,8 @@ toughness=5
 [card]
 name=Peema Trailblazer
 abilities=trample
-auto=@combatdamaged(player) from(this):alterenergy:3 controller
-missing=energy gain is a flat 3 (printed power): alterenergy freezes its amount at parse time, so thatmuch is always 0 there (engine limitation; small C++ fix possible) -- then draw cards equal to the greatest power among creatures you control (dynamic greatest-power draw unsupported)
-auto={e:6} restriction{compare(hascntexhaust)~equalto~0}:name(Exhaust: two +1/+1 counters) counter(0/0,1,exhaust) && counter(1/1,2)
+auto=@combatdamaged(player) from(this):alterenergy:thatmuch controller
+auto={e:6} restriction{compare(hascntexhaust)~equalto~0}:name(Exhaust: two +1/+1 counters, then draw) counter(0/0,1,exhaust) && counter(1/1,2) && draw:power:highest:creature:mybattlefield controller
 text=Trample -- Whenever this creature deals combat damage to a player, you get that many {E} (energy counters). -- Exhaust - Pay six {E}: Put two +1/+1 counters on this creature. Then draw cards equal to the greatest power among creatures you control. (Activate each exhaust ability only once.)
 mana={2}{G}
 type=Creature
@@ -147901,8 +147900,9 @@ type=Instant
 [/card]
 [card]
 name=Sold Out
-auto=moveto(exile) target(creature)
-missing=the Clue token for a creature that was dealt damage this turn
+target=creature
+auto=if cantargetcard(creature[damaged]) then _CLUE_
+auto=moveto(exile)
 text=Exile target creature. If it was dealt damage this turn, create a Clue token.
 mana={3}{B}
 type=Instant
