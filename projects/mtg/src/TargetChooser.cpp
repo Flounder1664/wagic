@@ -9,6 +9,25 @@
 #include "WEvent.h"
 #include "AllAbilities.h"
 
+//cmcodd / cmceven / powerodd / powereven. Returns false for any other attribute.
+static bool setParityAttribute(CardDescriptor * cd, const string& attribute)
+{
+    int parity = 0;
+    if (attribute.find("odd") != string::npos)
+        parity = 1;
+    else if (attribute.find("even") != string::npos)
+        parity = 2;
+    if (!parity)
+        return false;
+    if (attribute == "cmcodd" || attribute == "cmceven")
+        cd->CDcmcParity = parity;
+    else if (attribute == "powerodd" || attribute == "powereven")
+        cd->CDpowerParity = parity;
+    else
+        return false;
+    return true;
+}
+
 TargetChooser * TargetChooserFactory::createTargetChooser(string s, MTGCardInstance * card, MTGAbility * ability)
 {
     if (!s.size()) return NULL;
@@ -651,6 +670,11 @@ TargetChooser * TargetChooserFactory::createTargetChooser(string s, MTGCardInsta
                 else if (attribute.find("toughgtpow") != string::npos)
                 {
                     cd->CDtoughGtPow = minus ? -1 : 1;
+                }
+                //Odd or even mana value / power: cmcodd, cmceven, powerodd, powereven.
+                //Before "power" and "manacost" below, which would swallow powerodd.
+                else if (setParityAttribute(cd, attribute))
+                {
                 }
                 else if (attribute.find("attacking") != string::npos)
                 {
