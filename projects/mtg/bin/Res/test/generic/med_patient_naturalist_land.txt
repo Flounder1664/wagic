@@ -1,0 +1,20 @@
+#Patient Naturalist: mills Hill Giant, Grizzly Bears and Forest; Forest goes to hand, no Treasure.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Patient Naturalist
+library:Island,Forest,Grizzly Bears,Hill Giant
+manapool:{2}{G}
+[PLAYER2]
+[DO]
+Patient Naturalist
+menu Put Forest into your hand
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Patient Naturalist
+hand:Forest
+graveyard:Grizzly Bears,Hill Giant
+library:Island
+[PLAYER2]
+[END]

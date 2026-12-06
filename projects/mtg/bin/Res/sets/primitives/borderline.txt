@@ -162185,3 +162185,15 @@ text=Target creature you control gets +1/+1 until end of turn. Put a +1/+1 count
 mana={1}{G}
 type=Sorcery
 [/card]
+[card]
+name=Patient Naturalist
+#The engine offers the milled land as a choice (with "Take nothing"); the card makes taking it mandatory.
+auto=if type(land[zpos<=3]|mylibrary)~equalto~0 then _TREASURE_
+auto=millchoose(3,land)
+text=When this creature enters, mill three cards. Put a land card from among the milled cards into your hand. If you can't, create a Treasure token. (To mill three cards, put the top three cards of your library into your graveyard.)
+mana={2}{G}
+type=Creature
+subtype=Human Scout
+power=2
+toughness=3
+[/card]
