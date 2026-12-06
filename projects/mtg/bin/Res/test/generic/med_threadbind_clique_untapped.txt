@@ -1,0 +1,21 @@
+#Rip the Seams twin: Hill Giant is untapped - not a legal target, it stays.
+#(The engine still lets the adventure be cast with no legal target; it resolves to nothing and goes to exile.)
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:629740
+manapool:{2}{W}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+629740
+choice 1
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+exile:629740
+manapool:{0}
+[PLAYER2]
+inplay:Hill Giant
+[END]

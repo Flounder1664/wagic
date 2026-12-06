@@ -163856,3 +163856,57 @@ subtype=Human Citizen
 power=1
 toughness=2
 [/card]
+[card]
+name=Threadbind Clique // Rip the Seams
+abilities=adventure,asflash,flying
+other={2}{W} name(Adventure)
+auto=alternative name(Destroy tapped creature) destroy target(creature[tapped])
+auto=alternative _ADVENTURE_
+text=Flying // Destroy target tapped creature. (Then exile this card. You may cast the creature later from exile.)
+mana={3}{U}
+type=Creature
+subtype=Faerie
+power=3
+toughness=3
+[/card]
+[card]
+name=Beluna's Gatekeeper // Entry Denied
+abilities=adventure
+other={1}{U} name(Adventure)
+auto=alternative name(Return creature) moveto(ownerhand) target(creature[manacost<=3]|opponentbattlefield)
+auto=alternative _ADVENTURE_
+text= // Return target creature you don't control with mana value 3 or less to its owner's hand. (Then exile this card. You may cast the creature later from exile.)
+mana={5}{U}
+type=Creature
+subtype=Giant Soldier
+power=6
+toughness=5
+[/card]
+[card]
+name=Stormkeld Vanguard // Bear Down
+abilities=adventure
+other={1}{G} name(Adventure)
+auto=cantbeblockedby(creature[power<=2])
+auto=alternative name(Destroy artifact or enchantment) destroy target(artifact,enchantment)
+auto=alternative _ADVENTURE_
+text=This creature can't be blocked by creatures with power 2 or less. // Destroy target artifact or enchantment. (Then exile this card. You may cast the creature later from exile.)
+mana={4}{G}{G}
+type=Creature
+subtype=Giant Warrior
+power=6
+toughness=7
+[/card]
+[card]
+name=Pollen-Shield Hare // Hare Raising
+abilities=adventure
+other={G} name(Adventure)
+auto=lord(creature[token]|mybattlefield) 1/1
+auto=alternative name(Pump creature) target(creature|mybattlefield) transforms((,newability[type:creature:mybattlefield/type:creature:mybattlefield ueot],vigilance)) ueot
+auto=alternative _ADVENTURE_
+text=Creature tokens you control get +1/+1. // Target creature you control gains vigilance and gets +X/+X until end of turn, where X is the number of creatures you control.
+mana={1}{W}
+type=Creature
+subtype=Rabbit
+power=2
+toughness=2
+[/card]
