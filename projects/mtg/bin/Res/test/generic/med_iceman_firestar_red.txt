@@ -1,0 +1,23 @@
+#Iceman and Firestar: I cast Shock (red) - I discard Forest and draw Island.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:711245
+hand:Shock,Forest
+library:Island
+manapool:{R}
+[PLAYER2]
+[DO]
+Shock
+p2
+choice 0
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:711245
+hand:Island
+graveyard:Shock,Forest
+[PLAYER2]
+life:18
+[END]
