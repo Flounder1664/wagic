@@ -1,0 +1,23 @@
+#Henchbots exiles the opponent's tapped Grizzly Bears (tapped by Pressure Point).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Pressure Point,1520174
+manapool:{1}{W}{4}
+library:Island
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Pressure Point
+Grizzly Bears
+1520174
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:1520174
+hand:Island
+graveyard:Pressure Point
+[PLAYER2]
+exile:Grizzly Bears
+[END]

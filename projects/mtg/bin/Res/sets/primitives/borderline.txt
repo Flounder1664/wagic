@@ -163413,3 +163413,74 @@ subtype=Bird
 power=2
 toughness=2
 [/card]
+[card]
+name=Super Villain Lockup
+abilities=flash
+auto=(blink)forsrc target(creature[tapped]|opponentbattlefield)
+text=Flash -- When this enchantment enters, exile target tapped creature an opponent controls until this enchantment leaves the battlefield.
+mana={1}{W}
+type=Enchantment
+[/card]
+[card]
+name=Henchbots
+auto=(blink)forsrc target(creature[tapped]|opponentbattlefield)
+text=When this creature enters, exile target tapped creature an opponent controls until this creature leaves the battlefield.
+mana={4}
+type=Artifact Creature
+subtype=Robot
+power=2
+toughness=3
+[/card]
+[card]
+name=Dimensional Exile
+target=land[basic]|mybattlefield
+auto=(blink)forsrc target(creature|opponentbattlefield)
+text=Enchant basic land you control -- When this Aura enters, exile target creature an opponent controls until this Aura leaves the battlefield.
+mana={1}{W}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Appa, the Vigilant
+abilities=flying,vigilance
+auto=@movedTo(ally|myBattlefield):all(creature|mybattlefield) 1/1 ueot
+auto=@movedTo(ally|myBattlefield):all(creature|mybattlefield) transforms((,flying,vigilance)) ueot
+text=Flying, vigilance -- Whenever Appa or another Ally you control enters, creatures you control get +1/+1 and gain flying and vigilance until end of turn.
+mana={5}{W}{W}
+type=Legendary Creature
+subtype=Bison Ally
+power=6
+toughness=6
+[/card]
+[card]
+name=Zuko, Avatar Hunter
+abilities=reach
+auto=@movedTo(*[red]|mystack):token(Soldier,Creature Soldier,2/2,red)
+text=Reach (This creature can block creatures with flying.) -- Whenever you cast a red spell, create a 2/2 red Soldier creature token.
+mana={3}{R}{R}
+type=Legendary Creature
+subtype=Human Noble
+power=4
+toughness=5
+[/card]
+[card]
+name=Null Group Biological Assets
+auto=this(variable{controllerturn}>0) first strike
+auto=_ATTACKING_may name(Discard and draw) _DISCARD&DRAW_
+text=During your turn, this creature has first strike. -- Whenever this creature attacks, you may discard a card. If you do, draw a card.
+mana={2}{R}
+type=Creature
+subtype=Mutant Mercenary
+power=3
+toughness=1
+[/card]
+[card]
+name=Doc Ock, Evil Inventor
+auto=@each my combatbegins:target(artifact[-creature]|mybattlefield) transforms((Artifact Creature Robot Villain,setpower=8,settoughness=8)) forever
+text=At the beginning of combat on your turn, target noncreature artifact you control becomes an 8/8 Robot Villain artifact creature in addition to its other types.
+mana={5}{U}{B}
+type=Legendary Creature
+subtype=Human Scientist Villain
+power=8
+toughness=8
+[/card]
