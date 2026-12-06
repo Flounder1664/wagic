@@ -5,16 +5,22 @@
 #include "AbilityParser.h" //AutoLineMacro, for the borrowed-abilities grant below
 
 //display a text animation, this is not a real ability.
-MTGEventText::MTGEventText(GameObserver* observer, int _id, MTGCardInstance * card, string textToShow) :
+MTGEventText::MTGEventText(GameObserver* observer, int _id, MTGCardInstance * card, string textToShow, float hold) :
 MTGAbility(observer, _id,card)
 {
     textAlpha = 255;
+    holdTime = hold;
     text = textToShow;
 }
 
 void MTGEventText::Update(float dt)
 {
-    if (textAlpha)
+    if (holdTime > 0)
+    {
+        holdTime -= dt;
+        Render();
+    }
+    else if (textAlpha)
     {
         textAlpha -= static_cast<int> (200 * dt);
         Render();
@@ -33,7 +39,8 @@ void MTGEventText::Render()
         return;
     WFont * mFont = WResourceManager::Instance()->GetWFont(Fonts::OPTION_FONT);
     float backup = mFont->GetScale();
-    mFont->SetScale(2 - (float) textAlpha / 130);
+    //held at its first (readable) size, then grows as it fades
+    mFont->SetScale(holdTime > 0 ? 2 - 255.f / 130 : 2 - (float) textAlpha / 130);
     mFont->SetColor(ARGB(255,255,255,255));
     mFont->DrawString(text.c_str(), SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, JGETEXT_CENTER);
     mFont->SetScale(backup);
@@ -4952,14 +4959,14 @@ int AASetDie::resolve()
             abilityAltered->addToGame();
         }
         msg << "Result is: " << roll << ". You Won The Die Roll";
-        MTGAbility * message = NEW MTGEventText(game, this->GetId(), source, msg.str());
+        MTGAbility * message = NEW MTGEventText(game, this->GetId(), source, msg.str(), 2.5f);
         message->oneShot = true;
         message->addToGame();
     }
     else if(abilityWin.size() && !abilityLose.size())
     {
         msg << "Result is: " << roll << ". You Lost The Die Roll";
-        MTGAbility * message = NEW MTGEventText(game, this->GetId(), source, msg.str());
+        MTGAbility * message = NEW MTGEventText(game, this->GetId(), source, msg.str(), 2.5f);
         message->oneShot = true;
         message->addToGame();
     }
@@ -4978,21 +4985,21 @@ int AASetDie::resolve()
             abilityAltered->addToGame();
         }
         msg << "Result is: " << roll << ". You Lost The Die Roll";
-        MTGAbility * message = NEW MTGEventText(game, this->GetId(), source, msg.str());
+        MTGAbility * message = NEW MTGEventText(game, this->GetId(), source, msg.str(), 2.5f);
         message->oneShot = true;
         message->addToGame();
     }
     else if(abilityLose.size())
     {
         msg << "Result is: " << roll << ". You Won The Die Roll";
-        MTGAbility * message = NEW MTGEventText(game, this->GetId(), source, msg.str());
+        MTGAbility * message = NEW MTGEventText(game, this->GetId(), source, msg.str(), 2.5f);
         message->oneShot = true;
         message->addToGame();
     }
     else if(rollsText.size())
     {
         msg << "Result is: " << roll << ".";
-        MTGAbility * message = NEW MTGEventText(game, this->GetId(), source, msg.str());
+        MTGAbility * message = NEW MTGEventText(game, this->GetId(), source, msg.str(), 2.5f);
         message->oneShot = true;
         message->addToGame();
     }

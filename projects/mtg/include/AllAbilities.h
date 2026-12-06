@@ -33,9 +33,10 @@ class MTGEventText: public MTGAbility
 public:
     int textAlpha;
     string text;
+    float holdTime; //seconds shown at full size before the fade-out (a long message, e.g. several dice)
     void Update(float dt);
     void Render();
-    MTGEventText(GameObserver* observer, int _id,MTGCardInstance * card, string text);
+    MTGEventText(GameObserver* observer, int _id,MTGCardInstance * card, string text, float holdTime = 0);
     virtual MTGEventText * clone() const;
 };
 
