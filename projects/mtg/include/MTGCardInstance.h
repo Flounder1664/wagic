@@ -103,6 +103,7 @@ public:
     bool turningOver;
     bool isMorphed;
     bool exiledFaceDown; //exiled face down (hideaway): drawn as a card back, its owner may look
+    bool isCloaked; //put face down by cloak: drawn as A Mysterious Creature, not a manifest
     int isFlipped;
     int isCommander;
     int isRingBearer;

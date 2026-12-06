@@ -162,7 +162,8 @@ namespace
     // The face-down card image: morph.jpg is full size (672x936, like card art), morph_thumb.jpg
     // the 120x172 thumbnail; manifest.jpg / manifest_thumb.jpg are the same pair for cards put
     // face down by manifest or manifest dread, and disguise.jpg for disguise (see
-    // MTGCardInstance::faceDownKind). All resolve through graphicsFile, so a theme can override
+    // MTGCardInstance::faceDownKind); cloak uses the disguise pair, and a card exiled face down
+    // (hideaway) the plain card back, back.jpg / back_thumb.jpg. All resolve through graphicsFile, so a theme can override
     // them. Falls back from thumb to full, and to morph, if a file is missing.
     inline JQuadPtr FaceDownQuad(WResourceManager* resources, MTGCardInstance* card, bool full)
     {
@@ -170,6 +171,9 @@ namespace
         string base = card->faceDownKind();
         if (base.empty())
             base = "morph";
+        //a cloaked card is A Mysterious Creature, the same face-down card as disguise
+        if (base == "cloak")
+            base = "disguise";
         JQuadPtr q;
         if (!full)
             q = resources->RetrieveTempQuad(base + "_thumb.jpg");

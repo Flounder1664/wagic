@@ -958,7 +958,7 @@ void TestSuiteGame::assertGame()
             }
         }
         //type:<name-or-id>=<type>[,-<type>...] - types, or keyword abilities, a card in play has;
-        //facedown:<morph|disguise|manifest> and ward:<n> check a face-down card's state
+        //facedown:<morph|disguise|manifest|cloak|back> and ward:<n> check a face-down card's state
         for (size_t e = 0; e < endState.players[i]->expectedTypes.size(); ++e)
         {
             string spec = endState.players[i]->expectedTypes[e];
@@ -982,6 +982,12 @@ void TestSuiteGame::assertGame()
             for (int k = 0; mtgid && k < p->game->inPlay->nb_cards && !found; k++)
                 if (p->game->inPlay->cards[k] && p->game->inPlay->cards[k]->getLCName() == who)
                     found = p->game->inPlay->cards[k];
+            //then exile, for a card exiled face down (hideaway: facedown:back)
+            for (int k = 0; k < p->game->exile->nb_cards && !found; k++)
+            {
+                MTGCardInstance * c = p->game->exile->cards[k];
+                if (c && (mtgid ? (c->getMTGId() == mtgid) : (c->getLCName() == who))) found = c;
+            }
             if (!found)
             {
                 sprintf(result, "<span class=\"error\">==type: '%s' is not on player %i's battlefield==</span><br />", who.c_str(), i);

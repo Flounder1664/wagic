@@ -4895,6 +4895,9 @@ int AASetDie::resolve()
     _target->dieSide = side;
 
     int roll = 1 + game->getRandomGenerator()->random() % diefaces;
+    std::stringstream rolls; //each die, shown when extra dice were rolled (John, scenario 12)
+    rolls << roll;
+    string rollsText;
     //"If you would roll one or more dice, instead roll that many dice plus one and ignore the
     //lowest roll": one extra die per such permanent the roller controls, all inside this one
     //roll. These used to be "whenever you roll, roll again" triggers, and two of them (Barbarian
@@ -4908,9 +4911,12 @@ int AASetDie::resolve()
         for (int i = 0; i < extraDice; i++)
         {
             int extra = 1 + game->getRandomGenerator()->random() % diefaces;
+            rolls << ", " << extra;
             if (extra > roll)
                 roll = extra;
         }
+        if (extraDice)
+            rollsText = "Rolled " + rolls.str() + ", kept " + std::to_string(roll) + ". ";
     }
     _target->lastRollResult = roll;
     _target->dieNumFaces = diefaces;
@@ -4930,6 +4936,7 @@ int AASetDie::resolve()
     }
 
     std::stringstream msg;
+    msg << rollsText;
     if(abilityWin.size() && roll == side)
     {
         AbilityFactory af(game);
@@ -4978,6 +4985,13 @@ int AASetDie::resolve()
     else if(abilityLose.size())
     {
         msg << "Result is: " << roll << ". You Won The Die Roll";
+        MTGAbility * message = NEW MTGEventText(game, this->GetId(), source, msg.str());
+        message->oneShot = true;
+        message->addToGame();
+    }
+    else if(rollsText.size())
+    {
+        msg << "Result is: " << roll << ".";
         MTGAbility * message = NEW MTGEventText(game, this->GetId(), source, msg.str());
         message->oneShot = true;
         message->addToGame();
