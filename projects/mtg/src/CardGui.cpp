@@ -1623,7 +1623,9 @@ void CardGui::RenderBig(MTGCard* card, const Pos& pos, bool thumb, bool noborder
         if (CanPeekFaceDown(kcard) && real.get() && real->mHeight >= real->mWidth)
         {
             quad = real;
-            faceDownInset = FaceDownQuad(WResourceManager::Instance(), kcard, false);
+            //the full image: the inset is drawn a third of the zoomed card's height, and the
+            //thumbnails (back_thumb.jpg is 45x64) blur at that size
+            faceDownInset = FaceDownQuad(WResourceManager::Instance(), kcard, true);
         }
         else if (fd.get())
             quad = fd;
