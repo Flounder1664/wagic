@@ -1,0 +1,28 @@
+#Spider-Man 2099: it bounces Ornithopter, then Grizzly Bears deals combat damage to the opponent - I draw a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:730008
+inplay:Grizzly Bears
+library:Island
+manapool:{4}{U}
+[PLAYER2]
+inplay:Ornithopter
+[DO]
+730008
+Ornithopter
+next
+next
+Grizzly Bears
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:730008,Grizzly Bears
+hand:Island
+[PLAYER2]
+hand:Ornithopter
+life:18
+[END]

@@ -163691,3 +163691,76 @@ mana={1}{B}
 type=Artifact
 subtype=Equipment
 [/card]
+[card]
+name=Wakandan Drone Flock
+abilities=flying
+auto=_SCRY2_
+text=Flying -- When this creature enters, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)
+mana={3}{W}
+type=Artifact Creature
+subtype=Robot
+power=3
+toughness=3
+[/card]
+[card]
+name=Stand United
+target=creature
+auto=2/2 ueot
+auto=if cantargetcard(ally|*) then _SCRY2_
+text=Target creature gets +2/+2 until end of turn. If it's an Ally, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)
+mana={1}{G/W}
+type=Instant
+[/card]
+[card]
+name=Guerrilla Gorilla
+abilities=reach
+auto={S}:name(Destroy artifact) destroy target(artifact[-creature]) asSorcery
+auto={S}:name(Destroy enchantment) destroy target(enchantment[-creature]) asSorcery
+text=Reach -- Sacrifice this creature: Destroy target noncreature artifact or noncreature enchantment. Activate only as a sorcery.
+mana={1}{G}
+type=Creature
+subtype=Ape Soldier Hero
+power=2
+toughness=2
+[/card]
+[card]
+name=Red Guardian, Super-Soldier
+abilities=flash
+auto=target(creature[damager]|opponentbattlefield) destroy
+text=Flash -- When Red Guardian enters, destroy target creature an opponent controls that dealt damage this turn.
+mana={2}{W}
+type=Legendary Creature
+subtype=Human Soldier Villain
+power=2
+toughness=2
+[/card]
+[card]
+name=Wiccan, Rising Magician
+abilities=flying
+auto=@movedTo(*[-creature;-land]|mystack):target(other *[-land;-token]) moveto(exile) and!( transforms((,newability[phaseaction[end once checkex] moveto(ownerbattlefield)])) ueot )!
+text=Flying -- Whenever you cast a noncreature spell, exile another target nonland, nontoken permanent. Return that card to the battlefield under its owner's control at the beginning of the next end step.
+mana={4}{U}
+type=Legendary Creature
+subtype=Mutant Warlock Hero
+power=4
+toughness=4
+[/card]
+[card]
+name=Spider-Man 2099, Miguel O'Hara
+auto=target(<upto:1>creature) moveto(ownerhand)
+auto=@each my combatdamage restriction{opponentdamagedbycombat}:draw:1 controller
+text=When Spider-Man 2099 enters, return up to one target creature to its owner's hand. -- Whenever one or more creatures you control deal combat damage to a player, draw a card.
+mana={4}{U}
+type=Legendary Creature
+subtype=Spider Human Hero
+power=4
+toughness=4
+[/card]
+[card]
+name=Amazing Alliance
+auto=lord(creature|mybattlefield) 1/1
+auto=@combat(attacking) source(creature[legendary]|myBattlefield):life:1 controller
+text=Creatures you control get +1/+1. -- Whenever you attack with one or more legendary creatures, you gain that much life.
+mana={1}{W}{W}
+type=Enchantment
+[/card]
