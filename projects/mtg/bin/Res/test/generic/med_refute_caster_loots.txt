@@ -1,0 +1,31 @@
+#Refute: the opponent counters my Grizzly Bears, then THEY draw Island and discard Forest - I draw nothing (my Swamp stays in my library).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Grizzly Bears
+library:Swamp
+manapool:{1}{G}
+[PLAYER2]
+hand:Refute,Forest
+library:Island
+manapool:{1}{U}{U}
+[DO]
+Grizzly Bears
+no
+yes
+Refute
+Grizzly Bears
+Forest
+endinterruption
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Grizzly Bears
+library:Swamp
+hand:
+[PLAYER2]
+hand:Island
+graveyard:Refute,Forest
+library:
+[END]
