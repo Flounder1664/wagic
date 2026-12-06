@@ -1727,6 +1727,11 @@ AAAlterEnergy::AAAlterEnergy(GameObserver* observer, int _id, MTGCardInstance * 
 
 int AAAlterEnergy::resolve()
 {
+    if (energyStr.size())
+    {
+        WParsedInt amount(energyStr, NULL, source);
+        energy = amount.getValue();
+    }
     Damageable * _target = (Damageable *) getTarget();
     if (_target)
     {

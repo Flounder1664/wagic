@@ -5373,6 +5373,7 @@ class AAAlterEnergy: public ActivatedAbilityTP
 {
 public:
     int energy;
+    string energyStr; //the amount as written, evaluated at resolution ("thatmuch" is only known then)
 
     AAAlterEnergy(GameObserver* observer, int _id, MTGCardInstance * _source, Targetable * _target, int energy, ManaCost * _cost = NULL,
             int who = TargetChooser::UNSET);

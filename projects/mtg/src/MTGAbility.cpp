@@ -4892,6 +4892,7 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         }
         Targetable * t = spell ? spell->getNextTarget() : NULL;
         MTGAbility * a = NEW AAAlterEnergy(observer, id, card, t, energy, NULL, who);
+        ((AAAlterEnergy*)a)->energyStr = splitEnergy[1];
         a->oneShot = 1;
         return a;
     }
