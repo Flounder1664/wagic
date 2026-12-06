@@ -133494,9 +133494,8 @@ toughness=2
 [/card]
 [card]
 name=Niko, Light of Hope
-grade=borderline
-auto=token(Shard^Shard Enchantment^0/0) and!( transforms((,newability[{2}{S}:_SCRY1_ draw:1 controller])) forever )!*2
-missing={2}{T}: Exile target nonlegendary creature you control. Shards you control become copies of it until the next end step... (copy effects unsupported, wagic#19)
+auto=token(-503841)*2
+auto={2}{T}:name(Exile a creature for the Shards to copy) target(creature[-legendary]|mybattlefield) counter(0/0,1,NikoChosen) && all(Shard[token]|mybattlefield) transforms((,newability[all(creature[counter{0/0.1.NikoChosen}]|mybattlefield) copy options(untilend)])) oneshot && (blink)ueot
 text=When Niko enters, create two Shard tokens. (They're enchantments with "{2}, Sacrifice this token: Scry 1, then draw a card.") -- {2}, {T}: Exile target nonlegendary creature you control. Shards you control become copies of it until the next end step. Return it to the battlefield under its owner's control at the beginning of the next end step.
 mana={2}{W}{U}
 type=Legendary Creature
@@ -146999,8 +146998,7 @@ subtype=Equipment
 [/card]
 [card]
 name=Deepfathom Echo
-auto=@each my combatbegins:explore:1
-missing=then becoming a copy of another creature you control until end of turn
+auto=@each my combatbegins:explore:1 && transforms((,newability[may name(Become a copy of another creature) target(other creature|mybattlefield) copy options(untilend)])) oneshot
 text=At the beginning of combat on your turn, this creature explores. Then you may have it become a copy of another creature you control until end of turn. (To have this creature explore, reveal the top card of your library. Put that card into your hand if it's a land. Otherwise, put a +1/+1 counter on this creature, then put the card back or put it into your graveyard.)
 mana={2}{G}{U}
 type=Creature
@@ -153412,10 +153410,9 @@ subtype=Nixilis
 [/card]
 [card]
 name=Rabble Rousing
-auto=name(Hideaway 5) reveal:5 optionone name(Exile a card) target(*|reveal) imprint optiononeend optiontwo name(Put the rest on the bottom) all(*|reveal) bottomoflibrary optiontwoend revealend
+auto=name(Hideaway 5) reveal:5 optionone name(Exile a card face down) target(*|reveal) imprint facedown optiononeend optiontwo name(Put the rest on the bottom) all(*|reveal) bottomoflibrary optiontwoend revealend
+auto=@combat(attacking) source(creature|mybattlefield):name(Play the hidden card free) if type(creature|mybattlefield)~morethan~9 then transforms((,newability[may name(Play the hidden card free) target(*[evictname]|myexile) activate castcard(normal)])) ueot
 auto=@combat(attacking) source(creature|mybattlefield):name(Create a Citizen) _CITIZENTOKEN_
-auto=@combat(attacking) source(creature|mybattlefield) restriction{type(creature|mybattlefield)~morethan~9}:name(Play the hidden card free) transforms((,newability[may name(Play the hidden card free) target(*[evictname]|myexile) activate castcard(normal)])) ueot
-missing=the hidden card is exiled face up; one Citizen per attacking creature, and the play offer checks your creature count as each attack trigger fires
 text=Hideaway 5 (When this enchantment enters, look at the top five cards of your library, exile one face down, then put the rest on the bottom in a random order.) -- Whenever you attack with one or more creatures, create that many 1/1 green and white Citizen creature tokens. Then if you control ten or more creatures, you may play the exiled card without paying its mana cost.
 mana={4}{W}
 type=Enchantment
@@ -153443,10 +153440,9 @@ type=Enchantment
 [/card]
 [card]
 name=Widespread Thieving
-auto=name(Hideaway 5) reveal:5 optionone name(Exile a card) target(*|reveal) imprint optiononeend optiontwo name(Put the rest on the bottom) all(*|reveal) bottomoflibrary optiontwoend revealend
+auto=name(Hideaway 5) reveal:5 optionone name(Exile a card face down) target(*|reveal) imprint facedown optiononeend optiontwo name(Put the rest on the bottom) all(*|reveal) bottomoflibrary optiontwoend revealend
+auto=@movedTo(*[multicolor]|mystack) restriction{compare(hasevict)~morethan~0}:pay[[{W}{U}{B}{R}{G}]] name(Pay WUBRG to play the hidden card) target(*[evictname]|myexile) activate castcard(normal)?donothing
 auto=@movedTo(*[multicolor]|mystack):name(Create a Treasure) _TREASURE_
-auto=this(variable{hasevict}>0) {W}{U}{B}{R}{G}:name(Play the hidden card free) target(*[evictname]|myexile) activate castcard(normal)
-missing=the hidden card is exiled face up; paying {W}{U}{B}{R}{G} is an activated ability you can use any time, not only right after a multicolored spell
 text=Hideaway 5 (When this enchantment enters, look at the top five cards of your library, exile one face down, then put the rest on the bottom in a random order.) -- Whenever you cast a multicolored spell, create a Treasure token. Then you may pay {W}{U}{B}{R}{G}. If you do, you may play the exiled card without paying its mana cost.
 mana={2}{R}
 type=Enchantment
@@ -162194,4 +162190,146 @@ auto=ability$!choice name(Counter, then odd) target(creature) counter(1/1) && al
 text=You may put a +1/+1 counter on a creature. Then choose odd or even. Return each creature with power of the chosen quality to its owner's hand. (Zero is even.)
 mana={3}{U}{U}
 type=Instant
+[/card]
+[card]
+name=Last Thoughts
+auto=draw:1 controller
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Last Thoughts) activate castcard(copied named!:Last Thoughts:!)])) forever && all(this|mygraveyard) moveto(exile)
+text=Draw a card. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+mana={3}{U}
+type=Sorcery
+[/card]
+[card]
+name=Shadow Slice
+target=opponent
+auto=life:-3
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Shadow Slice) activate castcard(copied named!:Shadow Slice:!)])) forever && all(this|mygraveyard) moveto(exile)
+text=Target opponent loses 3 life. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+mana={4}{B}
+type=Sorcery
+[/card]
+[card]
+name=Mental Vapors
+target=player
+auto=ability$!name(Discard a card) target(*|myhand) reject!$ targetedplayer
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Mental Vapors) activate castcard(copied named!:Mental Vapors:!)])) forever && all(this|mygraveyard) moveto(exile)
+text=Target player discards a card. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+mana={3}{B}
+type=Sorcery
+[/card]
+[card]
+name=Paranoid Delusions
+target=player
+auto=deplete:3
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Paranoid Delusions) activate castcard(copied named!:Paranoid Delusions:!)])) forever && all(this|mygraveyard) moveto(exile)
+text=Target player mills three cards. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+mana={U}{B}
+type=Sorcery
+[/card]
+[card]
+name=Midnight Recovery
+target=creature|mygraveyard
+auto=moveto(hand)
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Midnight Recovery) activate castcard(copied named!:Midnight Recovery:!)])) forever && all(this|mygraveyard) moveto(exile)
+text=Return target creature card from your graveyard to your hand. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+mana={3}{B}
+type=Sorcery
+[/card]
+[card]
+name=Writ of Return
+target=creature|mygraveyard
+auto=moveto(mybattlefield) and!(tap(noevent))!
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Writ of Return) activate castcard(copied named!:Writ of Return:!)])) forever && all(this|mygraveyard) moveto(exile)
+text=Return target creature card from your graveyard to the battlefield tapped. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+mana={3}{B}{B}
+type=Sorcery
+[/card]
+[card]
+name=Hands of Binding
+target=creature|opponentbattlefield
+auto=freeze
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Hands of Binding) activate castcard(copied named!:Hands of Binding:!)])) forever && all(this|mygraveyard) moveto(exile)
+text=Tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+mana={1}{U}
+type=Sorcery
+[/card]
+[card]
+name=Voidwalk
+target=creature
+auto=(blink)ueot
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Voidwalk) activate castcard(copied named!:Voidwalk:!)])) forever && all(this|mygraveyard) moveto(exile)
+text=Exile target creature. Return it to the battlefield under its owner's control at the beginning of the next end step. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+mana={3}{U}
+type=Sorcery
+[/card]
+[card]
+name=Call of the Nightwing
+auto=token(Horror,Creature Horror,1/1,blue,black,flying)
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Call of the Nightwing) activate castcard(copied named!:Call of the Nightwing:!)])) forever && all(this|mygraveyard) moveto(exile)
+text=Create a 1/1 blue and black Horror creature token with flying. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+mana={2}{U}{B}
+type=Sorcery
+[/card]
+[card]
+name=Stolen Identity
+target=artifact,creature
+auto=clone
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Stolen Identity) activate castcard(copied named!:Stolen Identity:!)])) forever && all(this|mygraveyard) moveto(exile)
+text=Create a token that's a copy of target artifact or creature. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+mana={4}{U}{U}
+type=Sorcery
+[/card]
+[card]
+name=Undercity Plague
+target=player
+auto=life:-1
+auto=ability$!name(Discard a card) target(*|myhand) reject!$ targetedplayer
+auto=ability$!name(Sacrifice a permanent) notaTarget(*|mybattlefield) sacrifice!$ targetedplayer
+auto=if notcopy then may name(Cipher: encode on a creature) target(creature|mybattlefield) transforms((,newability[@combatdamaged(player) from(this):may name(Cast a copy of Undercity Plague) activate castcard(copied named!:Undercity Plague:!)])) forever && all(this|mygraveyard) moveto(exile)
+text=Target player loses 1 life, discards a card, then sacrifices a permanent of their choice. -- Cipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)
+mana={4}{B}{B}
+type=Sorcery
+[/card]
+[card]
+name=Radiate
+target=*[instant;sorcery]|stack
+auto=castcard(copied noevent spreadto!:other:!)
+text=Choose target instant or sorcery spell that targets only a single permanent or player. Copy that spell for each other permanent or player the spell could target. Each copy targets a different one of those permanents and players.
+mana={3}{R}{R}
+type=Instant
+[/card]
+[card]
+name=Zada, Hedron Grinder
+auto=@targeted(this) from(*[instant;sorcery]|mycastingzone):all(trigger[from]) castcard(copied noevent spreadto!:other creature|mybattlefield:!)
+text=Whenever you cast an instant or sorcery spell that targets only Zada, Hedron Grinder, copy that spell for each other creature you control that the spell could target. Each copy targets a different one of those creatures.
+mana={3}{R}
+type=Legendary Creature
+subtype=Goblin Ally
+power=3
+toughness=3
+[/card]
+[card]
+name=Vesuvan Duplimancy
+auto=@targeted(artifact,creature|mybattlefield) from(*|mycastingzone):all(trigger[to]) clone options(nolegend)
+text=Whenever you cast a spell that targets only a single artifact or creature you control, create a token that's a copy of that artifact or creature, except it's not legendary.
+mana={3}{U}
+type=Enchantment
+[/card]
+[card]
+name=Frontline Heroism
+auto=token(Soldier,Creature Soldier,1/1,red,haste)
+auto=@targeted(creature|mybattlefield) from(*|mycastingzone):all(trigger[from]) castcard(copied noevent spreadto!:last soldier[token]|mybattlefield:!) && token(Soldier,Creature Soldier,1/1,red,haste)
+text=When Frontline Heroism enters, create a 1/1 red Soldier creature token with haste. -- Whenever you cast a spell that targets only a single creature you control, create a 1/1 red Soldier creature token with haste, then copy that spell. The copy targets that token.
+mana={2}{R}
+type=Enchantment
+[/card]
+[card]
+name=Vannifar, Evolved Enigma
+auto=@each my combatbegins:ability$!choice name(Cloak a card from your hand) target(*|myhand) cloak _ choice name(Put a +1/+1 counter on each colorless creature you control) all(creature[colorless]|mybattlefield) counter(1/1)!$ controller
+text=At the beginning of combat on your turn, choose one -- * Cloak a card from your hand. (Put it onto the battlefield face down as a 2/2 creature with ward {2}. Turn it face up any time for its mana cost if it's a creature card.) -- * Put a +1/+1 counter on each colorless creature you control.
+mana={2}{G}{U}
+type=Legendary Creature
+subtype=Elf Ooze Wizard
+power=3
+toughness=4
 [/card]
