@@ -2953,6 +2953,7 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
                     tc = tcf.createTargetChooser("creature|mybattlefield", card);
                 }
                 ae->setActionTC(tc);
+                ae->limit = limit; //"Activate only once each turn" (Dark Knight's Greatsword, Shredder's Armor)
                 return ae;
             }
             if (tc)

@@ -1,0 +1,26 @@
+#Dark Knight's Greatsword: "Activate only once each turn" on its pay-3-life equip. The second equip in the same turn is refused,
+#so Savannah Lions stays 2/1 and only 3 life is paid.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Dark Knight's Greatsword,Grizzly Bears,Savannah Lions
+life:20
+[PLAYER2]
+life:20
+[DO]
+choice 0
+Hero Fin
+Dark Knight's Greatsword
+Grizzly Bears
+Dark Knight's Greatsword
+Savannah Lions
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Dark Knight's Greatsword,Grizzly Bears,Savannah Lions,*
+pt:Grizzly Bears=5/2
+pt:Savannah Lions=2/1
+life:17
+[PLAYER2]
+life:20
+[END]
