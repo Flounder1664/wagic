@@ -163581,3 +163581,34 @@ text=Destroy target creature. If a creature card is put into a graveyard this wa
 mana={2}{B}
 type=Sorcery
 [/card]
+[card]
+name=Stop Cold
+abilities=flash
+target=artifact,creature
+auto=tap
+auto=teach(artifact,creature) loseabilities
+auto=teach(artifact,creature) doesnotuntap
+text=Flash -- Enchant artifact or creature -- When this Aura enters, tap enchanted permanent. -- Enchanted permanent loses all abilities and doesn't untap during its controller's untap step.
+mana={3}{U}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Nobody
+auto=may name(Return an artifact) target(other artifact|mybattlefield) moveto(ownerhand)
+auto=_SCRY1_
+text=When this creature enters, return up to one other target artifact you control to its owner's hand. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+mana={1}{U/R}{U/R}
+type=Artifact Creature
+subtype=Human Hero
+power=3
+toughness=2
+[/card]
+[card]
+name=Comforting Counsel
+auto=@lifeof(player) from(*[-lifefaker]|*):counter(0/0,1,Growth)
+auto=this(counter{0/0.5.Growth}) lord(creature|mybattlefield) 3/3
+text=Whenever you gain life, put a growth counter on this enchantment. -- As long as there are five or more growth counters on this enchantment, creatures you control get +3/+3.
+mana={1}{G}
+type=Enchantment
+[/card]
