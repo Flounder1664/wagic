@@ -1,0 +1,24 @@
+#Lost Days on Hill Giant: its owner chooses the bottom. Ancestral Recall draws three Forests; Hill Giant stays in the library.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Lost Days,Ancestral Recall
+manapool:{4}{U}{U}
+[PLAYER2]
+inplay:Hill Giant
+library:Forest,Forest,Forest
+[DO]
+Lost Days
+Hill Giant
+choice 1
+Ancestral Recall
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Clue
+graveyard:Lost Days,Ancestral Recall
+[PLAYER2]
+hand:*,*,*
+library:Hill Giant
+[END]

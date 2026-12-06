@@ -1,0 +1,24 @@
+#Lost Days on Hill Giant: its owner (player 2) chooses second from the top. Ancestral Recall then draws Forest, Hill Giant, Forest. You get a Clue.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Lost Days,Ancestral Recall
+manapool:{4}{U}{U}
+[PLAYER2]
+inplay:Hill Giant
+library:Forest,Forest,Forest
+[DO]
+Lost Days
+Hill Giant
+choice 0
+Ancestral Recall
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Clue
+graveyard:Lost Days,Ancestral Recall
+[PLAYER2]
+hand:Hill Giant,*,*
+library:*
+[END]

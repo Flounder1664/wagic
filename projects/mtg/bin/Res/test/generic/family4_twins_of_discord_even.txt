@@ -1,0 +1,21 @@
+#Twins of Discord: choose even - Hill Giant (4) and Memnite (0 is even) can't block; Llanowar Elves (1) still can.
+[INIT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:Twins of Discord,Grizzly Bears
+[PLAYER2]
+inplay:Llanowar Elves,Hill Giant,Memnite
+[DO]
+Grizzly Bears
+next
+choice 1
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:Twins of Discord,Grizzly Bears
+[PLAYER2]
+inplay:Llanowar Elves,Hill Giant,Memnite
+type:Llanowar Elves=-cantblock
+type:Hill Giant=cantblock
+type:Memnite=cantblock
+[END]

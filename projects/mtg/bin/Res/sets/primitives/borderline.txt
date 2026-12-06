@@ -148381,11 +148381,10 @@ toughness=2
 [/card]
 [card]
 name=Lost Days
+#The target's owner answers the menu ("!$ owner"); the menu's abilities act on the targeted card.
 target=*[creature;enchantment]
 auto=_CLUE_
-auto=choice name(Second from the top) placefromthetop(2)
-auto=choice name(On the bottom) bottomoflibrary
-missing=you choose second-from-top or bottom, not its owner
+auto=ability$!choice name(Second from the top) placefromthetop(2) _ choice name(On the bottom) bottomoflibrary!$ owner
 text=The owner of target creature or enchantment puts it into their library second from the top or on the bottom. You create a Clue token.
 mana={4}{U}
 type=Instant
@@ -162047,4 +162046,47 @@ auto=@each my upkeep:may moveto(mybattlefield) target(*|opponentbattlefield) && 
 text=At the beginning of your upkeep, you may exchange control of Conjured Currency and target permanent you neither own nor control.
 mana={5}{U}
 type=Enchantment
+[/card]
+[card]
+name=Emissary Green
+#Votes: each player answers a menu; each vote's share is applied as it is cast, which totals
+#the same as counting the votes (twice the profit votes in Treasures, a counter per security vote).
+auto=@combat(attacking) source(this):ability$!choice name(Vote profit: two Treasures) token(Treasure)*2 controller _ choice name(Vote security: +1/+1 counter on each of your creatures) all(creature|mybattlefield) counter(1/1)!$ controller
+auto=@combat(attacking) source(this):ability$!choice name(Vote profit) token(Treasure)*2 controller _ choice name(Vote security) all(creature|opponentbattlefield) counter(1/1)!$ opponent
+text=Whenever Emissary Green attacks, starting with you, each player votes for profit or security. You create a number of Treasure tokens equal to twice the number of profit votes. Put a number of +1/+1 counters on each creature you control equal to the number of security votes.
+mana={4}{G}
+type=Legendary Creature
+subtype=Human Advisor
+power=3
+toughness=3
+[/card]
+[card]
+name=Intrude on the Mind
+#You split the five: the cards you pick are the first pile, the rest the second. Both wait in
+#exile, tagged, while the opponent's menu picks the pile that goes to your hand.
+auto=reveal:5 optionone name(Pick the first pile) target(<anyamount>*|reveal) moveto(myexile) and!( counter(0/0,1,IntrudePileA) )! optiononeend optiontwo name(The rest are the second pile) all(*|reveal) moveto(myexile) and!( counter(0/0,1,IntrudePileB) )! optiontwoend afterrevealed ability$!choice name(Give them the first pile) token(Thopter,Artifact Creature Thopter,0/0,colorless flying) controller and!( counter(1/1,type:*[counter{0/0.1.IntrudePileB}]:exile) )! && all(*[counter{0/0.1.IntrudePileA}]|exile) moveto(ownerhand) && all(*[counter{0/0.1.IntrudePileB}]|exile) moveto(ownergraveyard) _ choice name(Give them the second pile) token(Thopter,Artifact Creature Thopter,0/0,colorless flying) controller and!( counter(1/1,type:*[counter{0/0.1.IntrudePileA}]:exile) )! && all(*[counter{0/0.1.IntrudePileB}]|exile) moveto(ownerhand) && all(*[counter{0/0.1.IntrudePileA}]|exile) moveto(ownergraveyard)!$ opponent afterrevealedend revealend
+text=Reveal the top five cards of your library and separate them into two piles. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard. Create a 0/0 colorless Thopter artifact creature token with flying, then put a +1/+1 counter on it for each card put into your graveyard this way.
+mana={3}{U}{U}
+type=Instant
+[/card]
+[card]
+name=Twins of Discord
+auto=@combat(attacking) source(creature|mybattlefield) turnlimited:ability$!choice name(Odd: odd mana values can't block) all(creature[cmcodd]|battlefield) cantblock ueot _ choice name(Even: even mana values can't block) all(creature[cmceven]|battlefield) cantblock ueot!$ controller
+#Bloodthirst 2 for other colorless creatures: the two counters land as they enter (a trigger, not "enters with").
+#odcount is the damage dealt to the opponent this turn, the same count ABloodThirst reads.
+auto=@movedto(other creature[colorless]|myBattlefield) restriction{compare(odcount)~morethan~0}:all(trigger[to]) counter(1/1,2)
+text=Whenever you attack, choose odd or even. Creatures with mana value of that quality can't block this turn. (Zero is even.) -- Each other colorless creature you control has bloodthirst 2. (If an opponent was dealt damage this turn, that creature enters with two additional +1/+1 counters on it.)
+mana={7}
+type=Creature
+subtype=Eldrazi
+power=8
+toughness=6
+[/card]
+[card]
+name=Zimone's Hypothesis
+#The counter and the odd/even choice are one menu, so the counter is on before the bounce.
+auto=ability$!choice name(Counter, then odd) target(creature) counter(1/1) && all(creature[powerodd]|battlefield) moveto(ownerhand) _ choice name(Counter, then even) target(creature) counter(1/1) && all(creature[powereven]|battlefield) moveto(ownerhand) _ choice name(No counter, odd) all(creature[powerodd]|battlefield) moveto(ownerhand) _ choice name(No counter, even) all(creature[powereven]|battlefield) moveto(ownerhand)!$ controller
+text=You may put a +1/+1 counter on a creature. Then choose odd or even. Return each creature with power of the chosen quality to its owner's hand. (Zero is even.)
+mana={3}{U}{U}
+type=Instant
 [/card]

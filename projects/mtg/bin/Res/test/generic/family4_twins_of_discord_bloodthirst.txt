@@ -1,0 +1,22 @@
+#Twins of Discord gives other colorless creatures bloodthirst 2: Shock the opponent, then Ornithopter enters with two +1/+1 counters (2/4).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Twins of Discord
+hand:Shock,Ornithopter
+manapool:{R}
+[PLAYER2]
+life:20
+[DO]
+Shock
+p2
+Ornithopter
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Twins of Discord,Ornithopter
+graveyard:Shock
+pt:Ornithopter=2/4
+[PLAYER2]
+life:18
+[END]

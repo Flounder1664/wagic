@@ -1,0 +1,26 @@
+#Intrude on the Mind: you put Grizzly Bears and Hill Giant in the first pile, the other three are the second. The opponent gives you the first pile: those two to hand, three to the graveyard, and a 3/3 Thopter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Intrude on the Mind
+library:Forest,Island,Swamp,Hill Giant,Grizzly Bears
+manapool:{3}{U}{U}
+[PLAYER2]
+[DO]
+Intrude on the Mind
+choice 0
+Grizzly Bears
+Hill Giant
+revealdone
+revealdone
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Grizzly Bears,Hill Giant
+graveyard:Intrude on the Mind,Forest,Island,Swamp
+inplay:Thopter
+pt:Thopter=3/3
+library:
+[PLAYER2]
+[END]
