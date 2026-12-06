@@ -51,6 +51,12 @@ replaced = set()
 with zipfile.ZipFile(APK_IN, 'r') as zin, \
      zipfile.ZipFile(APK_WORK, 'w', zipfile.ZIP_DEFLATED) as zout:
     for item in zin.infolist():
+        # ant's classes.dex has jsoup/json-simple/zip4j merged in, so the secondary
+        # classes2.dex.. that assemble_apk.py used to add would duplicate them.
+        if "classes.dex" in new_libs and item.filename.startswith("classes") \
+                and item.filename.endswith(".dex") and item.filename != "classes.dex":
+            print(f"  Dropping: {item.filename}")
+            continue
         if item.filename in new_libs:
             print(f"  Replacing: {item.filename}")
             zout.writestr(item, new_libs[item.filename])
