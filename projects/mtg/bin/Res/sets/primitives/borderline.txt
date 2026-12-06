@@ -162621,3 +162621,72 @@ subtype=Robot Villain
 power=1
 toughness=3
 [/card]
+[card]
+name=Hour of Defeat
+target=creature
+auto=destroy
+auto=_SURVEIL1_
+text=Destroy target creature. Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)
+mana={3}{B}
+type=Instant
+[/card]
+[card]
+name=Hire a Crew
+auto=token(Villain,Creature Villain,2/1,black,menace)
+auto=all(creature|mybattlefield) 1/0 ueot
+text=Create a 2/1 black Villain creature token with menace, then creatures you control get +1/+0 until end of turn. (A creature with menace can't be blocked except by two or more creatures.)
+mana={2}{R}
+type=Instant
+[/card]
+[card]
+name=Davvol, Evincar of Rath
+auto=@movedTo(other creature|mybattlefield):life:-1 controller && add{B}
+text=Whenever another creature you control enters, you lose 1 life and add {B}.
+mana={2}{B}{G}
+type=Legendary Creature
+subtype=Phyrexian Noble
+power=2
+toughness=2
+[/card]
+[card]
+name=Super Strength
+target=creature
+auto=teach(creature) 4/4
+auto=teach(creature) trample
+auto=teach(creature) transforms((,newability[_WARD1_]))
+text=Enchant creature -- Enchanted creature gets +4/+4 and has trample and ward {1}. (Whenever enchanted creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)
+mana={4}{G}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Rapid Rescue
+auto=millchoose(2,*[-instant&-sorcery])
+auto=life:2 controller
+text=Mill two cards. You may put a permanent card from among the milled cards into your hand. You gain 2 life. (To mill two cards, put the top two cards of your library into your graveyard.)
+mana={G}
+type=Instant
+[/card]
+[card]
+name=Craterclaw Colossus
+abilities=haste
+auto=all(creature|mybattlefield) trample ueot
+auto=all(creature|mybattlefield) type:artifact:mybattlefield/0 ueot
+text=Haste -- When this creature enters, creatures you control gain trample and get +X/+0 until end of turn, where X is the number of artifacts you control.
+mana={4}{R}{R}{R}
+type=Artifact Creature
+subtype=Beast Construct
+power=5
+toughness=5
+[/card]
+[card]
+name=Frozen in Ice
+target=creature
+auto=tap
+auto=teach(creature) loseabilities
+auto=teach(creature) doesnotuntap
+text=Enchant creature -- When this Aura enters, tap enchanted creature. -- Enchanted creature loses all abilities and can't become untapped.
+mana={2}{U}
+type=Enchantment
+subtype=Aura
+[/card]

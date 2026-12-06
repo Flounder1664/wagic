@@ -1,0 +1,22 @@
+#Hour of Defeat: destroys Hill Giant, then surveil 1 bins Forest (top).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hour of Defeat
+library:Island,Forest
+manapool:{3}{B}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Hour of Defeat
+Hill Giant
+choice 0
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Hour of Defeat,Forest
+library:Island
+[PLAYER2]
+graveyard:Hill Giant
+[END]

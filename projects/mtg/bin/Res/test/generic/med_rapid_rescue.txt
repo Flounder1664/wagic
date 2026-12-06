@@ -1,0 +1,23 @@
+#Rapid Rescue: mills Hill Giant and Shock; Hill Giant (a permanent card) goes to hand; gain 2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Rapid Rescue
+library:Island,Shock,Hill Giant
+manapool:{G}
+life:20
+[PLAYER2]
+
+[DO]
+Rapid Rescue
+menu Put Hill Giant into your hand
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hill Giant
+graveyard:Rapid Rescue,Shock
+library:Island
+life:22
+[PLAYER2]
+
+[END]
