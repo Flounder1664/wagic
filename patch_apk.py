@@ -35,6 +35,16 @@ for fn in sorted(os.listdir(LIBDIR)):
             new_libs["lib/arm64-v8a/" + fn] = f.read()
         print(f"  {fn}: {len(new_libs['lib/arm64-v8a/' + fn]):,} bytes")
 
+# --dex: also swap in bin/classes.dex from `ant debug` (Java changes). ant fails at its own
+# APK step on Java 9+, but classes.dex is written before that, so build it with ant and
+# patch it in here rather than using ant's APK.
+import sys
+if "--dex" in sys.argv:
+    dex = os.path.join(_ANDROID, "bin", "classes.dex")
+    with open(dex, "rb") as f:
+        new_libs["classes.dex"] = f.read()
+    print(f"  classes.dex: {len(new_libs['classes.dex']):,} bytes")
+
 # Step 2: Rebuild APK zip, replacing each matching lib
 print("Rebuilding APK...")
 replaced = set()

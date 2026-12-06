@@ -1260,7 +1260,11 @@ public class SDLActivity extends Activity implements OnKeyListener {
         File file = new File(coreFileLocation);
 
         if (file.exists()) {
-            forceResDownload(file);
+            // Start straight away. This used to ask "download latest core file?" on every
+            // boot; "Yes" replaces the deployed core.zip with the fork's GitHub release, which
+            // is older than what the tools hub pushes. The menu's "Download Core & Quit" still
+            // fetches it on request.
+            mainDisplay();
         } else {
             FrameLayout _videoLayout = new FrameLayout(this);
             setContentView(_videoLayout,
