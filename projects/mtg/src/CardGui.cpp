@@ -2442,7 +2442,11 @@ void CardGui::RenderComponentsBig(MTGCard * mtgcard, const Pos& pos)
     const float pad = 3.f * pos.actZ;
     float w = 0;
     for (size_t i = 0; i < lines.size(); ++i)
-        w = std::max(w, font->GetStringWidth(lines[i].c_str()));
+    {
+        float lw = font->GetStringWidth(lines[i].c_str());
+        if (lw > w)
+            w = lw;
+    }
     const float maxW = (BigWidth - 16) * pos.actZ;
     if (w > maxW)
         w = maxW;
