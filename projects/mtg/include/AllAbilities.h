@@ -2452,6 +2452,7 @@ class AAImprint: public ActivatedAbility
 {
 public:
     MTGAbility * andAbility;
+    bool faceDown; //"imprint facedown": exile it face down (hideaway)
     AAImprint(GameObserver* observer, int _id, MTGCardInstance * _source, MTGCardInstance * _target = NULL, ManaCost * _cost = NULL);
     int resolve();
     const string getMenuText();
@@ -7971,6 +7972,7 @@ public:
     int costx;
     bool flipped;
     bool flashback;
+    string spreadTo; //"spreadto!:<filter>:!" - one copy per legal target (Radiate); "other" = every other permanent or player
     AACastCard(GameObserver* observer, int _id, MTGCardInstance * _source, MTGCardInstance * _target, bool restricted, bool copied, bool _asNormal, string nameCard, string abilityName, bool _noEvent, bool putinplay, bool asNormalMadness = false, bool alternative = false, int kicked = 0, int costx = 0, bool flipped = false, bool flashback = false);
 
     int testDestroy(){return 0;};
@@ -7980,6 +7982,7 @@ public:
     int reactToTargetClick(Targetable * object);
     MTGCardInstance * makeCard();
     int resolveSpell();
+    void resolveCopyEach(MTGCardInstance * spellCard);
     
     AACastCard * clone() const;
     ~AACastCard();
@@ -8290,6 +8293,7 @@ class AManifest: public InstantAbility
 {
 public:
     bool withenchant;
+    bool cloak;
     MTGAbility * andAbility;
     AManifest(GameObserver* observer, int _id, MTGCardInstance * _source, MTGCardInstance * _target) :
         InstantAbility(observer, _id, _source)
@@ -8297,6 +8301,7 @@ public:
         target = _target;
         andAbility = NULL;
         withenchant = false;
+        cloak = false;
     }
 
     int resolve()
@@ -8351,6 +8356,17 @@ public:
                     {
                         fd->addToGame();
                     }
+                }
+            }
+            if(cloak)
+            {
+                //Cloak (MKM): a manifest with ward {2} that lasts while it is face down. The restriction
+                //stops it once the card is turned face up, which does not remove face-down abilities.
+                MTGAbility * ward = af.parseMagicLine("@targeted(this) from(*|opponentzones) restriction{isfacedown}:choice name(This spell costs 2 more) target(*|opponentzones) transforms((,newability[pay[[{2}]] name(pay 2 mana) donothing?fizzle])) oneshot", GetId(), NULL, copy);
+                if(ward)
+                {
+                    ward->target = copy;
+                    ward->addToGame();
                 }
             }
             if(andAbility)

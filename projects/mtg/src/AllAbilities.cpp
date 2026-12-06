@@ -2873,6 +2873,18 @@ int AACopier::resolve()
                         source->setSubtype(subtype);
                 }
             }
+            if(options.find("untilend") != string::npos)
+            {
+                //"becomes a copy ... until end of turn / until the next end step" (Deepfathom Echo,
+                //Niko). The same undo the cards spell out as and!( ... phaseaction[end once] flip(myorigname)
+                //undocpy ... )!, which cannot be nested inside a && chain or a transforms body.
+                MTGAbility * undo = af.parseMagicLine("phaseaction[end once] flip(myorigname) undocpy", 0, NULL, source);
+                if(undo)
+                {
+                    undo->target = source;
+                    undo->addToGame();
+                }
+            }
         }
         currentAbilities.clear();
         return 1;
@@ -2941,6 +2953,7 @@ AAImprint::AAImprint(GameObserver* observer, int _id, MTGCardInstance * _source,
 {
     target = _target;
     andAbility = NULL;
+    faceDown = false;
 }
 
 int AAImprint::resolve()
@@ -2955,6 +2968,8 @@ int AAImprint::resolve()
 
         while(_target->next)
             _target = _target->next;
+        if (faceDown)
+            _target->exiledFaceDown = true;
 
         source->imprintedCards.push_back(_target);
 
@@ -11490,8 +11505,10 @@ ABlink::~ABlink()
 }
 
 ABlinkGeneric::ABlinkGeneric(GameObserver* observer, int _id, MTGCardInstance * card, MTGCardInstance * _target,bool blinkueot,bool blinkForSource,bool blinkhand,MTGAbility * stored) :
-    InstantAbility(observer, _id, source, _target)
+    InstantAbility(observer, _id, card, _target)
 {
+    //"card", not "source": source is this object's own member and still unset here. With it unset a
+    //blink inside a && chain never took the chain's target and blinked its source instead (Niko).
     ability = NEW ABlink(observer, _id,card,_target,blinkueot,blinkForSource,blinkhand,stored);
 }
 
@@ -11982,6 +11999,12 @@ void AACastCard::Update(float dt)
     {
         toCheck = checkSpell->source;
     }
+    if (asCopy && spreadTo.size() && toCheck)
+    {
+        resolveCopyEach(toCheck);
+        this->forceDestroy = 1;
+        return;
+    }
     if (!game->targetListIsSet(toCheck))
     {
         if(game->targetChooser)
@@ -11992,6 +12015,80 @@ void AACastCard::Update(float dt)
     this->forceDestroy = 1;
     return;
 }
+//"spreadto!:<filter>:!": copy the target spell once for each permanent (and, with "other",
+//each player) it could target, each copy aimed at that one object (Radiate, Zada). "last <filter>"
+//copies once, at the newest permanent matching the filter (Frontline Heroism).
+//The spell's own target is always skipped ("each other ..."). A spell with more than one target is not copied: these
+//cards all say "a spell that targets only a single ...".
+void AACastCard::resolveCopyEach(MTGCardInstance * spellCard)
+{
+    MTGCardInstance * origCard = NULL;
+    Player * origPlayer = NULL;
+    //A cast trigger (@targeted) names the card as it was before it moved to the stack.
+    Interruptible * onStack = game->mLayers->stackLayer()->getActionElementFromCard(spellCard);
+    if (!onStack && spellCard->next)
+        onStack = game->mLayers->stackLayer()->getActionElementFromCard(spellCard->next);
+    if (Spell * s = dynamic_cast<Spell*>(onStack))
+    {
+        if (s->getNbTargets() > 1)
+        {
+            processed = true;
+            return;
+        }
+        origCard = s->getNextCardTarget();
+        origPlayer = s->getNextPlayerTarget();
+    }
+    bool everyOther = (spreadTo == "other");
+    //"last <filter>": only the newest matching permanent (Frontline Heroism: "the copy targets that token")
+    bool lastOnly = spreadTo.find("last ") == 0;
+    string filterText = lastOnly ? spreadTo.substr(5) : spreadTo;
+    TargetChooserFactory tcf(game);
+    TargetChooser * filter = everyOther ? NULL : tcf.createTargetChooser(filterText, source);
+    if (filter)
+        filter->targetter = NULL;
+    vector<Targetable *> candidates;
+    for (int i = 0; i < 2; ++i)
+    {
+        Player * p = game->players[i];
+        if (everyOther && p != origPlayer)
+            candidates.push_back(p);
+        vector<MTGCardInstance *> cards = p->game->inPlay->cards;
+        for (size_t j = 0; j < cards.size(); ++j)
+        {
+            MTGCardInstance * c = cards[j];
+            if (c == origCard)
+                continue;
+            if (filter && !filter->canTarget(c))
+                continue;
+            candidates.push_back(c);
+        }
+    }
+    SAFE_DELETE(filter);
+    if (lastOnly && candidates.size() > 1)
+        candidates.erase(candidates.begin(), candidates.end() - 1);
+    for (size_t k = 0; k < candidates.size(); ++k)
+    {
+        TargetChooser * tc = tcf.createTargetChooser(spellCard);
+        if (!tc)
+            break;
+        tc->Owner = source->controller();
+        if (!tc->canTarget(candidates[k]) || !tc->addTarget(candidates[k]))
+        {
+            SAFE_DELETE(tc);
+            continue;
+        }
+        game->targetChooser = tc;
+        processed = false;
+        resolveSpell();
+        if (game->targetChooser == tc)
+        {
+            game->targetChooser = NULL;
+            SAFE_DELETE(tc);
+        }
+    }
+    processed = true;
+}
+
 int AACastCard::isReactingToTargetClick(Targetable * card){return 0;}
 int AACastCard::reactToTargetClick(Targetable * object)
 {

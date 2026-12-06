@@ -442,6 +442,14 @@ int AbilityFactory::parseCastRestrictions(MTGCardInstance * card, Player * playe
                 if(!count)
                     return 0;
         }
+        //"isfacedown": the card is face down (a cloaked permanent's ward)
+        check = restriction[i].find("isfacedown");
+        if(check != string::npos && !card->isFacedown)
+            return 0;
+        //"notcopy": the card is not a copy of a spell (cipher: a copy cannot be encoded, CR 702.99)
+        check = restriction[i].find("notcopy");
+        if(check != string::npos && card->isToken)
+            return 0;
         check = restriction[i].find("rebound");
         if(check != string::npos)
         {
@@ -4416,6 +4424,7 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         {
             MTGAbility * a = NEW AAImprint(observer, id, card, target);
             a->oneShot = 1;
+            ((AAImprint*)a)->faceDown = s.find("facedown") != string::npos;
             //andability
             if(storedAndAbility.size())
             {
@@ -4512,12 +4521,14 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         return a;
     }
 
-    //manifest
+    //manifest, and cloak (MKM: manifest with ward {2})
     found = s.find("manifest");
-    if (found != string::npos)
+    bool cloak = (found == string::npos && s.find("cloak") != string::npos);
+    if (found != string::npos || cloak)
     {//for cloudform, rageform and lightform
         bool withenchant = s.find("withenchant") != string::npos;
         MTGAbility * a = NEW AManifest(observer, id, card, target);
+        ((AManifest*)a)->cloak = cloak;
         a->oneShot = 1;
         if(storedAndAbility.size())
         {
@@ -4714,6 +4725,12 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         }
         MTGAbility *a = NEW AACastCard(observer, id, card, target, withRestrictions, asCopy, asNormal, nameCard, newName, sendNoEvent, putinplay, asNormalMadness, alternative, kicked, costx, flipped, flashback);
         a->oneShot = false;
+        if(splitCastCard[1].find("spreadto!:") != string::npos)
+        {
+            vector<string> splitCopyEach = parseBetween(splitCastCard[1], "spreadto!:", ":!");
+            if(splitCopyEach.size())
+                ((AACastCard*)a)->spreadTo = splitCopyEach[1];
+        }
         if(splitCastCard[1].find("trigger[to]") != string::npos)
         {
             a->setActionTC(NEW TriggerTargetChooser(observer, WEvent::TARGET_TO));
