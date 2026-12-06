@@ -63,6 +63,9 @@ protected:
     static bool FilterCard (MTGCard * card,string filter);
 
 public:
+    //Unstable augment: a combined creature is drawn wider than one card (the augment card whole
+    //plus the host's right part). The extra width, as a fraction of one card's width; 0 otherwise.
+    static float AugmentExtraWidth(MTGCardInstance * card);
     static const float Width;
     static const float Height;
     static const float BigWidth;
