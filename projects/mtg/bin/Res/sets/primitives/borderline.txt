@@ -163773,3 +163773,59 @@ text=Creatures you control get +1/+1. -- Whenever you attack with one or more le
 mana={1}{W}{W}
 type=Enchantment
 [/card]
+[card]
+name=Steamcore Scholar
+abilities=flying,vigilance
+auto=ability$!draw:2 _ choice name(Discard two cards) target(<2>*|myhand) reject _ if type(*[instant;sorcery]|myhand)~morethan~0 then name(Discard an instant or sorcery) choice name(Discard an instant or sorcery) target(*[instant;sorcery]|myhand) reject _ if type(creature[flying]|myhand)~morethan~0 then name(Discard a flying creature) choice name(Discard a flying creature) target(creature[flying]|myhand) reject!$ controller
+text=Flying, vigilance -- When this creature enters, draw two cards. Then discard two cards unless you discard an instant or sorcery card or a creature card with flying.
+mana={2}{U}
+type=Creature
+subtype=Weird Detective
+power=2
+toughness=2
+[/card]
+[card]
+name=K'un-Lun Warrior
+auto=choice name(sacrifice an artifact) sacrifice notaTarget(artifact|mybattlefield) and!( draw:1 controller )!
+auto=choice name(discard a card) reject notaTarget(*|myhand) and!( draw:1 controller )!
+auto=choice name(do neither) donothing
+text=When this creature enters, you may sacrifice an artifact or discard a card. If you do, draw a card.
+mana={1}{R}
+type=Creature
+subtype=Human Warrior Hero
+power=2
+toughness=2
+[/card]
+[card]
+name=Grakk the Pacifist
+abilities=cantattack,cantblock
+auto=@targeted(creature|opponentbattlefield) from(aura|mycastingzone) turnlimited:draw:1 controller
+text=Grakk can't attack or block. -- Whenever you cast an Aura spell that targets a creature an opponent controls, draw a card. This ability triggers only once each turn.
+mana={1}{W}
+type=Legendary Creature
+subtype=Orc
+power=4
+toughness=3
+[/card]
+[card]
+name=Amazing Spider-Girl
+other={2}{W}{h(creature[tapped]|myBattlefield)} name(Web-slinging)
+otherrestriction=type(creature[tapped]|mybattlefield)~morethan~0
+abilities=flying,vigilance
+text=Web-slinging {2}{W} (You may cast this spell for {2}{W} if you also return a tapped creature you control to its owner's hand.) -- Flying, vigilance
+mana={3}{W}{W}
+type=Legendary Creature
+subtype=Spider Human Hero
+power=5
+toughness=4
+[/card]
+[card]
+name=Crowd of True Believers
+auto={T}:name(Pump lone attacker) target(creature[attacking]|mybattlefield) 1/0 ueot && life:1 controller restriction{type(creature[attacking]|myBattlefield)~equalto~1}
+text={T}: Target creature you control that's attacking alone gets +1/+0 until end of turn. You gain 1 life.
+mana={W}
+type=Creature
+subtype=Human Citizen
+power=1
+toughness=2
+[/card]
