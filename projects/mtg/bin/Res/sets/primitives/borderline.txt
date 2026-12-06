@@ -162966,3 +162966,93 @@ subtype=Mutant Ninja Turtle
 power=2
 toughness=1
 [/card]
+[card]
+name=Raphael, Tough Turtle
+auto=@movedTo(other creature|myBattlefield):damage:1 target(opponent)
+text=Alliance — Whenever another creature you control enters, Raphael deals 1 damage to target opponent.
+mana={1}{R}
+type=Legendary Creature
+subtype=Mutant Ninja Turtle
+power=1
+toughness=3
+[/card]
+[card]
+name=Accelerated Evolution
+abilities=flash
+target=creature|mybattlefield
+auto=teach(creature) 2/2
+auto=hexproof ueot
+text=Flash -- Enchant creature you control -- When this Aura enters, enchanted creature gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.) -- Enchanted creature gets +2/+2.
+mana={2}{G}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Colossus, Steel Stalwart
+auto=this(variable{controllerturn}>0) indestructible
+auto=lord(other mutant|mybattlefield) 1/1
+text=During your turn, Colossus has indestructible. (Damage and effects that say "destroy" don't destroy him.) -- Other Mutants you control get +1/+1.
+mana={4}{G}
+type=Legendary Creature
+subtype=Mutant Hero
+power=4
+toughness=5
+[/card]
+[card]
+name=Devil Dinosaur
+abilities=trample
+auto=lord(other dinosaur|mybattlefield) 1/1
+auto=lord(other dinosaur|mybattlefield) hexproof
+text=Trample -- Other Dinosaurs you control get +1/+1 and have hexproof. (They can't be the targets of spells or abilities your opponents control.)
+mana={2}{G}{G}
+type=Legendary Creature
+subtype=Dinosaur
+power=5
+toughness=5
+[/card]
+[card]
+name=Foggy Nelson, On Retainer
+abilities=flash
+auto=target(other creature|mybattlefield) transforms((,newability[counter(1/1)],hexproof)) ueot
+text=Flash -- When Foggy Nelson enters, put a +1/+1 counter on another target creature you control. It gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)
+mana={2}{W}
+type=Legendary Creature
+subtype=Human Advisor
+power=1
+toughness=3
+[/card]
+[card]
+name=General Thunderbolt Ross
+abilities=first strike
+auto=_BATTALION_all(creature[attacking]|mybattlefield) 1/0 ueot
+text=First strike -- Battalion — Whenever General Thunderbolt Ross and at least two other creatures attack, attacking creatures get +1/+0 until end of turn.
+mana={W}
+type=Legendary Creature
+subtype=Human Soldier
+power=1
+toughness=1
+[/card]
+[card]
+name=Falcon, Joaquin Torres
+abilities=flying,lifelink
+auto=_BATTALION_counter(1/1)
+auto=_BATTALION__SCRY1_
+text=Flying, lifelink -- Battalion — Whenever Falcon and at least two other creatures attack, put a +1/+1 counter on him and scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+mana={2}{W}
+type=Legendary Creature
+subtype=Bird Human Hero
+power=2
+toughness=2
+[/card]
+[card]
+name=Black Widow, Deadly Hunter
+abilities=deathtouch
+auto=@combatdamaged(player) from(creature[deathtouch]|myBattlefield):draw:1 controller
+auto=@combatdamaged(player) from(creature[deathtouch]|myBattlefield):life:-1 controller
+text=Deathtouch -- Whenever a creature you control with deathtouch deals combat damage to a player, you draw a card and lose 1 life.
+mana={2}{B}
+type=Legendary Creature
+subtype=Human Assassin Hero
+power=3
+toughness=3
+[/card]
