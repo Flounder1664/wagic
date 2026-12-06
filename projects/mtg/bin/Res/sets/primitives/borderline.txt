@@ -162743,3 +162743,105 @@ text=Creatures you control with +1/+1 counters on them have trample. -- At the b
 mana={3}{G}
 type=Enchantment
 [/card]
+[card]
+name=Symbiote Spawn
+auto=_DIES_life:-2 opponent
+auto=_DIES_life:2 controller
+text=When this creature dies, each opponent loses 2 life and you gain 2 life.
+mana={2}{B}
+type=Creature
+subtype=Symbiote Villain
+power=3
+toughness=2
+[/card]
+[card]
+name=Lethal Protection
+target=creature
+auto=destroy
+auto=may name(Return creature to hand) target(creature|mygraveyard) moveto(hand)
+text=Destroy target creature. Return up to one target creature card from your graveyard to your hand.
+mana={3}{B}
+type=Sorcery
+[/card]
+[card]
+name=Deny Entry
+target=creature|stack
+auto=fizzle
+auto=draw:1 controller
+auto=ability$!reject notaTarget(*|myhand)!$ controller
+text=Counter target creature spell. Draw a card, then discard a card.
+mana={2}{U}
+type=Instant
+[/card]
+[card]
+name=Allied Teamwork
+auto=token(Ally,Creature Ally,1/1,white)
+auto=lord(ally|mybattlefield) 1/1
+text=When this enchantment enters, create a 1/1 white Ally creature token. -- Allies you control get +1/+1.
+mana={2}{W}
+type=Enchantment
+[/card]
+[card]
+name=Air Nomad Student
+abilities=flying
+auto=@each my end restriction{didntattack}:counter(1/1)
+text=Flying -- At the beginning of your end step, if this creature didn't attack this turn, put a +1/+1 counter on it.
+mana={3}{W}
+type=Creature
+subtype=Human Monk
+power=2
+toughness=2
+[/card]
+[card]
+name=Momo's Heist
+target=artifact
+auto=moveto(mybattlefield) and!( transforms((,newability[untap],haste,newability[phaseaction[end once] sacrifice])) forever )!
+text=Gain control of target artifact. Untap it. It gains haste. At the beginning of the next end step, sacrifice it.
+mana={2}{R}
+type=Sorcery
+[/card]
+[card]
+name=Dream Beavers
+abilities=flying
+auto=life:-1 opponent
+auto=life:1 controller
+auto=_SCRY1_
+text=Flying -- When this creature enters, each opponent loses 1 life and you gain 1 life. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+mana={B}
+type=Creature
+subtype=Beaver Nightmare
+power=1
+toughness=1
+[/card]
+[card]
+name=East Wind Avatar
+abilities=flying,vigilance
+auto=@movedTo(other creature|myBattlefield):1/0 ueot
+text=Flying, vigilance -- Alliance — Whenever another creature you control enters, this creature gets +1/+0 until end of turn.
+mana={3}{W}
+type=Creature
+subtype=Bird Spirit Avatar
+power=2
+toughness=4
+[/card]
+[card]
+name=Mutant Town Musicians
+abilities=trample
+auto=@movedTo(other creature|myBattlefield):1/0 ueot
+text=Trample -- Alliance — Whenever another creature you control enters, this creature gets +1/+0 until end of turn.
+mana={2}{R}
+type=Creature
+subtype=Mutant Bard Performer
+power=2
+toughness=4
+[/card]
+[card]
+name=Hamato Guardian Stance
+target=creature
+auto=1/3 ueot
+auto=flying ueot
+auto=_SCRY1_
+text=Target creature gets +1/+3 and gains flying until end of turn. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+mana={W}
+type=Instant
+[/card]

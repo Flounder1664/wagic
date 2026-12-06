@@ -1,0 +1,20 @@
+#Lethal Protection twin: decline the return - Hill Giant stays in the graveyard.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Lethal Protection
+graveyard:Hill Giant
+manapool:{3}{B}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Lethal Protection
+Grizzly Bears
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Hill Giant,Lethal Protection
+[PLAYER2]
+graveyard:Grizzly Bears
+[END]

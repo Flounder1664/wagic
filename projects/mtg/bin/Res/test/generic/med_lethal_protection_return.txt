@@ -1,0 +1,22 @@
+#Lethal Protection destroys the opponent's Grizzly Bears and returns my Hill Giant from the graveyard.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Lethal Protection
+graveyard:Hill Giant
+manapool:{3}{B}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Lethal Protection
+Grizzly Bears
+choice 0
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hill Giant
+graveyard:Lethal Protection
+[PLAYER2]
+graveyard:Grizzly Bears
+[END]

@@ -1,0 +1,18 @@
+#Allied Teamwork: Affa Protector (an Ally) becomes 2/5, the new Ally token is counted, non-Ally Grizzly Bears stays 2/2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Allied Teamwork
+inplay:Grizzly Bears,Affa Protector
+manapool:{2}{W}
+[PLAYER2]
+[DO]
+Allied Teamwork
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Allied Teamwork,Grizzly Bears,Affa Protector,*
+pt:Affa Protector=2/5
+pt:Grizzly Bears=2/2
+[PLAYER2]
+[END]

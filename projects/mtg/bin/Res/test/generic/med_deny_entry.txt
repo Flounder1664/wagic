@@ -1,0 +1,31 @@
+#Deny Entry: the opponent counters my Grizzly Bears, then THEY draw Island and discard Forest (I draw nothing).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Grizzly Bears
+manapool:{1}{G}
+library:Swamp
+[PLAYER2]
+hand:Deny Entry,Forest
+library:Island
+manapool:{2}{U}
+[DO]
+Grizzly Bears
+no
+yes
+Deny Entry
+Grizzly Bears
+Forest
+endinterruption
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Grizzly Bears
+library:Swamp
+hand:
+[PLAYER2]
+hand:Island
+graveyard:Deny Entry,Forest
+library:
+[END]
