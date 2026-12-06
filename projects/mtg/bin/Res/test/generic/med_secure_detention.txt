@@ -1,0 +1,20 @@
+#Secure Detention on the opponent's Grizzly Bears: a 1/1 Soldier for me, and the Bears can't block.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Secure Detention
+manapool:{3}{W}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Secure Detention
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Soldier,Secure Detention
+pt:Soldier=1/1
+[PLAYER2]
+inplay:Grizzly Bears
+type:Grizzly Bears=cantblock
+[END]
