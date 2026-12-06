@@ -1,0 +1,25 @@
+#Dinosaur Egg: Raging Goblin enters and the Egg evolves to 1/4; Murder kills it and it discovers 4 - Hill Giant
+#(mana value 4) goes to hand.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Dinosaur Egg
+hand:Raging Goblin,Murder
+library:Island,Grizzly Bears,Hill Giant
+manapool:{R}{1}{B}{B}
+[PLAYER2]
+[DO]
+Raging Goblin
+Murder
+Dinosaur Egg
+choice 0
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Raging Goblin
+library:*,*
+hand:Hill Giant
+graveyard:Murder,Dinosaur Egg
+[PLAYER2]
+[END]
