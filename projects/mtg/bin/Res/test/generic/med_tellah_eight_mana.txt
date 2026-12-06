@@ -1,0 +1,22 @@
+#Tellah: Blaze with X=7 (8 mana) at the opponent: Hero, draw two, and Tellah is sacrificed dealing 8 - 20-7-8 = 5.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:702244
+hand:Blaze
+library:Forest,Forest
+manapool:{7}{R}
+[PLAYER2]
+[DO]
+Blaze
+choice 7
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:*
+graveyard:Blaze,702244
+hand:Forest,Forest
+[PLAYER2]
+life:5
+[END]

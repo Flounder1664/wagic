@@ -1,0 +1,27 @@
+#Sandbender Scavengers: two Battlegrowths make it 3/3; Lightning Bolt kills it; exile it to return Centaur Courser
+#(mana value 3 - needs the power it died with, not the printed 1).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Sandbender Scavengers
+hand:Battlegrowth,Battlegrowth,Lightning Bolt
+graveyard:Centaur Courser
+manapool:{G}{G}{R}
+[PLAYER2]
+[DO]
+Battlegrowth
+Sandbender Scavengers
+Battlegrowth
+Sandbender Scavengers
+Lightning Bolt
+Sandbender Scavengers
+choice 0
+Centaur Courser
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Centaur Courser
+graveyard:Battlegrowth,Battlegrowth,Lightning Bolt
+exile:Sandbender Scavengers
+[PLAYER2]
+[END]

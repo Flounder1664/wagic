@@ -1,0 +1,23 @@
+#Taeko, the Patient Avalanche: Unsummon returns Grizzly Bears (left, didn't die) - Taeko scries 1 and grows to 5/6.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:680939,Grizzly Bears
+hand:Unsummon
+library:Island,Forest
+manapool:{U}
+[PLAYER2]
+[DO]
+Unsummon
+Grizzly Bears
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:680939
+hand:Grizzly Bears
+graveyard:Unsummon
+library:*,*
+pt:680939=5/6
+[PLAYER2]
+[END]

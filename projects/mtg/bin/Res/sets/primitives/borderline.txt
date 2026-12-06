@@ -162048,6 +162048,111 @@ mana={5}{U}
 type=Enchantment
 [/card]
 [card]
+name=Sokka, Tenacious Tactician
+# No separate self prowess trigger: with one, Sokka got +2/+2 per noncreature spell (test med_sokka_tactician_noncreature pins +1).
+abilities=menace,prowess
+auto=lord(other ally|mybattlefield) menace
+auto=lord(other ally|mybattlefield) transforms((,newability[prowess],newability[@movedTo(*[-creature]|mystack):1/1 ueot]))
+auto=@movedTo(*[-creature]|mystack):token(Ally,Creature Ally,1/1,white)
+text=Menace, prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.) -- Other Allies you control have menace and prowess. -- Whenever you cast a noncreature spell, create a 1/1 white Ally creature token.
+mana={1}{U}{R}{W}
+type=Legendary Creature
+subtype=Human Warrior Ally
+power=3
+toughness=3
+[/card]
+[card]
+name=Warden of the Grove
+auto=@each my end:counter(1/1)
+#Endure X: one line per X because the _ENDUREn_ macros are fixed numbers (they stop at 20, as for the other X-endure card): past 20 counters it endures nothing.
+#A merged "choice" menu or an if-then loses all(trigger); a trigger restriction keeps it.
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~1}:all(trigger) _ENDURE1_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~2}:all(trigger) _ENDURE2_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~3}:all(trigger) _ENDURE3_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~4}:all(trigger) _ENDURE4_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~5}:all(trigger) _ENDURE5_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~6}:all(trigger) _ENDURE6_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~7}:all(trigger) _ENDURE7_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~8}:all(trigger) _ENDURE8_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~9}:all(trigger) _ENDURE9_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~10}:all(trigger) _ENDURE10_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~11}:all(trigger) _ENDURE11_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~12}:all(trigger) _ENDURE12_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~13}:all(trigger) _ENDURE13_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~14}:all(trigger) _ENDURE14_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~15}:all(trigger) _ENDURE15_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~16}:all(trigger) _ENDURE16_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~17}:all(trigger) _ENDURE17_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~18}:all(trigger) _ENDURE18_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~19}:all(trigger) _ENDURE19_
+auto=@movedTo(other creature[-token]|myBattlefield) restriction{compare(hascntanycnt)~equalto~20}:all(trigger) _ENDURE20_
+text=At the beginning of your end step, put a +1/+1 counter on this creature. -- Whenever another nontoken creature you control enters, it endures X, where X is the number of counters on this creature. (Put X +1/+1 counters on the creature that entered or create an X/X white Spirit creature token.)
+mana={2}{G}
+type=Creature
+subtype=Hydra
+power=2
+toughness=2
+[/card]
+[card]
+name=Pinnacle Emissary
+other={U/R} name(Warp)
+otherrestriction=type(this|myhand)~morethan~0
+auto=@movedTo(artifact|mystack):token(Drone,Artifact Creature Drone,1/1,flying,cloud)
+auto=alternative phaseaction[end once sourceinplay] moveto(exile) and!( transforms((,canplayfromexile)) forever )!
+text=Whenever you cast an artifact spell, create a 1/1 colorless Drone artifact creature token with flying and "This token can block only creatures with flying." -- Warp {U/R} (You may cast this card from your hand for its warp cost. Exile this creature at the beginning of the next end step, then you may cast it from exile on a later turn.)
+mana={1}{U}{R}
+type=Artifact Creature
+subtype=Robot
+power=3
+toughness=3
+[/card]
+[card]
+name=Sandbender Scavengers
+auto=@sacrificed(other *|mybattlefield):counter(1/1)
+auto=@movedTo(this|graveyard) from(battlefield):may name(Exile it) all(trigger[to]) moveto(myexile) and!( target(creature[manacost<=power]|mygraveyard) moveto(mybattlefield) )!
+text=Whenever you sacrifice another permanent, put a +1/+1 counter on this creature. -- When this creature dies, you may exile it. When you do, return target creature card with mana value less than or equal to this creature's power from your graveyard to the battlefield.
+mana={W}{B}
+type=Creature
+subtype=Human Rogue
+power=1
+toughness=1
+[/card]
+[card]
+name=Tellah, Great Sage
+auto=@movedTo(*[-creature]|mystack):token(Hero,Creature Hero,1/1)
+auto=@movedTo(*[-creature]|mystack) restriction{compare(lastcastmanaspent)~morethan~3}:name(Draw two) draw:2 controller
+auto=@movedTo(*[-creature]|mystack) restriction{compare(lastcastmanaspent)~morethan~7}:name(Sacrifice Tellah and deal damage) damage:lastcastmanaspent opponent && all(this) sacrifice
+text=Whenever you cast a noncreature spell, create a 1/1 colorless Hero creature token. If four or more mana was spent to cast that spell, draw two cards. If eight or more mana was spent to cast that spell, sacrifice Tellah and it deals that much damage to each opponent.
+mana={3}{U}{R}
+type=Legendary Creature
+subtype=Human Wizard
+power=3
+toughness=3
+[/card]
+[card]
+name=Taeko, the Patient Avalanche
+auto=tap(noevent)
+auto=@movedTo(other creature|hand,library,exile) from(mybattlefield):counter(1/1) && _SCRY1_
+auto=_ATTACKING_pay({U/B}) name(Attacker can't be blocked) target(creature[attacking]) unblockable ueot
+text=Taeko enters tapped. -- Whenever another creature you control leaves the battlefield, if it didn't die, scry 1 and put a +1/+1 counter on Taeko. -- Whenever Taeko attacks, you may pay {U/B}. When you do, target attacking creature can't be blocked this turn.
+mana={3}{U}
+type=Legendary Creature
+subtype=Turtle Ninja
+power=4
+toughness=5
+[/card]
+[card]
+name=Urdnan, Dromoka Warrior
+auto=counter(1/1) target(creature)
+auto=@combat(attacking) source(creature|mybattlefield) turnlimited:name(Attacker gains first strike) target(creature[attacking;counter{1/1.1}]) transforms((,first strike,newability[if compare(hascnt11)~morethan~1 then double strike ueot])) ueot
+text=When Urdnan enters, put a +1/+1 counter on target creature. -- Whenever you attack, target attacking creature with a +1/+1 counter on it gains first strike until end of turn. If that creature has two or more +1/+1 counters on it, it gains double strike until end of turn instead.
+mana={1}{W}
+type=Legendary Creature
+subtype=Human Warrior
+power=1
+toughness=1
+[/card]
+[card]
 name=Emissary Green
 #Votes: each player answers a menu; each vote's share is applied as it is cast, which totals
 #the same as counting the votes (twice the profit votes in Treasures, a counter per security vote).
