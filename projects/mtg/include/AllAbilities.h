@@ -4753,9 +4753,15 @@ public:
     int who;
     MTGCardInstance * myDummy;
     Player * abilityReciever;
-    ATargetedAbilityCreator(GameObserver* observer, int _id, MTGCardInstance * _source, Targetable *, ManaCost * _cost,string _name, string abilityToAdd, int who = 0) :
+    //The card the parent spell or ability targets (the factory passes it in; MTGAbility::target
+    //stays the source here). Read by "!$ owner" and handed to the dummy for the menu's abilities.
+    MTGCardInstance * cardTarget;
+    ATargetedAbilityCreator(GameObserver* observer, int _id, MTGCardInstance * _source, Targetable * _target, ManaCost * _cost,string _name, string abilityToAdd, int who = 0) :
     ActivatedAbility(observer, _id, _source, _cost, 0),name(_name),sabilities(abilityToAdd), who(who)
     {
+        cardTarget = dynamic_cast<MTGCardInstance *>(_target);
+        if (cardTarget == _source)
+            cardTarget = NULL;
     }
 
     int resolve()
@@ -4767,6 +4773,10 @@ public:
         myDummy->owner = abilityReciever;
         myDummy->lastController = abilityReciever;
         myDummy->storedSourceCard = source;
+        //The card this ability's spell or trigger targets, for "mytgt" inside the menu
+        //(Lost Days: the target's owner chooses where it goes).
+        if (cardTarget)
+            myDummy->target = cardTarget;
         vector<string>magictextlines = split(sabilities,'_');
         if(magictextlines.size())
         {
@@ -4808,6 +4818,12 @@ public:
         case TargetChooser::TARGETED_PLAYER:
             {
                 abilityReciever = source->playerTarget;
+                break;
+            }
+        //"!$ owner": the owner of the targeted card answers (Lost Days).
+        case TargetChooser::OWNER:
+            {
+                abilityReciever = cardTarget ? cardTarget->owner : source->owner;
                 break;
             }
         default:

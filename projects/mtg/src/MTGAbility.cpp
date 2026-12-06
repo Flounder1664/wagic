@@ -1217,8 +1217,18 @@ Counter * AbilityFactory::parseCounter(string s, MTGCardInstance * target, Spell
     string spt = "";
 
     vector<string>splitCounter = split(s,',');
+    //counter(0/0.1.name) is the comma-free form. A dot inside braces belongs to a filter in the
+    //amount - counter(1/1,type:*[counter{0/0.1.Pile}]:exile) (Intrude on the Mind) - not a separator.
+    bool dotOutsideBraces = false;
+    int braceDepth = 0;
+    for (size_t i = 0; i < s.size() && !dotOutsideBraces; i++)
+    {
+        if (s[i] == '{') braceDepth++;
+        else if (s[i] == '}' && braceDepth) braceDepth--;
+        else if (s[i] == '.' && !braceDepth) dotOutsideBraces = true;
+    }
     vector<string>splitCounterCheck = split(s,'.');
-    if(splitCounter.size() < splitCounterCheck.size())
+    if(dotOutsideBraces && splitCounter.size() < splitCounterCheck.size())
     {
         splitCounter = splitCounterCheck;//use the one with the most results.
     }

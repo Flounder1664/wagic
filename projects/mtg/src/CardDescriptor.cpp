@@ -52,6 +52,8 @@ CardDescriptor::CardDescriptor()
     CDfacedown = 0;
     CDcrewedSource = 0;
     CDtoughGtPow = 0;
+    CDcmcParity = 0;
+    CDpowerParity = 0;
     CDattached = 0;
     CDblocked = 0;
     CDcanProduceC = 0;
@@ -462,6 +464,13 @@ MTGCardInstance * CardDescriptor::match(MTGCardInstance * card)
     {
         match = NULL;
     }
+
+    //Odd or even ("choose odd or even"): zero is even. A negative power is odd or even by
+    //its absolute value, which % already gives up to sign.
+    if (CDcmcParity && ((card->myconvertedcost % 2 != 0) != (CDcmcParity == 1)))
+        match = NULL;
+    if (CDpowerParity && ((card->getPower() % 2 != 0) != (CDpowerParity == 1)))
+        match = NULL;
 
     if (CDtoughGtPow)
     {

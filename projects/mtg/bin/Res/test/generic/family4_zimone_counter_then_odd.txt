@@ -1,0 +1,23 @@
+#Zimone's Hypothesis: the counter goes on Llanowar Elves first (1/1 to 2/2, now even), then odd returns only Hill Giant (3).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Zimone's Hypothesis
+inplay:Grizzly Bears
+manapool:{3}{U}{U}
+[PLAYER2]
+inplay:Llanowar Elves,Hill Giant
+[DO]
+Zimone's Hypothesis
+choice 0
+Llanowar Elves
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:Zimone's Hypothesis
+[PLAYER2]
+inplay:Llanowar Elves
+hand:Hill Giant
+pt:Llanowar Elves=2/2
+[END]

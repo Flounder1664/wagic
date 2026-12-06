@@ -117,6 +117,8 @@ class CardDescriptor: public MTGCardInstance
   int CDfacedown;
   int CDcrewedSource;
   int CDtoughGtPow; //toughgtpow: toughness greater than power (Doran, Besieged by Time)
+  int CDcmcParity;   //cmcodd / cmceven: 1 odd, 2 even mana value (zero is even)
+  int CDpowerParity; //powerodd / powereven: 1 odd, 2 even power
   int CDattached;
   int CDblocked;
   int CDcanProduceC;
