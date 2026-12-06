@@ -1,0 +1,23 @@
+#Erode on the opponent's Grizzly Bears: it is destroyed; the search is offered to the opponent, not me (my Forest stays).
+#(The AI declines its optional search here, so its Plains stays too - the AI's choice is not what this checks.)
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:707022
+library:Forest
+manapool:{W}
+[PLAYER2]
+inplay:Grizzly Bears
+library:Plains
+[DO]
+707022
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:707022
+library:Forest
+[PLAYER2]
+graveyard:Grizzly Bears
+library:Plains
+[END]
