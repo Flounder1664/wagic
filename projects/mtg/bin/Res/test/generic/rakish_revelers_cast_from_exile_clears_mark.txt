@@ -1,0 +1,21 @@
+#Rakish Revelers: exiled onto Forest, then cast from exile. The land's ability ends and its Revelers mark goes too,
+#so the land no longer reads "Revelers 1" (John, scenario 11).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Rakish Revelers
+inplay:Forest
+manapool:{2}{2}{R}{G}{W}
+[PLAYER2]
+[DO]
+Rakish Revelers
+choice 1
+Forest
+Rakish Revelers
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Forest,Rakish Revelers,*
+counter:Forest=Revelers:0
+[PLAYER2]
+[END]
