@@ -162287,3 +162287,79 @@ subtype=Dinosaur Egg
 power=0
 toughness=3
 [/card]
+[card]
+name=Furious Strength
+target=creature
+auto=teach(creature) 2/2
+auto=teach(creature) menace
+text=Enchant creature -- Enchanted creature gets +2/+2 and has menace. (It can't be blocked except by two or more creatures.)
+mana={2}{R}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Doom's Servo-Guards
+auto=life:2 controller
+auto=deplete:2 controller
+text=When this creature enters, you gain 2 life and mill two cards. (Put the top two cards of your library into your graveyard.)
+mana={1}{B}
+type=Artifact Creature
+subtype=Robot Villain
+power=2
+toughness=2
+[/card]
+[card]
+name=Turtle Power!
+abilities=flash
+auto=lord(turtle|mybattlefield) 2/2
+text=Flash -- Turtles you control get +2/+2.
+mana={2}{G}
+type=Enchantment
+[/card]
+[card]
+name=Black Bolt, Inhuman King
+abilities=flying
+auto=@movedTo(*[-creature]|mystack):2/2 ueot
+auto=@targeted(this) from(*|opponentzones):name(Lethal Voice) target(*[-land]|opponentbattlefield) destroy
+text=Flying -- Whenever you cast a noncreature spell, Black Bolt gets +2/+2 until end of turn. -- Lethal Voice — Whenever Black Bolt becomes the target of a spell or ability an opponent controls, destroy target nonland permanent that player controls.
+mana={2}{W}{U}
+type=Legendary Creature
+subtype=Inhuman Noble Hero
+power=3
+toughness=3
+[/card]
+[card]
+name=Turbulent Fen
+auto=if type(land|opponentbattlefield)~lessthan~8 then tap(noevent)
+text=({T}: Add {B} or {G}.) -- This land enters tapped unless your opponents control eight or more lands.
+type=Land
+subtype=Swamp Forest
+[/card]
+[card]
+name=Turbulent Moor
+auto=if type(land|opponentbattlefield)~lessthan~8 then tap(noevent)
+text=({T}: Add {W} or {B}.) -- This land enters tapped unless your opponents control eight or more lands.
+type=Land
+subtype=Plains Swamp
+[/card]
+[card]
+name=Turbulent Springs
+auto=if type(land|opponentbattlefield)~lessthan~8 then tap(noevent)
+text=({T}: Add {U} or {R}.) -- This land enters tapped unless your opponents control eight or more lands.
+type=Land
+subtype=Island Mountain
+[/card]
+[card]
+name=Turbulent Steppe
+auto=if type(land|opponentbattlefield)~lessthan~8 then tap(noevent)
+text=({T}: Add {R} or {W}.) -- This land enters tapped unless your opponents control eight or more lands.
+type=Land
+subtype=Mountain Plains
+[/card]
+[card]
+name=Turbulent Wilderness
+auto=if type(land|opponentbattlefield)~lessthan~8 then tap(noevent)
+text=({T}: Add {G} or {U}.) -- This land enters tapped unless your opponents control eight or more lands.
+type=Land
+subtype=Forest Island
+[/card]
