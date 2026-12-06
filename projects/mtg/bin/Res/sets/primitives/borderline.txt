@@ -163612,3 +163612,72 @@ text=Whenever you gain life, put a growth counter on this enchantment. -- As lon
 mana={1}{G}
 type=Enchantment
 [/card]
+[card]
+name=Hawkeye, Bowslinger
+abilities=reach,vigilance
+auto=@targeted(creature) from(*|mycastingzone):counter(1/1)
+auto=@targeted(creature) from(*|mycastingzone):_SCRY1_
+text=Reach, vigilance -- Whenever you cast a spell that targets a creature, put a +1/+1 counter on Hawkeye. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)
+mana={2}{W}
+type=Legendary Creature
+subtype=Human Archer Hero
+power=3
+toughness=3
+[/card]
+[card]
+name=Iron Lad, Young Avenger
+abilities=flying
+auto=lord(*[-creature]|myhand) altercost(colorless,-1)
+text=Flying (This creature can't be blocked except by creatures with flying or reach.) -- Noncreature spells you cast cost {1} less to cast.
+mana={2}{U/R}
+type=Legendary Artifact Creature
+subtype=Human Hero
+power=2
+toughness=2
+[/card]
+[card]
+name=The Wasp, Winsome Avenger
+abilities=flash,flying
+auto=target(hero|mybattlefield) hexproof ueot
+auto=@combat(attacking) source(this):tap target(creature|opponentbattlefield)
+text=Flash -- Flying -- When The Wasp enters, target Hero gains hexproof until end of turn. -- Whenever The Wasp attacks, tap target creature defending player controls.
+mana={1}{U}
+type=Legendary Creature
+subtype=Human Hero
+power=2
+toughness=1
+[/card]
+[card]
+name=Longshot, Rebel Bowman
+abilities=reach
+auto=lord(*[-creature]|myhand) altercost(colorless,-1)
+auto=@movedTo(*[-creature;-land]|mystack):damage:2 opponent
+text=Reach (This creature can block creatures with flying.) -- Noncreature spells you cast cost {1} less to cast. -- Whenever you cast a noncreature spell, Longshot deals 2 damage to each opponent.
+mana={3}{R}
+type=Legendary Creature
+subtype=Human Rebel Ally
+power=3
+toughness=3
+[/card]
+[card]
+name=Valeria Richards, Precocious
+auto=lord(*[-creature]|myhand) altercost(colorless,-1)
+auto=@movedTo(*[-creature;-land]|mystack) turnlimited:draw:1 controller
+text=Noncreature spells you cast cost {1} less to cast. -- Whenever you cast your first noncreature spell each turn, draw a card.
+mana={3}{U}
+type=Legendary Creature
+subtype=Human Scientist Hero
+power=3
+toughness=3
+[/card]
+[card]
+name=Patriot, Young Avenger
+abilities=prowess
+auto=this(gear > 0) lord(other creature|mybattlefield) 1/0
+text=Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.) -- As long as Patriot is equipped, other creatures you control get +1/+0.
+mana={2}{R/W}
+type=Legendary Creature
+subtype=Human Hero
+power=3
+toughness=2
+[/card]
