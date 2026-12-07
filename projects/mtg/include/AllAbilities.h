@@ -2209,6 +2209,19 @@ public:
     AAFakeAbility * clone() const;
 };
 
+//vote:<option> / firstvote:<option>: one vote for option on the card holding the vote (the real card
+//behind an ability$! menu's dummy). firstvote clears the earlier tally first.
+class AAVote: public ActivatedAbility
+{
+public:
+    string option;
+    bool reset;
+    AAVote(GameObserver* observer, int id, MTGCardInstance * source, string option, bool reset);
+    int resolve();
+    const string getMenuText();
+    AAVote * clone() const;
+};
+
 class AAEPIC: public ActivatedAbility
 {
 public:

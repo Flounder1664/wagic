@@ -5300,6 +5300,35 @@ AAFakeAbility * AAFakeAbility::clone() const
     return NEW AAFakeAbility(*this);
 }
 
+//Votes (see AAVote in AllAbilities.h).
+AAVote::AAVote(GameObserver* observer, int id, MTGCardInstance * source, string _option, bool _reset) :
+    ActivatedAbility(observer, id, source, NULL, 0), option(_option), reset(_reset)
+{
+}
+
+int AAVote::resolve()
+{
+    MTGCardInstance * holder = source;
+    if (holder && !holder->model && holder->storedSourceCard)
+        holder = holder->storedSourceCard;
+    if (!holder)
+        return 0;
+    if (reset)
+        holder->votes.clear();
+    holder->votes[option] += 1;
+    return 1;
+}
+
+const string AAVote::getMenuText()
+{
+    return "Vote";
+}
+
+AAVote * AAVote::clone() const
+{
+    return NEW AAVote(*this);
+}
+
 //EPIC
  AAEPIC::AAEPIC(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * _target, string _named,ManaCost * cost, bool _ffield):
     ActivatedAbility(observer, id, source, cost, 0),named(_named),FField(_ffield)

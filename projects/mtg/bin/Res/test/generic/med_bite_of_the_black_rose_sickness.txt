@@ -1,0 +1,22 @@
+#Bite of the Black Rose: both vote sickness - the opponent's creatures get -2/-2; Grizzly Bears dies, no discard.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Bite of the Black Rose
+manapool:{3}{B}
+[PLAYER2]
+inplay:Grizzly Bears
+hand:Memnite,Ornithopter
+[DO]
+Bite of the Black Rose
+choice 0
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Bite of the Black Rose
+manapool:{0}
+[PLAYER2]
+graveyard:Grizzly Bears
+hand:Memnite,Ornithopter
+[END]

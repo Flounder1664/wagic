@@ -1,0 +1,24 @@
+#Tyrant's Choice: both players vote death (choice 0, choice 0), so death gets more votes and the opponent
+#sacrifices a creature of their choice (Grizzly Bears). No life is lost.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Tyrant's Choice
+manapool:{1}{B}
+[PLAYER2]
+inplay:Grizzly Bears
+life:20
+[DO]
+Tyrant's Choice
+choice 0
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Tyrant's Choice
+manapool:{0}
+[PLAYER2]
+graveyard:Grizzly Bears
+life:20
+[END]

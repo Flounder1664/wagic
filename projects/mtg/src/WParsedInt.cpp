@@ -84,6 +84,16 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
         intValue = p->manaSpentThisTurn;
         return;
     }
+    //Votes for an option on the card holding the vote (AAVote). Early return: see above.
+    if (s.find("votesfor") == 0)
+    {
+        MTGCardInstance * holder = card;
+        if (holder && !holder->model && holder->storedSourceCard)
+            holder = holder->storedSourceCard;
+        map<string, int>::iterator it = holder->votes.find(s.substr(8));
+        intValue = (it == holder->votes.end()) ? 0 : it->second;
+        return;
+    }
     if (s == "gravestormcount")
     {
         intValue = card->controller()->toGraveyardThisTurn + card->controller()->opponent()->toGraveyardThisTurn;

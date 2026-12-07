@@ -1,0 +1,28 @@
+#Plea for Power: both vote time - an extra turn and no cards. After this turn ends I am in my own untap
+#again, and the opponent has not drawn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Plea for Power
+library:Forest,Island,Plains,Swamp
+manapool:{3}{U}
+[PLAYER2]
+library:Forest,Island
+[DO]
+Plea for Power
+choice 0
+choice 0
+eot
+next
+next
+next
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Plea for Power
+hand:*
+library:*,*,*
+[PLAYER2]
+library:*,*
+hand:
+[END]

@@ -4843,6 +4843,24 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         }
     }
  
+    //vote:<option> / firstvote:<option> (AAVote). Prefix match only: the line starts with the keyword.
+    {
+        size_t first = s.find_first_not_of(" ");
+        string t = (first == string::npos) ? "" : s.substr(first);
+        bool fresh = t.find("firstvote:") == 0;
+        if (fresh || t.find("vote:") == 0)
+        {
+            string option = t.substr(fresh ? 10 : 5);
+            size_t sp = option.find(" ");
+            if (sp != string::npos)
+                option = option.substr(0, sp);
+            std::transform(option.begin(), option.end(), option.begin(), ::tolower);
+            MTGAbility * a = NEW AAVote(observer, id, card, option, fresh);
+            a->oneShot = 1;
+            return a;
+        }
+    }
+
     //Reset damages on cards
     found = s.find("resetdamage");
     if (found != string::npos)

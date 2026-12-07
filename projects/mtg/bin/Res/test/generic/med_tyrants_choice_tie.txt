@@ -1,0 +1,23 @@
+#Tyrant's Choice: I vote death, the opponent votes torture - a tie, so torture: the opponent loses 4 and keeps
+#the Grizzly Bears.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Tyrant's Choice
+manapool:{1}{B}
+[PLAYER2]
+inplay:Grizzly Bears
+life:20
+[DO]
+Tyrant's Choice
+choice 0
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Tyrant's Choice
+manapool:{0}
+[PLAYER2]
+inplay:Grizzly Bears
+life:16
+[END]
