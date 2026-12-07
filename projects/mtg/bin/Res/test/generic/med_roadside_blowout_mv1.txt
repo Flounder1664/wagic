@@ -1,0 +1,21 @@
+#Roadside Blowout on Savannah Lions (mana value 1) costs {2} less ({U}); Lions to hand, draw Island.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Roadside Blowout
+library:Island
+manapool:{U}
+[PLAYER2]
+inplay:Savannah Lions
+[DO]
+Roadside Blowout
+Savannah Lions
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Island
+graveyard:Roadside Blowout
+manapool:{0}
+[PLAYER2]
+hand:Savannah Lions
+[END]

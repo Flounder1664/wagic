@@ -22,6 +22,105 @@ static bool canAffordCast(MTGCardInstance * card, ManaCost * pool, ManaCost * co
     return ok;
 }
 
+//"This spell costs {N} less to cast if it targets <filter>" (primitive key targetdiscount={N} <filter>).
+//Wagic chooses a spell's targets before it pays, so the cast rule checks the chosen targets and pays the
+//reduced cost (targetDiscountFits); before targets exist it only asks whether the reduced cost is affordable
+//and something could earn it (targetDiscountPossible). Returns the generic mana taken off, 0 if none.
+static int targetDiscountAmount(MTGCardInstance * card, string * filter)
+{
+    if (!card || !card->targetDiscount.size())
+        return 0;
+    string s = card->targetDiscount;
+    size_t open = s.find('{');
+    size_t close = s.find('}');
+    if (open == string::npos || close == string::npos || close < open)
+        return 0;
+    int n = atoi(s.substr(open + 1, close - open - 1).c_str());
+    if (filter)
+    {
+        *filter = s.substr(close + 1);
+        while (filter->size() && (*filter)[0] == ' ')
+            filter->erase(0, 1);
+    }
+    return n > 0 ? n : 0;
+}
+
+//The cost with the discount applied (the caller deletes it); generic mana can't go below zero.
+static ManaCost * targetDiscountedCost(MTGCardInstance * card, ManaCost * cost)
+{
+    ManaCost * reduced = NEW ManaCost(cost);
+    int n = targetDiscountAmount(card, NULL);
+    int generic = reduced->getCost(Constants::MTG_COLOR_ARTIFACT);
+    if (n > generic)
+        n = generic;
+    if (n > 0)
+        reduced->remove(Constants::MTG_COLOR_ARTIFACT, n);
+    return reduced;
+}
+
+//Does a chosen target earn the discount? ("a or b" alternatives, like spend-restricted mana.)
+static bool targetDiscountFits(MTGCardInstance * card, TargetChooser * chosen)
+{
+    string filter;
+    if (!chosen || !targetDiscountAmount(card, &filter) || !filter.size())
+        return false;
+    TargetChooserFactory tcf(card->getObserver());
+    vector<Targetable*> targets = chosen->getTargetsFrom();
+    while (filter.size())
+    {
+        string one = filter;
+        size_t sep = filter.find(" or ");
+        if (sep != string::npos)
+        {
+            one = filter.substr(0, sep);
+            filter = filter.substr(sep + 4);
+        }
+        else
+            filter = "";
+        TargetChooser * tc = tcf.createTargetChooser(one, card);
+        bool ok = false;
+        for (size_t i = 0; tc && !ok && i < targets.size(); i++)
+            ok = tc->canTarget(targets[i], true);
+        SAFE_DELETE(tc);
+        if (ok)
+            return true;
+    }
+    return false;
+}
+
+//Before targets are chosen: could the spell be cast for the reduced cost? Something matching the
+//discount filter must exist; the spell's own targeting decides the rest.
+static bool targetDiscountPossible(MTGCardInstance * card, ManaCost * pool, ManaCost * cost, bool anyType)
+{
+    string filter;
+    if (!targetDiscountAmount(card, &filter) || !filter.size())
+        return false;
+    ManaCost * reduced = targetDiscountedCost(card, cost);
+    bool affordable = canAffordCast(card, pool, reduced, anyType);
+    delete reduced;
+    if (!affordable)
+        return false;
+    TargetChooserFactory tcf(card->getObserver());
+    while (filter.size())
+    {
+        string one = filter;
+        size_t sep = filter.find(" or ");
+        if (sep != string::npos)
+        {
+            one = filter.substr(0, sep);
+            filter = filter.substr(sep + 4);
+        }
+        else
+            filter = "";
+        TargetChooser * tc = tcf.createTargetChooser(one, card);
+        bool exists = tc && tc->validTargetsExist();
+        SAFE_DELETE(tc);
+        if (exists)
+            return true;
+    }
+    return false;
+}
+
 //Airbend (TLA): "exile it. While it remains exiled, its owner may cast it for {2} rather than its
 //mana cost." The _AIRBEND_ macro gives the exiled card canplayfromexile + airbent. The {2} is an
 //alternative cost, so the normal, kicker, buyback, morph and overload casts are closed while it
@@ -494,7 +593,8 @@ int MTGPutInPlayRule::isReactingToClick(MTGCardInstance * card, ManaCost *)
 #ifdef WIN32
         cost->Dump();
 #endif
-        if (canAffordCast(card, playerMana, cost,card->has(Constants::ANYTYPEOFMANA)))
+        if (canAffordCast(card, playerMana, cost,card->has(Constants::ANYTYPEOFMANA))
+            || targetDiscountPossible(card, playerMana, cost, card->has(Constants::ANYTYPEOFMANA)))
         {
             //-------
             if (card->has(Constants::SUNBURST))
@@ -667,6 +767,26 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
         return 0;
     }
     
+    //targetdiscount: the targets are known now. Pay the reduced cost if one of them earns it; if none
+    //does and the full cost is out of reach, the cast is called off (the targets are dropped).
+    int discountTaken = 0;
+    if (card->targetDiscount.size())
+    {
+        if (targetDiscountFits(card, game->targetChooser))
+        {
+            ManaCost * reduced = targetDiscountedCost(card, card->getManaCost());
+            discountTaken = card->getManaCost()->getCost(Constants::MTG_COLOR_ARTIFACT) - reduced->getCost(Constants::MTG_COLOR_ARTIFACT);
+            delete reduced;
+            if (discountTaken > 0)
+                card->getManaCost()->remove(Constants::MTG_COLOR_ARTIFACT, discountTaken);
+        }
+        else if (!canAffordCast(card, player->getManaPool(), card->getManaCost(), card->has(Constants::ANYTYPEOFMANA)))
+        {
+            SAFE_DELETE(game->targetChooser);
+            return 0;
+        }
+    }
+
     ManaCost * previousManaPool = NEW ManaCost(player->getManaPool());
     int caveManaBefore = player->caveMana;
     int treasureManaBefore = player->treasureMana;
@@ -724,6 +844,8 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
     }
 
     card->getManaCost()->doPayExtra();
+    if (discountTaken > 0)
+        card->getManaCost()->add(Constants::MTG_COLOR_ARTIFACT, discountTaken); //the printed cost (and mana value) again
     ManaCost * spellCost = previousManaPool->Diff(player->getManaPool());
 
     delete previousManaPool;

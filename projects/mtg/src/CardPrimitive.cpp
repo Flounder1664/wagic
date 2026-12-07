@@ -79,6 +79,7 @@ CardPrimitive::CardPrimitive(CardPrimitive * source)
     for (map<string, string>::const_iterator it = source->magicTexts.begin(); it != source->magicTexts.end(); ++it)
         magicTexts[it->first] = source->magicTexts[it->first];
     spellTargetType = source->spellTargetType;
+    targetDiscount = source->targetDiscount;
     alias = source->alias;
     grade = source->grade;
 }
@@ -98,6 +99,7 @@ int CardPrimitive::init()
     magicText = "";
     magicTexts.clear();
     spellTargetType = "";
+    targetDiscount = "";
     alias = 0;
     grade = Constants::GRADE_SUPPORTED;
     restrictions = NULL;

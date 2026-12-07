@@ -140296,7 +140296,7 @@ toughness=1
 name=Magnificent End
 target=creature
 auto=damage:5
-missing=the {3} discount when it targets a tapped creature
+targetdiscount={3} creature[tapped]
 text=This spell costs {3} less to cast if it targets a tapped creature. -- Magnificent End deals 5 damage to target creature.
 mana={4}{W}
 type=Instant
@@ -143612,7 +143612,7 @@ name=Hawkeye's Shot
 grade=borderline
 target=creature
 auto=moveTo(exile)
-missing=costs {2} less if it targets a tapped creature
+targetdiscount={2} creature[tapped]
 text=This spell costs {2} less to cast if it targets a tapped creature. -- Exile target creature.
 mana={4}{W}
 type=Sorcery
@@ -146120,7 +146120,7 @@ type=Instant
 name=Out of Air
 target=*|stack
 auto=fizzle
-missing=the {2} discount when it targets a creature spell; it always costs {2}{U}{U}
+targetdiscount={2} creature|stack
 text=This spell costs {2} less to cast if it targets a creature spell. -- Counter target spell.
 mana={2}{U}{U}
 type=Instant
@@ -147924,7 +147924,7 @@ type=Instant
 name=Swampsnare Trap
 target=creature
 auto=teach(creature) -5/-3
-missing=the spell does not cost {1} less when it targets a creature with flying
+targetdiscount={1} creature[flying]
 text=This spell costs {1} less to cast if it targets a creature with flying. -- Enchant creature -- Enchanted creature gets -5/-3.
 mana={2}{B}
 type=Enchantment
@@ -152658,7 +152658,7 @@ name=Bouncer's Beatdown
 target=creature,planeswalker
 auto=exiledeath
 auto=damage:power:highest:creature:mybattlefield
-missing=costs {2} less if it targets a black permanent
+targetdiscount={2} *[black]
 text=This spell costs {2} less to cast if it targets a black permanent. -- Bouncer's Beatdown deals X damage to target creature or planeswalker, where X is the greatest power among creatures you control. If that creature or planeswalker would die this turn, exile it instead.
 mana={2}{G}
 type=Instant
@@ -164043,4 +164043,97 @@ type=Legendary Creature
 subtype=Vedalken Scout
 power=1
 toughness=3
+[/card]
+[card]
+name=Seized from Slumber
+target=creature
+auto=destroy
+targetdiscount={3} creature[tapped]
+text=This spell costs {3} less to cast if it targets a tapped creature. -- Destroy target creature.
+mana={4}{W}
+type=Instant
+[/card]
+[card]
+name=Luminous Rebuke
+target=creature
+auto=destroy
+targetdiscount={3} creature[tapped]
+text=This spell costs {3} less to cast if it targets a tapped creature. -- Destroy target creature.
+mana={4}{W}
+type=Instant
+[/card]
+[card]
+name=Grounded for Life
+target=creature
+auto=destroy
+targetdiscount={3} creature[tapped]
+text=This spell costs {3} less to cast if it targets a tapped creature. -- Destroy target creature.
+mana={4}{W}
+type=Instant
+[/card]
+[card]
+name=Ride's End
+target=creature,vehicle
+auto=moveto(exile)
+targetdiscount={3} *[tapped]
+text=This spell costs {3} less to cast if it targets a tapped permanent. -- Exile target creature or Vehicle.
+mana={4}{W}
+type=Instant
+[/card]
+[card]
+name=Fantastic Bounce
+target=*[-land]
+auto=moveto(ownerhand)
+auto=draw:1 controller
+targetdiscount={2} creature[tapped]
+text=This spell costs {2} less to cast if it targets a tapped creature. -- Return target nonland permanent to its owner's hand. -- Draw a card.
+mana={3}{U}
+type=Sorcery
+[/card]
+[card]
+name=Roadside Blowout
+target=creature,vehicle|opponentbattlefield
+auto=moveto(ownerhand)
+auto=draw:1 controller
+targetdiscount={2} *[manacost=1]
+text=This spell costs {2} less to cast if it targets a permanent with mana value 1. -- Return target creature or Vehicle an opponent controls to its owner's hand. -- Draw a card.
+mana={2}{U}
+type=Sorcery
+[/card]
+[card]
+name=Revoke Demise
+target=creature|mygraveyard
+auto=moveto(mybattlefield)
+auto=life:2 controller
+targetdiscount={2} creature[manacost<=3]|mygraveyard
+text=This spell costs {2} less to cast if it targets a creature card with mana value 3 or less. -- Return target creature card from your graveyard to the battlefield. You gain 2 life.
+mana={4}{B}
+type=Sorcery
+[/card]
+[card]
+name=This Town Ain't Big Enough
+target=<upto:2>*[-land]
+auto=moveto(ownerhand)
+targetdiscount={3} *|mybattlefield
+text=This spell costs {3} less to cast if it targets a permanent you control. -- Return up to two target nonland permanents to their owners' hands.
+mana={4}{U}
+type=Instant
+[/card]
+[card]
+name=Thing Swing
+target=creature|mybattlefield
+auto=transforms((,newability[name(Deal damage) damage:twicepower target(creature|opponentbattlefield)])) oneshot
+targetdiscount={2} hero|mybattlefield
+text=This spell costs {2} less to cast if it targets a Hero you control. -- Target creature you control deals damage equal to twice its power to target creature an opponent controls.
+mana={3}{G}
+type=Instant
+[/card]
+[card]
+name=Dire Downdraft
+target=creature
+auto=ability$!choice name(Put on top) moveto(ownerlibrary) _ choice name(Put on the bottom) bottomoflibrary!$ owner
+targetdiscount={1} creature[attacking] or creature[tapped]
+text=This spell costs {1} less to cast if it targets an attacking or tapped creature. -- Target creature's owner puts it on their choice of the top or bottom of their library.
+mana={3}{U}
+type=Instant
 [/card]

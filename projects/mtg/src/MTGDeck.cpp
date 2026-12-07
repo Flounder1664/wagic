@@ -423,6 +423,12 @@ int MTGAllCards::processConfLine(string &s, MTGCard *card, CardPrimitive * primi
             std::transform(value.begin(), value.end(), value.begin(), ::tolower);
             primitive->spellTargetType = value;
         }
+        else if (key == "targetdiscount")
+        {
+            string value = val;
+            std::transform(value.begin(), value.end(), value.begin(), ::tolower);
+            primitive->targetDiscount = value;
+        }
         else if (key == "text")
             primitive->setText(val);
         else if (key == "type")

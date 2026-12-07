@@ -1,0 +1,23 @@
+#Fantastic Bounce on my tapped Llanowar Elves costs {2} less ({1}{U}): {U} plus the Elves' {G}; Elves to hand, draw Island.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Llanowar Elves
+hand:Fantastic Bounce
+library:Island
+manapool:{U}
+[PLAYER2]
+
+[DO]
+Llanowar Elves
+Fantastic Bounce
+Llanowar Elves
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Llanowar Elves,Island
+graveyard:Fantastic Bounce
+manapool:{0}
+[PLAYER2]
+
+[END]

@@ -1,0 +1,26 @@
+#Out of Air on Divination (not a creature spell) with only {U}{U}: it can't be cast, Divination resolves.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Divination
+library:Forest,Forest
+manapool:{2}{U}
+[PLAYER2]
+hand:Out of Air
+manapool:{U}{U}
+[DO]
+Divination
+no
+yes
+Out of Air
+Divination
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Forest,Forest
+graveyard:Divination
+[PLAYER2]
+hand:Out of Air
+manapool:{U}{U}
+[END]

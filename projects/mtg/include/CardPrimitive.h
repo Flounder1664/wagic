@@ -72,6 +72,7 @@ public:
     int alias;
     int grade;   // Constants::GRADE_* — persisted implementation grade (file default + grade= override)
     string spellTargetType;
+    string targetDiscount; //"{N} filter": this spell costs {N} less to cast if it targets something matching filter
     int power;
     int toughness;
     int suspendedTime;

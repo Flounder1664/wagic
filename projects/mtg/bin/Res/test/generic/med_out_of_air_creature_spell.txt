@@ -1,0 +1,24 @@
+#Out of Air on a creature spell costs {2} less: player 2 counters Grizzly Bears with only {U}{U}.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Grizzly Bears
+manapool:{1}{G}
+[PLAYER2]
+hand:Out of Air
+manapool:{U}{U}
+[DO]
+Grizzly Bears
+no
+yes
+Out of Air
+Grizzly Bears
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Grizzly Bears
+[PLAYER2]
+graveyard:Out of Air
+manapool:{0}
+[END]

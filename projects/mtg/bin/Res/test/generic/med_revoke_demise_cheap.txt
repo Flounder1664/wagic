@@ -1,0 +1,23 @@
+#Revoke Demise on Grizzly Bears (mana value 2) costs {2} less ({2}{B}): Bears return, gain 2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Revoke Demise
+graveyard:Grizzly Bears
+manapool:{2}{B}
+life:20
+[PLAYER2]
+
+[DO]
+Revoke Demise
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:Revoke Demise
+manapool:{0}
+life:22
+[PLAYER2]
+
+[END]

@@ -1,0 +1,26 @@
+#Out of Air at full price ({2}{U}{U}) counters Divination.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Divination
+library:Forest,Forest
+manapool:{2}{U}
+[PLAYER2]
+hand:Out of Air
+manapool:{2}{U}{U}
+[DO]
+Divination
+no
+yes
+Out of Air
+Divination
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Divination
+library:Forest,Forest
+[PLAYER2]
+graveyard:Out of Air
+manapool:{0}
+[END]
