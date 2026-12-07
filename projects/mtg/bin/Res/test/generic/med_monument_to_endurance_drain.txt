@@ -1,0 +1,28 @@
+#Monument to Endurance: life loss first (choice 2), then the draw (choice 0): the opponent loses 3 once.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Monument to Endurance,Wild Mongrel
+hand:Memnite,Ornithopter
+library:Forest,Island
+[PLAYER2]
+life:20
+[DO]
+Wild Mongrel
+choice 0
+Memnite
+choice 2
+Wild Mongrel
+choice 0
+Ornithopter
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Monument to Endurance,Wild Mongrel
+graveyard:Memnite,Ornithopter
+hand:Island
+library:Forest
+[PLAYER2]
+life:17
+[END]

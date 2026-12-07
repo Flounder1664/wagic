@@ -1,0 +1,28 @@
+#Kimoyo Beads: AV Bead (draw) at the first end step; at the next one only the Soldiers and Prime Bead are
+#offered, so choice 0 is now the two Soldiers (it was the draw).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Kimoyo Beads
+library:Forest,Island,Plains,Swamp
+[PLAYER2]
+library:Forest,Island,Plains,Swamp
+[DO]
+goto end
+choice 0
+goto cleanup
+goto end
+goto cleanup
+goto end
+choice 0
+[ASSERT]
+END
+[PLAYER1]
+inplay:Kimoyo Beads,*,*
+library:*,*
+hand:*,*
+life:20
+[PLAYER2]
+hand:*
+library:*,*,*
+[END]

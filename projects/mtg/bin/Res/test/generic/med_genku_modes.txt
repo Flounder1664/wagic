@@ -1,0 +1,25 @@
+#Genku: Memnite dies - Fox (choice 0); Ornithopter dies - the menu offers Moonfolk and Rat, so choice 0 is
+#now the Moonfolk (it was the Fox again).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:662338,Memnite,Ornithopter
+hand:Shock,Lightning Bolt
+manapool:{R}{R}
+[PLAYER2]
+[DO]
+Shock
+Memnite
+choice 0
+Lightning Bolt
+Ornithopter
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:662338,*,*
+pt:fox=2/2
+pt:moonfolk=1/2
+graveyard:Memnite,Ornithopter,Shock,Lightning Bolt
+[PLAYER2]
+[END]

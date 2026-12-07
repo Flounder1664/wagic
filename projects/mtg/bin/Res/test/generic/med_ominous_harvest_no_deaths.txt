@@ -1,0 +1,22 @@
+#Ominous Harvest with nothing put into a graveyard this turn: no copies, the opponent draws one and loses 1.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Ominous Harvest
+manapool:{2}{B}
+[PLAYER2]
+library:Forest,Island,Plains,Swamp
+life:20
+[DO]
+Ominous Harvest
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Ominous Harvest
+manapool:{0}
+[PLAYER2]
+library:*,*,*
+hand:*
+life:19
+[END]

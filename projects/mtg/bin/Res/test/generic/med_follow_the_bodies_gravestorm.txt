@@ -1,0 +1,25 @@
+#Follow the Bodies after one of my creatures and one of the opponent's died this turn: gravestorm counts both
+#players' permanents, so two copies: three Clues.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Memnite
+hand:Shock,Lightning Bolt,Follow the Bodies
+manapool:{R}{R}{2}{U}
+[PLAYER2]
+inplay:Ornithopter
+[DO]
+Shock
+Memnite
+Lightning Bolt
+Ornithopter
+Follow the Bodies
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Clue,Clue,Clue
+graveyard:Memnite,Shock,Lightning Bolt,Follow the Bodies
+manapool:{0}
+[PLAYER2]
+graveyard:Ornithopter
+[END]

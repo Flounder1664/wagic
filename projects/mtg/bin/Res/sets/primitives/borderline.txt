@@ -140071,19 +140071,6 @@ mana={5}{R}{R}{R}
 type=Sorcery
 [/card]
 [card]
-name=Galadriel, Light of Valinor
-grade=unsupported
-# REVIEW 2026-08-02 [P:low] HOC preview build
-abilities=hasnokicker
-text=Alliance -- Whenever another creature you control enters, choose one that hasn't been chosen this turn -- Add {G}{G}{G}. -- Put a +1/+1 counter on each creature you control. -- Scry 2, then draw a card.
-missing=Alliance's "choose one that hasn't been chosen this turn" modal ETB trigger not implemented (no per-turn-mode-exclusion tracking primitive); card is vanilla stats only for now
-mana={2}{G}{W}{U}
-type=Legendary Creature
-subtype=Elf Noble
-power=3
-toughness=3
-[/card]
-[card]
 name=Minas Morgul, Dark Fortress
 grade=borderline
 # REVIEW 2026-08-02 [P:low] HOC preview build
@@ -147326,8 +147313,7 @@ toughness=1
 [card]
 name=Breeches, Eager Pillager
 abilities=first strike
-auto=@combat(attacking) source(creature[pirate]|mybattlefield):ability$!name(Choose one) choice name(Create a Treasure) _TREASURE_ _ choice name(Target creature cannot block this turn) target(creature) transforms((,cantblock)) ueot _ choice name(Exile the top card and play it this turn) all(*[zpos=1]|mylibrary) moveto(myexile) and!( transforms((,newability[canplayfromexile ueot])) ueot )!!$ controller
-missing=a mode may be chosen again on a later attack in the same turn; the card allows each mode only once per turn
+auto=@combat(attacking) source(creature[pirate]|mybattlefield):ability$!name(Choose one) choice notchosenthisturn name(Create a Treasure) _TREASURE_ _ choice notchosenthisturn name(Target creature cannot block this turn) target(creature) transforms((,cantblock)) ueot _ choice notchosenthisturn name(Exile the top card and play it this turn) all(*[zpos=1]|mylibrary) moveto(myexile) and!( transforms((,newability[canplayfromexile ueot])) ueot )!!$ controller
 text=First strike -- Whenever a Pirate you control attacks, choose one that hasn't been chosen this turn -- Create a Treasure token. -- Target creature can't block this turn. -- Exile the top card of your library. You may play it this turn.
 mana={2}{R}
 type=Legendary Creature
@@ -152877,14 +152863,7 @@ toughness=2
 [/card]
 [card]
 name=Gala Greeters
-auto=@movedTo(other creature|myBattlefield):transforms((,newability[choice name(Put a +1/+1 counter) all(this) counter(0/0.1.GalaCounter)],newability[choice name(Create a Treasure) all(this) counter(0/0.1.GalaTreasure)],newability[choice name(Gain 2 life) all(this) counter(0/0.1.GalaLife)])) oneshot
-auto=@counteradded(0/0,1,GalaCounter) from(this) restriction{compare(hascntgalacounter)~equalto~1}:counter(1/1)
-auto=@counteradded(0/0,1,GalaTreasure) from(this) restriction{compare(hascntgalatreasure)~equalto~1}:token(Treasure)
-auto=@counteradded(0/0,1,GalaLife) from(this) restriction{compare(hascntgalalife)~equalto~1}:life:2 controller
-auto=@each end:removeallcounters(0/0,1,GalaCounter)
-auto=@each end:removeallcounters(0/0,1,GalaTreasure)
-auto=@each end:removeallcounters(0/0,1,GalaLife)
-missing=a mode already chosen this turn is still offered (picking it again does nothing); the Treasure enters untapped
+auto=@movedTo(other creature|myBattlefield):transforms((,newability[choice notchosenthisturn name(Put a +1/+1 counter) counter(1/1)],newability[choice notchosenthisturn name(Create a tapped Treasure) token(Treasure) and!( tap(noevent) )!],newability[choice notchosenthisturn name(Gain 2 life) life:2 controller])) oneshot
 text=Alliance - Whenever another creature you control enters, choose one that hasn't been chosen this turn - -- - Put a +1/+1 counter on this creature. -- - Create a tapped Treasure token. -- - You gain 2 life.
 mana={1}{G}
 type=Creature
@@ -164136,4 +164115,98 @@ targetdiscount={1} creature[attacking] or creature[tapped]
 text=This spell costs {1} less to cast if it targets an attacking or tapped creature. -- Target creature's owner puts it on their choice of the top or bottom of their library.
 mana={3}{U}
 type=Instant
+[/card]
+[card]
+name=Monument to Endurance
+auto=@discarded(*|myhand):transforms((,newability[choice notchosenthisturn name(Draw a card) draw:1 controller],newability[choice notchosenthisturn name(Create a Treasure) _TREASURE_],newability[choice notchosenthisturn name(Each opponent loses 3 life) life:-3 opponent])) oneshot
+text=Whenever you discard a card, choose one that hasn't been chosen this turn — -- • Draw a card. -- • Create a Treasure token. -- • Each opponent loses 3 life.
+mana={3}
+type=Artifact
+[/card]
+[card]
+name=The Vision
+abilities=flying,vigilance
+auto=@movedTo(*[-creature]|mystack):transforms((,newability[choice notchosenthisturn name(Solar Beam - double strike) double strike ueot],newability[choice notchosenthisturn name(Density Control - indestructible) indestructible ueot],newability[choice notchosenthisturn name(Technopathy - draw a card) draw:1 controller])) oneshot
+text=Flying, vigilance -- Whenever you cast a noncreature spell, choose one that hasn't been chosen this turn — -- • Solar Beam — The Vision gains double strike until end of turn. -- • Density Control — The Vision gains indestructible until end of turn. -- • Technopathy — Draw a card.
+mana={4}
+type=Legendary Artifact Creature
+subtype=Robot Hero
+power=2
+toughness=5
+[/card]
+[card]
+name=Galadriel, Light of Valinor
+grade=unsupported
+# REVIEW 2026-08-02 [P:low] HOC preview build
+abilities=hasnokicker
+text=Alliance -- Whenever another creature you control enters, choose one that hasn't been chosen this turn -- Add {G}{G}{G}. -- Put a +1/+1 counter on each creature you control. -- Scry 2, then draw a card.
+missing=Alliance's "choose one that hasn't been chosen this turn" modal ETB trigger not implemented (no per-turn-mode-exclusion tracking primitive); card is vanilla stats only for now
+mana={2}{G}{W}{U}
+type=Legendary Creature
+subtype=Elf Noble
+power=3
+toughness=3
+[/card]
+[card]
+name=Lita, Little Orphan Amphibian
+auto=@movedTo(other creature|myBattlefield):ability$!name(Choose one) choice notchosenthisturn name(+1/+1 counter on Lita) all(mysource) counter(1/1) _ choice notchosenthisturn name(Create a Food) _FOOD_ _ choice notchosenthisturn name(Scry 1) _SCRY1_!$ controller
+text=Alliance — Whenever another creature you control enters, choose one that hasn't been chosen this turn. -- • Put a +1/+1 counter on Lita. -- • Create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.") -- • Scry 1.
+mana={1}{W}
+type=Legendary Creature
+subtype=Mutant Ninja Turtle
+power=2
+toughness=1
+[/card]
+[card]
+name=Genku, Future Shaper
+auto=@movedTo(other *[-token]|nonbattlezone) from(mybattlefield):transforms((,newability[choice notchosenthisturn name(2/2 white Fox with vigilance) create(fox:creature fox:2/2:white:vigilance)],newability[choice notchosenthisturn name(1/2 blue Moonfolk with flying) create(moonfolk:creature moonfolk:1/2:blue:flying)],newability[choice notchosenthisturn name(1/1 black Rat with lifelink) create(rat:creature rat:1/1:black:lifelink)])) oneshot
+auto={3}{W}{U}:all(creature|mybattlefield) counter(1/1)
+text=Whenever another nontoken permanent you control leaves the battlefield, choose one that hasn't been chosen this turn. Create a creature token with those characteristics. -- • 2/2 white Fox with vigilance. -- • 1/2 blue Moonfolk with flying. -- • 1/1 black Rat with lifelink. -- {3}{W}{U}: Put a +1/+1 counter on each creature you control.
+mana={2}{W}{U}
+type=Legendary Creature
+subtype=Moonfolk Wizard
+power=2
+toughness=5
+[/card]
+[card]
+name=Kimoyo Beads
+auto=@each my end:transforms((,newability[choice notchosen name(AV Bead - Draw a card) draw:1 controller],newability[choice notchosen name(Communication Bead - Two 1/1 Soldiers) token(Soldier^Creature Soldier^1/1^white)*2],newability[choice notchosen name(Prime Bead - Gain 3 life and blink) moveto(myexile) and!( moveto(ownerbattlefield) )! && life:3 controller])) oneshot
+text=At the beginning of your end step, choose one that hasn't been chosen — -- • AV Bead — Draw a card. -- • Communication Bead — Create two 1/1 white Soldier creature tokens. -- • Prime Bead — You gain 3 life. Exile this artifact, then return it to the battlefield under its owner's control.
+mana={4}
+type=Artifact
+[/card]
+[card]
+name=Demonic Pact
+auto=@each my upkeep:transforms((,newability[choice notchosen name(4 damage to any target and gain 4 life) target(anytarget) damage:4 && life:4 controller],newability[choice notchosen name(Target opponent discards two cards) discard:2 opponent],newability[choice notchosen name(Draw two cards) draw:2 controller],newability[choice notchosen name(You lose the game) wingame opponent])) oneshot
+text=At the beginning of your upkeep, choose one that hasn't been chosen -- Demonic Pact deals 4 damage to target creature or player and you gain 4 life. -- Target opponent discards two cards. -- Draw two cards. -- You lose the game.
+mana={2}{B}{B}
+type=Enchantment
+[/card]
+[card]
+name=Sol'Kanar the Tainted
+auto=@each my end:transforms((,newability[choice notchosen name(Draw a card) draw:1 controller],newability[choice notchosen name(Each opponent loses 2 life and you gain 2) life:-2 opponent && life:2 controller],newability[choice notchosen name(3 damage to up to one other creature or planeswalker) damage:3 target(<upto:1>other creature,planeswalker)],newability[choice notchosen name(Exile Sol'Kanar and give it to an opponent) moveto(exile) and!( moveto(opponentbattlefield) )!])) oneshot
+text=At the beginning of your end step, choose one that hasn't been chosen — -- • Draw a card. -- • Each opponent loses 2 life and you gain 2 life. -- • Sol'Kanar deals 3 damage to up to one other target creature or planeswalker. -- • Exile Sol'Kanar, then return it to the battlefield under an opponent's control.
+mana={2}{U}{B}{R}
+type=Legendary Creature
+subtype=Elemental Demon
+power=5
+toughness=5
+[/card]
+[card]
+name=Ominous Harvest
+autostack=if casted(this) then thisforeach(variable{gravestormcount}>=1) ability$!name(Gravestorm copy) activate castcard(copied noevent named!:Ominous Harvest:!)!$ controller
+target=player
+auto=draw:1 targetedplayer
+auto=life:-1 targetedplayer
+text=Gravestorm (When you cast this spell, copy it for each permanent put into a graveyard from the battlefield this turn.) -- Target player draws a card and loses 1 life.
+mana={2}{B}
+type=Sorcery
+[/card]
+[card]
+name=Follow the Bodies
+autostack=if casted(this) then thisforeach(variable{gravestormcount}>=1) ability$!name(Gravestorm copy) activate castcard(copied noevent named!:Follow the Bodies:!)!$ controller
+auto=_CLUE_
+text=Gravestorm (When you cast this spell, copy it for each permanent put into a graveyard from the battlefield this turn.) -- Investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+mana={2}{U}
+type=Sorcery
 [/card]

@@ -1,0 +1,25 @@
+#Gala Greeters: three entries in one turn take all three modes, each once; the Treasure enters tapped.
+#The third entry offers only the one mode left (choice 0 = the Treasure).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Gala Greeters
+hand:Memnite,Ornithopter,Shield Sphere
+life:20
+[PLAYER2]
+[DO]
+Memnite
+choice 2
+Ornithopter
+choice 0
+Shield Sphere
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Gala Greeters,Memnite,Ornithopter,Shield Sphere,Treasure
+pt:Gala Greeters=2/2
+tappedinplay:1
+life:22
+[PLAYER2]
+[END]

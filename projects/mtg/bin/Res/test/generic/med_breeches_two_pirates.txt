@@ -1,0 +1,23 @@
+#Breeches, Eager Pillager (636846) and Dire Fleet Hoarder attack together: two triggers. The first takes the
+#Treasure (choice 0); the second offers only "can't block" and the exile, so choice 0 is not a second Treasure.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:636846,Dire Fleet Hoarder
+library:Forest,Island
+[PLAYER2]
+[DO]
+next
+next
+636846
+Dire Fleet Hoarder
+next
+choice 0
+choice 0
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:636846,Dire Fleet Hoarder,Treasure
+library:*,*
+[PLAYER2]
+[END]

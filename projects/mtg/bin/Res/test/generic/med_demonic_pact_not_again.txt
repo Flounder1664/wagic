@@ -1,0 +1,35 @@
+#Demonic Pact: 4 damage to the opponent at the first upkeep (choice 0, then the target); at the next one the
+#damage mode is gone, so choice 1 is now "draw two" (it was the discard). The opponent keeps their hand.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Demonic Pact
+library:Forest,Island,Plains,Swamp,Mountain,Wastes
+life:20
+[PLAYER2]
+hand:Memnite,Ornithopter
+library:Forest,Island,Plains,Swamp
+life:20
+[DO]
+goto upkeep
+goto end
+goto upkeep
+choice 0
+p2
+goto end
+goto upkeep
+goto end
+goto upkeep
+choice 1
+[ASSERT]
+UPKEEP
+[PLAYER1]
+inplay:Demonic Pact
+library:*,*,*
+hand:*,*,*
+life:24
+[PLAYER2]
+library:*,*
+hand:Memnite,Ornithopter,*,*
+life:16
+[END]

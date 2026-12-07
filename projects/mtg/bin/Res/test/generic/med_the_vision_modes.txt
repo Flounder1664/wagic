@@ -1,0 +1,28 @@
+#The Vision: the first noncreature spell takes double strike (choice 0); the second offers indestructible and
+#the draw, so choice 1 is now the draw (it was indestructible).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:The Vision
+hand:Lightning Bolt,Shock
+library:Forest
+manapool:{R}{R}
+[PLAYER2]
+life:20
+[DO]
+Lightning Bolt
+p2
+choice 0
+Shock
+p2
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:The Vision
+graveyard:Lightning Bolt,Shock
+hand:Forest
+manapool:{0}
+[PLAYER2]
+life:15
+[END]

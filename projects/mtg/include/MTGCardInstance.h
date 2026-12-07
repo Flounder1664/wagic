@@ -213,6 +213,9 @@ public:
     int isAttacker();
     Targetable * isAttacking;
     MTGCardInstance * storedCard;
+    //Modes of this object's "choose one that hasn't been chosen [this turn]" abilities already picked:
+    //mode name -> turn it was last picked. A new object (zone change) starts empty. See MayAbility.
+    map<string, int> modesChosen;
     //On a Vehicle or Mount: the creatures tapped to crew/saddle it this turn. The "crewed"
     //counter says a creature crewed SOMETHING; this says which. Compared by pointer only.
     vector<MTGCardInstance *> crewedBy;

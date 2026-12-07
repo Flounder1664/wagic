@@ -8940,6 +8940,28 @@ MayAbility::MayAbility(GameObserver* observer, int _id, MTGAbility * _ability, M
     mClone = NULL;
     autoResolve = false;
     fromReveal = false;
+    modeOnce = 0;
+}
+
+//The card a "hasn't been chosen" mode belongs to. An ability$!...!$ menu runs its options on a
+//dummy card (ATargetedAbilityCreator, no model) whose storedSourceCard is the real one.
+static MTGCardInstance * modeOwner(MTGCardInstance * source)
+{
+    if (source && !source->model && source->storedSourceCard)
+        return source->storedSourceCard;
+    return source;
+}
+
+//False when this option is a "hasn't been chosen [this turn]" mode its source already picked.
+bool MayAbility::modeAvailable()
+{
+    MTGCardInstance * owner = modeOwner(source);
+    if (!modeOnce || !owner)
+        return true;
+    map<string, int>::iterator it = owner->modesChosen.find(modeKey);
+    if (it == owner->modesChosen.end())
+        return true;
+    return (modeOnce == 1 && it->second != game->turn);
 }
 
 void MayAbility::Update(float dt)
@@ -8973,6 +8995,8 @@ void MayAbility::Update(float dt)
                 return;
             }
         }
+        if (!modeAvailable())
+            return;
         if (TargetAbility * ta = dynamic_cast<TargetAbility *>(ability))
         {
             if (!ta->getActionTc()->validTargetsExist() || ta->getActionTc()->maxtargets == 0)
@@ -9029,6 +9053,8 @@ int MayAbility::isReactingToTargetClick(Targetable * card)
                 return 0;
             }
         }
+        if (!modeAvailable())
+            return 0;
         return 1;
     }
     return 0;
@@ -9036,6 +9062,8 @@ int MayAbility::isReactingToTargetClick(Targetable * card)
 
 int MayAbility::reactToTargetClick(Targetable * object)
 {
+    if (modeOnce && modeOwner(source))
+        modeOwner(source)->modesChosen[modeKey] = game->turn;
     mClone = ability->clone();
     mClone->addToGame();
     mClone->forceDestroy = 1;

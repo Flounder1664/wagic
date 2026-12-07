@@ -3041,6 +3041,20 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         if (sWithoutTc.find(mayKeywords[i]) == 0)
         {
             string s1 = sWithoutTc.substr(mayKeywords[i].length());
+            //"choice notchosenthisturn ..." / "choice notchosen ...": a mode of "choose one that
+            //hasn't been chosen [this turn]". The option drops out of the menu once its source has
+            //picked it (MayAbility::modeAvailable). Keyed on the option's name(...).
+            int modeOnce = 0;
+            const string onceKeywords[] = {"notchosenthisturn ", "notchosen "};
+            for (int k = 0; k < 2; k++)
+            {
+                if (s1.find(onceKeywords[k]) == 0)
+                {
+                    modeOnce = k + 1;
+                    s1 = s1.substr(onceKeywords[k].length());
+                    break;
+                }
+            }
             MTGAbility * a1 = parseMagicLine(s1, id, spell, card);
             if (!a1)
                 return NULL;
@@ -3050,6 +3064,12 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
             else
                 a1 = NEW GenericActivatedAbility(observer, newName,castRestriction,id, card, a1, NULL);
             MayAbility * mainAbility = NEW MayAbility(observer, id, a1, card,mayMust[i],castRestriction);
+            if (modeOnce)
+            {
+                mainAbility->modeOnce = modeOnce;
+                mainAbility->modeKey = newName.size() ? newName : s1;
+                std::transform(mainAbility->modeKey.begin(), mainAbility->modeKey.end(), mainAbility->modeKey.begin(), ::tolower);
+            }
             return mainAbility;
         }
     }

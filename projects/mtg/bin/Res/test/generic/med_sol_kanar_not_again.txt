@@ -1,0 +1,31 @@
+#Sol'Kanar the Tainted: draw at the first end step; at the next one the draw is gone, so choice 0 is now the
+#drain (it was the draw).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Sol'Kanar the Tainted
+library:Forest,Island,Plains,Swamp
+life:20
+[PLAYER2]
+library:Forest,Island,Plains,Swamp
+life:20
+[DO]
+goto end
+choice 0
+goto cleanup
+goto end
+goto cleanup
+goto end
+choice 0
+[ASSERT]
+END
+[PLAYER1]
+inplay:Sol'Kanar the Tainted
+library:*,*
+hand:*,*
+life:22
+[PLAYER2]
+library:*,*,*
+hand:*
+life:18
+[END]

@@ -1,0 +1,20 @@
+#Lita: the first ally takes the +1/+1 counter (choice 0); the second offers Food and scry, so choice 0 is now
+#the Food (it was the counter again).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:1520019
+hand:Memnite,Ornithopter
+[PLAYER2]
+[DO]
+Memnite
+choice 0
+Ornithopter
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:1520019,Memnite,Ornithopter,Food
+pt:1520019=3/2
+[PLAYER2]
+[END]

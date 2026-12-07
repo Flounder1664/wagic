@@ -2270,6 +2270,11 @@ public:
     bool autoResolve; //already picked from a MenuAbility: activate without a second prompt
     bool fromReveal; //an option of an open reveal/scry window: the one may that window does not wait for
     string Cond;
+    //"choose one that hasn't been chosen": modeKey names this option; modeOnce is 1 for "this turn",
+    //2 for "ever" (on this object), 0 for an ordinary option. A picked mode is recorded on the source.
+    string modeKey;
+    int modeOnce;
+    bool modeAvailable();
     Player * previousInterrupter;
     MTGAbility * mClone;
 

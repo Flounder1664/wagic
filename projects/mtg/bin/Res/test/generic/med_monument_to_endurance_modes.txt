@@ -1,0 +1,29 @@
+#Monument to Endurance: the first discard draws (choice 0); the second offers only Treasure and the life loss,
+#so choice 0 is now the Treasure (it was the draw).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Monument to Endurance,Wild Mongrel
+hand:Memnite,Ornithopter
+library:Forest,Island
+[PLAYER2]
+life:20
+[DO]
+Wild Mongrel
+choice 0
+Memnite
+choice 0
+Wild Mongrel
+choice 0
+Ornithopter
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Monument to Endurance,Wild Mongrel,Treasure
+graveyard:Memnite,Ornithopter
+hand:Island
+library:Forest
+[PLAYER2]
+life:20
+[END]

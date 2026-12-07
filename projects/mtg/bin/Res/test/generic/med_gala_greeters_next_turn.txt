@@ -1,0 +1,26 @@
+#Gala Greeters: the modes reset each turn - life picked last turn is offered again (choice 2) this turn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Gala Greeters
+hand:Memnite,Ornithopter
+life:20
+[PLAYER2]
+[DO]
+Memnite
+choice 2
+eot
+eot
+next
+next
+next
+Ornithopter
+choice 2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Gala Greeters,Memnite,Ornithopter
+pt:Gala Greeters=1/1
+life:24
+[PLAYER2]
+[END]

@@ -1,0 +1,30 @@
+#Ominous Harvest after two of my permanents died this turn: gravestorm makes two copies, so the opponent draws
+#three and loses 3.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Memnite,Ornithopter
+hand:Shock,Lightning Bolt,Ominous Harvest
+manapool:{R}{R}{2}{B}
+[PLAYER2]
+library:Forest,Island,Plains,Swamp
+life:20
+[DO]
+Shock
+Memnite
+Lightning Bolt
+Ornithopter
+Ominous Harvest
+p2
+p2
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Memnite,Ornithopter,Shock,Lightning Bolt,Ominous Harvest
+manapool:{0}
+[PLAYER2]
+library:*
+hand:*,*,*
+life:17
+[END]

@@ -1,0 +1,29 @@
+#Kimoyo Beads: Prime Bead blinks it, and the returned artifact is a new object, so at the next end step all
+#three are offered again and choice 2 is Prime Bead again: 3 life twice.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Kimoyo Beads
+library:Forest,Island,Plains,Swamp
+life:20
+[PLAYER2]
+library:Forest,Island,Plains,Swamp
+[DO]
+goto end
+choice 2
+goto cleanup
+goto end
+goto cleanup
+goto end
+choice 2
+[ASSERT]
+END
+[PLAYER1]
+inplay:Kimoyo Beads
+library:*,*,*
+hand:*
+life:26
+[PLAYER2]
+hand:*
+library:*,*,*
+[END]

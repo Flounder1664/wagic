@@ -1,4 +1,5 @@
-#SNC batch 3 (#44). Gala Greeters: gain 2 life chosen twice in one turn - the second time does nothing.
+#Gala Greeters: "choose one that hasn't been chosen this turn". The +1/+1 counter is picked first, so
+#the second entry offers only Treasure and life - choice 1 is now the life mode (it was Treasure).
 [INIT]
 FIRSTMAIN
 [PLAYER1]
@@ -8,14 +9,14 @@ life:20
 [PLAYER2]
 [DO]
 Memnite
-choice 2
+choice 0
 Ornithopter
-choice 2
+choice 1
 [ASSERT]
 FIRSTMAIN
 [PLAYER1]
 inplay:Gala Greeters,Memnite,Ornithopter
-pt:Gala Greeters=1/1
+pt:Gala Greeters=2/2
 life:22
 [PLAYER2]
 [END]
