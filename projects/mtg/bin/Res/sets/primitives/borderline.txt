@@ -163967,3 +163967,80 @@ mana={2}{U}
 type=Enchantment
 subtype=Aura
 [/card]
+[card]
+name=Guidelight Optimizer
+auto={T}:add{U} spendspells(artifact) spendabilities(*)
+text={T}: Add {U}. Spend this mana only to cast an artifact spell or activate an ability.
+mana={1}{U}
+type=Artifact Creature
+subtype=Robot
+power=2
+toughness=1
+[/card]
+[card]
+name=Purple Dragon Punks
+auto={T}:add{R} spendspells(artifact) spendabilities(*)
+text={T}: Add {R}. Spend this mana only to cast an artifact spell or to activate an ability.
+mana={1}{R}
+type=Creature
+subtype=Human Rogue
+power=2
+toughness=2
+[/card]
+[card]
+name=Sage of the Unknowable
+auto={T}:add{C} spendspells(*[colorless]) spendabilities(*)
+text={T}: Add {C}. Spend this mana only to cast a colorless spell or to activate an ability.
+mana={1}{U}
+type=Creature
+subtype=Human Wizard
+power=0
+toughness=4
+[/card]
+[card]
+name=Hargilde, Kindly Runechanter
+auto={T}:add{C}{C} spendspells(artifact) spendabilities(artifact)
+text={T}: Add {C}{C}. Spend this mana only to cast artifact spells or activate abilities of artifacts. -- Partner—Friends forever (You can have two commanders if both have this ability.)
+mana={2}{W}{U}
+type=Legendary Creature
+subtype=Human
+power=2
+toughness=3
+[/card]
+[card]
+name=Master of Dark Rites
+auto={T}{S(other creature|myBattlefield)}:add{B}{B}{B} spendspells(*[vampire;cleric;demon])
+text={T}, Sacrifice another creature: Add {B}{B}{B}. Spend this mana only to cast Vampire, Cleric, and/or Demon spells.
+mana={B}
+type=Creature
+subtype=Vampire Cleric
+power=1
+toughness=1
+[/card]
+[card]
+name=Intrepid Stablemaster
+abilities=reach
+auto={T}:add{G}
+auto={T}:add{G}{G} spendspells(*[mount;vehicle])
+auto={T}:add{W}{W} spendspells(*[mount;vehicle])
+auto={T}:add{U}{U} spendspells(*[mount;vehicle])
+auto={T}:add{B}{B} spendspells(*[mount;vehicle])
+auto={T}:add{R}{R} spendspells(*[mount;vehicle])
+text=Reach -- {T}: Add {G}. -- {T}: Add two mana of any one color. Spend this mana only to cast Mount or Vehicle spells.
+mana={1}{G}
+type=Creature
+subtype=Human Scout
+power=2
+toughness=2
+[/card]
+[card]
+name=Troyan, Gutsy Explorer
+auto={T}:add{G}{U} spendspells(*[manacost>=5] or *[hasx])
+auto={U}{T}:_LOOT_
+text={T}: Add {G}{U}. Spend this mana only to cast spells with mana value 5 or greater or spells with {X} in their mana costs. -- {U}, {T}: Draw a card, then discard a card.
+mana={1}{G}{U}
+type=Legendary Creature
+subtype=Vedalken Scout
+power=1
+toughness=3
+[/card]

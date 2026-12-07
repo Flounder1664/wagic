@@ -1,0 +1,24 @@
+#Troyan's {U}, {T}: draw (Forest), then discard (Opt).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:629718
+hand:Opt
+library:Forest
+manapool:{U}
+[PLAYER2]
+
+[DO]
+629718
+choice 1
+Opt
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:629718
+hand:Forest
+graveyard:Opt
+manapool:{0}
+[PLAYER2]
+
+[END]
