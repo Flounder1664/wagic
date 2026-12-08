@@ -375,7 +375,7 @@ WEventplayerShuffled::WEventplayerShuffled(Player * player) :
 }
 
 WEventCardActivated::WEventCardActivated(MTGCardInstance * card, bool isMana, bool isLoyalty, bool hasTap) :
-    WEventCardUpdate(card), isMana(isMana), isLoyalty(isLoyalty), hasTap(hasTap)
+    WEventCardUpdate(card), isMana(isMana), isLoyalty(isLoyalty), hasTap(hasTap), isPowerUp(false)
 {
 }
 

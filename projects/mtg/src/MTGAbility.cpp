@@ -1753,6 +1753,8 @@ TriggeredAbility * AbilityFactory::parseTrigger(string s, string, int id, Spell 
         return NEW TrCardActivated(observer, id, card, tc, TrCardActivated::ANY, once, limitOnceATurn);
     if (TargetChooser * tc = parseSimpleTC(s, "activatedloyalty", card))
         return NEW TrCardActivated(observer, id, card, tc, TrCardActivated::LOYALTY, once, limitOnceATurn);
+    if (TargetChooser * tc = parseSimpleTC(s, "activatedpowerup", card))
+        return NEW TrCardActivated(observer, id, card, tc, TrCardActivated::POWERUP, once, limitOnceATurn);
     if (TargetChooser * tc = parseSimpleTC(s, "activatednotap", card))
         return NEW TrCardActivated(observer, id, card, tc, TrCardActivated::NOTAP, once, limitOnceATurn);
     if (TargetChooser * tc = parseSimpleTC(s, "activated", card))
@@ -8552,7 +8554,9 @@ int ActivatedAbility::activateAbility()
     }
     fireAbility();
     //after fireAbility, so the trigger goes on the stack above the ability it reacts to
-    game->receiveEvent(NEW WEventCardActivated(activatedFrom, false, isLoyalty, hasTap));
+    WEventCardActivated * activatedEvent = NEW WEventCardActivated(activatedFrom, false, isLoyalty, hasTap);
+    activatedEvent->isPowerUp = powerUp;
+    game->receiveEvent(activatedEvent);
     return 1;
 }
 

@@ -1026,11 +1026,12 @@ public:
 //  activatedany(tc)     - any ability, mana abilities included
 //  activatedloyalty(tc) - loyalty abilities only
 //  activatednotap(tc)   - any ability without {T} in its cost (Haunting Wind)
+//  activatedpowerup(tc) - power-up abilities only (Marvel Boy, Noh-Varr)
 //Who activated it is not recorded: select it by the zone owner, e.g. creature|opponentbattlefield.
 class TrCardActivated: public Trigger
 {
 public:
-    enum { NONMANA = 0, ANY = 1, LOYALTY = 2, NOTAP = 3 };
+    enum { NONMANA = 0, ANY = 1, LOYALTY = 2, NOTAP = 3, POWERUP = 4 };
     int mode;
     bool limitOnceATurn;
     int triggeredTurn;
@@ -1058,6 +1059,7 @@ public:
         if (mode == NONMANA && e->isMana) return 0;
         if (mode == LOYALTY && !e->isLoyalty) return 0;
         if (mode == NOTAP && e->hasTap) return 0;
+        if (mode == POWERUP && !e->isPowerUp) return 0;
         if (!matchedBeforeCost && !tc->canTarget(e->card)) return 0;
         triggeredTurn = game->turn;
         return 1;

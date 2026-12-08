@@ -476,6 +476,7 @@ struct WEventCardActivated : public WEventCardUpdate {
     bool isMana;
     bool isLoyalty;
     bool hasTap;
+    bool isPowerUp; //a power-up ability (Marvel Boy, Noh-Varr); set by ActivatedAbility::reactToClick
     WEventCardActivated(MTGCardInstance * card, bool isMana, bool isLoyalty, bool hasTap);
     virtual Targetable * getTarget(int target);
 };
