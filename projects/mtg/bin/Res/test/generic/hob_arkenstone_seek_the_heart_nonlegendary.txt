@@ -1,0 +1,21 @@
+#The Arkenstone (adventure): with no legendary creature card in the library there is nothing to
+#search for: the adventure still resolves (searching can fail to find), Grizzly Bears stays in the library.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:700170
+manapool:{2}{W}
+library:Forest,Grizzly Bears
+[PLAYER2]
+[DO]
+700170
+choice 1
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+library:*,*
+hand:
+exile:700170
+[PLAYER2]
+[END]

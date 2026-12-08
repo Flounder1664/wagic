@@ -1,0 +1,21 @@
+#The Arkenstone (adventure): Seek the Heart searches the library for a legendary creature card
+#and puts it into my hand. Grizzly Bears (not legendary) stays in the library.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:700170
+manapool:{2}{W}
+library:Forest,Grizzly Bears,Phage the Untouchable
+[PLAYER2]
+[DO]
+700170
+choice 1
+Phage the Untouchable
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+library:*,*
+hand:Phage the Untouchable
+exile:700170
+[PLAYER2]
+[END]
