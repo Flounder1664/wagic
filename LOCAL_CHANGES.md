@@ -114,3 +114,4 @@ Two separate S9 issues converged into the user's "broken" report:
 | 2026-12-08 | wagic-v146-windows | feb8f1da3 | Filters: power/toughness criteria naming the source's stats (creature[-power<=power]) evaluated at match time, not frozen at parse; Hulkling, Burgeoning Bruiser and Shelinda, Yevon Acolyte | exe + core.zip |
 | 2026-12-08 | wagic-v146-windows | c6dd14a67 | @countered(filter) trigger (AAFizzler sends WEventCardCountered; illegal-target fizzles do not); Multani's Presence | exe + core.zip (old exe: the line falls back to a broader trigger and draws too often) |
 | 2026-12-08 | wagic-v146-windows | 7f24c4ce0 | @activatedpowerup(filter) trigger (WEventCardActivated::isPowerUp); Marvel Boy, Noh-Varr | exe + core.zip (old exe: counts every activated ability) |
+| 2026-12-08 | wagic-v146-windows | 953df0b63 | Two-target spells in the Arc Trail form (second target picked on resolution): Lie in Wait, Restorative Technique, Hulk's Thunderclap | core.zip |
