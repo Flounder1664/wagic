@@ -164256,3 +164256,21 @@ subtype=Human Soldier
 power=2
 toughness=2
 [/card]
+[card]
+name=U.S.Agent, John Walker
+auto=token(-712521) and!( newhook )!
+text=When U.S.Agent enters, create a colorless Equipment artifact token named Sturdy Shield with "Equipped creature gets +1/+2" and equip {2}. Attach it to U.S.Agent.
+mana={3}{W/B}
+type=Legendary Creature
+subtype=Human Soldier Hero
+power=3
+toughness=2
+[/card]
+[card]
+name=Thunderbolts Conspiracy
+abilities=flash
+auto=@movedTo(villain|graveyard) from(mybattlefield):name(Return with a finality counter) all(trigger[to]) moveTo(ownerbattlefield) and!( transforms((Hero,newability[counter(0/0.1.finality)],newability[this(counter{0/0.1.finality}>=1) exiledeath])) forever )!
+text=Flash -- Whenever a Villain you control dies, return it to the battlefield under its owner's control with a finality counter on it. That creature is a Hero in addition to its other types. (If a creature with a finality counter on it would die, exile it instead.)
+mana={3}{B}
+type=Enchantment
+[/card]
