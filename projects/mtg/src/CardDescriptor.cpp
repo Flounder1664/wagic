@@ -26,6 +26,8 @@ CardDescriptor::CardDescriptor()
     convertedManacost = -1;
     dynamicManacostExpression = "";
     dynamicManacostSource = NULL;
+    dynamicPowerExpression = "";
+    dynamicToughnessExpression = "";
     isConvoker = 0;
     convokeSource = NULL;
     numofColorsComparisonMode = COMPARISON_NONE;
@@ -165,6 +167,26 @@ int CardDescriptor::currentManacostCriterion()
     return convertedManacost;
 }
 
+int CardDescriptor::currentPowerCriterion()
+{
+    if (dynamicPowerExpression.size() && dynamicManacostSource)
+    {
+        WParsedInt val(dynamicPowerExpression, NULL, dynamicManacostSource);
+        return val.getValue();
+    }
+    return power;
+}
+
+int CardDescriptor::currentToughnessCriterion()
+{
+    if (dynamicToughnessExpression.size() && dynamicManacostSource)
+    {
+        WParsedInt val(dynamicToughnessExpression, NULL, dynamicManacostSource);
+        return val.getValue();
+    }
+    return toughness;
+}
+
 bool CardDescriptor::valueInRange(int comparisonMode, int value, int criterion)
 {
     switch (comparisonMode)
@@ -232,7 +254,7 @@ MTGCardInstance * CardDescriptor::match_or(MTGCardInstance * card)
         return NULL;
     if (kickedComparisonMode && (!valueInRange(kickedComparisonMode, card->kicked, kicked) || card->has(Constants::HASREPLICATE) || card->has(Constants::HASSTRIVE))) //Some kicker costs are not a real kicker (e.g. Fuse cost, Replicate cost, Strive cost).
         return NULL;
-    if (powerComparisonMode && !valueInRange(powerComparisonMode, card->getPower(), power))
+    if (powerComparisonMode && !valueInRange(powerComparisonMode, card->getPower(), currentPowerCriterion()))
         return NULL;
     if (toughnessComparisonMode){ // Toughness comparison has a different meaning for planeswalkers and battles.
         if(!card->isCreature() && card->counters && (card->hasType(Subtypes::TYPE_PLANESWALKER) || card->hasType(Subtypes::TYPE_BATTLE))){
@@ -242,7 +264,7 @@ MTGCardInstance * CardDescriptor::match_or(MTGCardInstance * card)
                         return NULL;
                 }
             }
-        } else if(!valueInRange(toughnessComparisonMode, card->getToughness(), toughness))
+        } else if(!valueInRange(toughnessComparisonMode, card->getToughness(), currentToughnessCriterion()))
             return NULL;
     }
     if (numofColorsComparisonMode){
@@ -299,7 +321,7 @@ MTGCardInstance * CardDescriptor::match_and(MTGCardInstance * card)
         match = NULL;
     if (kickedComparisonMode && (!valueInRange(kickedComparisonMode, card->kicked, kicked) || card->has(Constants::HASREPLICATE) || card->has(Constants::HASSTRIVE))) //Some kicker costs are not a real kicker (e.g. Fuse cost, Replicate cost, Strive cost).
         match = NULL;
-    if (powerComparisonMode && !valueInRange(powerComparisonMode, card->getPower(), power))
+    if (powerComparisonMode && !valueInRange(powerComparisonMode, card->getPower(), currentPowerCriterion()))
         match = NULL;
     if (toughnessComparisonMode){ // Toughness comparison has a different meaning for planeswalkers and battles.
        if(!card->isCreature() && card->counters && (card->hasType(Subtypes::TYPE_PLANESWALKER) || card->hasType(Subtypes::TYPE_BATTLE))){
@@ -309,7 +331,7 @@ MTGCardInstance * CardDescriptor::match_and(MTGCardInstance * card)
                         return NULL;
                 }
             }
-        } else if(!valueInRange(toughnessComparisonMode, card->getToughness(), toughness))
+        } else if(!valueInRange(toughnessComparisonMode, card->getToughness(), currentToughnessCriterion()))
             return NULL;
     }
     if (numofColorsComparisonMode){

@@ -1,0 +1,23 @@
+#Shelinda (2/2): Grizzly Bears (2/2) has equal power - not less - so Shelinda gets the counter, not the Bears:
+#a Shock kills the Bears (3/3 would survive) and a Shock does not kill Shelinda (3/3).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713915
+hand:Grizzly Bears,Shock,Shock
+manapool:{1}{G}{R}{R}
+[PLAYER2]
+[DO]
+Grizzly Bears
+Shock
+713915
+Shock
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713915
+graveyard:Shock,Shock,Grizzly Bears
+manapool:{0}
+[PLAYER2]
+[END]

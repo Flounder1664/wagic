@@ -63,6 +63,11 @@ class CardDescriptor: public MTGCardInstance
   int isConvoker;
   MTGCardInstance * convokeSource;
   int currentManacostCriterion();
+  //Same for power/toughness criteria ("creature[power>power]": greater power than the source, Hulkling).
+  string dynamicPowerExpression;
+  string dynamicToughnessExpression;
+  int currentPowerCriterion();
+  int currentToughnessCriterion();
   int zposComparisonMode;
   int zposition;
   int numofColorsComparisonMode;

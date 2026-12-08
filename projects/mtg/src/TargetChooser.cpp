@@ -1143,12 +1143,22 @@ TargetChooser * TargetChooserFactory::createTargetChooser(string s, MTGCardInsta
                     //Power restrictions
                     cd->setPower(comparisonCriterion);
                     cd->powerComparisonMode = comparisonMode;
+                    if (comparisonExpression.size() && comparisonExpression.find_first_not_of("0123456789") != string::npos)
+                    {
+                        cd->dynamicPowerExpression = comparisonExpression;
+                        cd->dynamicManacostSource = card;
+                    }
                 }
                 else if (attribute.find("toughness") != string::npos)
                 {
                     //Toughness restrictions
                     cd->setToughness(comparisonCriterion);
                     cd->toughnessComparisonMode = comparisonMode;
+                    if (comparisonExpression.size() && comparisonExpression.find_first_not_of("0123456789") != string::npos)
+                    {
+                        cd->dynamicToughnessExpression = comparisonExpression;
+                        cd->dynamicManacostSource = card;
+                    }
                 }
                 else if (attribute.find("zpos") != string::npos)
                 {

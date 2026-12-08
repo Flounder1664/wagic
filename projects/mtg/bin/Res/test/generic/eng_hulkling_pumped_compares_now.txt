@@ -1,0 +1,25 @@
+#Hulkling's comparison uses its CURRENT power: Giant Growth makes it 5/6, so Hill Giant (3/3) is not greater and
+#there is no counter - two Lightning Bolts (6) kill it. A criterion frozen at load (2) would add a counter (6/7).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712108
+hand:Giant Growth,Hill Giant,Lightning Bolt,Lightning Bolt
+manapool:{3}{G}{R}{R}{R}
+[PLAYER2]
+[DO]
+Giant Growth
+712108
+Hill Giant
+Lightning Bolt
+712108
+Lightning Bolt
+712108
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Hill Giant
+graveyard:Giant Growth,Lightning Bolt,Lightning Bolt,712108
+manapool:{0}
+[PLAYER2]
+[END]
