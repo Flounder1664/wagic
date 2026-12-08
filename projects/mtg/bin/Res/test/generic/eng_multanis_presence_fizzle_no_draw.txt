@@ -1,0 +1,33 @@
+#Multani's Presence twin: my Lightning Bolt loses its target (the opponent Unsummons Grizzly Bears) - it does not
+#resolve, but it was not countered, so I draw nothing.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Multani's Presence
+hand:Lightning Bolt
+library:Forest
+manapool:{R}
+[PLAYER2]
+inplay:Grizzly Bears
+hand:Unsummon
+manapool:{U}
+[DO]
+Lightning Bolt
+Grizzly Bears
+no
+yes
+Unsummon
+Grizzly Bears
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Multani's Presence
+graveyard:Lightning Bolt
+library:Forest
+manapool:{0}
+[PLAYER2]
+hand:Grizzly Bears
+graveyard:Unsummon
+manapool:{0}
+[END]

@@ -1267,6 +1267,35 @@ public:
     }
 };
 
+//"@countered(filter)": a spell matching the filter was countered (Multani's Presence).
+class TrCardCountered: public Trigger
+{
+public:
+    bool limitOnceATurn;
+    int triggeredTurn;
+    TrCardCountered(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
+        Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
+    {
+        triggeredTurn = -1;
+    }
+
+    int triggerOnEventImpl(WEvent * event)
+    {
+        WEventCardCountered * e = dynamic_cast<WEventCardCountered *> (event);
+        if (!e) return 0;
+        if (limitOnceATurn && triggeredTurn == game->turn)
+            return 0;
+        if (!tc->canTarget(e->card)) return 0;
+        triggeredTurn = game->turn;
+        return 1;
+    }
+
+    TrCardCountered * clone() const
+    {
+        return NEW TrCardCountered(*this);
+    }
+};
+
 class TrCardDungeonCompleted: public Trigger
 {
 public:

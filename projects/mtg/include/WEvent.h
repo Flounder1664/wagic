@@ -523,6 +523,12 @@ struct WEventCardScryed : public WEventCardUpdate {
     virtual Targetable * getTarget(int target);
 };
 
+//a spell was countered (Multani's Presence); sent before it leaves the stack, card is the spell
+struct WEventCardCountered : public WEventCardUpdate {
+    WEventCardCountered(MTGCardInstance * card);
+    virtual Targetable * getTarget(int target);
+};
+
 //ninjutsu event
 struct WEventCardNinja : public WEventCardUpdate {
     WEventCardNinja(MTGCardInstance * card);

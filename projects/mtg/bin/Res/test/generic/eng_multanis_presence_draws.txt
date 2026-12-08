@@ -1,0 +1,29 @@
+#Multani's Presence: the opponent counters my Grizzly Bears, so I draw a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Multani's Presence
+hand:Grizzly Bears
+library:Forest
+manapool:{1}{G}
+[PLAYER2]
+hand:Counterspell
+manapool:{U}{U}
+[DO]
+Grizzly Bears
+no
+yes
+Counterspell
+Grizzly Bears
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Multani's Presence
+graveyard:Grizzly Bears
+hand:Forest
+manapool:{0}
+[PLAYER2]
+graveyard:Counterspell
+manapool:{0}
+[END]

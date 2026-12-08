@@ -5399,6 +5399,11 @@ int AAFizzler::resolve()
             source->counters->addCounter(1,1);
         }
     }
+    if (!spellMover) //a real counter: "whenever a spell ... is countered" (Multani's Presence)
+    {
+        WEvent * e = NEW WEventCardCountered(sCard);
+        game->receiveEvent(e);
+    }
     stack->Fizzle(sTarget, source, fizzleMode);
     if(!source->storedCard)
         source->storedCard = sCard; // Store the fizzled card to retrive target information later (e.g. manacost for Reinterpret)

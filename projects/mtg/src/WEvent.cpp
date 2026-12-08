@@ -419,6 +419,11 @@ WEventCardNinja::WEventCardNinja(MTGCardInstance * card) :
 {
 }
 
+WEventCardCountered::WEventCardCountered(MTGCardInstance * card) :
+    WEventCardUpdate(card)
+{
+}
+
 WEventCardExplored::WEventCardExplored(MTGCardInstance * card, bool exploredLand) :
     exploredLand(exploredLand),
     WEventCardUpdate(card)
@@ -737,6 +742,12 @@ Targetable * WEventCardScryed::getTarget(int target)
 }
 
 Targetable * WEventCardNinja::getTarget(int target)
+{
+    if (target) return card;
+    return NULL;
+}
+
+Targetable * WEventCardCountered::getTarget(int target)
 {
     if (target) return card;
     return NULL;

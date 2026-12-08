@@ -1782,6 +1782,10 @@ TriggeredAbility * AbilityFactory::parseTrigger(string s, string, int id, Spell 
     if (TargetChooser * tc = parseSimpleTC(s, "scryed", card))
         return NEW TrCardScryed(observer, id, card, tc, once, limitOnceATurn);
 
+    //A spell was countered (not when it only fizzles for illegal targets: that is not "countered")
+    if (TargetChooser * tc = parseSimpleTC(s, "countered", card))
+        return NEW TrCardCountered(observer, id, card, tc, once, limitOnceATurn);
+
     //Ninjutsu has been performed from a card
     if (TargetChooser * tc = parseSimpleTC(s, "ninjutsued", card))
         return NEW TrCardNinja(observer, id, card, tc, once, limitOnceATurn);

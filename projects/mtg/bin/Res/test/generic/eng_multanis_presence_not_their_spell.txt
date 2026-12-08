@@ -1,0 +1,29 @@
+#Multani's Presence twin: the opponent controls it and counters MY spell - not a spell they cast, so they draw nothing.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Grizzly Bears
+manapool:{1}{G}
+[PLAYER2]
+inplay:Multani's Presence
+hand:Counterspell
+library:Island
+manapool:{U}{U}
+[DO]
+Grizzly Bears
+no
+yes
+Counterspell
+Grizzly Bears
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Grizzly Bears
+manapool:{0}
+[PLAYER2]
+inplay:Multani's Presence
+graveyard:Counterspell
+library:Island
+manapool:{0}
+[END]
