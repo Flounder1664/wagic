@@ -1,0 +1,28 @@
+#Hulk's Thunderclap beholding Gamma Grotesque, artifact mode: destroy the opponent's Howling Mine (a noncreature
+#artifact); their Ornithopter (an artifact creature) is not a legal choice and stays. Grotesque deals 3 to Grizzly Bears.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hulk's Thunderclap
+inplay:Gamma Grotesque
+manapool:{1}{G}
+[PLAYER2]
+inplay:Grizzly Bears,Howling Mine,Ornithopter
+[DO]
+Hulk's Thunderclap
+choice 1
+Gamma Grotesque
+choice 0
+Ornithopter
+Howling Mine
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Gamma Grotesque
+graveyard:Hulk's Thunderclap
+manapool:{0}
+[PLAYER2]
+inplay:Ornithopter
+graveyard:Grizzly Bears,Howling Mine
+[END]

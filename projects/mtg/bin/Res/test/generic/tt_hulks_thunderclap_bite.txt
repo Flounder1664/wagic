@@ -1,0 +1,24 @@
+#Hulk's Thunderclap without beholding: Craw Wurm deals 6 to Hill Giant. The opponent's Pacifism stays.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hulk's Thunderclap
+inplay:Craw Wurm
+manapool:{1}{G}
+[PLAYER2]
+inplay:Hill Giant,Pacifism
+[DO]
+Hulk's Thunderclap
+choice 0
+Craw Wurm
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Craw Wurm
+graveyard:Hulk's Thunderclap
+manapool:{0}
+[PLAYER2]
+inplay:Pacifism
+graveyard:Hill Giant
+[END]

@@ -1,0 +1,26 @@
+#Hulk's Thunderclap beholding Gamma Grotesque: it deals 3 to Grizzly Bears, and I destroy the opponent's Pacifism
+#(the destroy menu comes before the second target is picked).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hulk's Thunderclap
+inplay:Gamma Grotesque
+manapool:{1}{G}
+[PLAYER2]
+inplay:Grizzly Bears,Pacifism
+[DO]
+Hulk's Thunderclap
+choice 1
+Gamma Grotesque
+choice 1
+Pacifism
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Gamma Grotesque
+graveyard:Hulk's Thunderclap
+manapool:{0}
+[PLAYER2]
+graveyard:Grizzly Bears,Pacifism
+[END]

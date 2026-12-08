@@ -164316,3 +164316,33 @@ subtype=Kree Soldier Hero
 power=1
 toughness=1
 [/card]
+[card]
+name=Lie in Wait
+target=creature|mygraveyard
+auto=moveto(myhand)
+auto=damage:mytargpower target(creature)
+text=Return target creature card from your graveyard to your hand. Lie in Wait deals damage equal to that card's power to target creature.
+mana={B}{G}{U}
+type=Sorcery
+[/card]
+[card]
+name=Restorative Technique
+target=player
+auto=life:2
+auto=ability$!name(Search for a basic land) moveto(mybattlefield) and!( tap(noevent) )! target(land[basic]|mylibrary)!$ targetedplayer
+auto=target(<upto:1>creature) counter(1/1)
+text=Target player gains 2 life, then searches their library for a basic land card, puts it onto the battlefield tapped, then shuffles. Put a +1/+1 counter on up to one target creature.
+mana={2}{G}
+type=Sorcery
+[/card]
+[card]
+name=Hulk's Thunderclap
+target=creature|mybattlefield
+auto=transforms((,newability[target(other creature) dynamicability<!powerstrike!>])) forever
+other={1}{G} name(Behold a Gamma)
+otherrestriction=type(*[gamma]|mybattlefieldhand)~morethan~0
+auto=if paid(alternative) then ability$!choice name(Destroy noncreature artifact) target(artifact[-creature]) destroy _ choice name(Destroy noncreature enchantment) target(enchantment[-creature]) destroy!$ controller
+text=As an additional cost to cast this spell, you may behold a Gamma creature. (You may choose a Gamma creature you control or reveal a Gamma creature card from your hand.) -- Target creature you control deals damage equal to its power to another target creature. If this spell's additional cost was paid, destroy target noncreature artifact or noncreature enchantment.
+mana={1}{G}
+type=Sorcery
+[/card]

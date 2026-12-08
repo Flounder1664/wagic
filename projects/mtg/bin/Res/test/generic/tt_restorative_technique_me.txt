@@ -1,0 +1,29 @@
+#Restorative Technique on me: I gain 2, put a basic Forest from my library onto the battlefield tapped, and
+#Grizzly Bears gets a +1/+1 counter (3/3), so it survives Shock.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Restorative Technique,Shock
+inplay:Grizzly Bears
+library:Forest
+manapool:{2}{G}{R}
+life:20
+[PLAYER2]
+[DO]
+Restorative Technique
+p1
+choice 0
+Forest
+Grizzly Bears
+Shock
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Forest
+tappedinplay:1
+graveyard:Restorative Technique,Shock
+manapool:{0}
+life:22
+[PLAYER2]
+[END]

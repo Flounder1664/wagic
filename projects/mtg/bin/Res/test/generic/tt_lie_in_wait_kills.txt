@@ -1,0 +1,22 @@
+#Lie in Wait: Craw Wurm (6/4) returns from my graveyard to my hand and Lie in Wait deals 6 to Hill Giant.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Lie in Wait
+graveyard:Craw Wurm
+manapool:{B}{G}{U}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Lie in Wait
+Craw Wurm
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Craw Wurm
+graveyard:Lie in Wait
+manapool:{0}
+[PLAYER2]
+graveyard:Hill Giant
+[END]

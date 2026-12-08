@@ -1,0 +1,28 @@
+#Restorative Technique on the opponent: they gain 2 and the land comes from THEIR library onto their battlefield;
+#my library is untouched. No creature is chosen.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Restorative Technique
+library:Forest
+manapool:{2}{G}
+life:20
+[PLAYER2]
+library:Plains
+life:20
+[DO]
+Restorative Technique
+p2
+choice 0
+Plains
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Restorative Technique
+library:Forest
+manapool:{0}
+life:20
+[PLAYER2]
+inplay:Plains
+life:22
+[END]
