@@ -1,0 +1,21 @@
+#Ogre Geargrabber attacks, takes the opponent's Bonesplitter and wears it: 6 damage.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Ogre Geargrabber
+[PLAYER2]
+inplay:Bonesplitter
+[DO]
+goto attackers
+Ogre Geargrabber
+next
+Bonesplitter
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Ogre Geargrabber,Bonesplitter
+[PLAYER2]
+life:14
+[END]

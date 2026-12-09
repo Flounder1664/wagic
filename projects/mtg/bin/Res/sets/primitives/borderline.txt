@@ -164637,3 +164637,64 @@ subtype=Human Ninja Rogue
 power=2
 toughness=3
 [/card]
+[card]
+name=Loki, God of Mischief
+auto=@targeted(player,*|battlefield) from(*|mybattlefield,mygraveyard,myexile,mylibrary) turnlimited:draw:1 controller
+text=Whenever a player or permanent becomes the target of an ability you control, draw a card. This ability triggers only once each turn.
+mana={1}{U}
+type=Legendary Creature
+subtype=God Sorcerer Villain
+power=2
+toughness=1
+[/card]
+[card]
+name=Canyon Vaulter
+crewbonus=if assorcery then flying ueot
+text=Whenever Canyon Vaulter saddles a Mount or crews a Vehicle during your main phase, that Mount or Vehicle gains flying until end of turn.
+mana={1}{W}
+type=Creature
+subtype=Kor Pilot
+power=3
+toughness=1
+[/card]
+[card]
+name=Reckless Velocitaur
+crewbonus=if assorcery then 2/0 ueot && trample ueot
+text=Whenever Reckless Velocitaur saddles a Mount or crews a Vehicle during your main phase, that Mount or Vehicle gets +2/+0 and gains trample until end of turn.
+mana={3}{R}
+type=Creature
+subtype=Minotaur Pilot
+power=3
+toughness=3
+[/card]
+[card]
+name=Curtain of Light
+target=creature[attacking;-blocked]
+restriction=blockersonly
+auto=0/0 && fog from(mytgt) oneshot
+auto=draw:1 controller
+text=Cast Curtain of Light only during combat after blockers are declared. -- Target unblocked attacking creature becomes blocked. (This spell works on unblockable creatures.) -- Draw a card.
+mana={1}{W}
+type=Instant
+[/card]
+[card]
+name=Barbflare Gremlin
+abilities=first strike,haste
+auto=this(tapped) lord(land) transforms((,newability[producecolor:land],newability[producecolor:green],newability[producecolor:blue],newability[producecolor:red],newability[producecolor:black],newability[producecolor:white],newability[@tappedformana(this):damage:1 controller]))
+text=First strike, haste -- Whenever a player taps a land for mana, if Barbflare Gremlin is tapped, that player adds one mana of any type that land produced. Then that land deals 1 damage to that player.
+mana={3}{R}
+type=Creature
+subtype=Gremlin
+power=3
+toughness=2
+[/card]
+[card]
+name=Ogre Geargrabber
+auto=_ATTACKING_name(Gain control of Equipment) target(equipment|opponentbattlefield) moveto(mybattlefield) and!( transforms((,newability[@next end:moveTo(previousbattlefield)],newability[rehook all(ogre geargrabber[attacking]|mybattlefield)])) ueot )!
+text=Whenever Ogre Geargrabber attacks, gain control of target Equipment an opponent controls until end of turn. Attach it to Ogre Geargrabber. When you lose control of that Equipment, unattach it.
+mana={4}{R}{R}
+type=Creature
+subtype=Ogre Warrior
+power=4
+toughness=4
+[/card]

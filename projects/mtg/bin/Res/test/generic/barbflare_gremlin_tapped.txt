@@ -1,0 +1,23 @@
+#Barbflare Gremlin is tapped from attacking: tapping a Mountain gives {R}{R} and the Mountain deals 1 damage to me.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Barbflare Gremlin,Mountain
+[PLAYER2]
+[DO]
+goto attackers
+Barbflare Gremlin
+next
+next
+next
+goto secondmain
+Mountain
+[ASSERT]
+SECONDMAIN
+[PLAYER1]
+inplay:Barbflare Gremlin,Mountain
+manapool:{R}{R}
+life:19
+[PLAYER2]
+life:17
+[END]

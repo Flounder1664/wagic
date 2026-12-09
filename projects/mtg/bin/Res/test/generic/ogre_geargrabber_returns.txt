@@ -1,0 +1,25 @@
+#Ogre Geargrabber: the stolen Bonesplitter goes back to the opponent at end of turn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Ogre Geargrabber
+[PLAYER2]
+inplay:Bonesplitter
+[DO]
+goto attackers
+Ogre Geargrabber
+next
+Bonesplitter
+next
+next
+goto end
+next
+next
+[ASSERT]
+UNTAP
+[PLAYER1]
+inplay:Ogre Geargrabber
+[PLAYER2]
+inplay:Bonesplitter
+life:14
+[END]

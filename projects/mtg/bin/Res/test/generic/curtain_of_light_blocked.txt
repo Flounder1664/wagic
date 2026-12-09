@@ -1,0 +1,33 @@
+#Curtain of Light on my unblocked Grizzly Bears: Bears deal no damage (only Raging Goblin's 1 lands) and I draw a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Raging Goblin,Plains,Mountain
+hand:Curtain of Light
+library:Island
+[PLAYER2]
+inplay:Llanowar Elves
+[DO]
+goto attackers
+Grizzly Bears
+Raging Goblin
+next
+Llanowar Elves
+Raging Goblin
+next
+Plains
+Mountain
+Curtain of Light
+Grizzly Bears
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Grizzly Bears,Raging Goblin,Plains,Mountain
+graveyard:Curtain of Light
+hand:Island
+[PLAYER2]
+inplay:Llanowar Elves
+life:19
+[END]

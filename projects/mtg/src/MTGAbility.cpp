@@ -8619,7 +8619,13 @@ int TargetAbility::reactToTargetClick(Targetable * object)
         {
             waitingForAnswer = 0;
             game->mLayers->actionLayer()->setCurrentWaitingAction(NULL);
-            return ActivatedAbility::reactToClick(source);
+            int result = ActivatedAbility::reactToClick(source);
+            //A player chosen as an ability's target is "targeted" too (Loki, God of Mischief).
+            //Card targets already send WEventTarget from reactToClick; players sent nothing.
+            Player * targetedPlayer = dynamic_cast<Player *>(object);
+            if (result && targetedPlayer && tc->targetter)
+                game->receiveEvent(NEW WEventPlayerTargeted(targetedPlayer, source));
+            return result;
         }
         return 1;
     }
