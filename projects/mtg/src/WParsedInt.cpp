@@ -937,13 +937,9 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
     {
         intValue = (s == "mycolorlesspoolcount")?target->controller()->getManaPool()->getManaSymbols(Constants::MTG_COLOR_ARTIFACT):target->controller()->opponent()->getManaPool()->getManaSymbols(Constants::MTG_COLOR_ARTIFACT);
     }
-    else if (s == "totalpt") //power plus toughness (Wild Pair)
-    {
-        intValue = target->getCurrentPower() + target->getCurrentToughness();
-    }
-    else if (s == "p" || s == "power")
-    {
-        intValue = target->getCurrentPower();
+    else if (s == "p" || s == "power" || s == "totalpt") //totalpt: power plus toughness (Wild Pair);
+    {                                                  //one branch, not two: MSVC C1061 nesting limit
+        intValue = target->getCurrentPower() + (s == "totalpt" ? target->getCurrentToughness() : 0);
     }
     else if (s == "t" || s == "toughness")
     {
