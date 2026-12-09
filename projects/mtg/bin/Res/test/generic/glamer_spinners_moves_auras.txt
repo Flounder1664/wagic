@@ -1,0 +1,24 @@
+#Glamer Spinners: both Auras on Grizzly Bears move to Hill Giant; the opponent's Gray Ogre cannot be chosen.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Hill Giant,Holy Strength@Grizzly Bears,Unholy Strength@Grizzly Bears
+hand:Glamer Spinners
+manapool:{4}{W}
+[PLAYER2]
+inplay:Gray Ogre
+[DO]
+Glamer Spinners
+Grizzly Bears
+Gray Ogre
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Hill Giant,Holy Strength,Unholy Strength,Glamer Spinners
+pt:Grizzly Bears=2/2
+pt:Hill Giant=6/6
+[PLAYER2]
+inplay:Gray Ogre
+pt:Gray Ogre=2/2
+[END]

@@ -4427,6 +4427,15 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         return a;
     }
 
+    //shiftauras - target permanent's Auras move to another permanent with the same controller
+    //(Glamer Spinners). See AAShiftAuras.
+    if (s.find("shiftauras") != string::npos)
+    {
+        MTGAbility * a = NEW AAShiftAuras(observer, id, card, target);
+        a->oneShot = true;
+        return a;
+    }
+
     //addcounterkind - a counter of a kind on one of your permanents onto the target, if it has
     //none of that kind (Aven Courier). See AAAddCounterKind.
     if (s.find("addcounterkind") != string::npos)

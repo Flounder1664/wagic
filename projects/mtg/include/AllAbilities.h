@@ -1703,6 +1703,29 @@ public:
     AAAddCounterKind * clone() const;
 };
 
+//"Attach all Auras enchanting target permanent to another permanent with the same controller"
+//(Glamer Spinners): asks for the new permanent, then AAShiftAurasTo moves them.
+class AAShiftAuras: public ActivatedAbility
+{
+public:
+    AAShiftAuras(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * from);
+    int resolve();
+    const string getMenuText();
+    AAShiftAuras * clone() const;
+};
+
+//Moves every Aura enchanting "from" onto the chosen permanent (the prompt AAShiftAuras opens).
+//An Aura that can't enchant it stays where it is.
+class AAShiftAurasTo: public ActivatedAbility
+{
+public:
+    MTGCardInstance * from;
+    AAShiftAurasTo(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * from);
+    int resolve();
+    const string getMenuText();
+    AAShiftAurasTo * clone() const;
+};
+
 //"Reselect which player or planeswalker target attacking creature is attacking" (Portal Mage):
 //its target is the attacker; it asks for the defending player or one of their planeswalkers.
 class AAReselectAttack: public ActivatedAbility

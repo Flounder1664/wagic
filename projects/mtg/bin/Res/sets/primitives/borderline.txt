@@ -164890,3 +164890,32 @@ subtype=Bird Advisor
 power=1
 toughness=1
 [/card]
+[card]
+name=Glamer Spinners
+abilities=flash,flying
+auto=shiftauras target(*|battlefield)
+text=Flash -- Flying -- When Glamer Spinners enters the battlefield, attach all Auras enchanting target permanent to another permanent with the same controller.
+mana={4}{WU}
+type=Creature
+subtype=Faerie Wizard
+power=2
+toughness=4
+[/card]
+[card]
+name=Unfinished Business
+auto=moveTo(mybattlefield) target(creature|mygraveyard) and!( transforms((,newability[target(<upto:2>*[aura;equipment]|mygraveyard) newtarget])) oneshot )!
+text=Return target creature card from your graveyard to the battlefield, then return up to two target Aura and/or Equipment cards from your graveyard to the battlefield attached to that creature. (If the Auras can't enchant that creature, they remain in your graveyard.)
+mana={3}{W}{W}
+type=Sorcery
+[/card]
+[card]
+name=North Wind Avatar
+abilities=flying
+auto=if casted(this) then may moveTo(hand) target(*|mysideboard)
+text=Flying -- When North Wind Avatar enters the battlefield, if you cast it, you may put a card you own from outside the game into your hand.
+mana={2}{U}{U}{R}
+type=Creature
+subtype=Dragon Spirit Avatar
+power=5
+toughness=5
+[/card]

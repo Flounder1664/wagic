@@ -1,0 +1,21 @@
+#Unfinished Business: Wild Growth (enchant land) can't enchant Grizzly Bears, so it stays in the graveyard with the unchosen Holy Strength.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Unfinished Business
+graveyard:Grizzly Bears,Holy Strength,Wild Growth
+manapool:{3}{W}{W}
+[PLAYER2]
+[DO]
+Unfinished Business
+Grizzly Bears
+Wild Growth
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:Unfinished Business,Holy Strength,Wild Growth
+pt:Grizzly Bears=2/2
+[PLAYER2]
+[END]

@@ -1,0 +1,20 @@
+#North Wind Avatar: cast from hand, it puts Lightning Bolt from outside the game (the sideboard) into my hand.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:North Wind Avatar
+sideboard:Lightning Bolt,Shock
+manapool:{2}{U}{U}{R}
+[PLAYER2]
+[DO]
+North Wind Avatar
+choice 0
+Lightning Bolt
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:North Wind Avatar
+hand:Lightning Bolt
+sideboard:Shock
+[PLAYER2]
+[END]

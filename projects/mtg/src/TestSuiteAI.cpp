@@ -150,7 +150,7 @@ bool TestSuiteAI::parseLine(const string& s)
 void TestSuiteAI::checkZoneLineNames(const string& s)
 {
     static const char * kZones[] = { "graveyard", "library", "hand", "inplay", "battlefield",
-                                     "removedfromgame", "exile", "command", "commandzone" };
+                                     "removedfromgame", "exile", "command", "commandzone", "sideboard" };
     size_t limiter = s.find("=");
     if (limiter == string::npos) limiter = s.find(":");
     if (limiter == string::npos) return;

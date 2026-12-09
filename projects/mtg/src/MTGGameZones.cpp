@@ -1935,6 +1935,12 @@ bool MTGPlayerCards::parseLine(const string& s)
             commandzone->parseLine(s.substr(limiter+1));
             return true;
         }
+        //Outside the game (wishes, North Wind Avatar). Test harness [INIT]/[ASSERT] only.
+        else if (areaS.compare("sideboard") == 0)
+        {
+            sideboard->parseLine(s.substr(limiter+1));
+            return true;
+        }
     }
 
     return false;

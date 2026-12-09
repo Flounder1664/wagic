@@ -9671,6 +9671,136 @@ AARedirectStack * AARedirectStack::clone() const
     return NEW AARedirectStack(*this);
 }
 
+//Auras on the battlefield enchanting "host".
+static vector<MTGCardInstance *> aurasEnchanting(GameObserver * game, MTGCardInstance * host)
+{
+    vector<MTGCardInstance *> auras;
+    for (int i = 0; i < 2; i++)
+    {
+        MTGGameZone * inPlay = game->players[i]->game->inPlay;
+        for (size_t k = 0; k < inPlay->cards.size(); k++)
+        {
+            MTGCardInstance * c = inPlay->cards[k];
+            if (c && c != host && c->target == host && c->hasSubtype(Subtypes::TYPE_AURA))
+                auras.push_back(c);
+        }
+    }
+    return auras;
+}
+
+AAShiftAuras::AAShiftAuras(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * from) :
+    ActivatedAbility(observer, id, source, NULL, 0)
+{
+    target = from;
+    oneShot = true;
+}
+
+int AAShiftAuras::resolve()
+{
+    MTGCardInstance * from = dynamic_cast<MTGCardInstance *>(target);
+    if (!from || !from->isInPlay(game) || !aurasEnchanting(game, from).size())
+        return 0;
+    //"another permanent with the same controller": zones are seen from this ability's source.
+    TargetChooserFactory tcf(game);
+    TargetChooser * pick = tcf.createTargetChooser(from->controller() == source->controller() ? "*|mybattlefield" : "*|opponentbattlefield", source);
+    if (!pick)
+        return 0;
+    pick->targetter = NULL;
+    AAShiftAurasTo * mover = NEW AAShiftAurasTo(game, game->mLayers->actionLayer()->getMaxId(), source, from);
+    GenericTargetAbility * prompt = NEW GenericTargetAbility(game, "Move the Auras to", "", game->mLayers->actionLayer()->getMaxId(), source, pick, mover);
+    MayAbility * may = NEW MayAbility(game, game->mLayers->actionLayer()->getMaxId(), prompt, source, true);
+    may->autoResolve = true;
+    may->addToGame();
+    return 1;
+}
+
+const string AAShiftAuras::getMenuText()
+{
+    return "Move its Auras";
+}
+
+AAShiftAuras * AAShiftAuras::clone() const
+{
+    return NEW AAShiftAuras(*this);
+}
+
+AAShiftAurasTo::AAShiftAurasTo(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * from) :
+    ActivatedAbility(observer, id, source, NULL, 0), from(from)
+{
+    oneShot = true;
+}
+
+int AAShiftAurasTo::resolve()
+{
+    MTGCardInstance * to = dynamic_cast<MTGCardInstance *>(target);
+    if (!from || !to || to == from || !to->isInPlay(game) || to->controller() != from->controller())
+        return 0;
+    vector<MTGCardInstance *> auras = aurasEnchanting(game, from);
+    TargetChooserFactory tcf(game);
+    for (size_t i = 0; i < auras.size(); i++)
+    {
+        MTGCardInstance * aura = auras[i];
+        if (aura == to)
+            continue;
+        //Attaching is not targeting: hexproof and shroud do not stop it (protection does).
+        if (aura->spellTargetType.size())
+        {
+            TargetChooser * enchantable = tcf.createTargetChooser(aura->spellTargetType, aura);
+            bool ok = enchantable && enchantable->canTarget(to, true) && !to->protectedAgainst(aura);
+            SAFE_DELETE(enchantable);
+            if (!ok)
+                continue;
+        }
+        aura->target = to;
+        //Effects the Aura bound to the old permanent when it entered ("auto=2/1", Unholy Strength)
+        //stay on it: take them off (removing an ability undoes it) and build them again on the new
+        //one. teach() and the like already follow aura->target and are left alone.
+        ActionLayer * al = game->mLayers->actionLayer();
+        bool rebound = false;
+        for (int k = (int)al->mObjects.size() - 1; k >= 0; k--)
+        {
+            MTGAbility * a = dynamic_cast<MTGAbility *>(al->mObjects[k]);
+            if (!a || a->source != aura || a->target != from)
+                continue;
+            for (size_t c = 0; c < aura->cardsAbilities.size(); c++)
+                if (aura->cardsAbilities[c] == a)
+                {
+                    aura->cardsAbilities.erase(aura->cardsAbilities.begin() + c);
+                    break;
+                }
+            game->removeObserver(a);
+            rebound = true;
+        }
+        if (!rebound)
+            continue;
+        AbilityFactory af(game);
+        vector<MTGAbility *> fresh;
+        af.getAbilities(&fresh, NULL, aura);
+        for (size_t k = 0; k < fresh.size(); k++)
+        {
+            MTGAbility * a = fresh[k];
+            if (a && !a->oneShot && a->target == to)
+            {
+                a->addToGame();
+                aura->cardsAbilities.push_back(a);
+            }
+            else
+                SAFE_DELETE(a);
+        }
+    }
+    return 1;
+}
+
+const string AAShiftAurasTo::getMenuText()
+{
+    return "Move the Auras here";
+}
+
+AAShiftAurasTo * AAShiftAurasTo::clone() const
+{
+    return NEW AAShiftAurasTo(*this);
+}
+
 AAAddCounterKind::AAAddCounterKind(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target) :
     ActivatedAbility(observer, id, source, NULL, 0)
 {

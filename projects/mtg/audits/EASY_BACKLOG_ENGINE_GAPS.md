@@ -2,7 +2,7 @@
 
 The worklist's "easy" bucket (66 cards from `wagic-tools/audits/worklist.tsv`) was worked
 through on 2026-12-08/09 in six batches. 34 cards were written and shipped with proven
-harness tests, then 3 more once group 1 was fixed 4 more once group 4 was, and 7 more once groups 2 and 3 were, and 6 more once group 6 was. The 12 left below were each looked at against the engine and existing card forms,
+harness tests, then 3 more once group 1 was fixed 4 more once group 4 was, and 7 more once groups 2 and 3 were, and 6 more once group 6 was, and 3 more once group 8 was. The 9 left below were each looked at against the engine and existing card forms,
 and every one is blocked by a missing engine capability. The list is grouped by gap, so one
 engine change can unblock a group.
 
@@ -90,13 +90,13 @@ added (Bazaar of Wonders).
 | Agent Maria Hill | "becomes tapped to pay a teamwork cost" |
 | Spitting Slug | pay once, otherwise every creature blocking or blocked by it gains first strike |
 
-## 8. Zones and attachments
+## 8. Zones and attachments - FIXED 2026-12-09
 
-| Card | Needs |
-|---|---|
-| North Wind Avatar | a card from outside the game (sideboard-as-wish is the usual stand-in) |
-| Glamer Spinners | move all Auras from one permanent to another with the same controller |
-| Unfinished Business | return Auras/Equipment from the graveyard attached to a chosen creature |
+All three written. `shiftauras` moves every Aura enchanting the target to another permanent with
+the same controller (an Aura that can't enchant it stays), and rebuilds the Aura's effects that
+were bound to the old permanent. Unfinished Business needed no engine change (`newtarget` from a
+one-shot ability on the returned creature). North Wind Avatar wishes from the sideboard, and the
+harness can now seed one (`sideboard:` in [INIT]/[ASSERT]).
 
 ## 9. Grants and rule changes
 
@@ -108,6 +108,6 @@ added (Bazaar of Wonders).
 
 ## Suggested order
 
-Groups 1 to 4 and 6 are fixed. Of what is left, group 8 (zones and attachments) has the two
-most self-contained gaps: moving Auras between permanents (Glamer Spinners) and returning
-Auras/Equipment attached to a chosen creature (Unfinished Business).
+Groups 1 to 4, 6 and 8 are fixed. Of what is left, group 9 (grants and rule changes) is the next
+most self-contained: give a graveyard card harmonize (Songcrafter Mage), and flash for the first
+creature spell each turn (The Blue Spirit).

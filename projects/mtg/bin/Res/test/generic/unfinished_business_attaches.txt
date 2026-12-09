@@ -1,0 +1,21 @@
+#Unfinished Business: returns Grizzly Bears with Holy Strength and Bonesplitter attached; Unholy Strength stays in the graveyard.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Unfinished Business
+graveyard:Grizzly Bears,Holy Strength,Bonesplitter,Unholy Strength
+manapool:{3}{W}{W}
+[PLAYER2]
+[DO]
+Unfinished Business
+Grizzly Bears
+Holy Strength
+Bonesplitter
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Holy Strength,Bonesplitter
+graveyard:Unfinished Business,Unholy Strength
+pt:Grizzly Bears=5/4
+[PLAYER2]
+[END]
