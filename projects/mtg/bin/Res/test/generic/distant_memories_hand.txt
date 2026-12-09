@@ -1,0 +1,22 @@
+#Distant Memories: I find Hill Giant; the opponent lets me have it.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Distant Memories
+manapool:{2}{U}{U}
+library:Forest,Hill Giant,Island,Swamp
+[PLAYER2]
+[DO]
+Distant Memories
+Hill Giant
+choice 0
+goto firstmain
+goto firstmain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hill Giant
+graveyard:Distant Memories
+library:*,*,*
+[PLAYER2]
+[END]

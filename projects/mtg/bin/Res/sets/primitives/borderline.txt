@@ -164403,3 +164403,70 @@ subtype=Zombie Warlock
 power=2
 toughness=2
 [/card]
+[card]
+name=Argothian Wurm
+abilities=trample
+auto=ability$!name(Choose one) choice name(Sacrifice a land) notaTarget(land|mybattlefield) sacrifice && moveto(ownerlibrary) all(Argothian Wurm[fresh]|opponentbattlefield) _ choice name(Don't sacrifice a land) donothing!$ opponent
+auto=ability$!name(Choose one) choice name(Sacrifice a land) notaTarget(land|mybattlefield) sacrifice && moveto(ownerlibrary) all(Argothian Wurm[fresh]|mybattlefield) _ choice name(Don't sacrifice a land) donothing!$ controller
+text=Trample -- When Argothian Wurm enters, any player may sacrifice a land of their choice. If a player does, put Argothian Wurm on top of its owner's library.
+mana={3}{G}
+type=Creature
+subtype=Wurm
+power=6
+toughness=6
+[/card]
+[card]
+name=Pia's Revolution
+auto=@movedTo(artifact[-token]|mygraveyard) from(mybattlefield):name(Pia's Revolution) all(trigger[to]) becomes(PiasRevolution) ueot && ability$!name(Pia's Revolution) choice name(Take 3 damage) damage:3 controller _ choice name(Let the artifact return to hand) moveto(ownerhand) all(PiasRevolution|opponentgraveyard)!$ opponent
+text=Whenever a nontoken artifact is put into your graveyard from the battlefield, return that card to your hand unless target opponent has Pia's Revolution deal 3 damage to them.
+mana={2}{R}
+type=Enchantment
+[/card]
+[card]
+name=Fatal Lore
+target=<upto:2>creature|opponentbattlefield
+auto=becomes(FatalLore) ueot
+auto=ability$!name(Choose one) choice name(Caster draws three cards) draw:3 opponent _ choice name(Destroy the targets, draw three) bury all(FatalLore|mybattlefield) && draw:3 controller _ choice name(Destroy the targets, draw two) bury all(FatalLore|mybattlefield) && draw:2 controller _ choice name(Destroy the targets, draw one) bury all(FatalLore|mybattlefield) && draw:1 controller _ choice name(Destroy the targets, draw none) bury all(FatalLore|mybattlefield)!$ opponent
+text=An opponent chooses one -- You draw three cards. -- You destroy up to two target creatures that player controls. They can't be regenerated. That player draws up to three cards.
+mana={2}{B}{B}
+type=Sorcery
+[/card]
+[card]
+name=Happy Hogan, Bodyguard
+abilities=vigilance
+auto=name(Put target creature into its owner's library) target(creature|opponentbattlefield) transforms((,newability[choice name(Put second from the top) placefromthetop(2)],newability[choice name(Put on the bottom) bottomoflibrary])) oneshot
+text=Vigilance -- When Happy Hogan enters, the owner of target creature an opponent controls puts it into their library second from the top or on the bottom.
+mana={5}{U}
+type=Legendary Creature
+subtype=Human Advisor
+power=3
+toughness=3
+[/card]
+[card]
+name=Distant Memories
+auto=name(Search your library) notatarget(*|mylibrary) moveto(myexile) and!( becomes(DistantMemories) ueot && ability$!name(Choose one) choice name(Put the exiled card into their hand) moveto(ownerhand) all(DistantMemories|opponentexile) _ choice name(They draw three cards) draw:3 opponent!$ opponent )!
+auto=shuffle
+text=Search your library for a card, exile it, then shuffle. Any opponent may have you put that card into your hand. If no player does, you draw three cards.
+mana={2}{U}{U}
+type=Sorcery
+[/card]
+[card]
+name=Vengeful Villagers
+auto=@combat(attacking) source(this):name(Tap target creature) transforms((VengefulVillagers,newability[tap(noevent)])) ueot target(creature|opponentbattlefield) && may name(Sacrifice an artifact or creature) sacrifice notaTarget(*[artifact;creature]|mybattlefield) and!( all(VengefulVillagers|opponentbattlefield) counter(0/0,1,Stun) )!
+text=Whenever Vengeful Villagers attacks, choose target creature an opponent controls. Tap it, then you may sacrifice an artifact or creature. If you do, put a stun counter on the chosen creature. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+mana={3}{W}
+type=Creature
+subtype=Human Citizen
+power=3
+toughness=3
+[/card]
+[card]
+name=Bioplasm
+auto=@combat(attacking) source(this):name(Exile the top card) all(creature[zpos=1]|mylibrary) dynamicability<!mytgt powerpumppow tosrc!> && all(creature[zpos=1]|mylibrary) dynamicability<!mytgt toughnesspumptough tosrc!> && all(*[zpos=1]|mylibrary) moveto(myexile)
+text=Whenever Bioplasm attacks, exile the top card of your library. If it's a creature card, Bioplasm gets +X/+Y until end of turn, where X is the exiled creature card's power and Y is its toughness.
+mana={3}{G}{G}
+type=Creature
+subtype=Ooze
+power=4
+toughness=4
+[/card]

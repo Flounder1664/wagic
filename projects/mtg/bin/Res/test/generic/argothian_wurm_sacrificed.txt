@@ -1,0 +1,21 @@
+#Argothian Wurm enters; the opponent sacrifices a land, so the Wurm goes on top of my library.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Argothian Wurm
+manapool:{3}{G}
+library:Island
+[PLAYER2]
+inplay:Forest
+[DO]
+Argothian Wurm
+choice 0
+Forest
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+library:Island,Argothian Wurm
+[PLAYER2]
+graveyard:Forest
+[END]

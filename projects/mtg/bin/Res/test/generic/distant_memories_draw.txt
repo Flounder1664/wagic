@@ -1,0 +1,22 @@
+#Distant Memories: the opponent refuses, so Hill Giant stays exiled and I draw three.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Distant Memories
+manapool:{2}{U}{U}
+library:Forest,Hill Giant,Island,Swamp
+[PLAYER2]
+[DO]
+Distant Memories
+Hill Giant
+choice 1
+goto firstmain
+goto firstmain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:*,*,*
+exile:Hill Giant
+graveyard:Distant Memories
+[PLAYER2]
+[END]

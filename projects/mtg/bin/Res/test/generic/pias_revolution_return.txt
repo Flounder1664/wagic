@@ -1,0 +1,21 @@
+#Pia's Revolution: the opponent declines the 3 damage, so my Ornithopter returns to my hand.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Pia's Revolution,Ornithopter
+hand:Shatter
+manapool:{1}{R}
+[PLAYER2]
+[DO]
+Shatter
+Ornithopter
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Pia's Revolution
+hand:Ornithopter
+graveyard:Shatter
+[PLAYER2]
+life:20
+[END]

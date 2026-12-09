@@ -1,0 +1,20 @@
+#Bioplasm attacks; the top card is a Forest, so it is exiled and Bioplasm stays 4/4.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Bioplasm
+library:Hill Giant,Forest
+[PLAYER2]
+[DO]
+goto attackers
+Bioplasm
+next
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:Bioplasm
+exile:Forest
+library:Hill Giant
+pt:Bioplasm=4/4
+[PLAYER2]
+[END]

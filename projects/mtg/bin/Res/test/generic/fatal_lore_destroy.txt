@@ -1,0 +1,26 @@
+#Fatal Lore: the opponent picks "destroy the targets, draw three": both their creatures die and they draw 3.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Fatal Lore
+manapool:{2}{B}{B}
+library:Swamp,Swamp,Swamp
+[PLAYER2]
+inplay:Grizzly Bears,Hill Giant
+library:Forest,Forest,Forest,Forest
+[DO]
+Fatal Lore
+Grizzly Bears
+Hill Giant
+choice 1
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Fatal Lore
+library:Swamp,Swamp,Swamp
+[PLAYER2]
+graveyard:Grizzly Bears,Hill Giant
+hand:*,*,*
+library:*
+[END]

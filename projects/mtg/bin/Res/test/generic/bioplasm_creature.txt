@@ -1,0 +1,20 @@
+#Bioplasm attacks; the top card is Hill Giant (3/3), so Bioplasm is 7/7 and Hill Giant is exiled.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Bioplasm
+library:Forest,Hill Giant
+[PLAYER2]
+[DO]
+goto attackers
+Bioplasm
+next
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:Bioplasm
+exile:Hill Giant
+library:Forest
+pt:Bioplasm=7/7
+[PLAYER2]
+[END]

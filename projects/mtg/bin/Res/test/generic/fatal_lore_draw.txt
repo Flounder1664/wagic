@@ -1,0 +1,25 @@
+#Fatal Lore: the opponent picks "caster draws three"; their creatures live.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Fatal Lore
+manapool:{2}{B}{B}
+library:Swamp,Swamp,Swamp
+[PLAYER2]
+inplay:Grizzly Bears,Hill Giant
+library:Forest,Forest,Forest,Forest
+[DO]
+Fatal Lore
+Grizzly Bears
+Hill Giant
+choice 0
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Fatal Lore
+hand:*,*,*
+[PLAYER2]
+inplay:Grizzly Bears,Hill Giant
+library:*,*,*,*
+[END]
