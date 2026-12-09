@@ -1,0 +1,30 @@
+#Render Inert removes the +1/+1 counters Battlegrowth put on Grizzly Bears and draws a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Render Inert,Battlegrowth,Battlegrowth
+library:Forest
+manapool:{2}{B}{G}{G}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Battlegrowth
+Grizzly Bears
+Battlegrowth
+Grizzly Bears
+Render Inert
+Grizzly Bears
+choice 0
+choice 0
+choice 0
+choice 0
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Render Inert,Battlegrowth,Battlegrowth
+hand:Forest
+[PLAYER2]
+inplay:Grizzly Bears
+pt:Grizzly Bears=2/2
+[END]

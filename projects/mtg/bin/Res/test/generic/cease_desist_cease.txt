@@ -1,0 +1,26 @@
+#Cease // Desist, Cease half: exile two cards from my graveyard, then I gain 2 and draw.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:646800
+graveyard:Grizzly Bears,Hill Giant
+library:Forest
+manapool:{1}{B}
+[PLAYER2]
+graveyard:Juggernaut
+[DO]
+646800
+choice 0
+Grizzly Bears
+Hill Giant
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:646800
+exile:Grizzly Bears,Hill Giant
+hand:Forest
+life:22
+[PLAYER2]
+graveyard:Juggernaut
+[END]

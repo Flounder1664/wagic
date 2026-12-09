@@ -44,6 +44,7 @@ public:
     MTGCardInstance * targetter; //Optional, usually equals source, used for protection from...
     int maxtargets;
     int maxTotalManaValue; // -1 = no cap; "<totalmv:N>" prefix: chosen cards' mana values may total at most N
+    bool differentNames;   // "<diffnames>" prefix: no two chosen cards may share a name
     bool done;
     bool autoChoice; // added to allow choice from game menu.
     bool targetMin;

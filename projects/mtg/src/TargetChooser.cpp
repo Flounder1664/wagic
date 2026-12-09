@@ -43,6 +43,13 @@ TargetChooser * TargetChooserFactory::createTargetChooser(string s, MTGCardInsta
         if (capped) capped->maxTotalManaValue = cap.getValue();
         return capped;
     }
+    // "<diffnames>": "... cards with different names" - no two chosen cards may share a name.
+    if (s.find("<diffnames>") == 0)
+    {
+        TargetChooser * distinct = createTargetChooser(s.substr(11), card, ability);
+        if (distinct) distinct->differentNames = true;
+        return distinct;
+    }
 
     int zones[10];
     int nbzones = 0;
@@ -1611,6 +1618,7 @@ TargetChooser::TargetChooser(GameObserver *observer, MTGCardInstance * card, int
     targetter = card;
     maxtargets = _maxtargets;
     maxTotalManaValue = -1;
+    differentNames = false;
     other = _other;
     targetMin = _targetMin;
     done = false;
@@ -1658,6 +1666,15 @@ bool TargetChooser::canTarget(Targetable * target, bool withoutProtections)
                 if (chosen && chosen != card) total += chosen->myconvertedcost;
             }
             if (total > maxTotalManaValue) return false;
+        }
+
+        if (differentNames)
+        {
+            for (size_t i = 0; i < targets.size(); i++)
+            {
+                MTGCardInstance * chosen = dynamic_cast<MTGCardInstance *>(targets[i]);
+                if (chosen && chosen != card && chosen->name == card->name) return false;
+            }
         }
 
         if (source && targetter && card->isInPlay(observer) && !withoutProtections)

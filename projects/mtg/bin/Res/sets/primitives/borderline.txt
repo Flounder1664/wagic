@@ -27175,7 +27175,7 @@ toughness=4
 [/card]
 [card]
 name=Deathbellow War Cry
-auto=name(Search 4 different Minotaurs) target(<upto:4>creature[minotaur]|myLibrary) moveTo(myBattlefield)
+auto=name(Search 4 different Minotaurs) notatarget(<diffnames><upto:4>creature[minotaur]|myLibrary) moveTo(myBattlefield)
 text=Search your library for up to four Minotaur creature cards with different names, put them onto the battlefield, then shuffle.
 mana={5}{R}{R}{R}
 type=Sorcery
@@ -164469,4 +164469,70 @@ type=Creature
 subtype=Ooze
 power=4
 toughness=4
+[/card]
+[card]
+name=Three Dreams
+auto=name(Search for Auras) notatarget(<diffnames><upto:3>enchantment[aura]|mylibrary) moveto(myhand)
+auto=shuffle
+text=Search your library for up to three Aura cards with different names, reveal them, put them into your hand, then shuffle.
+mana={4}{W}
+type=Sorcery
+[/card]
+[card]
+name=Begin the Invasion
+auto=name(Search for battles) notatarget(<diffnames><upto:X>battle|mylibrary) moveto(mybattlefield)
+auto=shuffle
+text=Search your library for up to X battle cards with different names, put them onto the battlefield, then shuffle.
+mana={X}{W}{U}{B}{R}{G}
+type=Sorcery
+[/card]
+[card]
+name=Symmetry Matrix
+auto=@movedTo(creature|mybattlefield):name(Pay 1 to draw) all(trigger[to]) transforms((,newability[if compare(power)~equalto~compare(toughness) then may name(Pay 1 to draw a card) pay({1}) draw:1 controller])) oneshot
+text=Whenever a creature you control with power equal to its toughness enters, you may pay {1}. If you do, draw a card.
+mana={4}
+type=Artifact
+[/card]
+[card]
+name=Tokka & Rahzar, Terrible Twos
+abilities=nofizzle,menace
+auto=@movedTo(*|stack):name(Spell cast with less mana than its mana value) all(trigger[to]) transforms((,newability[if compare(totmanaspent)~lessthan~compare(manacost) then damage:3 controller])) oneshot
+text=This spell can't be countered. -- Menace -- Whenever a player casts a spell, if the amount of mana spent to cast it was less than its mana value, Tokka & Rahzar deal 3 damage to that player.
+mana={BR}{BR}
+type=Legendary Creature
+subtype=Turtle Wolf Mutant
+power=3
+toughness=2
+[/card]
+[card]
+name=Cease // Desist
+other={4}{GW}{GW} name(Desist)
+otherrestriction=can play sorcery
+auto=alternative all(*[artifact;enchantment]|battlefield) destroy
+auto=ifnot paid(alternative) then choice name(Exile up to two cards from your graveyard) target(<upto:2>*|mygraveyard) moveto(exile)
+auto=ifnot paid(alternative) then choice name(Exile up to two cards from an opponent's graveyard) target(<upto:2>*|opponentgraveyard) moveto(exile)
+auto=ifnot paid(alternative) then ability$!name(Target player) choice name(You gain 2 life and draw a card) life:2 controller && draw:1 controller _ choice name(Opponent gains 2 life and draws a card) life:2 opponent && draw:1 opponent!$ controller
+text=Exile up to two target cards from a single graveyard. Target player gains 2 life and draws a card. // Destroy all artifacts and enchantments.
+mana={1}{BG}
+type=Instant
+[/card]
+[card]
+name=Render Inert
+target=*|battlefield
+auto=removesinglecountertype(1) && removesinglecountertype(1) && removesinglecountertype(1) && removesinglecountertype(1) && removesinglecountertype(1)
+auto=draw:1 controller
+text=Remove up to five counters from target permanent. -- Draw a card.
+mana={2}{B}
+type=Sorcery
+[/card]
+[card]
+name=Singe-Mind Ogre
+auto=choice name(Target opponent) moverandom(*) from(opponenthand) to(myhand) and!( transforms((,newability[life:-manacost opponent && moveto(ownerhand)])) oneshot )!
+auto=choice name(Target yourself) moverandom(*) from(myhand) to(myexile) and!( transforms((,newability[life:-manacost controller && moveto(ownerhand)])) oneshot )!
+text=When Singe-Mind Ogre enters the battlefield, target player reveals a card at random from his or her hand, then loses life equal to that card's converted mana cost.
+mana={2}{B}{R}
+type=Creature
+subtype=Ogre Mutant
+power=3
+toughness=2
 [/card]

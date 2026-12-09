@@ -1,0 +1,21 @@
+#Begin the Invasion with X=1: one battle enters (its protector is the opponent); the second battle stays.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Begin the Invasion
+library:Invasion of Arcavios,Invasion of Tarkir
+manapool:{1}{W}{U}{B}{R}{G}
+[PLAYER2]
+[DO]
+Begin the Invasion
+choice 1
+Invasion of Arcavios
+Invasion of Tarkir
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Begin the Invasion
+library:Invasion of Tarkir
+[PLAYER2]
+inplay:Invasion of Arcavios
+[END]
