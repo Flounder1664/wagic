@@ -1675,6 +1675,55 @@ public:
 
 //stifleability(<kind>[:<source types>][:destroy]) - counter the nearest unresolved activated or triggered
 //ability below this one on the stack (ActionStack::counterStackAbility). kind: any, activated, triggered.
+//"Change the target of target activated ability with a single target" (Reroute: the player
+//picks the new one) and "change a target of target spell or ability to this" (Mizzium Meddler).
+//Like Stifle, it acts on the nearest item on the stack that qualifies. The new target must be one
+//the item's own TargetChooser accepts.
+class AARedirectStack: public ActivatedAbility
+{
+public:
+    int kind;      //0: a spell or ability, 1: an activated ability, 2: any ability
+    bool toSource; //the new target is this card
+    bool singleTarget;
+    AARedirectStack(GameObserver* observer, int id, MTGCardInstance * source, int kind, bool toSource, bool singleTarget);
+    int resolve();
+    const string getMenuText();
+    AARedirectStack * clone() const;
+};
+
+//"Reselect which player or planeswalker target attacking creature is attacking" (Portal Mage):
+//its target is the attacker; it asks for the defending player or one of their planeswalkers.
+class AAReselectAttack: public ActivatedAbility
+{
+public:
+    AAReselectAttack(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * attacker);
+    int resolve();
+    const string getMenuText();
+    AAReselectAttack * clone() const;
+};
+
+//Makes "attacker" attack its target (a player or a planeswalker); the prompt AAReselectAttack opens.
+class AASetAttackTarget: public ActivatedAbility
+{
+public:
+    MTGCardInstance * attacker;
+    AASetAttackTarget(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * attacker);
+    int resolve();
+    const string getMenuText();
+    AASetAttackTarget * clone() const;
+};
+
+//Puts its target in place of the targets of one stack item; the prompt AARedirectStack opens.
+class AASetStackTarget: public ActivatedAbility
+{
+public:
+    Interruptible * item;
+    AASetStackTarget(GameObserver* observer, int id, MTGCardInstance * source, Interruptible * item);
+    int resolve();
+    const string getMenuText();
+    AASetStackTarget * clone() const;
+};
+
 class AAStifleAbility: public MTGAbility
 {
 public:

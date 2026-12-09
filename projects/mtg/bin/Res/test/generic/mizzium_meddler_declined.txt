@@ -1,0 +1,27 @@
+#Mizzium Meddler: declining the change leaves my Shock on the opponent.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+manapool:{R}
+[PLAYER2]
+hand:Mizzium Meddler
+inplay:Island,Swamp,Mountain
+[DO]
+Shock
+p2
+no
+yes
+Island
+Swamp
+Mountain
+Mizzium Meddler
+choice 2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Shock
+[PLAYER2]
+inplay:Island,Swamp,Mountain,Mizzium Meddler
+life:18
+[END]

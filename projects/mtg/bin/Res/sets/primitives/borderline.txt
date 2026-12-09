@@ -164765,3 +164765,73 @@ text=Discard a card: If the discarded card was a land card, Land's Edge deals 2 
 mana={1}{R}{R}
 type=World Enchantment
 [/card]
+[card]
+name=Photon Blast Barrage
+target=creature
+auto=damage:1
+autostack=if casted(this) then thisforeach(variable{x}>=1) ability$!name(Copy Photon Blast Barrage) activate castcard(copied noevent named!:Photon Blast Barrage:!)!$ controller
+text=When you cast this spell, copy it X times. You may choose new targets for the copies. -- Photon Blast Barrage deals 1 damage to target creature.
+mana={X}{R}{R}
+type=Sorcery
+[/card]
+[card]
+name=Chain of Plasma
+auto=choice name(Damage player) target(player) damage:3 && ability$!name(Discard to copy) pay[[{D(*|myhand)}]] name(Discard a card and copy Chain of Plasma) activate castcard(copied noevent named!:chain of plasma:!)!$ targetedplayer
+auto=if type(creature|battlefield)~morethan~0 then choice name(Damage creature) name(Damage creature) target(creature) damage:3 && ability$!name(Discard to copy) pay[[{D(*|myhand)}]] name(Discard a card and copy Chain of Plasma) activate castcard(copied noevent named!:chain of plasma:!)!$ targetcontroller
+auto=if type(planeswalker|battlefield)~morethan~0 then choice name(Damage planeswalker) name(Damage planeswalker) target(planeswalker) damage:3 && ability$!name(Discard to copy) pay[[{D(*|myhand)}]] name(Discard a card and copy Chain of Plasma) activate castcard(copied noevent named!:chain of plasma:!)!$ targetcontroller
+text=Chain of Plasma deals 3 damage to any target. Then that player or that permanent's controller may discard a card. If the player does, they may copy this spell and may choose a new target for that copy.
+mana={1}{R}
+type=Instant
+[/card]
+[card]
+name=Ancestral Communion
+target=*[-instant;-sorcery]|mygraveyard
+auto=moveto(myhand)
+autostack=if casted(this) then if type(*[iscommander]|mybattlefield)~morethan~0 then ability$!name(Copy Ancestral Communion) activate castcard(copied noevent named!:Ancestral Communion:!)!$ controller
+text=When you cast this spell while you control your commander, copy this spell. You may choose a new target for the copy. -- Return target permanent card from your graveyard to your hand.
+mana={2}{G/U}
+type=Sorcery
+[/card]
+[card]
+name=Speedball, New Warrior
+auto=@targeted(this) from(*|mycastingzone,opponentcastingzone):2/2 ueot
+auto=@targeted(this) from(*|mycastingzone,opponentcastingzone):may name(Choose new targets) target(*|stack) transforms((,newability[fizzle],newability[activate castcard(copied noevent)])) oneshot
+text=Whenever a player casts a spell that targets Speedball, he gets +2/+2 until end of turn. You may choose new targets for that spell.
+mana={2}{U/R}
+type=Legendary Creature
+subtype=Human Hero
+power=2
+toughness=2
+[/card]
+[card]
+name=Reroute
+auto=redirectstack(activated)
+auto=draw:1 controller
+text=Change the target of target activated ability with a single target. (Mana abilities can't be targeted.) -- Draw a card.
+mana={1}{R}
+type=Instant
+[/card]
+[card]
+name=Mizzium Meddler
+abilities=flash
+auto=choice name(Change a target of a spell to Mizzium Meddler) target(*|stack) redirectstack(any:tothis)
+auto=choice name(Change a target of an ability to Mizzium Meddler) redirectstack(ability:tothis)
+auto=choice name(Change nothing) donothing
+text=Flash (You may cast this spell any time you could cast an instant.) -- When Mizzium Meddler enters the battlefield, you may change a target of target spell or ability to Mizzium Meddler.
+mana={2}{U}
+type=Creature
+subtype=Vedalken Wizard
+power=1
+toughness=4
+[/card]
+[card]
+name=Portal Mage
+abilities=flash
+auto=if attackersonly then may name(Reselect what an attacking creature attacks) target(creature[attacking]) reselectattack
+text=Flash -- When Portal Mage enters the battlefield during the declare attackers step, you may reselect which player or planeswalker target attacking creature is attacking. (It can't attack its controller or its controller's planeswalkers.)
+mana={2}{U}
+type=Creature
+subtype=Human Wizard
+power=2
+toughness=2
+[/card]

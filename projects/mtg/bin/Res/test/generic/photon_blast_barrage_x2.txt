@@ -1,0 +1,22 @@
+#Photon Blast Barrage with X=2: two copies, so three creatures each take 1 damage.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Photon Blast Barrage
+manapool:{2}{R}{R}
+[PLAYER2]
+inplay:Llanowar Elves,Raging Goblin,Mogg Fanatic
+[DO]
+Photon Blast Barrage
+choice 2
+Llanowar Elves
+Raging Goblin
+Mogg Fanatic
+Llanowar Elves
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Photon Blast Barrage
+[PLAYER2]
+graveyard:Llanowar Elves,Raging Goblin,Mogg Fanatic
+[END]

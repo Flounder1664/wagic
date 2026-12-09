@@ -4412,6 +4412,30 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         return a;
     }
 
+    //redirectstack(activated) - change the target of an activated ability with a single target
+    //(the player picks it); redirectstack(any:tothis) - change a target of a spell or ability to
+    //this card; redirectstack(ability:tothis) - the same, for the nearest ability only. With a
+    //target(*|stack) in the line, the targeted spell is the one changed. See AARedirectStack. Here, before keywords the line also contains ("stack").
+    vector<string> splitRedirect = parseBetween(s, "redirectstack(", ")");
+    if (splitRedirect.size())
+    {
+        string args = splitRedirect[1];
+        int kind = args.find("activated") != string::npos ? 1 : args.find("ability") != string::npos ? 2 : 0;
+        bool toSource = args.find("tothis") != string::npos;
+        MTGAbility * a = NEW AARedirectStack(observer, id, card, kind, toSource, kind == 1);
+        a->oneShot = true;
+        return a;
+    }
+
+    //reselectattack - target attacking creature attacks the defending player or one of their
+    //planeswalkers, picked as it resolves (Portal Mage). See AAReselectAttack.
+    if (s.find("reselectattack") != string::npos)
+    {
+        MTGAbility * a = NEW AAReselectAttack(observer, id, card, target);
+        a->oneShot = true;
+        return a;
+    }
+
     //Counter an ability on the stack (AAStifleAbility). Before "fizzle", "destroy" and "copy".
     vector<string> splitStifle = parseBetween(s, "stifleability(", ")");
     if (splitStifle.size())

@@ -250,6 +250,13 @@ public:
     //"... and destroy that permanent" (Green Slime, Ouphe Vandals). Returns the countered ability's source.
     MTGCardInstance * counterStackAbility(int kind, TargetChooser * sourceTc, bool destroySource);
     Interruptible * resolvingAction; //the stack object whose resolve() is running, if any
+    //"Change the target of target spell or ability" (AARedirectStack): the nearest unresolved spell
+    //(kind 0 only) or ability (kind 1: activated only, kind 2: any ability) that has a target - exactly one when
+    //singleTarget - and, given newTarget, could target it instead.
+    Interruptible * findRetargetable(int kind, Targetable * newTarget, bool singleTarget);
+    //The TargetChooser holding a spell's or a stack ability's chosen targets.
+    static TargetChooser * targetsOf(Interruptible * item);
+    bool isUnresolved(Interruptible * item);
     bool copyingAbility;             //a copy is being put on the stack: it is not cast or activated, so no crime
     Spell * addSpell(MTGCardInstance* card, TargetChooser * tc, ManaCost * mana, int payResult, int storm, bool forcedinterrupt = false);
     int AddNextGamePhase();

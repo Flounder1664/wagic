@@ -1,0 +1,21 @@
+#Speedball (712201): Shock at it gives it +2/+2 first, so it survives as a damaged 4/4 when the target is kept.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712201
+hand:Shock
+manapool:{R}
+[PLAYER2]
+[DO]
+Shock
+712201
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712201
+graveyard:Shock
+pt:712201=4/4
+[PLAYER2]
+life:20
+[END]

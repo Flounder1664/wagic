@@ -1,0 +1,30 @@
+#Reroute: the opponent turns my Prodigal Sorcerer's ping from them to me, and draws a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Prodigal Sorcerer
+[PLAYER2]
+hand:Reroute
+inplay:Mountain,Forest
+library:Plains
+[DO]
+Prodigal Sorcerer
+p2
+no
+yes
+Mountain
+Forest
+Reroute
+endinterruption
+p1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Prodigal Sorcerer
+life:19
+[PLAYER2]
+inplay:Mountain,Forest
+graveyard:Reroute
+hand:Plains
+life:20
+[END]

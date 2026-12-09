@@ -2,7 +2,7 @@
 
 The worklist's "easy" bucket (66 cards from `wagic-tools/audits/worklist.tsv`) was worked
 through on 2026-12-08/09 in six batches. 34 cards were written and shipped with proven
-harness tests, then 3 more once group 1 was fixed and 4 more once group 4 was. The 25 left below were each looked at against the engine and existing card forms,
+harness tests, then 3 more once group 1 was fixed 4 more once group 4 was, and 7 more once groups 2 and 3 were. The 18 left below were each looked at against the engine and existing card forms,
 and every one is blocked by a missing engine capability. The list is grouped by gap, so one
 engine change can unblock a group.
 
@@ -27,22 +27,29 @@ Villagers now has harness tests. The causes were:
   or an attack trigger opens a one-option menu first. Tests must answer it (`choice 0`, or the
   harness's forced-menu helper) before clicking the target.
 
-## 2. Changing or reselecting targets
+## 2. Changing or reselecting targets - FIXED 2026-12-09
 
-| Card | Needs |
-|---|---|
-| Reroute | change the target of target activated ability |
-| Mizzium Meddler | change a target of target spell or ability to this creature |
-| Speedball, New Warrior | when targeted by a spell, may choose new targets for it |
-| Portal Mage | reselect which player/permanent an attacking creature attacks |
+Reroute, Mizzium Meddler, Speedball and Portal Mage are written.
 
-## 3. Copying a spell with new targets
+- `redirectstack(activated)` changes the target of the nearest activated ability with a single
+  target; the player picks the new one from what that ability may target (Reroute).
+- `redirectstack(any:tothis)` / `redirectstack(ability:tothis)` change a target of a spell or
+  ability to this card. With `target(*|stack)` in the line, the targeted spell is the one changed
+  (Mizzium Meddler). Like Stifle, abilities are found as the nearest one on the stack, since an
+  ability cannot be clicked as a target.
+- `reselectattack` on a targeted attacking creature: the player picks the defending player or one
+  of their planeswalkers (Portal Mage, with `if attackersonly then`).
+- Speedball needed no engine change: "choose new targets" for a spell is the existing
+  counter-and-recast form (Redirect, Swerve), aimed at the spell with `target(*|stack)`.
 
-| Card | Needs |
-|---|---|
-| Photon Blast Barrage | on cast, copy it X times, new targets each |
-| Chain of Plasma | the damaged player may discard to copy it with a new target |
-| Ancestral Communion | copy on cast if you control your commander |
+## 3. Copying a spell with new targets - FIXED 2026-12-09
+
+Photon Blast Barrage, Chain of Plasma and Ancestral Communion are written, using the existing
+`castcard(copied noevent named!:...:!)` copy, which asks for its own target.
+
+- X is now set on a spell before it moves to the stack, so a "when you cast" ability sees it
+  (Photon Blast Barrage's "copy it X times" made no copies).
+- The harness takes `commander:<card>` in [INIT] to mark a battlefield card as a commander.
 
 ## 4. "Any player may activate / pay / discard" - FIXED 2026-12-09
 
@@ -102,4 +109,5 @@ Rhystic Tutor, Phantasmagorian, Oona's Prowler and Land's Edge are written. The 
 
 ## Suggested order
 
-1. **Group 2 and 3** (retarget and copy): seven cards, and both are common in newer sets.
+Groups 1 to 4 are fixed. Of what is left, group 6 (missing filters or values) is the most
+self-contained: each card needs one new filter or value.

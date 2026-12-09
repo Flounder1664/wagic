@@ -109,6 +109,13 @@ bool TestSuiteAI::parseLine(const string& s)
         energyCount = expectedEnergy = atoi(s.c_str() + kEnergy.size());
         return true;
     }
+    static const string kCommander = "commander:";
+    if (s.compare(0, kCommander.size(), kCommander) == 0)
+    {
+        vector<string> items = split(s.substr(kCommander.size()), ',');
+        commanders.insert(commanders.end(), items.begin(), items.end());
+        return true;
+    }
     //inplay:<aura>@<card> - in [INIT] the Aura is seeded already attached to that card (wagic#37);
     //in [ASSERT] the attachment is checked. The "@<card>" part is stripped before the zone line
     //goes to the ordinary parser, which knows nothing of it.
@@ -1891,6 +1898,17 @@ void TestSuiteGame::initGame()
     }
     //The setup above is not this turn's history: Grizzly Bears listed in inplay: did not enter
     //this turn (Kinbinding, Thoughtweft Charge), and nothing it moved left or descended.
+    for (int i = 0; i < 2; i++)
+        for (size_t c = 0; c < initState.players[i]->commanders.size(); c++)
+            for (size_t k = 0; k < observer->players[i]->game->inPlay->cards.size(); k++)
+            {
+                MTGCardInstance * card = observer->players[i]->game->inPlay->cards[k];
+                if (specMatches(card, initState.players[i]->commanders[c]))
+                {
+                    card->isCommander = 1;
+                    break;
+                }
+            }
     for (int i = 0; i < 2; i++)
         observer->players[i]->resetTurnHistory();
     //"opening": the hands above are the opening hands; the test's [DO] answers the menus

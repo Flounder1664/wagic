@@ -7,6 +7,30 @@
 #include "Credits.h"
 #include "AllAbilities.h"
 
+//X as paid, set on the card before it moves to the stack: "when you cast this spell" abilities
+//(autostack=) fire during that move, and the X written after addSpell came too late for them
+//(Photon Blast Barrage's "copy it X times" made no copies). The value is the same one the code
+//after addSpell writes: the mana paid beyond the printed cost, or setX when that was fixed.
+static void presetCastX(MTGCardInstance * card, ManaCost * spellCost)
+{
+    if (!card || !spellCost)
+        return;
+    //The card's own cost has had X taken out by the payment, and Diff only counts X against a
+    //cost that has one: diff against the printed cost, as the stack copy (rebuilt from it) does.
+    ManaCost * printed = (card->model && card->model->data) ? card->model->data->getManaCost() : card->getManaCost();
+    if (!printed || !printed->hasX())
+        return;
+    ManaCost * xPart = spellCost->Diff(printed);
+    card->X = xPart->getCost(Constants::NB_Colors);
+    delete xPart;
+    if (card->X < 0)
+        card->X = 0;
+    if (card->setX > -1)
+        card->X = card->setX;
+    card->castX = card->X;
+}
+
+
 //Spell-cast affordability ignores tagged mana this spell may not spend (ManaPool::spendableFor). Attack and
 //block costs are not spells and keep plain canAfford.
 static bool canAffordCast(MTGCardInstance * card, ManaCost * pool, ManaCost * cost, bool anyType)
@@ -878,6 +902,7 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
             player->lastCastManaSpent = spentNow; //read by "whenever you cast" triggers, which fire as it moves to the stack
             player->treasureMana -= card->treasureManaSpent;
         }
+        presetCastX(card, spellCost);
         MTGCardInstance * copy = player->game->putInZone(card, card->currentZone, player->game->stack);
         if (game->targetChooser)
         {
@@ -1087,6 +1112,7 @@ int MTGKickerRule::reactToClick(MTGCardInstance * card)
             player->lastCastManaSpent = spentNow; //read by "whenever you cast" triggers, which fire as it moves to the stack
             player->treasureMana -= card->treasureManaSpent;
         }
+        presetCastX(card, spellCost);
         MTGCardInstance * copy = player->game->putInZone(card, card->currentZone, player->game->stack);
         if (game->targetChooser)
         {
@@ -1451,6 +1477,7 @@ int MTGAlternativeCostRule::reactToClick(MTGCardInstance * card, ManaCost *alter
             card->getManaCost()->setManaUsedToCast(NEW ManaCost());
             card->getManaCost()->getManaUsedToCast()->copy(spellCost);
         }
+        presetCastX(card, spellCost);
         MTGCardInstance * copy = player->game->putInZone(card, card->currentZone, player->game->stack);
         game->mLayers->stackLayer()->addSpell(copy, game->targetChooser, spellCost, alternateCostType, 0);
         game->targetChooser = NULL;
@@ -1964,6 +1991,7 @@ int MTGMorphCostRule::reactToClick(MTGCardInstance * card)
     }
     int iscommander = card->isCommander;
     card->isCommander = 0;//Morph is not a commander on stack
+    presetCastX(card, spellCost);
     MTGCardInstance * copy = player->game->putInZone(card, card->currentZone, player->game->stack);
     if(iscommander > 0)
         copy->isCommander = 1;

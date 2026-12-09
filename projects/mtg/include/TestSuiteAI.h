@@ -199,6 +199,9 @@ public:
     //inplay:<aura>@<card>: (aura, enchanted card), each a name or an id. Seeded attached in
     //[INIT], checked in [ASSERT].
     std::vector<std::pair<std::string, std::string> > attachments;
+    //commander:<card>[,<card>]: in [INIT] marks those battlefield cards as this player's
+    //commander ("if you control your commander", Ancestral Communion).
+    std::vector<std::string> commanders;
 
     TestSuiteAI(TestSuiteGame *tsGame, int playerId);
     virtual int Act(float dt);

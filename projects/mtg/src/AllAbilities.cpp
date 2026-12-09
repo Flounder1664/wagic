@@ -9598,6 +9598,176 @@ const string GenericTargetAbility::getMenuText()
 
 }
 
+AARedirectStack::AARedirectStack(GameObserver* observer, int id, MTGCardInstance * source, int kind, bool toSource, bool singleTarget) :
+    ActivatedAbility(observer, id, source, NULL, 0), kind(kind), toSource(toSource), singleTarget(singleTarget)
+{
+    oneShot = true;
+}
+
+int AARedirectStack::resolve()
+{
+    if (!source || !game->mLayers || !game->mLayers->stackLayer())
+        return 0;
+    ActionStack * as = game->mLayers->stackLayer();
+    Interruptible * item = NULL;
+    //A spell this ability targets ("target(*|stack) redirectstack(...)") is the one changed;
+    //otherwise the nearest qualifying item, as Stifle does.
+    MTGCardInstance * targetedSpell = dynamic_cast<MTGCardInstance *>(target);
+    if (targetedSpell && targetedSpell != source)
+    {
+        item = as->getActionElementFromCard(targetedSpell);
+        if (!item || !as->isUnresolved(item))
+            return 0;
+        TargetChooser * tc = ActionStack::targetsOf(item);
+        if (!tc || !tc->getNbTargets() || (singleTarget && tc->getNbTargets() != 1))
+            return 0;
+        if (toSource && (tc->alreadyHasTarget(source) || !tc->canTarget(source)))
+            return 0;
+    }
+    else
+        item = as->findRetargetable(kind, toSource ? source : NULL, singleTarget);
+    if (!item)
+        return 0;
+    TargetChooser * itemTc = ActionStack::targetsOf(item);
+    if (toSource)
+    {
+        //"change a target ... to this": the first target is replaced, the others stay.
+        vector<Targetable *> kept;
+        for (Targetable * t = itemTc->getNextTarget(); t; t = itemTc->getNextTarget(t))
+            kept.push_back(t);
+        itemTc->initTargets();
+        itemTc->addTarget(source);
+        for (size_t i = 1; i < kept.size(); i++)
+            itemTc->addTarget(kept[i]);
+        return 1;
+    }
+    //The player picks the new target from what the item itself may target.
+    TargetChooser * pick = itemTc->clone();
+    pick->initTargets();
+    pick->maxtargets = 1;
+    AASetStackTarget * setter = NEW AASetStackTarget(game, game->mLayers->actionLayer()->getMaxId(), source, item);
+    GenericTargetAbility * prompt = NEW GenericTargetAbility(game, "Choose the new target", "", game->mLayers->actionLayer()->getMaxId(), source, pick, setter);
+    MayAbility * may = NEW MayAbility(game, game->mLayers->actionLayer()->getMaxId(), prompt, source, true);
+    may->autoResolve = true;
+    may->addToGame();
+    return 1;
+}
+
+const string AARedirectStack::getMenuText()
+{
+    return "Change the target";
+}
+
+AARedirectStack * AARedirectStack::clone() const
+{
+    return NEW AARedirectStack(*this);
+}
+
+AAReselectAttack::AAReselectAttack(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * attacker) :
+    ActivatedAbility(observer, id, source, NULL, 0)
+{
+    target = attacker;
+    oneShot = true;
+}
+
+int AAReselectAttack::resolve()
+{
+    MTGCardInstance * attacker = dynamic_cast<MTGCardInstance *>(target);
+    if (!attacker || !attacker->isAttacker() || !attacker->isInPlay(game))
+        return 0;
+    //It can't attack its controller or its controller's planeswalkers: only the defending player
+    //and their planeswalkers are offered (AASetAttackTarget refuses the rest).
+    TargetChooserFactory tcf(game);
+    TargetChooser * pick = tcf.createTargetChooser("player,planeswalker|battlefield", source);
+    if (!pick)
+        return 0;
+    pick->targetter = NULL;
+    AASetAttackTarget * setter = NEW AASetAttackTarget(game, game->mLayers->actionLayer()->getMaxId(), source, attacker);
+    GenericTargetAbility * prompt = NEW GenericTargetAbility(game, "Choose what it attacks", "", game->mLayers->actionLayer()->getMaxId(), source, pick, setter);
+    MayAbility * may = NEW MayAbility(game, game->mLayers->actionLayer()->getMaxId(), prompt, source, true);
+    may->autoResolve = true;
+    may->addToGame();
+    return 1;
+}
+
+const string AAReselectAttack::getMenuText()
+{
+    return "Reselect what it attacks";
+}
+
+AAReselectAttack * AAReselectAttack::clone() const
+{
+    return NEW AAReselectAttack(*this);
+}
+
+AASetAttackTarget::AASetAttackTarget(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * attacker) :
+    ActivatedAbility(observer, id, source, NULL, 0), attacker(attacker)
+{
+    oneShot = true;
+}
+
+int AASetAttackTarget::resolve()
+{
+    if (!attacker || !attacker->isAttacker() || !attacker->isInPlay(game) || !target)
+        return 0;
+    Player * defender = attacker->controller()->opponent();
+    if (Player * p = dynamic_cast<Player *>(target))
+    {
+        if (p != defender)
+            return 0;
+        attacker->isAttacking = NULL; //NULL is the defending player
+        attacker->willattackpw = 0;
+        attacker->willattackplayer = 1;
+        return 1;
+    }
+    MTGCardInstance * pw = dynamic_cast<MTGCardInstance *>(target);
+    if (!pw || !pw->hasType(Subtypes::TYPE_PLANESWALKER) || pw->controller() != defender || !pw->isInPlay(game))
+        return 0;
+    attacker->isAttacking = pw;
+    attacker->willattackpw = 1;
+    attacker->willattackplayer = 0;
+    return 1;
+}
+
+const string AASetAttackTarget::getMenuText()
+{
+    return "Choose what it attacks";
+}
+
+AASetAttackTarget * AASetAttackTarget::clone() const
+{
+    return NEW AASetAttackTarget(*this);
+}
+
+AASetStackTarget::AASetStackTarget(GameObserver* observer, int id, MTGCardInstance * source, Interruptible * item) :
+    ActivatedAbility(observer, id, source, NULL, 0), item(item)
+{
+    oneShot = true;
+}
+
+int AASetStackTarget::resolve()
+{
+    //The item may have left the stack while the new target was being picked.
+    if (!target || !item || !game->mLayers->stackLayer()->isUnresolved(item))
+        return 0;
+    TargetChooser * itemTc = ActionStack::targetsOf(item);
+    if (!itemTc || !itemTc->canTarget(target))
+        return 0;
+    itemTc->initTargets();
+    itemTc->addTarget(target);
+    return 1;
+}
+
+const string AASetStackTarget::getMenuText()
+{
+    return "Choose the new target";
+}
+
+AASetStackTarget * AASetStackTarget::clone() const
+{
+    return NEW AASetStackTarget(*this);
+}
+
 int GenericTargetAbility::resolve()
 {
     counters++;

@@ -1,0 +1,20 @@
+#Photon Blast Barrage with X=0: no copies, only its target takes damage.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Photon Blast Barrage
+manapool:{R}{R}
+[PLAYER2]
+inplay:Llanowar Elves,Raging Goblin
+[DO]
+Photon Blast Barrage
+choice 0
+Llanowar Elves
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Photon Blast Barrage
+[PLAYER2]
+inplay:Raging Goblin
+graveyard:Llanowar Elves
+[END]

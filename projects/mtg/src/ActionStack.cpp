@@ -1945,6 +1945,52 @@ int ActionStack::copyStackAbility(Player * you, int kind, TargetChooser * source
     return made;
 }
 
+TargetChooser * ActionStack::targetsOf(Interruptible * item)
+{
+    if (Spell * spell = dynamic_cast<Spell *>(item))
+        return spell->tc;
+    if (StackAbility * sa = dynamic_cast<StackAbility *>(item))
+        return sa->ability ? sa->ability->getActionTc() : NULL;
+    return NULL;
+}
+
+bool ActionStack::isUnresolved(Interruptible * item)
+{
+    for (size_t i = 0; i < mObjects.size(); i++)
+        if (mObjects[i] == item)
+            return item->state == NOT_RESOLVED;
+    return false;
+}
+
+Interruptible * ActionStack::findRetargetable(int kind, Targetable * newTarget, bool singleTarget)
+{
+    for (int i = (int)(mObjects.size()) - 1; i >= 0; i--)
+    {
+        Interruptible * it = (Interruptible *) mObjects[i];
+        if (!it || it == resolvingAction || it->state != NOT_RESOLVED)
+            continue;
+        StackAbility * sa = dynamic_cast<StackAbility *>(it);
+        if (kind == 1 || kind == 2)
+        {
+            if (!sa || !sa->ability)
+                continue;
+            if (kind == 1 && (dynamic_cast<TriggeredAbility *>(sa->ability) || sa->ability->etbTrigger))
+                continue;
+        }
+        else if (!sa && !dynamic_cast<Spell *>(it))
+            continue;
+        TargetChooser * tc = targetsOf(it);
+        if (!tc || !tc->getNbTargets())
+            continue;
+        if (singleTarget && tc->getNbTargets() != 1)
+            continue;
+        if (newTarget && (tc->alreadyHasTarget(newTarget) || !tc->canTarget(newTarget)))
+            continue;
+        return it;
+    }
+    return NULL;
+}
+
 //
 // Simultaneous triggered abilities: APNAP order and the order menu (CR 603.3b, CR 101.4)
 //
