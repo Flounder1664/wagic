@@ -1,0 +1,20 @@
+#Satoru, the Infiltrator: Ornithopter (no mana spent) draws a card; Grizzly Bears (cast with mana) does not.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:655171
+hand:Ornithopter,Grizzly Bears
+library:Forest,Island
+manapool:{1}{G}
+[PLAYER2]
+[DO]
+Ornithopter
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:655171,Ornithopter,Grizzly Bears
+hand:*
+library:*
+[PLAYER2]
+[END]

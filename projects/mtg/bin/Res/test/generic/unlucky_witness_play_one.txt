@@ -1,0 +1,26 @@
+#Unlucky Witness dies on my turn; I choose Grizzly Bears from the two exiled cards and cast it. Hill Giant stays in exile.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Unlucky Witness
+hand:Shock
+library:Forest,Hill Giant,Grizzly Bears
+manapool:{R}{R}{G}{1}{1}{1}
+[PLAYER2]
+[DO]
+Shock
+Unlucky Witness
+choice 0
+Grizzly Bears
+Hill Giant
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:Shock,Unlucky Witness
+exile:Hill Giant
+library:Forest
+manapool:{R}{1}{1}
+[PLAYER2]
+[END]

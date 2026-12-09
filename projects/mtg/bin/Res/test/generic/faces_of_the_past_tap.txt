@@ -1,0 +1,20 @@
+#Faces of the Past: my Grizzly Bears dies; I tap all Bears, so Runeclaw Bear taps and Hill Giant does not.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Faces of the Past,Grizzly Bears,Runeclaw Bear,Hill Giant
+hand:Shock
+manapool:{R}
+[PLAYER2]
+[DO]
+Shock
+Grizzly Bears
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Faces of the Past,Runeclaw Bear,Hill Giant
+graveyard:Shock,Grizzly Bears
+tappedinplay:1
+[PLAYER2]
+[END]

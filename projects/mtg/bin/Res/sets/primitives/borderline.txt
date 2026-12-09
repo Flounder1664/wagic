@@ -126843,7 +126843,7 @@ type=Sorcery
 name=Visions of Duplicity
 target=creature|opponentbattlefield
 auto=moveto(opponentbattlefield)
-auto=name(Choose another creature you don't control) target(creature|opponentbattlefield) moveto(opponentbattlefield)
+auto=name(Choose another creature you don't control) target(creature[-Spawnbroked]|battlefield) moveto(mybattlefield)
 flashback={8}{U}{U}
 otherrestriction=compare(convertedcost:highest:*[iscommander]:mycommandplay)~equalto~0
 auto=alternative all(this|mystack) moveto(myexile)
@@ -164605,4 +164605,35 @@ text=(As this Saga enters and after your draw step, add a lore counter. Sacrific
 mana={2}{W}
 type=Enchantment
 subtype=Saga
+[/card]
+[card]
+name=Unlucky Witness
+auto=@movedTo(this|graveyard) from(battlefield) restriction{myturnonly}:name(Exile the top two cards) all(*[zpos<=2]|mylibrary) moveto(myexile) and!( becomes(UnluckyWitness) ueot )! && ability$!name(Choose the card you may play) target(UnluckyWitness|myexile) canplayfromexile ueot!$ controller
+auto=@movedTo(this|graveyard) from(battlefield) restriction{opponentturnonly}:name(Exile the top two cards) all(*[zpos<=2]|mylibrary) moveto(myexile) and!( becomes(UnluckyWitness) uent )! && ability$!name(Choose the card you may play) target(UnluckyWitness|myexile) canplayfromexile uent!$ controller
+text=When this creature dies, exile the top two cards of your library. Until your next end step, you may play one of those cards.
+mana={R}
+type=Creature
+subtype=Human Citizen
+power=1
+toughness=1
+[/card]
+[card]
+name=Faces of the Past
+auto=@movedTo(creature|mygraveyard) from(battlefield):name(Faces of the Past) all(trigger[to]) transforms((,newability[choice name(Tap all creatures that share a type with it) all(creature[share!types!]|battlefield) tap],newability[choice name(Untap all creatures that share a type with it) all(creature[share!types!]|battlefield) untap])) oneshot
+auto=@movedTo(creature|opponentgraveyard) from(battlefield):name(Faces of the Past) all(trigger[to]) transforms((,newability[all(creature[share!types!]|battlefield) counter(0/0.1.FacesOfThePast) && ability$!name(Faces of the Past) choice name(Tap all creatures that share a type with it) all(creature[counter{0/0.1.FacesOfThePast}]|battlefield) tap && all(creature[counter{0/0.1.FacesOfThePast}]|battlefield) counter(0/0.-1.FacesOfThePast) _ choice name(Untap all creatures that share a type with it) all(creature[counter{0/0.1.FacesOfThePast}]|battlefield) untap && all(creature[counter{0/0.1.FacesOfThePast}]|battlefield) counter(0/0.-1.FacesOfThePast)!$ opponent])) oneshot
+text=Whenever a creature dies, tap all untapped creatures that share a creature type with it or untap all tapped creatures that share a creature type with it.
+mana={2}{U}
+type=Enchantment
+[/card]
+[card]
+name=Satoru, the Infiltrator
+abilities=menace
+auto=@movedTo(creature[-token]|mybattlefield) from(graveyard,hand,library,exile,sideboard,commandzone):name(Draw a card) draw:1 controller
+auto=@movedTo(creature[-token]|mybattlefield) from(stack):name(No mana spent?) all(trigger[to]) transforms((,newability[if compare(totmanaspent)~equalto~0 then draw:1 controller])) oneshot
+text=Menace -- Whenever Satoru and/or one or more other nontoken creatures you control enter, if none of them were cast or no mana was spent to cast them, draw a card.
+mana={U}{B}
+type=Legendary Creature
+subtype=Human Ninja Rogue
+power=2
+toughness=3
 [/card]
