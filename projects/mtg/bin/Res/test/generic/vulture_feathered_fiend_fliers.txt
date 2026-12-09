@@ -1,0 +1,27 @@
+#Vulture, Feathered Fiend: it and Wind Drake (fliers) get a +1/+1 counter each, Grizzly Bears does not, and one card is drawn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:711585,Wind Drake,Grizzly Bears
+library:Forest,Island
+[PLAYER2]
+[DO]
+goto attackers
+711585
+Wind Drake
+Grizzly Bears
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:711585,Wind Drake,Grizzly Bears
+hand:*
+library:*
+pt:711585=3/5
+pt:Wind Drake=3/3
+pt:Grizzly Bears=2/2
+[PLAYER2]
+life:14
+[END]

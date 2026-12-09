@@ -1,0 +1,20 @@
+#Territorial Aetherkite: pay both energy, 2 damage to each other creature: Grizzly Bears dies, Hill Giant lives.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Territorial Aetherkite
+manapool:{4}{R}{R}
+[PLAYER2]
+inplay:Grizzly Bears,Hill Giant
+[DO]
+Territorial Aetherkite
+choice 2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Territorial Aetherkite
+energy:0
+[PLAYER2]
+inplay:Hill Giant
+graveyard:Grizzly Bears
+[END]

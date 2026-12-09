@@ -1,0 +1,30 @@
+#The Princess Takes Flight: chapter I exiles Grizzly Bears; two turns later chapter III returns it and the Saga is sacrificed.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:The Princess Takes Flight
+library:Forest,Island,Swamp
+manapool:{2}{W}
+[PLAYER2]
+inplay:Grizzly Bears
+library:Forest,Island,Swamp
+[DO]
+The Princess Takes Flight
+Grizzly Bears
+eot
+eot
+goto firstmain
+eot
+eot
+goto firstmain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:The Princess Takes Flight
+hand:*,*
+library:*
+[PLAYER2]
+inplay:Grizzly Bears
+hand:*,*
+library:*
+[END]

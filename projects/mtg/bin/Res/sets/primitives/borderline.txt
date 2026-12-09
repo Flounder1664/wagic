@@ -164536,3 +164536,73 @@ subtype=Ogre Mutant
 power=3
 toughness=2
 [/card]
+[card]
+name=Vulture, Feathered Fiend
+abilities=flying
+auto=@combatdamaged(player) from(creature[flying]|mybattlefield):name(Put a +1/+1 counter on it) all(trigger[from]) counter(1/1)
+auto=@combatdamaged(player) from(creature[flying]|mybattlefield) turnlimited:name(Draw a card) draw:1 controller
+text=Flying -- Whenever one or more creatures you control with flying deal combat damage to a player, put a +1/+1 counter on each of those creatures and draw a card.
+mana={2}{U}{U}
+type=Legendary Creature
+subtype=Human Artificer Villain
+power=2
+toughness=4
+[/card]
+[card]
+name=Heroes in a Half Shell
+abilities=vigilance,menace,trample,haste
+auto=@combatdamaged(player) from(creature[mutant;ninja;turtle]|mybattlefield):name(Put a +1/+1 counter on it) all(trigger[from]) counter(1/1)
+auto=@combatdamaged(player) from(creature[mutant;ninja;turtle]|mybattlefield) turnlimited:name(Draw a card) draw:1 controller
+text=Vigilance, menace, trample, haste -- Whenever one or more Mutants, Ninjas, and/or Turtles you control deal combat damage to a player, put a +1/+1 counter on each of those creatures and draw a card.
+mana={W}{U}{B}{R}{G}
+type=Legendary Creature
+subtype=Mutant Ninja Turtle
+power=5
+toughness=5
+[/card]
+[card]
+name=Tresserhorn's Lord, Returned
+abilities=trample,indestructible
+auto=if type(other creature|mybattlefield)~morethan~2 then choice name(Sacrifice three creatures, pay 3 life, opponent draws three) life:-3 controller && draw:3 opponent && ability$!name(Sacrifice three creatures) notaTarget(<3>other creature|mybattlefield) sacrifice!$ controller
+auto=choice name(Sacrifice Tresserhorn's Lord) sacrifice all(this)
+auto=@sacrificed(creature|mybattlefield):name(Draw a card) draw:1 controller
+text=Trample, indestructible -- When Tresserhorn's Lord enters, sacrifice him unless you sacrifice three creatures, pay 3 life, and have target opponent draw three cards. -- Whenever you sacrifice a creature, draw a card.
+mana={2}{U}{B}{R}
+type=Legendary Creature
+subtype=Zombie Noble
+power=10
+toughness=4
+[/card]
+[card]
+name=Territorial Aetherkite
+abilities=flying,haste
+auto=alterenergy:2 controller
+auto=choice name(Pay no energy) donothing
+auto=if compare(penergy)~morethan~0 then choice name(Pay 1 energy: 1 damage to each other creature) alterenergy:-1 controller && damage:1 all(other creature|battlefield)
+auto=if compare(penergy)~morethan~1 then choice name(Pay 2 energy: 2 damage to each other creature) alterenergy:-2 controller && damage:2 all(other creature|battlefield)
+auto=if compare(penergy)~morethan~2 then choice name(Pay 3 energy: 3 damage to each other creature) alterenergy:-3 controller && damage:3 all(other creature|battlefield)
+auto=if compare(penergy)~morethan~3 then choice name(Pay 4 energy: 4 damage to each other creature) alterenergy:-4 controller && damage:4 all(other creature|battlefield)
+auto=if compare(penergy)~morethan~4 then choice name(Pay 5 energy: 5 damage to each other creature) alterenergy:-5 controller && damage:5 all(other creature|battlefield)
+auto=if compare(penergy)~morethan~5 then choice name(Pay 6 energy: 6 damage to each other creature) alterenergy:-6 controller && damage:6 all(other creature|battlefield)
+auto=if compare(penergy)~morethan~6 then choice name(Pay 7 energy: 7 damage to each other creature) alterenergy:-7 controller && damage:7 all(other creature|battlefield)
+auto=if compare(penergy)~morethan~7 then choice name(Pay 8 energy: 8 damage to each other creature) alterenergy:-8 controller && damage:8 all(other creature|battlefield)
+text=Flying, haste -- When this creature enters, you get {E}{E} (two energy counters). Then you may pay one or more {E}. When you do, this creature deals that much damage to each other creature.
+mana={4}{R}{R}
+type=Creature
+subtype=Cat Dragon
+power=6
+toughness=5
+[/card]
+[card]
+name=The Princess Takes Flight
+auto=counter(0/0,1,Lore)
+auto=@each my firstmain:counter(0/0,1,Lore)
+auto=name(Exile up to one target creature) target(<upto:1>creature) moveto(exile) and!( becomes(PrincessTakesFlight) forever )!
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.2.Lore}=) name(+2/+2 and flying) target(creature|mybattlefield) transforms((,newability[2/2],flying)) ueot
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) name(Return the exiled card) moveto(ownerbattlefield) all(PrincessTakesFlight|exile)
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) sacrifice(this)
+text=(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.) -- I - Exile up to one target creature. -- II - Target creature you control gets +2/+2 and gains flying until end of turn. -- III - Return the exiled card to the battlefield under its owner's control.
+mana={2}{W}
+type=Enchantment
+subtype=Saga
+[/card]

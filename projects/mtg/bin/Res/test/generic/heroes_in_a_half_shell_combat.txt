@@ -1,0 +1,25 @@
+#Heroes in a Half Shell: it gets a +1/+1 counter, the non-Turtle Grizzly Bears does not, and one card is drawn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Heroes in a Half Shell,Grizzly Bears
+library:Forest,Island
+[PLAYER2]
+[DO]
+goto attackers
+Heroes in a Half Shell
+Grizzly Bears
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Heroes in a Half Shell,Grizzly Bears
+hand:*
+library:*
+pt:Heroes in a Half Shell=6/6
+pt:Grizzly Bears=2/2
+[PLAYER2]
+life:13
+[END]

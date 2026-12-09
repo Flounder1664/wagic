@@ -1,0 +1,28 @@
+#Tresserhorn's Lord, Returned: I sacrifice three creatures (drawing three), pay 3 life, and the opponent draws three.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:719052
+inplay:Grizzly Bears,Hill Giant,Ornithopter
+library:Forest,Island,Swamp,Mountain
+manapool:{2}{U}{B}{R}
+[PLAYER2]
+library:Forest,Island,Swamp,Mountain
+[DO]
+719052
+choice 0
+Grizzly Bears
+Hill Giant
+Ornithopter
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:719052
+graveyard:Grizzly Bears,Hill Giant,Ornithopter
+hand:*,*,*
+library:*
+life:17
+[PLAYER2]
+hand:*,*,*
+library:*
+[END]
