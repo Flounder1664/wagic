@@ -939,6 +939,7 @@ MTGCardInstance * MTGGameZone::removeCard(MTGCardInstance * card, int createCopy
             {
                 copy = card->clone();
                 copy->previous = card;
+                copy->counterWhenCast = NULL;
                 copy->view = card->view;
                 copy->isToken = card->isToken;
                 copy->X = card->X;

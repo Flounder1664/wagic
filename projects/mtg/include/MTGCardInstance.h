@@ -155,6 +155,10 @@ public:
     MTGGameZone * previousZone;
     MTGCardInstance * tokCard;
     MTGCardInstance * previous;
+    //Set when a "whenever a player casts a spell, counter it" trigger (Bazaar of Wonders) resolves
+    //while the card is moving to the stack and its Spell does not exist yet; ActionStack::addSpell
+    //counters the spell as it is added. Holds the countering source.
+    MTGCardInstance * counterWhenCast;
     MTGCardInstance * next;
     MTGCardInstance * auraParent;
     MTGAbility * TokenAndAbility;

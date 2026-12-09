@@ -4427,6 +4427,15 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         return a;
     }
 
+    //addcounterkind - a counter of a kind on one of your permanents onto the target, if it has
+    //none of that kind (Aven Courier). See AAAddCounterKind.
+    if (s.find("addcounterkind") != string::npos)
+    {
+        MTGAbility * a = NEW AAAddCounterKind(observer, id, card, target);
+        a->oneShot = true;
+        return a;
+    }
+
     //reselectattack - target attacking creature attacks the defending player or one of their
     //planeswalkers, picked as it resolves (Portal Mage). See AAReselectAttack.
     if (s.find("reselectattack") != string::npos)

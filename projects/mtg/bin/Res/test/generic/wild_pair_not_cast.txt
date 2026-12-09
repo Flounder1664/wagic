@@ -1,0 +1,24 @@
+#Wild Pair: Grizzly Bears returned by Zombify was not cast, so Runeclaw Bear stays; casting Llanowar Elves then fetches Fyndhorn Elves.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Wild Pair
+manapool:{3}{B}{G}
+hand:Zombify,Llanowar Elves
+graveyard:Grizzly Bears
+library:Runeclaw Bear,Fyndhorn Elves
+[PLAYER2]
+[DO]
+Zombify
+Grizzly Bears
+Llanowar Elves
+choice 0
+Fyndhorn Elves
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Wild Pair,Grizzly Bears,Llanowar Elves,Fyndhorn Elves
+graveyard:Zombify
+library:Runeclaw Bear
+[PLAYER2]
+[END]

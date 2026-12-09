@@ -648,12 +648,6 @@ power=1
 toughness=1
 [/card]
 [card]
-name=Bazaar of Wonders
-text=When Bazaar of Wonders enters the battlefield, exile all cards from all graveyards. -- Whenever a player casts a spell, counter it if a card with the same name is in a graveyard or a nontoken permanent with the same name is on the battlefield.
-mana={3}{U}{U}
-type=World Enchantment
-[/card]
-[card]
 name=Beacon of Destiny
 auto=@damaged(player) from(*|opponentbattlefield,opponentstack,opponentgraveyard,opponentlibrary,opponentexile]):{T}:prevent:thatmuch controller && damage:thatmuch target(this)
 text={T}: The next time a source of your choice would deal damage to you this turn, that damage is dealt to Beacon of Destiny instead.
@@ -975,15 +969,6 @@ type=Creature
 subtype=Hag
 power=2
 toughness=2
-[/card]
-[card]
-name=Bronze Bombshell
-text=When a player other than Bronze Bombshell's owner controls it, that player sacrifices it. If the player does, Bronze Bombshell deals 7 damage to him or her.
-mana={4}
-type=Artifact Creature
-subtype=Construct
-power=4
-toughness=1
 [/card]
 [card]
 name=Bronze Calendar
@@ -10163,13 +10148,6 @@ power=1
 toughness=1
 [/card]
 [card]
-name=Tsabo's Web
-auto=draw:1
-text=When Tsabo's Web enters the battlefield, draw a card. -- Each land with an activated ability that isn't a mana ability doesn't untap during its controller's untap step.
-mana={2}
-type=Artifact
-[/card]
-[card]
 name=Tunnel Vision
 text=Name a card. Target player reveals cards from the top of his or her library until the named card is revealed. If it is, that player puts the rest of the revealed cards into his or her graveyard and puts the named card on top of his or her library. Otherwise, the player shuffles his or her library.
 mana={5}{U}
@@ -10561,17 +10539,6 @@ power=0
 toughness=1
 [/card]
 [card]
-name=Vulpine Harvester
-auto=lord(creature|myBattlefield) artifact card from your graveyard to the battlefield if its mana value is less than or equal to their total power
-auto=@one or more Phyrexians you control attacktarget(artifact|mygraveyard) the battlefield if its mana value is less than,equal their total power
-text=Whenever one or more Phyrexians you control attack, return target artifact card from your graveyard to the battlefield if its mana value is less than or equal to their total power.
-mana={3}{W}
-type=Creature
-subtype=Phyrexian Fox
-power=3
-toughness=3
-[/card]
-[card]
 name=Wall of Caltrops
 abilities=defender
 missing=banding is not implemented. The keyword parses and Constants::BANDING exists, but the only code that reads it - MTGCardInstance::getNextPartner() - is never called from anywhere, and the banding member is only ever set to NULL. Measured 2026-09-08. Same root cause as "can block an additional creature": the combat model pairs one blocker with one attacker. See https://github.com/Flounder1664/wagic/issues/38
@@ -10856,12 +10823,6 @@ subtype=Contraption
 name=Wild Evocation
 text=At the beginning of each player's upkeep, that player reveals a card at random from his or her hand. If it's a land card, the player puts it onto the battlefield. Otherwise, the player casts it without paying its mana cost if able.
 mana={5}{R}
-type=Enchantment
-[/card]
-[card]
-name=Wild Pair
-text=Whenever a creature enters the battlefield, if you cast it from your hand, you may search your library for a creature card with the same total power and toughness and put it onto the battlefield. If you do, shuffle your library.
-mana={4}{G}{G}
 type=Enchantment
 [/card]
 [card]

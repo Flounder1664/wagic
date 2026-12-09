@@ -4,7 +4,69 @@
 #include "Subtypes.h"
 #include "Counters.h"
 #include "ExtraCost.h"
-#include "WParsedInt.h"
+#include "GameObserver.h"
+#include "DuelLayers.h"
+#include "ActionLayer.h"
+#include "MTGAbility.h"
+#include "AllAbilities.h"
+
+//Cast, and cast from a hand: the permanent came from the stack, and the spell on the stack
+//came from a hand (Wild Pair: "if you cast it from your hand").
+static bool wasCastFromHand(MTGCardInstance * card)
+{
+    MTGCardInstance * spell = card->previous;
+    if (!spell || !spell->previousZone || !card->previousZone)
+        return false;
+    MTGPlayerCards * owner = card->owner ? card->owner->game : NULL;
+    if (!owner)
+        return false;
+    MTGPlayerCards * other = card->owner->opponent() ? card->owner->opponent()->game : NULL;
+    bool fromStack = card->previousZone == owner->stack || (other && card->previousZone == other->stack);
+    bool fromHand = spell->previousZone == owner->hand || (other && spell->previousZone == other->hand);
+    return fromStack && fromHand;
+}
+
+//Another card with this card's name in a graveyard, or a nontoken permanent with it on the
+//battlefield (Bazaar of Wonders).
+static bool nameElsewhere(MTGCardInstance * card, bool graveyard)
+{
+    GameObserver * g = card->getObserver();
+    if (!g)
+        return false;
+    for (int i = 0; i < 2; i++)
+    {
+        MTGGameZone * zone = graveyard ? (MTGGameZone *)g->players[i]->game->graveyard : (MTGGameZone *)g->players[i]->game->inPlay;
+        for (size_t k = 0; k < zone->cards.size(); k++)
+        {
+            MTGCardInstance * c = zone->cards[k];
+            if (c && c != card && c->name == card->name && (graveyard || !c->isToken))
+                return true;
+        }
+    }
+    return false;
+}
+
+//An activated ability of this card on the battlefield that isn't a mana ability (Tsabo's Web).
+static bool hasNonManaActivatedAbility(MTGCardInstance * card)
+{
+    GameObserver * g = card->getObserver();
+    if (!g || !g->mLayers || !g->mLayers->actionLayer())
+        return false;
+    ActionLayer * al = g->mLayers->actionLayer();
+    for (size_t i = 0; i < al->mObjects.size(); i++)
+    {
+        ActivatedAbility * a = dynamic_cast<ActivatedAbility *>(al->mObjects[i]);
+        if (!a || a->source != card || a->etbTrigger || !a->getCost())
+            continue;
+        if (dynamic_cast<AManaProducer *>(a))
+            continue;
+        if (GenericActivatedAbility * gaa = dynamic_cast<GenericActivatedAbility *>(a))
+            if (dynamic_cast<AManaProducer *>(gaa->ability))
+                continue;
+        return true;
+    }
+    return false;
+}
 
 CardDescriptor::CardDescriptor()
     :  MTGCardInstance(), mColorExclusions(0)
@@ -54,6 +116,14 @@ CardDescriptor::CardDescriptor()
     CDfacedown = 0;
     CDcrewedSource = 0;
     CDtoughGtPow = 0;
+    CDnotOwned = 0;
+    CDnameInGraveyard = 0;
+    CDnameOnBattlefield = 0;
+    CDcastFromHand = 0;
+    CDnonManaActivated = 0;
+    totalPTComparisonMode = 0;
+    totalPT = 0;
+    dynamicTotalPTExpression = "";
     CDcmcParity = 0;
     CDpowerParity = 0;
     CDattached = 0;
@@ -493,6 +563,28 @@ MTGCardInstance * CardDescriptor::match(MTGCardInstance * card)
         match = NULL;
     if (CDpowerParity && ((card->getPower() % 2 != 0) != (CDpowerParity == 1)))
         match = NULL;
+
+    if (CDcastFromHand && (wasCastFromHand(card) != (CDcastFromHand == 1)))
+        match = NULL;
+    if (CDnameInGraveyard && (nameElsewhere(card, true) != (CDnameInGraveyard == 1)))
+        match = NULL;
+    if (CDnameOnBattlefield && (nameElsewhere(card, false) != (CDnameOnBattlefield == 1)))
+        match = NULL;
+    if (CDnotOwned && ((card->controller() != card->owner) != (CDnotOwned == 1)))
+        match = NULL;
+    if (CDnonManaActivated && (hasNonManaActivatedAbility(card) != (CDnonManaActivated == 1)))
+        match = NULL;
+    if (totalPTComparisonMode)
+    {
+        int criterion = totalPT;
+        if (dynamicTotalPTExpression.size() && dynamicManacostSource)
+        {
+            WParsedInt val(dynamicTotalPTExpression, NULL, dynamicManacostSource);
+            criterion = val.getValue();
+        }
+        if (!valueInRange(totalPTComparisonMode, card->getPower() + card->getToughness(), criterion))
+            match = NULL;
+    }
 
     if (CDtoughGtPow)
     {

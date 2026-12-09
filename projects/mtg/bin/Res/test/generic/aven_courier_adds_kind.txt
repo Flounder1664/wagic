@@ -1,0 +1,25 @@
+#Aven Courier: Jace Beleren has loyalty counters, so attacking puts a loyalty counter on Grizzly Bears.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Aven Courier,Jace Beleren,Grizzly Bears
+[PLAYER2]
+[DO]
+next
+next
+Aven Courier
+next
+Grizzly Bears
+choice 0
+next
+next
+next
+[ASSERT]
+SECONDMAIN
+[PLAYER1]
+inplay:Aven Courier,Jace Beleren,Grizzly Bears
+counter:Grizzly Bears=loyalty:1
+counter:Jace Beleren=loyalty:3
+[PLAYER2]
+life:19
+[END]

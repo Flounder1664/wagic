@@ -1,0 +1,37 @@
+#Tsabo's Web: draws a card; next turn Mishra's Factory (non-mana ability) stays tapped while Forest untaps.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Mishra's Factory,Forest
+hand:Tsabo's Web
+library:Plains,Island
+[PLAYER2]
+library:Swamp
+[DO]
+Mishra's Factory
+choice 0
+Forest
+Tsabo's Web
+eot
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Mishra's Factory,Forest,Tsabo's Web
+hand:Island,Plains
+tappedinplay:1
+[PLAYER2]
+hand:Swamp
+[END]

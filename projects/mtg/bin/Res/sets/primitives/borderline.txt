@@ -164835,3 +164835,58 @@ subtype=Human Wizard
 power=2
 toughness=2
 [/card]
+[card]
+name=Wild Pair
+auto=@movedTo(creature[casthand]|mybattlefield):all(trigger[to]) transforms((,newability[may moveTo(myBattlefield) target(creature[totalpt=totalpt]|mylibrary) and!( shuffle )!]))
+text=Whenever a creature enters the battlefield, if you cast it from your hand, you may search your library for a creature card with the same total power and toughness and put it onto the battlefield. If you do, shuffle your library.
+mana={4}{G}{G}
+type=Enchantment
+[/card]
+[card]
+name=Vulpine Harvester
+auto=@combat(attacking) source(phyrexian|mybattlefield) turnlimited:moveTo(myBattlefield) target(artifact[manacost<=power:total:phyrexian{attacking}]|mygraveyard)
+text=Whenever one or more Phyrexians you control attack, return target artifact card from your graveyard to the battlefield if its mana value is less than or equal to their total power.
+mana={3}{W}
+type=Creature
+subtype=Phyrexian Fox
+power=3
+toughness=3
+[/card]
+[card]
+name=Tsabo's Web
+auto=draw:1 controller
+auto=lord(land[nonmanaability]|battlefield) doesnotuntap
+text=When Tsabo's Web enters the battlefield, draw a card. -- Each land with an activated ability that isn't a mana ability doesn't untap during its controller's untap step.
+mana={2}
+type=Artifact
+[/card]
+[card]
+name=Bronze Bombshell
+auto=this(cantargetcard(*[notowned]|*))while damage:7 controller && sacrifice
+text=When a player other than Bronze Bombshell's owner controls it, that player sacrifices it. If the player does, Bronze Bombshell deals 7 damage to him or her.
+mana={4}
+type=Artifact Creature
+subtype=Construct
+power=4
+toughness=1
+[/card]
+[card]
+name=Bazaar of Wonders
+auto=moveTo(exile) all(*|graveyard)
+auto=@movedTo(*[nameingraveyard]|stack):fizzle all(trigger[to])
+auto=@movedTo(*[nameonbattlefield]|stack):fizzle all(trigger[to])
+text=When Bazaar of Wonders enters the battlefield, exile all cards from all graveyards. -- Whenever a player casts a spell, counter it if a card with the same name is in a graveyard or a nontoken permanent with the same name is on the battlefield.
+mana={3}{U}{U}
+type=World Enchantment
+[/card]
+[card]
+name=Aven Courier
+abilities=flying
+auto=@combat(attacking) source(this):addcounterkind target(*|mybattlefield)
+text=Flying -- Whenever Aven Courier attacks, choose a counter on a permanent you control. Put a counter of that kind on target permanent you control if it doesn't have a counter of that kind on it.
+mana={1}{U}
+type=Creature
+subtype=Bird Advisor
+power=1
+toughness=1
+[/card]

@@ -915,6 +915,14 @@ Spell * ActionStack::addSpell(MTGCardInstance * _source, TargetChooser * tc, Man
     }
     Spell * spell = NEW Spell(observer, mObjects.size(), _source, tc, mana, payResult);
     addAction(spell);
+    //Countered as it was cast: see MTGCardInstance::counterWhenCast.
+    if (_source && _source->counterWhenCast)
+    {
+        MTGCardInstance * by = _source->counterWhenCast;
+        _source->counterWhenCast = NULL;
+        AAFizzler counter(observer, -1, by, spell);
+        counter.resolve();
+    }
     if (!observer->players[0]->isAI() && _source->controller() == observer->players[0] && 0 == options[Options::INTERRUPTMYSPELLS].number)
     {
         if(forcedinterrupt)

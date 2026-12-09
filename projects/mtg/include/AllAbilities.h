@@ -1691,6 +1691,18 @@ public:
     AARedirectStack * clone() const;
 };
 
+//"Choose a counter on a permanent you control. Put a counter of that kind on target permanent you
+//control if it doesn't have a counter of that kind on it" (Aven Courier): a menu of the kinds of
+//counter on your permanents that the target lacks.
+class AAAddCounterKind: public ActivatedAbility
+{
+public:
+    AAAddCounterKind(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target);
+    int resolve();
+    const string getMenuText();
+    AAAddCounterKind * clone() const;
+};
+
 //"Reselect which player or planeswalker target attacking creature is attacking" (Portal Mage):
 //its target is the attacker; it asks for the defending player or one of their planeswalkers.
 class AAReselectAttack: public ActivatedAbility

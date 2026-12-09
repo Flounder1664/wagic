@@ -5392,6 +5392,14 @@ int AAFizzler::resolve()
     {
         //ai targeted using an ability on a card to fizzle.
         target = stack->getActionElementFromCard(cTarget);
+        //A trigger on a card moving to the stack ("whenever a player casts a spell, counter it",
+        //Bazaar of Wonders) resolves before the card's Spell exists (TriggeredAbility::receiveEvent):
+        //mark the card, and ActionStack::addSpell counters the spell as it is added.
+        if (!target && cTarget->currentZone && cTarget->currentZone == cTarget->controller()->game->stack)
+        {
+            cTarget->counterWhenCast = source;
+            return 1;
+        }
     }
     Spell * sTarget = (Spell *) target;
     MTGCardInstance* sCard = NULL;
@@ -9661,6 +9669,66 @@ const string AARedirectStack::getMenuText()
 AARedirectStack * AARedirectStack::clone() const
 {
     return NEW AARedirectStack(*this);
+}
+
+AAAddCounterKind::AAAddCounterKind(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target) :
+    ActivatedAbility(observer, id, source, NULL, 0)
+{
+    this->target = target;
+    oneShot = true;
+}
+
+int AAAddCounterKind::resolve()
+{
+    MTGCardInstance * receiver = dynamic_cast<MTGCardInstance *>(target);
+    if (!receiver || !source)
+        return 0;
+    vector<MTGAbility *> options;
+    vector<Counter *> kinds;
+    MTGGameZone * inPlay = source->controller()->game->inPlay;
+    for (size_t c = 0; c < inPlay->cards.size(); c++)
+    {
+        MTGCardInstance * holder = inPlay->cards[c];
+        if (!holder->counters)
+            continue;
+        for (size_t i = 0; i < holder->counters->counters.size(); i++)
+        {
+            Counter * counter = holder->counters->counters[i];
+            if (!counter || counter->nb < 1)
+                continue;
+            bool seen = false;
+            for (size_t k = 0; k < kinds.size() && !seen; k++)
+                seen = kinds[k]->name == counter->name && kinds[k]->power == counter->power && kinds[k]->toughness == counter->toughness;
+            if (seen)
+                continue;
+            kinds.push_back(counter);
+            //"if it doesn't have a counter of that kind on it"
+            if (receiver->counters)
+            {
+                Counter * has = receiver->counters->hasCounter(counter->name.c_str(), counter->power, counter->toughness);
+                if (has && has->nb > 0)
+                    continue;
+            }
+            MTGAbility * a = NEW AACounter(game, game->mLayers->actionLayer()->getMaxId(), source, receiver, "", counter->name.c_str(), counter->power, counter->toughness, 1, 0);
+            a->oneShot = true;
+            options.push_back(a);
+        }
+    }
+    if (!options.size())
+        return 0;
+    MTGAbility * menu = NEW MenuAbility(game, this->GetId(), receiver, source, true, options);
+    menu->resolve();
+    return 1;
+}
+
+const string AAAddCounterKind::getMenuText()
+{
+    return "Add a counter of a kind you have";
+}
+
+AAAddCounterKind * AAAddCounterKind::clone() const
+{
+    return NEW AAAddCounterKind(*this);
 }
 
 AAReselectAttack::AAReselectAttack(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * attacker) :

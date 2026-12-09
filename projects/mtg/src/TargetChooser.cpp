@@ -684,6 +684,43 @@ TargetChooser * TargetChooserFactory::createTargetChooser(string s, MTGCardInsta
                 {
                     cd->CDcrewedSource = 1;
                 }
+                //Cast from a hand (Wild Pair: "if you cast it from your hand").
+                else if (attribute.find("casthand") != string::npos)
+                {
+                    cd->CDcastFromHand = minus ? -1 : 1;
+                }
+                //A card with the same name in a graveyard / another nontoken permanent with it on
+                //the battlefield (Bazaar of Wonders).
+                else if (attribute.find("nameingraveyard") != string::npos)
+                {
+                    cd->CDnameInGraveyard = minus ? -1 : 1;
+                }
+                else if (attribute.find("nameonbattlefield") != string::npos)
+                {
+                    cd->CDnameOnBattlefield = minus ? -1 : 1;
+                }
+                //Controlled by someone other than its owner (Bronze Bombshell).
+                else if (attribute.find("notowned") != string::npos)
+                {
+                    cd->CDnotOwned = minus ? -1 : 1;
+                }
+                //Has an activated ability that isn't a mana ability (Tsabo's Web).
+                else if (attribute.find("nonmanaability") != string::npos)
+                {
+                    cd->CDnonManaActivated = minus ? -1 : 1;
+                }
+                //totalpt=N: power plus toughness (Wild Pair: "the same total power and toughness").
+                //Before "power" and "toughness" below.
+                else if (attribute.find("totalpt") != string::npos)
+                {
+                    cd->totalPT = comparisonCriterion;
+                    cd->totalPTComparisonMode = comparisonMode;
+                    if (comparisonExpression.size() && comparisonExpression.find_first_not_of("0123456789") != string::npos)
+                    {
+                        cd->dynamicTotalPTExpression = comparisonExpression;
+                        cd->dynamicManacostSource = card;
+                    }
+                }
                 //Toughness greater than power (Doran, Besieged by Time). Checked before the
                 //"power"/"toughness" comparisons below, which would otherwise swallow it.
                 else if (attribute.find("toughgtpow") != string::npos)

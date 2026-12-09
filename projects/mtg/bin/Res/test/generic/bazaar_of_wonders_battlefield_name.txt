@@ -1,0 +1,23 @@
+#Bazaar of Wonders: entering exiles all graveyards; then Grizzly Bears is countered because the opponent controls one.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+manapool:{4}{U}{U}{G}
+hand:Bazaar of Wonders,Grizzly Bears
+graveyard:Shock
+[PLAYER2]
+inplay:Grizzly Bears
+graveyard:Lightning Bolt
+[DO]
+Bazaar of Wonders
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Bazaar of Wonders
+graveyard:*
+exile:Shock
+[PLAYER2]
+inplay:*
+exile:Lightning Bolt
+[END]

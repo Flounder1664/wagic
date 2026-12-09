@@ -1,0 +1,21 @@
+#Wild Pair: casting Grizzly Bears (2+2) fetches Runeclaw Bear (2+2); Llanowar Elves (1+1) cannot be chosen.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Wild Pair
+manapool:{1}{G}
+hand:Grizzly Bears
+library:Llanowar Elves,Runeclaw Bear
+[PLAYER2]
+[DO]
+Grizzly Bears
+choice 0
+Llanowar Elves
+Runeclaw Bear
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Wild Pair,Grizzly Bears,Runeclaw Bear
+library:Llanowar Elves
+[PLAYER2]
+[END]

@@ -350,6 +350,7 @@ void MTGCardInstance::initMTGCI()
     previousZone = NULL;
     tokCard = NULL;
     previous = NULL;
+    counterWhenCast = NULL;
     next = NULL;
     auraParent = NULL;
     TokenAndAbility = NULL;

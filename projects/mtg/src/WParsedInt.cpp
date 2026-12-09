@@ -469,6 +469,10 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
         //"creature+planeswalker": several types without a comma, so the variable can sit inside a filter
         //list (Break Under Pressure: greatest mana value among creatures AND planeswalkers).
         replace(theType.begin(), theType.end(), '+', ',');
+        //"phyrexian{attacking}": braces for a filter, so the variable can itself sit inside a
+        //filter's brackets (Vulpine Harvester: mana value <= attacking Phyrexians' total power).
+        replace(theType.begin(), theType.end(), '{', '[');
+        replace(theType.begin(), theType.end(), '}', ']');
         size_t zoned = theType.find(":");
         if(zoned == string::npos)
         {
@@ -932,6 +936,10 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
     else if (s == "mycolorlesspoolcount" || s == "opponentcolorlesspoolcount")
     {
         intValue = (s == "mycolorlesspoolcount")?target->controller()->getManaPool()->getManaSymbols(Constants::MTG_COLOR_ARTIFACT):target->controller()->opponent()->getManaPool()->getManaSymbols(Constants::MTG_COLOR_ARTIFACT);
+    }
+    else if (s == "totalpt") //power plus toughness (Wild Pair)
+    {
+        intValue = target->getCurrentPower() + target->getCurrentToughness();
     }
     else if (s == "p" || s == "power")
     {

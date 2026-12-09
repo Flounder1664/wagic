@@ -1,0 +1,23 @@
+#Bazaar of Wonders: Lightning Bolt is countered (a Bolt is in a graveyard); Shock resolves.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Bazaar of Wonders
+manapool:{R}{R}
+hand:Lightning Bolt,Shock
+[PLAYER2]
+graveyard:Lightning Bolt
+[DO]
+Lightning Bolt
+p2
+Shock
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Bazaar of Wonders
+graveyard:*,Shock
+[PLAYER2]
+graveyard:*
+life:18
+[END]

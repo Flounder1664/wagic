@@ -122,6 +122,14 @@ class CardDescriptor: public MTGCardInstance
   int CDfacedown;
   int CDcrewedSource;
   int CDtoughGtPow; //toughgtpow: toughness greater than power (Doran, Besieged by Time)
+  int CDcastFromHand; //casthand: cast, and the spell came from a hand (Wild Pair)
+  int CDnameInGraveyard; //nameingraveyard: a card with this name is in a graveyard (Bazaar of Wonders)
+  int CDnameOnBattlefield; //nameonbattlefield: another nontoken permanent with this name (Bazaar of Wonders)
+  int CDnotOwned; //notowned: controlled by a player other than its owner (Bronze Bombshell)
+  int CDnonManaActivated; //nonmanaability: has an activated ability that isn't a mana ability (Tsabo's Web)
+  int totalPTComparisonMode; //totalpt=N: power plus toughness (Wild Pair)
+  int totalPT;
+  string dynamicTotalPTExpression;
   int CDcmcParity;   //cmcodd / cmceven: 1 odd, 2 even mana value (zero is even)
   int CDpowerParity; //powerodd / powereven: 1 odd, 2 even power
   int CDattached;

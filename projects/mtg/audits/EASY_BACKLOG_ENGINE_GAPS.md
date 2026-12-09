@@ -2,7 +2,7 @@
 
 The worklist's "easy" bucket (66 cards from `wagic-tools/audits/worklist.tsv`) was worked
 through on 2026-12-08/09 in six batches. 34 cards were written and shipped with proven
-harness tests, then 3 more once group 1 was fixed 4 more once group 4 was, and 7 more once groups 2 and 3 were. The 18 left below were each looked at against the engine and existing card forms,
+harness tests, then 3 more once group 1 was fixed 4 more once group 4 was, and 7 more once groups 2 and 3 were, and 6 more once group 6 was. The 12 left below were each looked at against the engine and existing card forms,
 and every one is blocked by a missing engine capability. The list is grouped by gap, so one
 engine change can unblock a group.
 
@@ -73,16 +73,15 @@ Rhystic Tutor, Phantasmagorian, Oona's Prowler and Land's Edge are written. The 
 | Fervent Champion | equip abilities that target this cost {3} less (the attack trigger is easy) |
 | Silver Scrutiny | flash only if X is 3 or less (X is not known when the flash choice is made) |
 
-## 6. Missing filters or values
+## 6. Missing filters or values - FIXED 2026-12-09
 
-| Card | Needs |
-|---|---|
-| Wild Pair | a creature whose total power + toughness equals the entering one's |
-| Vulpine Harvester | total power of the attacking Phyrexians |
-| Tsabo's Web | lands that have a non-mana activated ability |
-| Bronze Bombshell | controller is not the owner |
-| Aven Courier | "a counter of that kind": the counter type chosen from another permanent |
-| Bazaar of Wonders | the spell just cast has the same name as a card in a graveyard or a permanent |
+All six written. New filters: `[casthand]` (cast from a hand), `[totalpt=N]` (power plus
+toughness, also as the value `totalpt`), `[nonmanaability]`, `[notowned]`, `[nameingraveyard]`,
+`[nameonbattlefield]`. `power:total:phyrexian{attacking}` takes braces for an inner filter, so it
+can sit inside another filter's brackets. `addcounterkind` puts a counter of a kind found on
+your permanents onto the target. A "counter that spell" trigger on a card moving to the stack
+now works: it resolves before the Spell exists, so the card is marked and countered as it is
+added (Bazaar of Wonders).
 
 ## 7. Missing triggers or combat rules
 
@@ -109,5 +108,6 @@ Rhystic Tutor, Phantasmagorian, Oona's Prowler and Land's Edge are written. The 
 
 ## Suggested order
 
-Groups 1 to 4 are fixed. Of what is left, group 6 (missing filters or values) is the most
-self-contained: each card needs one new filter or value.
+Groups 1 to 4 and 6 are fixed. Of what is left, group 8 (zones and attachments) has the two
+most self-contained gaps: moving Auras between permanents (Glamer Spinners) and returning
+Auras/Equipment attached to a chosen creature (Unfinished Business).
