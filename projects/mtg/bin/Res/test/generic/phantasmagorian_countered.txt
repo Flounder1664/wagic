@@ -1,0 +1,22 @@
+#Phantasmagorian: the opponent discards three cards and it is countered.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Phantasmagorian
+manapool:{5}{B}{B}
+[PLAYER2]
+hand:Forest,Island,Hill Giant
+[DO]
+Phantasmagorian
+choice 0
+Forest
+Island
+Hill Giant
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Phantasmagorian
+[PLAYER2]
+graveyard:Forest,Island,Hill Giant
+[END]

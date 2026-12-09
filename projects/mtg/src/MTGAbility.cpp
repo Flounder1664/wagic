@@ -144,6 +144,32 @@ int MTGAbility::allowedToAltCast(MTGCardInstance * card,Player * player)
     return af.parseCastRestrictions(card,player,card->getOtherRestrictions());
 }
 
+//The "!$" that closes the ability$! opened at "open", skipping the body of any ability$!...!$
+//nested inside it. A plain find("!$") cut "ability$!pay[[{2}]] name(Pay) donothing?ability$!...!$
+//opponent!$ opponent" (Rhystic Tutor: the caster searches unless the opponent pays) at the inner
+//close, so the paid choice's else-branch was half a line, parsed to NULL and crashed.
+static size_t abilityMenuEnd(const string& s, size_t open)
+{
+    size_t pos = open + 9;
+    int depth = 1;
+    while (true)
+    {
+        size_t nextClose = s.find("!$", pos);
+        if (nextClose == string::npos)
+            return string::npos;
+        size_t nextOpen = s.find("ability$!", pos);
+        if (nextOpen != string::npos && nextOpen < nextClose)
+        {
+            depth++;
+            pos = nextOpen + 9;
+            continue;
+        }
+        if (--depth == 0)
+            return nextClose;
+        pos = nextClose + 2;
+    }
+}
+
 int AbilityFactory::parseCastRestrictions(MTGCardInstance * card, Player * player,string restrictions)
 {
     vector <string> restriction = split(restrictions, ',');
@@ -2262,6 +2288,18 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
     size_t found;
     bool asAlternate = false;
     trim(s);
+    //"{cost}:effect anyplayer" - "Any player may activate this ability" (Oona's Prowler, Land's
+    //Edge). Taken out before anything else reads the line: "player" is a keyword elsewhere.
+    bool anyPlayerActivation = false;
+    {
+        size_t anyPos = s.find(" anyplayer");
+        size_t costEnd = s.find("}:");
+        if (anyPos != string::npos && costEnd != string::npos && costEnd < anyPos)
+        {
+            s.erase(anyPos, 10);
+            anyPlayerActivation = true;
+        }
+    }
     //TODO This block redundant with calling function
     if (!card && spell)
         card = spell->source;
@@ -2677,9 +2715,14 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
     found = s.find("ability$!");
     if (found != string::npos && insideClash(s, found))
         found = string::npos;   //belongs to a clash branch, parsed when the clash resolves
+    //An ability$! in a pay[[...]] branch ("pay[[{2}]] name(Pay) donothing?ability$!...!$ opponent")
+    //belongs to that branch: GenericPaidAbility parses its branches when it resolves. Lifted out
+    //here it was parked in this factory and the branch kept an empty "ability$!!$" (Rhystic Tutor).
+    if (found != string::npos && s.find("pay[[") != string::npos && s.find("pay[[") < found)
+        found = string::npos;
     if (found != string::npos && storedAbilityString.empty())
     {
-        size_t real_end = s.find("!$", found);
+        size_t real_end = abilityMenuEnd(s, found);
         size_t sIndex = found + 9;
         storedAbilityString.append(s.substr(sIndex, real_end - sIndex).c_str());
         s.erase(sIndex, real_end - sIndex);
@@ -2687,11 +2730,13 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
     else
     {
         found = unchangedS.find("ability$!");//did find it in a changed s, try unchanged.
+        if (found != string::npos && unchangedS.find("pay[[") != string::npos && unchangedS.find("pay[[") < found)
+            found = string::npos;
         if (found != string::npos && insideClash(unchangedS, found))
             found = string::npos;
         if (found != string::npos && storedAbilityString.empty())
         {
-            size_t real_end = unchangedS.find("!$", found);
+            size_t real_end = abilityMenuEnd(unchangedS, found);
             size_t sIndex = found + 9;
             storedAbilityString.append(unchangedS.substr(sIndex, real_end - sIndex).c_str());
             unchangedS.erase(sIndex, real_end - sIndex);
@@ -2968,11 +3013,13 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
                 GenericTargetAbility * gta = NEW GenericTargetAbility(observer, newName,castRestriction,id, card, tc, a, cost, limit,sideEffect,usesBeforeSideEffect, restrictions, dest,tcString);
                 if (powerUp)
                     gta->setPowerUp(cost);
+                gta->anyPlayer = anyPlayerActivation;
                 return gta;
             }
             GenericActivatedAbility * gaa = NEW GenericActivatedAbility(observer, newName,castRestriction,id, card, a, cost, limit,sideEffect,usesBeforeSideEffect,restrictions, dest);
             if (powerUp)
                 gaa->setPowerUp(cost);
+            gaa->anyPlayer = anyPlayerActivation;
             return gaa;
         }
         SAFE_DELETE(cost);
@@ -8192,6 +8239,8 @@ ActivatedAbility::ActivatedAbility(GameObserver* observer, int id, MTGCardInstan
     sa = NULL;
     powerUp = false;
     resolvingPrompt = false;
+    anyPlayer = false;
+    costZonesFlipped = false;
     powerUpUses = 0;
 }
 
@@ -8293,9 +8342,17 @@ int ActivatedAbility::isReactingToClick(MTGCardInstance * card, ManaCost * mana)
     //target fell through to the block rule (Vengeful Villagers, 2026-12-09).
     if (resolvingPrompt && card == source)
         player = source->controller();
+    //Any player may activate it: whoever is acting may, and pays from their own pool (reactToClick
+    //pays from currentlyActing). Pretend they control it for the check below only.
+    Player * actingPlayer = player;
+    if (anyPlayer && card == source && player)
+        player = source->controller();
     if (card == source && source->controller() == player && (!needsTapping || (!source->isTapped()
                     && !source->hasSummoningSickness())))
     {
+        player = actingPlayer; //the one who pays (anyPlayer: not always the controller)
+        if (anyPlayer)
+            alignCostToActivator(player);
         ManaCost * cost = getCost();
         if (!cost)
             return 1;
@@ -8382,6 +8439,40 @@ static void noteTreasureManaActivating(Player * player, MTGCardInstance * source
     int t = (spent < player->treasureMana) ? spent : player->treasureMana;
     source->treasureManaActivating = t;
     player->treasureMana -= t;
+}
+
+//"myhand" in an anyplayer ability's cost is the hand of whoever activates it (Oona's Prowler:
+//"Discard a card" is the activator's discard). The zones are written from the controller's side,
+//so while the opponent activates each my/opponent zone pair is swapped, and swapped back when the
+//controller does.
+void ActivatedAbility::alignCostToActivator(Player * activator)
+{
+    static const int mine[] = { MTGGameZone::MY_GRAVEYARD, MTGGameZone::MY_BATTLEFIELD, MTGGameZone::MY_HAND,
+            MTGGameZone::MY_EXILE, MTGGameZone::MY_LIBRARY, MTGGameZone::MY_STACK, MTGGameZone::MY_REVEAL,
+            MTGGameZone::MY_SIDEBOARD, MTGGameZone::MY_COMMANDZONE, MTGGameZone::MY_TEMP };
+    static const int theirs[] = { MTGGameZone::OPPONENT_GRAVEYARD, MTGGameZone::OPPONENT_BATTLEFIELD,
+            MTGGameZone::OPPONENT_HAND, MTGGameZone::OPPONENT_EXILE, MTGGameZone::OPPONENT_LIBRARY,
+            MTGGameZone::OPPONENT_STACK, MTGGameZone::OPPONENT_REVEAL, MTGGameZone::OPPONENT_SIDEBOARD,
+            MTGGameZone::OPPONENT_COMMANDZONE, MTGGameZone::OPPONENT_TEMP };
+    bool wantFlip = activator && activator != source->controller();
+    if (wantFlip == costZonesFlipped)
+        return;
+    costZonesFlipped = wantFlip;
+    ManaCost * cost = getCost();
+    if (!cost || !cost->extraCosts)
+        return;
+    for (size_t i = 0; i < cost->extraCosts->costs.size(); ++i)
+    {
+        TargetZoneChooser * tzc = dynamic_cast<TargetZoneChooser *>(cost->extraCosts->costs[i]->tc);
+        if (!tzc)
+            continue;
+        for (int z = 0; z < tzc->nbzones; ++z)
+            for (size_t k = 0; k < sizeof(mine) / sizeof(mine[0]); ++k)
+            {
+                if (tzc->zones[z] == mine[k]) { tzc->zones[z] = theirs[k]; break; }
+                if (tzc->zones[z] == theirs[k]) { tzc->zones[z] = mine[k]; break; }
+            }
+    }
 }
 
 int ActivatedAbility::reactToClick(MTGCardInstance * card)

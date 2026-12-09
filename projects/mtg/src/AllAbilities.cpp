@@ -5056,6 +5056,9 @@ int GenericPaidAbility::resolve()
     if (baseAbilityStrSplit.size() > 1)
     {
         baseAbility = Af.parseMagicLine(baseAbilityStrSplit[0], this->GetId(), NULL, source);
+        //Either branch can fail to parse; a NULL here crashed the game mid-resolution.
+        if (!baseAbility)
+            return 0;
         baseAbility->target = target;
         optionalCost =  ManaCost::parseManaCost(baseCost, NULL, source);
 
@@ -5074,6 +5077,12 @@ int GenericPaidAbility::resolve()
         SAFE_DELETE(baseAbility);
 
         baseAbility = Af.parseMagicLine(baseAbilityStrSplit[1], this->GetId(), NULL, source);
+        if (!baseAbility)
+        {
+            for (size_t i = 0; i < selection.size(); i++)
+                SAFE_DELETE(selection[i]);
+            return 0;
+        }
         baseAbility->target = target;
         set = baseAbility->clone();
         set->oneShot = true;

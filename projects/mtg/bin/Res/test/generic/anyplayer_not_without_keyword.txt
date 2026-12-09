@@ -1,0 +1,27 @@
+#An ordinary ability (no anyplayer) still cannot be activated by the opponent: their click on my Prodigal Sorcerer does nothing.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Prodigal Sorcerer,Mountain
+hand:Shock
+[PLAYER2]
+hand:Forest
+[DO]
+Mountain
+Shock
+p2
+no
+yes
+Prodigal Sorcerer
+p1
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Prodigal Sorcerer,Mountain
+graveyard:Shock
+life:20
+[PLAYER2]
+hand:Forest
+life:18
+[END]

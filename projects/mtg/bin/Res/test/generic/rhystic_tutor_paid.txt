@@ -1,0 +1,25 @@
+#Rhystic Tutor: the opponent pays {2}, so I search nothing.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Swamp,Island,Mountain
+hand:Rhystic Tutor
+library:Forest,Hill Giant,Plains
+[PLAYER2]
+manapool:{2}
+[DO]
+Swamp
+Island
+Mountain
+Rhystic Tutor
+choice 0
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Swamp,Island,Mountain
+graveyard:Rhystic Tutor
+library:Forest,Hill Giant,Plains
+[PLAYER2]
+manapool:{0}
+[END]

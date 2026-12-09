@@ -164728,3 +164728,40 @@ subtype=Satyr Druid
 power=3
 toughness=3
 [/card]
+[card]
+name=Rhystic Tutor
+auto=ability$!name(Pay 2 or let them search) pay[[{2}]] name(Pay 2) donothing?ability$!name(Search your library) notatarget(*|mylibrary) moveto(myhand) and!(shuffle)!!$ opponent!$ opponent
+text=Unless any player pays {2}, search your library for a card, put that card into your hand, then shuffle your library.
+mana={2}{B}
+type=Sorcery
+[/card]
+[card]
+name=Phantasmagorian
+autostack=if casted(this) then ability$!name(Discard three cards to counter Phantasmagorian) pay[[{D(*|myhand)}{D(*|myhand)}{D(*|myhand)}]] name(Discard three cards) fizzle all(phantasmagorian|stack)?donothing!$ opponent
+autograveyard={D(*|myhand)}{D(*|myhand)}{D(*|myhand)}:name(Return to hand) moveto(myhand)
+text=When you cast this spell, any player may discard three cards. If a player does, counter Phantasmagorian. -- Discard three cards: Return Phantasmagorian from your graveyard to your hand.
+mana={5}{B}{B}
+type=Creature
+subtype=Horror
+power=6
+toughness=6
+[/card]
+[card]
+name=Oona's Prowler
+abilities=flying
+auto={D(*|myhand)}:name(Discard a card: -2/-0) -2/0 ueot anyplayer
+text=Flying -- Discard a card: Oona's Prowler gets -2/-0 until end of turn. Any player may activate this ability.
+mana={1}{B}
+type=Creature
+subtype=Faerie Rogue
+power=3
+toughness=1
+[/card]
+[card]
+name=Land's Edge
+auto={D(land|myhand)}:name(Discard a land card) damage:2 target(player,planeswalker) anyplayer
+auto={D(*[-land]|myhand)}:name(Discard a nonland card) donothing anyplayer
+text=Discard a card: If the discarded card was a land card, Land's Edge deals 2 damage to target player or planeswalker. Any player may activate this ability.
+mana={1}{R}{R}
+type=World Enchantment
+[/card]

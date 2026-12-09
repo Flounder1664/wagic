@@ -1,0 +1,28 @@
+#Rhystic Tutor: the opponent does not pay, so I search out Hill Giant.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Swamp,Island,Mountain
+hand:Rhystic Tutor
+library:Forest,Hill Giant,Plains
+[PLAYER2]
+manapool:{2}
+[DO]
+Swamp
+Island
+Mountain
+Rhystic Tutor
+choice 1
+endinterruption
+choice 0
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Swamp,Island,Mountain
+graveyard:Rhystic Tutor
+hand:Hill Giant
+library:Forest,Plains
+[PLAYER2]
+manapool:{2}
+[END]

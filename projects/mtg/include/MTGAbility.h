@@ -328,6 +328,9 @@ public:
     //Power-up: once per object, and cheaper by the card's mana cost on the turn it entered
     bool powerUp;
     bool resolvingPrompt; //a target prompt opened by a resolving effect (MayAbility): not gated on who has priority
+    bool anyPlayer; //"Any player may activate this ability": the controller check is skipped, the activator pays
+    bool costZonesFlipped; //anyPlayer: the cost's my/opponent zones are currently seen from the opponent
+    void alignCostToActivator(Player * activator);
     int powerUpUses;
     ManaCost powerUpBase;
     void setPowerUp(ManaCost * base);

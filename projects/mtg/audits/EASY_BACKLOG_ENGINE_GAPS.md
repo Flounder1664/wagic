@@ -2,7 +2,7 @@
 
 The worklist's "easy" bucket (66 cards from `wagic-tools/audits/worklist.tsv`) was worked
 through on 2026-12-08/09 in six batches. 34 cards were written and shipped with proven
-harness tests, then 3 more once group 1 was fixed. The 29 below were each looked at against the engine and existing card forms,
+harness tests, then 3 more once group 1 was fixed and 4 more once group 4 was. The 25 left below were each looked at against the engine and existing card forms,
 and every one is blocked by a missing engine capability. The list is grouped by gap, so one
 engine change can unblock a group.
 
@@ -44,14 +44,18 @@ Villagers now has harness tests. The causes were:
 | Chain of Plasma | the damaged player may discard to copy it with a new target |
 | Ancestral Communion | copy on cast if you control your commander |
 
-## 4. "Any player may activate / pay / discard"
+## 4. "Any player may activate / pay / discard" - FIXED 2026-12-09
 
-| Card | Needs |
-|---|---|
-| Oona's Prowler | opponent activates: discard a card, it gets -2/-0 |
-| Land's Edge | any player discards; damage if it was a land |
-| Phantasmagorian | on cast, any player may discard three to counter it |
-| Rhystic Tutor | unless any player pays {2}; also a nested `ability$` inside `pay[[..]]` parses to NULL and crashes `GenericPaidAbility::resolve` |
+Rhystic Tutor, Phantasmagorian, Oona's Prowler and Land's Edge are written. The causes were:
+
+- No way to let a non-controller activate an ability. `{cost}:effect anyplayer` now does, and the
+  cost's `my...` zones are read from the activator's side, so `{D(*|myhand)}` is their discard.
+- `ability$!...!$` did not nest: the first `!$` closed the outer body, and an `ability$!` inside a
+  `pay[[..]]` branch was lifted out of the line, leaving the branch empty. The paid ability then
+  parsed a branch to NULL and crashed. Bodies now close by depth, a pay branch keeps its own
+  `ability$!`, and a branch that fails to parse no longer crashes.
+- Not an engine fault: a "when you cast" trigger is `autostack=if casted(this) then ...`, and a
+  harness test gives the opponent priority with `no` (the caster passes) then `yes`.
 
 ## 5. Costs the engine cannot express
 
@@ -98,6 +102,4 @@ Villagers now has harness tests. The causes were:
 
 ## Suggested order
 
-1. **Group 4** ("any player may"): four cards, and Rhystic-style "unless any player pays" is a
-   whole family of cards (Rhystic Study, Mystic Remora, Prosperity-era rhystic cards).
-2. **Group 2 and 3** (retarget and copy): seven cards, and both are common in newer sets.
+1. **Group 2 and 3** (retarget and copy): seven cards, and both are common in newer sets.

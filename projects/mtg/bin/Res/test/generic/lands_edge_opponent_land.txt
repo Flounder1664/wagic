@@ -1,0 +1,29 @@
+#Land's Edge (mine): the opponent discards Forest in response to my Shock and it deals 2 to me.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Land's Edge,Mountain
+hand:Shock
+[PLAYER2]
+hand:Forest
+[DO]
+Mountain
+Shock
+p2
+no
+yes
+Land's Edge
+choice 0
+Forest
+p1
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Land's Edge,Mountain
+graveyard:Shock
+life:18
+[PLAYER2]
+graveyard:Forest
+life:18
+[END]

@@ -1,0 +1,19 @@
+#Phantasmagorian: the opponent keeps their cards and it resolves.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Phantasmagorian
+manapool:{5}{B}{B}
+[PLAYER2]
+hand:Forest,Island,Hill Giant
+[DO]
+Phantasmagorian
+choice 1
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Phantasmagorian
+[PLAYER2]
+hand:Forest,Island,Hill Giant
+[END]

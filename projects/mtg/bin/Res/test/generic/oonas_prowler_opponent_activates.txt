@@ -1,0 +1,27 @@
+#Oona's Prowler: the opponent discards Forest in response to my Shock and my Prowler becomes 1/1.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Oona's Prowler,Mountain
+hand:Shock
+[PLAYER2]
+hand:Forest
+[DO]
+Mountain
+Shock
+p2
+no
+yes
+Oona's Prowler
+Forest
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Oona's Prowler,Mountain
+graveyard:Shock
+pt:Oona's Prowler=1/1
+[PLAYER2]
+graveyard:Forest
+life:18
+[END]
