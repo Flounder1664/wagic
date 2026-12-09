@@ -327,6 +327,7 @@ public:
     string castRestriction;
     //Power-up: once per object, and cheaper by the card's mana cost on the turn it entered
     bool powerUp;
+    bool resolvingPrompt; //a target prompt opened by a resolving effect (MayAbility): not gated on who has priority
     int powerUpUses;
     ManaCost powerUpBase;
     void setPowerUp(ManaCost * base);

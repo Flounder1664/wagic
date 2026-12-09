@@ -1,0 +1,27 @@
+#Vengeful Villagers attacks: Grizzly Bears is tapped, I sacrifice Ornithopter, and the Bears get a stun counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Vengeful Villagers,Ornithopter
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+goto attackers
+Vengeful Villagers
+next
+Grizzly Bears
+choice 0
+Ornithopter
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Vengeful Villagers
+graveyard:Ornithopter
+[PLAYER2]
+inplay:Grizzly Bears
+tappedinplay:1
+counter:Grizzly Bears=Stun:1
+life:17
+[END]

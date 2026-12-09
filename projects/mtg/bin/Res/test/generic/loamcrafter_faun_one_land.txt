@@ -1,0 +1,28 @@
+#Loamcrafter Faun: one land discarded gives one return - Hill Giant comes back, Grizzly Bears stays.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Island,Plains,Forest
+hand:Loamcrafter Faun,Swamp,Mountain
+graveyard:Hill Giant,Grizzly Bears,Shock
+[PLAYER2]
+[DO]
+Island
+Plains
+Forest
+Loamcrafter Faun
+choice 0
+Swamp
+Loamcrafter Faun
+choice 0
+Hill Giant
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Island,Plains,Forest,Loamcrafter Faun
+hand:Hill Giant,Mountain
+graveyard:Shock,Grizzly Bears,Swamp
+[PLAYER2]
+[END]

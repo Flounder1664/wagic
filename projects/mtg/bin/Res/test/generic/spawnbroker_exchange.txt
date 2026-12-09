@@ -1,0 +1,24 @@
+#Spawnbroker: swap my Hill Giant for the opponent's Grizzly Bears.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Hill Giant,Island,Mountain,Forest
+hand:Spawnbroker
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Island
+Mountain
+Forest
+Spawnbroker
+choice 0
+Hill Giant
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Spawnbroker,Grizzly Bears,Island,Mountain,Forest
+[PLAYER2]
+inplay:Hill Giant
+[END]

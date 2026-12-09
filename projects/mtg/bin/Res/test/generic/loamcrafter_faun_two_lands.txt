@@ -1,0 +1,29 @@
+#Loamcrafter Faun: I discard two lands and get back Hill Giant and Grizzly Bears (Shock is not a permanent card, Wastes stays).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Island,Plains,Forest
+hand:Loamcrafter Faun,Swamp,Mountain
+graveyard:Hill Giant,Grizzly Bears,Shock
+[PLAYER2]
+[DO]
+Island
+Plains
+Forest
+Loamcrafter Faun
+choice 0
+Swamp
+Mountain
+Loamcrafter Faun
+choice 0
+Hill Giant
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Island,Plains,Forest,Loamcrafter Faun
+hand:Hill Giant,Grizzly Bears
+graveyard:Shock,Swamp,Mountain
+[PLAYER2]
+[END]

@@ -1,0 +1,27 @@
+#Grim Reaper attacks, I pay {3}{B}, and Hill Giant returns from my graveyard tapped and attacking: 3 + 3 damage.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712087,Swamp,Island,Mountain,Forest
+graveyard:Hill Giant
+[PLAYER2]
+[DO]
+goto attackers
+712087
+next
+choice 0
+Swamp
+Island
+Mountain
+Forest
+Hill Giant
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712087,Hill Giant,Swamp,Island,Mountain,Forest
+counter:Hill Giant=finality:1
+[PLAYER2]
+life:14
+[END]

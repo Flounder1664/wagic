@@ -1,0 +1,22 @@
+#Mogg Bombers: another creature enters, so it is sacrificed and deals 3 damage to the target player.
+#Its trigger is "sacrifice all(this) && damage:3 target(player)": before 2026-12-09 the targeted half
+#was dropped because MultiAbility called the no-op MayAbility::resolve().
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Mogg Bombers,Forest,Mountain
+hand:Grizzly Bears
+[PLAYER2]
+[DO]
+Forest
+Mountain
+Grizzly Bears
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Forest,Mountain
+graveyard:Mogg Bombers
+[PLAYER2]
+life:17
+[END]

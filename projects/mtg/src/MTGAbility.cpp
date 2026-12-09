@@ -8191,6 +8191,7 @@ ActivatedAbility::ActivatedAbility(GameObserver* observer, int id, MTGCardInstan
     abilityCost = 0;
     sa = NULL;
     powerUp = false;
+    resolvingPrompt = false;
     powerUpUses = 0;
 }
 
@@ -8286,6 +8287,12 @@ int ActivatedAbility::isReactingToClick(MTGCardInstance * card, ManaCost * mana)
         if(!checkCond)
             return 0;
     }
+    //A prompt opened while an effect resolves (an attack trigger's target, picked as it resolves
+    //in the declare-blockers step) belongs to the effect's controller whoever is acting: the
+    //defending player acts first there, so the check below refused it and the click on the
+    //target fell through to the block rule (Vengeful Villagers, 2026-12-09).
+    if (resolvingPrompt && card == source)
+        player = source->controller();
     if (card == source && source->controller() == player && (!needsTapping || (!source->isTapped()
                     && !source->hasSummoningSickness())))
     {

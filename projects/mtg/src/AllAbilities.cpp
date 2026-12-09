@@ -9099,6 +9099,10 @@ int MayAbility::reactToTargetClick(Targetable * object)
     if (modeOnce && modeOwner(source))
         modeOwner(source)->modesChosen[modeKey] = game->turn;
     mClone = ability->clone();
+    //A may/choice runs while its effect resolves, so its target prompt is not an activation and
+    //must open whoever has priority (see ActivatedAbility::isReactingToClick).
+    if (ActivatedAbility * prompt = dynamic_cast<ActivatedAbility *>(mClone))
+        prompt->resolvingPrompt = true;
     mClone->addToGame();
     mClone->forceDestroy = 1;
     //An option already picked from a menu (a Spree mode) is part of the spell resolving, so it
@@ -9479,7 +9483,23 @@ int MultiAbility::resolve()
             abilities[i]->target = target;
             Phaseactiontarget = target;
         }
-        abilities[i]->resolve();
+        //A "may"/"choice" part, or a target prompt (parseMagicLine wraps a non-activated target(...)
+        //line in a must-MayAbility), only works once added to the game: MayAbility::resolve() is a
+        //no-op. So "target(creature) tap && draw:1" in a trigger drew and never asked for the
+        //target (Vengeful Villagers, Mogg Bombers, Molecular Modifier). Queue it as
+        //GenericTriggeredAbility does for a lone MayAbility.
+        if (dynamic_cast<MayAbility *>(abilities[i]) && !abilities[i]->oneShot)
+        {
+            MTGAbility * prompt = abilities[i]->clone();
+            prompt->target = abilities[i]->target;
+            //Part of an ability already resolving: the pick resolves at once, in line order, not
+            //as a new stack object (the later part would resolve first), and a lone forced target
+            //opens without a one-option menu.
+            ((MayAbility *) prompt)->autoResolve = true;
+            prompt->addToGame();
+        }
+        else
+            abilities[i]->resolve();
         abilities[i]->target = backup;
         if(Phaseactiontarget && dynamic_cast<APhaseActionGeneric *> (abilities[i]))
             abilities[i]->target = Phaseactiontarget;
