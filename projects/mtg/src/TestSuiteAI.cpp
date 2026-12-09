@@ -182,9 +182,10 @@ MTGCardInstance * TestSuiteAI::getCard(string action)
     {
         Player * p = observer->players[i];
         //reveal included so tests can click cards revealed by effects like
-        //Alrund's end-step type choice
-        MTGGameZone * zones[] = { p->game->library, p->game->hand, p->game->inPlay, p->game->graveyard, p->game->commandzone, p->game->sideboard, p->game->removedFromGame, p->game->reveal };
-        for (int j = 0; j < 8; j++)
+        //Alrund's end-step type choice; stack so a spell can be picked as a target
+        //that is chosen while another spell resolves (Repulsive Mutation)
+        MTGGameZone * zones[] = { p->game->library, p->game->hand, p->game->inPlay, p->game->graveyard, p->game->commandzone, p->game->sideboard, p->game->removedFromGame, p->game->reveal, p->game->stack };
+        for (int j = 0; j < 9; j++)
         {
             MTGGameZone * zone = zones[j];
             for (int k = 0; k < zone->nb_cards; k++)
@@ -203,9 +204,9 @@ MTGCardInstance * TestSuiteAI::getCard(string action)
     for (int i = 0; i < 2; i++)
     {
         Player * p = observer->players[i];
-        MTGGameZone * zones[] = { p->game->library, p->game->hand, p->game->inPlay, p->game->graveyard, p->game->commandzone, p->game->sideboard, p->game->removedFromGame, p->game->reveal };
-        const char * zoneNames[] = { "library", "hand", "inPlay", "graveyard", "command", "sideboard", "exile", "reveal" };
-        for (int j = 0; j < 8; j++)
+        MTGGameZone * zones[] = { p->game->library, p->game->hand, p->game->inPlay, p->game->graveyard, p->game->commandzone, p->game->sideboard, p->game->removedFromGame, p->game->reveal, p->game->stack };
+        const char * zoneNames[] = { "library", "hand", "inPlay", "graveyard", "command", "sideboard", "exile", "reveal", "stack" };
+        for (int j = 0; j < 9; j++)
             for (int k = 0; k < zones[j]->nb_cards; k++)
                 if (zones[j]->cards[k])
                     DebugTrace("TESTUISTEAI: p" << i << " " << zoneNames[j] << "[" << k << "] '" << zones[j]->cards[k]->getLCName() << "' mtgid=" << zones[j]->cards[k]->getMTGId());

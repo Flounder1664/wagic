@@ -1379,14 +1379,17 @@ void WParsedInt::extendedParse(string s, Spell * spell, MTGCardInstance * card)
     //more branches of it (MSVC's C1061 limits else-if depth in these parser functions).
     //pdiffnamedlands - "Strange new worlds": the number of differently named lands you control.
     //pfederation     - "Federation": creature types among non-Borg creatures you control.
-    if (s == "pdiffnamedlands" || s == "pfederation")
+    //pdiffnamedcreaturetokens - the number of differently named creature tokens you control (Audience with Trostani).
+    if (s == "pdiffnamedlands" || s == "pfederation" || s == "pdiffnamedcreaturetokens")
     {
         MTGGameZone * zone = card->controller()->inPlay();
-        if (s == "pdiffnamedlands")
+        if (s == "pdiffnamedlands" || s == "pdiffnamedcreaturetokens")
         {
+            bool tokens = (s == "pdiffnamedcreaturetokens");
             set<string> names;
             for (int i = 0; i < zone->nb_cards; i++)
-                if (zone->cards[i] && zone->cards[i]->hasType(Subtypes::TYPE_LAND))
+                if (zone->cards[i] && (tokens ? (zone->cards[i]->isToken && zone->cards[i]->isCreature())
+                                              : zone->cards[i]->hasType(Subtypes::TYPE_LAND)))
                     names.insert(zone->cards[i]->getLCName());
             intValue = (int) names.size();
             return;

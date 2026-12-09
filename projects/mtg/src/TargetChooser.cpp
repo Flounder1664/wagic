@@ -32,6 +32,18 @@ TargetChooser * TargetChooserFactory::createTargetChooser(string s, MTGCardInsta
 {
     if (!s.size()) return NULL;
 
+    // "<totalmv:N>" in front of the usual target string caps the total mana value of
+    // everything chosen ("up to three target creature cards with total mana value 3 or less").
+    if (s.find("<totalmv:") == 0)
+    {
+        size_t end = s.find(">");
+        if (end == string::npos) return NULL;
+        WParsedInt cap(s.substr(9, end - 9), NULL, card);
+        TargetChooser * capped = createTargetChooser(s.substr(end + 1), card, ability);
+        if (capped) capped->maxTotalManaValue = cap.getValue();
+        return capped;
+    }
+
     int zones[10];
     int nbzones = 0;
     size_t found;
@@ -1598,6 +1610,7 @@ TargetChooser::TargetChooser(GameObserver *observer, MTGCardInstance * card, int
     source = card;
     targetter = card;
     maxtargets = _maxtargets;
+    maxTotalManaValue = -1;
     other = _other;
     targetMin = _targetMin;
     done = false;
@@ -1631,11 +1644,22 @@ bool TargetChooser::canTarget(Targetable * target, bool withoutProtections)
             return true;
         }
         //this is kinda cheating but by default we let auras and equipments always continue to target a phased creature.
-        else if (card && card->isPhased) 
+        else if (card && card->isPhased)
         {
             return false;
         }
-        
+
+        if (maxTotalManaValue >= 0)
+        {
+            int total = card->myconvertedcost;
+            for (size_t i = 0; i < targets.size(); i++)
+            {
+                MTGCardInstance * chosen = dynamic_cast<MTGCardInstance *>(targets[i]);
+                if (chosen && chosen != card) total += chosen->myconvertedcost;
+            }
+            if (total > maxTotalManaValue) return false;
+        }
+
         if (source && targetter && card->isInPlay(observer) && !withoutProtections)
         { 
             if (card->has(Constants::SHROUD)) return targetter->bypassTC;
