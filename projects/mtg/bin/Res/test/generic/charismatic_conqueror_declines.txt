@@ -1,0 +1,26 @@
+#Charismatic Conqueror: the opponent's Grizzly Bears enters untapped; they choose not to tap it, so I
+#get a 1/1 Vampire.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Charismatic Conqueror
+[PLAYER2]
+hand:Grizzly Bears
+inplay:Forest,Swamp
+library:Island
+[DO]
+eot
+goto firstmain
+Forest
+Swamp
+Grizzly Bears
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Charismatic Conqueror,*
+[PLAYER2]
+inplay:Forest,Swamp,Grizzly Bears
+tappedinplay:2
+hand:Island
+[END]

@@ -1,0 +1,36 @@
+#Repulsive Mutation (X=1) in response to Lightning Bolt: Grizzly Bears gets one +1/+1 counter (3/3),
+#then Bolt is countered because its caster cannot pay 3.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Lightning Bolt
+inplay:Mountain
+[PLAYER2]
+hand:Repulsive Mutation
+inplay:Grizzly Bears
+manapool:{1}{G}{U}
+[DO]
+Mountain
+Lightning Bolt
+p2
+no
+yes
+Repulsive Mutation
+choice 1
+Grizzly Bears
+next
+Repulsive Mutation
+Lightning Bolt
+choice 1
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Mountain
+graveyard:Lightning Bolt
+[PLAYER2]
+inplay:Grizzly Bears
+graveyard:Repulsive Mutation
+pt:Grizzly Bears=3/3
+life:20
+[END]

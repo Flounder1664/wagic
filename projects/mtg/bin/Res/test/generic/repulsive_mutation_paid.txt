@@ -1,0 +1,37 @@
+#Repulsive Mutation (X=1) in response to Lightning Bolt: Grizzly Bears becomes 3/3, so the caster must pay 3.
+#They have exactly {3} and pay it, so Bolt resolves and their pool is empty (paying 2 would leave {1}).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Lightning Bolt
+inplay:Mountain
+manapool:{3}
+[PLAYER2]
+hand:Repulsive Mutation
+inplay:Grizzly Bears
+manapool:{1}{G}{U}
+[DO]
+Mountain
+Lightning Bolt
+p2
+no
+yes
+Repulsive Mutation
+choice 1
+Grizzly Bears
+next
+Repulsive Mutation
+Lightning Bolt
+choice 0
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Mountain
+graveyard:Lightning Bolt
+[PLAYER2]
+inplay:Grizzly Bears
+graveyard:Repulsive Mutation
+pt:Grizzly Bears=3/3
+life:17
+[END]

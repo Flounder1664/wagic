@@ -1,0 +1,25 @@
+#Charismatic Conqueror: the opponent taps their entering Grizzly Bears instead, so I get no Vampire.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Charismatic Conqueror
+[PLAYER2]
+hand:Grizzly Bears
+inplay:Forest,Swamp
+library:Island
+[DO]
+eot
+goto firstmain
+Forest
+Swamp
+Grizzly Bears
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Charismatic Conqueror
+[PLAYER2]
+inplay:Forest,Swamp,Grizzly Bears
+tappedinplay:3
+hand:Island
+[END]

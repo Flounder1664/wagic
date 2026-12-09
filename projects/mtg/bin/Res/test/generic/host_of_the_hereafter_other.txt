@@ -1,0 +1,28 @@
+#Host of the Hereafter: another creature I control dies with counters on it (Grizzly Bears, given one by
+#Signature Slam); its counter goes on Host, which becomes 5/5.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Host of the Hereafter,Murder,Signature Slam
+manapool:{5}{B}{B}{B}{G}{G}
+inplay:Grizzly Bears
+[PLAYER2]
+inplay:Darksteel Colossus
+[DO]
+Host of the Hereafter
+Signature Slam
+Grizzly Bears
+Darksteel Colossus
+Murder
+Grizzly Bears
+choice 0
+Host of the Hereafter
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Host of the Hereafter
+graveyard:Grizzly Bears,Murder,Signature Slam
+pt:Host of the Hereafter=5/5
+[PLAYER2]
+inplay:Darksteel Colossus
+[END]

@@ -1,0 +1,21 @@
+#Audience with Trostani: the first cast makes a Plant and draws 1. The second makes another Plant, but
+#two Plants are one name, so it draws 1 again, not 2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Audience with Trostani,Audience with Trostani
+manapool:{4}{G}{G}
+library:Forest,Forest,Forest,Forest
+[PLAYER2]
+[DO]
+Audience with Trostani
+Audience with Trostani
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:*,*
+library:*,*
+graveyard:Audience with Trostani,Audience with Trostani
+inplay:*,*
+[PLAYER2]
+[END]

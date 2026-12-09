@@ -1,0 +1,25 @@
+#Scout for Survivors: up to three creature cards with total mana value 3 or less come back with a +1/+1 counter.
+#Hill Giant (mana value 4) would break the cap, so clicking it does nothing and it stays in the graveyard.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Scout for Survivors
+manapool:{2}{W}
+graveyard:Grizzly Bears,Hill Giant,Llanowar Elves,Memnite
+[PLAYER2]
+[DO]
+Scout for Survivors
+Grizzly Bears
+Hill Giant
+Llanowar Elves
+Memnite
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Llanowar Elves,Memnite
+graveyard:Hill Giant,Scout for Survivors
+pt:Grizzly Bears=3/3
+pt:Llanowar Elves=2/2
+pt:Memnite=2/2
+[PLAYER2]
+[END]

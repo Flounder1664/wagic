@@ -1,0 +1,22 @@
+#Signature Slam: only modified creatures deal damage. Llanowar Elves has no counter, so Craw Wurm
+#(toughness 4) takes 3 from Grizzly Bears and survives; counting the Elves too would kill it.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Signature Slam
+manapool:{2}{G}
+inplay:Grizzly Bears,Llanowar Elves
+[PLAYER2]
+inplay:Craw Wurm
+[DO]
+Signature Slam
+Grizzly Bears
+Craw Wurm
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Llanowar Elves
+graveyard:Signature Slam
+[PLAYER2]
+inplay:Craw Wurm
+[END]

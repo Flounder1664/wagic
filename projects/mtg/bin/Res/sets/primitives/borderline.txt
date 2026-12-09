@@ -164346,3 +164346,60 @@ text=As an additional cost to cast this spell, you may behold a Gamma creature. 
 mana={1}{G}
 type=Sorcery
 [/card]
+[card]
+name=Scout for Survivors
+target=<totalmv:3><upto:3>creature|mygraveyard
+auto=moveTo(mybattlefield) and!( counter(1/1) )!
+text=Return up to three target creature cards with total mana value 3 or less from your graveyard to the battlefield. Put a +1/+1 counter on each of them.
+mana={2}{W}
+type=Sorcery
+[/card]
+[card]
+name=Charismatic Conqueror
+abilities=vigilance
+auto=@movedTo(creature[-tapped]|opponentbattlefield):name(Opponent may tap it) all(trigger[to]) transforms((,newability[choice name(Tap it) tap(noevent)],newability[choice name(Don't tap it) token(Vampire^Creature Vampire^1/1^white^lifelink) opponent])) oneshot
+auto=@movedTo(artifact[-creature&-tapped]|opponentbattlefield):name(Opponent may tap it) all(trigger[to]) transforms((,newability[choice name(Tap it) tap(noevent)],newability[choice name(Don't tap it) token(Vampire^Creature Vampire^1/1^white^lifelink) opponent])) oneshot
+text=Vigilance -- Whenever an artifact or creature an opponent controls enters untapped, they may tap that permanent. If they don't, you create a 1/1 white Vampire creature token with lifelink.
+mana={1}{W}
+type=Creature
+subtype=Vampire Soldier
+power=2
+toughness=2
+[/card]
+[card]
+name=Signature Slam
+target=creature|mybattlefield
+auto=counter(1/1)
+auto=target(creature|opponentbattlefield) transforms((SignatureSlamVictim,newability[all(creature[modified]|opponentbattlefield) transforms((,newability[all(SignatureSlamVictim|battlefield) dynamicability<!powerstrike!>])) oneshot])) ueot
+text=Put a +1/+1 counter on target creature you control, then each modified creature you control deals damage equal to its power to target creature you don't control. (Equipment, Auras you control, and counters are modifications.)
+mana={2}{G}
+type=Instant
+[/card]
+[card]
+name=Audience with Trostani
+auto=token(Plant,Creature Plant,0/1,green)
+auto=draw:pdiffnamedcreaturetokens controller
+text=Create a 0/1 green Plant creature token, then draw cards equal to the number of differently named creature tokens you control.
+mana={2}{G}
+type=Sorcery
+[/card]
+[card]
+name=Repulsive Mutation
+target=creature|mybattlefield
+auto=counter(1/1,X)
+auto=name(Counter a spell unless its controller pays) target(<upto:1>other *|stack) transforms((,newability[pay[[{value:power:highest:creature:opponentbattlefield}]] name(pay {value} mana) donothing?fizzle])) forever
+text=Put X +1/+1 counters on target creature you control. Then counter up to one target spell unless its controller pays mana equal to the greatest power among creatures you control.
+mana={X}{G}{U}
+type=Instant
+[/card]
+[card]
+name=Host of the Hereafter
+auto=counter(1/1,2)
+auto=@movedTo(creature[counter{any}]|mygraveyard) from(mybattlefield):name(Move its counters) all(trigger[to]) transforms((,newability[may name(Put its counters on a creature) movecounters target(creature|mybattlefield)])) oneshot
+text=This creature enters with two +1/+1 counters on it. -- Whenever this creature or another creature you control dies, if it had counters on it, put its counters on up to one target creature you control.
+mana={2}{B}{G}
+type=Creature
+subtype=Zombie Warlock
+power=2
+toughness=2
+[/card]
