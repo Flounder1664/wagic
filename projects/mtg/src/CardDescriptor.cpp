@@ -115,6 +115,7 @@ CardDescriptor::CardDescriptor()
     CDdiscarded = 0;
     CDfacedown = 0;
     CDcrewedSource = 0;
+    CDcombatSource = 0;
     CDtoughGtPow = 0;
     CDnotOwned = 0;
     CDnameInGraveyard = 0;

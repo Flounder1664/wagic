@@ -121,6 +121,7 @@ class CardDescriptor: public MTGCardInstance
   int CDdiscarded;
   int CDfacedown;
   int CDcrewedSource;
+  int CDcombatSource; //[combatsource]: blocking, or blocked by, the source (Spitting Slug)
   int CDtoughGtPow; //toughgtpow: toughness greater than power (Doran, Besieged by Time)
   int CDcastFromHand; //casthand: cast, and the spell came from a hand (Wild Pair)
   int CDnameInGraveyard; //nameingraveyard: a card with this name is in a graveyard (Bazaar of Wonders)

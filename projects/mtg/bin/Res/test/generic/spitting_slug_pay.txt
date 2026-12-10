@@ -1,0 +1,23 @@
+#Spitting Slug attacks and Ball Lightning (6/1) blocks. Pay {1}{G} (kept in the pool by Upwelling): the Slug gains first strike, kills Ball Lightning first and survives.
+[INIT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:Spitting Slug,Upwelling
+manapool:{1}{G}
+[PLAYER2]
+inplay:Ball Lightning
+[DO]
+Spitting Slug
+next
+Ball Lightning
+next
+choice 0
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Spitting Slug,Upwelling
+manapool:{0}
+[PLAYER2]
+graveyard:Ball Lightning
+[END]

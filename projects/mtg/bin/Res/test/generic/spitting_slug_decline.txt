@@ -1,0 +1,22 @@
+#Negative twin: don't pay. Ball Lightning, blocking the Slug, gains first strike instead: it deals 6 first and the Slug dies without dealing damage.
+[INIT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:Spitting Slug,Forest,Mountain
+[PLAYER2]
+inplay:Ball Lightning
+[DO]
+Spitting Slug
+next
+Ball Lightning
+next
+choice 1
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Forest,Mountain
+graveyard:Spitting Slug
+[PLAYER2]
+inplay:Ball Lightning
+[END]

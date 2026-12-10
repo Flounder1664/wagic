@@ -902,8 +902,27 @@ int TapTargetCost::doPay()
     {
         source->storedCard = target->createSnapShot();
         _target->tap();
+        //Teamwork (an additional cost of a spell, written as crewN in its other= cost) taps
+        //creatures the same way, but it is not crewing: no crewed mark, no crewbonus=. A Vehicle
+        //or Mount is on the battlefield when crewed or saddled; a spell paying teamwork is not.
+        bool teamwork = crew && source && !source->controller()->game->battlefield->hasCard(source);
+        if (teamwork && _target->getTeamworkAbility().size())
+        {
+            AbilityFactory af(_target->getObserver());
+            MTGAbility * a = af.parseMagicLine(_target->getTeamworkAbility(), -1, NULL, _target, false, true);
+            if (a)
+            {
+                MTGAbility * teamworkAbility = a->clone();
+                SAFE_DELETE(a);
+                teamworkAbility->oneShot = true;
+                teamworkAbility->canBeInterrupted = false;
+                teamworkAbility->target = _target;
+                teamworkAbility->resolve();
+                SAFE_DELETE(teamworkAbility);
+            }
+        }
         //crew ability
-        if(crew)
+        if(crew && !teamwork)
         {
             source->crewedBy.push_back(_target);
             //Mark the creature as having crewed this turn. storedCard only keeps the LAST

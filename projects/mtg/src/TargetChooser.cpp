@@ -684,6 +684,12 @@ TargetChooser * TargetChooserFactory::createTargetChooser(string s, MTGCardInsta
                 {
                     cd->CDcrewedSource = 1;
                 }
+                //Blocking the source, or blocked by it ("each creature blocking or blocked by
+                //Spitting Slug"). Checked in DescriptorTargetChooser::canTarget, like crewedsource.
+                else if (attribute.find("combatsource") != string::npos)
+                {
+                    cd->CDcombatSource = 1;
+                }
                 //Cast from a hand (Wild Pair: "if you cast it from your hand").
                 else if (attribute.find("casthand") != string::npos)
                 {
@@ -2082,6 +2088,16 @@ bool DescriptorTargetChooser::canTarget(Targetable * target,bool withoutProtecti
             for (size_t i = 0; i < source->crewedBy.size(); i++)
                 if (source->crewedBy[i] == _target) crewedIt = true;
             if (!crewedIt) return false;
+        }
+        if (cd->CDcombatSource)
+        {
+            if (!source || _target == source) return false;
+            bool inCombat = (_target->defenser == source) || (source->defenser == _target);
+            for (list<MTGCardInstance *>::iterator it = source->blockers.begin(); !inCombat && it != source->blockers.end(); ++it)
+                if (*it == _target) inCombat = true;
+            for (list<MTGCardInstance *>::iterator it = _target->blockers.begin(); !inCombat && it != _target->blockers.end(); ++it)
+                if (*it == source) inCombat = true;
+            if (!inCombat) return false;
         }
         if (cd->match(_target)) 
         return true;

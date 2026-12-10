@@ -86,6 +86,10 @@ public:
     string CrewAbility;
     void setCrewAbility(const string& value);
     const string& getCrewAbility() const;
+    //teamworkbonus=: run on this creature when it is tapped to pay a teamwork cost (Agent Maria Hill)
+    string TeamworkAbility;
+    void setTeamworkAbility(const string& value);
+    const string& getTeamworkAbility() const;
     string PhasedOutAbility;
     void setPhasedOutAbility(const string& value);
     const string& getPhasedOutAbility() const;

@@ -67,6 +67,7 @@ CardPrimitive::CardPrimitive(CardPrimitive * source)
     setdoubleFaced(source->doubleFaced);
     setAICustomCode(source->AICustomCode);
     setCrewAbility(source->CrewAbility);
+    setTeamworkAbility(source->TeamworkAbility);
     setPhasedOutAbility(source->PhasedOutAbility);
     setModularValue(source->ModularValue);
     power = source->power;
@@ -399,6 +400,17 @@ void CardPrimitive::setCrewAbility(const string& value)
 const string& CardPrimitive::getCrewAbility() const
 {
     return CrewAbility;
+}
+
+void CardPrimitive::setTeamworkAbility(const string& value)
+{
+    TeamworkAbility = value;
+    std::transform(TeamworkAbility.begin(), TeamworkAbility.end(), TeamworkAbility.begin(), ::tolower);
+}
+
+const string& CardPrimitive::getTeamworkAbility() const
+{
+    return TeamworkAbility;
 }
 
 void CardPrimitive::setPhasedOutAbility(const string& value)

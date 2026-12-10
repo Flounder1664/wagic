@@ -1,0 +1,23 @@
+#Agent Maria Hill is tapped to pay Timeline Inquiry's teamwork 2: she gets a +1/+1 counter and draws a card (4 cards drawn in all, no discard), and is not marked as having crewed.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Timeline Inquiry
+inplay:Agent Maria Hill
+manapool:{3}{U}
+library:Island,Forest,Mountain,Plains
+[PLAYER2]
+[DO]
+Timeline Inquiry
+choice 1
+Agent Maria Hill
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Island,Forest,Mountain,Plains
+inplay:Agent Maria Hill
+graveyard:Timeline Inquiry
+pt:Agent Maria Hill=3/2
+counter:Agent Maria Hill=Crewed:0
+[PLAYER2]
+[END]
