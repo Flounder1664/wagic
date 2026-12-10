@@ -1,0 +1,23 @@
+#Negative twin: Grizzly Bears is the first creature spell this turn (cast in the main phase, so no draw), so Llanowar Elves gets no flash and can't be cast at the beginning of combat.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Grizzly Bears,Llanowar Elves
+inplay:The Blue Spirit,Forest
+manapool:{1}{G}
+library:Island
+[PLAYER2]
+[DO]
+Grizzly Bears
+next
+Forest
+Llanowar Elves
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+hand:Llanowar Elves
+inplay:The Blue Spirit,Forest,Grizzly Bears
+manapool:{G}
+library:Island
+[PLAYER2]
+[END]

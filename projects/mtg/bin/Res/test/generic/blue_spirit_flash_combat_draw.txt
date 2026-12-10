@@ -1,0 +1,20 @@
+#The Blue Spirit: the first creature spell of the turn has flash, so Grizzly Bears is cast at the beginning of combat; it enters during combat, so draw a card (Island).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Grizzly Bears
+inplay:The Blue Spirit,Forest,Mountain
+library:Island
+[PLAYER2]
+[DO]
+next
+Forest
+Mountain
+Grizzly Bears
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+hand:Island
+inplay:The Blue Spirit,Forest,Mountain,Grizzly Bears
+[PLAYER2]
+[END]

@@ -1703,6 +1703,17 @@ public:
     AAAddCounterKind * clone() const;
 };
 
+//"Target card gains harmonize until end of turn. Its harmonize cost is equal to its mana cost"
+//(Songcrafter Mage). MTGTempHarmonizeRule offers the cast.
+class AAGrantHarmonize: public ActivatedAbility
+{
+public:
+    AAGrantHarmonize(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target);
+    int resolve();
+    const string getMenuText();
+    AAGrantHarmonize * clone() const;
+};
+
 //"Attach all Auras enchanting target permanent to another permanent with the same controller"
 //(Glamer Spinners): asks for the new permanent, then AAShiftAurasTo moves them.
 class AAShiftAuras: public ActivatedAbility

@@ -164919,3 +164919,25 @@ subtype=Dragon Spirit Avatar
 power=5
 toughness=5
 [/card]
+[card]
+name=Songcrafter Mage
+abilities=flash
+auto=target(instant,sorcery|mygraveyard) grantharmonize
+text=Flash -- When this creature enters, target instant or sorcery card in your graveyard gains harmonize until end of turn. Its harmonize cost is equal to its mana cost. (You may cast that card from your graveyard for its harmonize cost. You may tap a creature you control to reduce that cost by {X}, where X is its power. Then exile the spell.)
+mana={G}{U}{R}
+type=Creature
+subtype=Human Bard
+power=3
+toughness=2
+[/card]
+[card]
+name=The Blue Spirit
+auto=this(variable{countmycrespell}<1) lord(creature|myhand,mylibrary,mygraveyard,myexile) asflash
+auto=@movedTo(creature[-token]|mybattlefield) restriction{during battle}:draw:1 controller
+text=You may cast the first creature spell you cast each turn as though it had flash. -- Whenever a nontoken creature you control enters during combat, draw a card.
+mana={3}{U}
+type=Legendary Creature
+subtype=Human Rogue Ally
+power=2
+toughness=4
+[/card]

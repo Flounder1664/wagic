@@ -1,0 +1,25 @@
+#Negative twin: Songcrafter Mage gives harmonize only to the card it targets. Lightning Bolt gains it; Lava Axe does not, so it can't be cast from the graveyard.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Songcrafter Mage
+graveyard:Lava Axe,Lightning Bolt
+inplay:Hill Giant
+manapool:{G}{U}{R}{R}{1}
+[PLAYER2]
+life:20
+[DO]
+Songcrafter Mage
+Lightning Bolt
+Lava Axe
+Hill Giant
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Hill Giant,Songcrafter Mage
+graveyard:Lava Axe,Lightning Bolt
+manapool:{R}{1}
+[PLAYER2]
+life:20
+[END]

@@ -9688,6 +9688,32 @@ static vector<MTGCardInstance *> aurasEnchanting(GameObserver * game, MTGCardIns
     return auras;
 }
 
+AAGrantHarmonize::AAGrantHarmonize(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target) :
+    ActivatedAbility(observer, id, source, NULL, 0)
+{
+    this->target = target;
+    oneShot = true;
+}
+
+int AAGrantHarmonize::resolve()
+{
+    MTGCardInstance * card = dynamic_cast<MTGCardInstance *>(target);
+    if (!card)
+        return 0;
+    card->harmonizeGrantTurn = game->turn;
+    return 1;
+}
+
+const string AAGrantHarmonize::getMenuText()
+{
+    return "Gains harmonize";
+}
+
+AAGrantHarmonize * AAGrantHarmonize::clone() const
+{
+    return NEW AAGrantHarmonize(*this);
+}
+
 AAShiftAuras::AAShiftAuras(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * from) :
     ActivatedAbility(observer, id, source, NULL, 0)
 {

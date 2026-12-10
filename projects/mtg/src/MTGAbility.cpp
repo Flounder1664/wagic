@@ -2369,6 +2369,7 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
     {
         observer->addObserver(NEW MTGFlashBackRule(observer, -1));
         observer->addObserver(NEW MTGTempFlashBackRule(observer, -1));
+        observer->addObserver(NEW MTGTempHarmonizeRule(observer, -1));
         return NULL;
     }
     //alternative cost type bestow
@@ -4423,6 +4424,15 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         int kind = args.find("activated") != string::npos ? 1 : args.find("ability") != string::npos ? 2 : 0;
         bool toSource = args.find("tothis") != string::npos;
         MTGAbility * a = NEW AARedirectStack(observer, id, card, kind, toSource, kind == 1);
+        a->oneShot = true;
+        return a;
+    }
+
+    //grantharmonize - the target card gains harmonize until end of turn at its mana cost
+    //(Songcrafter Mage). See AAGrantHarmonize and MTGTempHarmonizeRule.
+    if (s.find("grantharmonize") != string::npos)
+    {
+        MTGAbility * a = NEW AAGrantHarmonize(observer, id, card, target);
         a->oneShot = true;
         return a;
     }

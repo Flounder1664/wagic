@@ -2,7 +2,7 @@
 
 The worklist's "easy" bucket (66 cards from `wagic-tools/audits/worklist.tsv`) was worked
 through on 2026-12-08/09 in six batches. 34 cards were written and shipped with proven
-harness tests, then 3 more once group 1 was fixed 4 more once group 4 was, and 7 more once groups 2 and 3 were, and 6 more once group 6 was, and 3 more once group 8 was. The 9 left below were each looked at against the engine and existing card forms,
+harness tests, then 3 more once group 1 was fixed 4 more once group 4 was, and 7 more once groups 2 and 3 were, and 6 more once group 6 was, and 3 more once group 8 was, and 2 more once group 9 was. The 7 left below were each looked at against the engine and existing card forms,
 and every one is blocked by a missing engine capability. The list is grouped by gap, so one
 engine change can unblock a group.
 
@@ -98,16 +98,19 @@ were bound to the old permanent. Unfinished Business needed no engine change (`n
 one-shot ability on the returned creature). North Wind Avatar wishes from the sideboard, and the
 harness can now seed one (`sideboard:` in [INIT]/[ASSERT]).
 
-## 9. Grants and rule changes
+## 9. Grants and rule changes - 2 of 3 FIXED 2026-12-10
+
+Songcrafter Mage: `grantharmonize` gives the target card harmonize until end of turn at its mana
+cost (MTGTempHarmonizeRule, with its own payment type GRANTEDHARMONIZE_COST). The Blue Spirit
+needed no engine change: `this(variable{countmycrespell}<1) lord(...) asflash`, and a
+`restriction{during battle}` on the draw trigger.
 
 | Card | Needs |
 |---|---|
-| Songcrafter Mage | give a graveyard card harmonize until end of turn |
-| The Blue Spirit | the first creature spell you cast each turn has flash (the draw half is easy) |
 | Trade Secrets | an opponent-chosen repeat loop of draw two / draw up to four |
 
 ## Suggested order
 
-Groups 1 to 4, 6 and 8 are fixed. Of what is left, group 9 (grants and rule changes) is the next
-most self-contained: give a graveyard card harmonize (Songcrafter Mage), and flash for the first
-creature spell each turn (The Blue Spirit).
+Groups 1 to 4, 6 and 8 are fixed, and group 9 apart from Trade Secrets. Of what is left, group 7
+(triggers and combat rules) is the smallest: Spitting Slug's "pay, or first strike spreads to
+every creature in its combat", and Agent Maria Hill's "becomes tapped to pay a teamwork cost".

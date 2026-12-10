@@ -159,6 +159,11 @@ public:
     //while the card is moving to the stack and its Spell does not exist yet; ActionStack::addSpell
     //counters the spell as it is added. Holds the countering source.
     MTGCardInstance * counterWhenCast;
+    //"gains harmonize until end of turn; its harmonize cost is equal to its mana cost" (Songcrafter
+    //Mage): the turn it was granted (-1 none), and the cost MTGTempHarmonizeRule built for it
+    //(owned by the rule; Harmonize::owningCost looks it up here).
+    int harmonizeGrantTurn;
+    ManaCost * harmonizeGrant;
     MTGCardInstance * next;
     MTGCardInstance * auraParent;
     MTGAbility * TokenAndAbility;

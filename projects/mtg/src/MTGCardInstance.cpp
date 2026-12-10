@@ -351,6 +351,8 @@ void MTGCardInstance::initMTGCI()
     tokCard = NULL;
     previous = NULL;
     counterWhenCast = NULL;
+    harmonizeGrantTurn = -1;
+    harmonizeGrant = NULL;
     next = NULL;
     auraParent = NULL;
     TokenAndAbility = NULL;

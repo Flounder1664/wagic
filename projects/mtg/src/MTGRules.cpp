@@ -1685,6 +1685,70 @@ MTGTempFlashBackRule * MTGTempFlashBackRule::clone() const
     return NEW MTGTempFlashBackRule(*this);
 }
 
+//harmonize granted until end of turn (Songcrafter Mage)
+MTGTempHarmonizeRule::MTGTempHarmonizeRule(GameObserver* observer, int _id) :
+MTGAlternativeCostRule(observer, _id), cost(NULL), costFor(NULL)
+{
+    aType = MTGAbility::GRANTEDHARMONIZE_COST;
+}
+
+MTGTempHarmonizeRule::~MTGTempHarmonizeRule()
+{
+    SAFE_DELETE(cost);
+}
+
+//Mana cost + {harmonize}, rebuilt when asked about another card.
+ManaCost * MTGTempHarmonizeRule::costOf(MTGCardInstance * card)
+{
+    if (costFor != card || !cost)
+    {
+        if (costFor && costFor->harmonizeGrant == cost)
+            costFor->harmonizeGrant = NULL;
+        SAFE_DELETE(cost);
+        cost = NEW ManaCost();
+        cost->copyManaOnly(card->getManaCost());
+        TargetChooserFactory tcf(game);
+        cost->addExtraCost(NEW Harmonize(tcf.createTargetChooser("creature[-tapped]|mybattlefield", card)));
+        costFor = card;
+    }
+    card->harmonizeGrant = cost;
+    for (unsigned int i = 0; i < cost->extraCosts->costs.size(); i++)
+        cost->extraCosts->costs[i]->setSource(card);
+    return cost;
+}
+
+int MTGTempHarmonizeRule::isReactingToClick(MTGCardInstance * card, ManaCost * mana)
+{
+    Player * player = game->currentlyActing();
+    if (!player->game->graveyard->hasCard(card))
+        return 0;
+    if (card->harmonizeGrantTurn != game->turn)
+        return 0;
+    return MTGAlternativeCostRule::isReactingToClick(card, mana, costOf(card));
+}
+
+int MTGTempHarmonizeRule::reactToClick(MTGCardInstance * card)
+{
+    if (!isReactingToClick(card))
+        return 0;
+    card->paymenttype = MTGAbility::GRANTEDHARMONIZE_COST;
+    return MTGAlternativeCostRule::reactToClick(card, costOf(card), ManaCost::MANA_PAID_WITH_FLASHBACK);
+}
+
+ostream& MTGTempHarmonizeRule::toString(ostream& out) const
+{
+    out << "MTGTempHarmonizeRule ::: (";
+    return MTGAbility::toString(out) << ")";
+}
+
+MTGTempHarmonizeRule * MTGTempHarmonizeRule::clone() const
+{
+    MTGTempHarmonizeRule * r = NEW MTGTempHarmonizeRule(*this);
+    r->cost = NULL;
+    r->costFor = NULL;
+    return r;
+}
+
 //-------------------------------------------------------------------------
 //-------------------------------------------------------------------------
 //-------------------------------------------------------------------------

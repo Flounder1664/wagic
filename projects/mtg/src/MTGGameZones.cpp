@@ -940,6 +940,8 @@ MTGCardInstance * MTGGameZone::removeCard(MTGCardInstance * card, int createCopy
                 copy = card->clone();
                 copy->previous = card;
                 copy->counterWhenCast = NULL;
+                //A new object: a harmonize grant does not follow it back to the graveyard.
+                copy->harmonizeGrantTurn = -1;
                 copy->view = card->view;
                 copy->isToken = card->isToken;
                 copy->X = card->X;

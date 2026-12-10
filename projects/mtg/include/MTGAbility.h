@@ -246,6 +246,7 @@ public:
         GRANTEDFLASHBACK_COST = 38,
         FORCED_TOKEN_CREATOR = 39,
         HIDDENVIEW = 40,
+        GRANTEDHARMONIZE_COST = 41, //its own type: a cast that pauses for a target resumes through the rule of card->paymenttype
     };
 };
 

@@ -1,0 +1,25 @@
+#Songcrafter Mage gives Lava Axe harmonize at its mana cost {4}{R}: tapping Hill Giant (power 3) takes {3} off, so {1}{R} casts it from the graveyard, and it is exiled.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Songcrafter Mage
+graveyard:Lava Axe
+inplay:Hill Giant
+manapool:{G}{U}{R}{R}{1}
+[PLAYER2]
+life:20
+[DO]
+Songcrafter Mage
+Lava Axe
+Lava Axe
+Hill Giant
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Hill Giant,Songcrafter Mage
+exile:Lava Axe
+manapool:{0}
+[PLAYER2]
+life:15
+[END]

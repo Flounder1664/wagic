@@ -1294,8 +1294,8 @@ ManaCost * Harmonize::owningCost()
 {
     if (!source || !source->getManaCost())
         return NULL;
-    ManaCost * owners[] = { source->getManaCost()->getFlashback(), source->getManaCost()->getAlternative() };
-    for (int i = 0; i < 2; i++)
+    ManaCost * owners[] = { source->getManaCost()->getFlashback(), source->getManaCost()->getAlternative(), source->harmonizeGrant };
+    for (int i = 0; i < 3; i++)
         if (owners[i] && find(owners[i]) == this)
             return owners[i];
     return NULL;

@@ -173,6 +173,26 @@ public:
     virtual MTGTempFlashBackRule * clone() const;
 };
 
+//Harmonize granted until end of turn at the card's mana cost (Songcrafter Mage, grantharmonize).
+//Cast from the graveyard for mana cost + {harmonize}, then exiled like flashback.
+class MTGTempHarmonizeRule: public MTGAlternativeCostRule
+{
+public:
+    ManaCost * cost;          //built for costFor; owned here
+    MTGCardInstance * costFor;
+    int isReactingToClick(MTGCardInstance * card, ManaCost * mana = NULL);
+    int reactToClick(MTGCardInstance * card);
+    ManaCost * costOf(MTGCardInstance * card);
+    virtual ostream& toString(ostream& out) const;
+    MTGTempHarmonizeRule(GameObserver* observer, int _id);
+    ~MTGTempHarmonizeRule();
+    const string getMenuText()
+    {
+        return "Harmonize";
+    }
+    virtual MTGTempHarmonizeRule * clone() const;
+};
+
 class MTGRetraceRule: public MTGAlternativeCostRule
 {
 public:
