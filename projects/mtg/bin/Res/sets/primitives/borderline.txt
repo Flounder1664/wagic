@@ -165016,3 +165016,33 @@ text=You may cast this spell as though it had flash if X is 3 or less. -- Draw X
 mana={X}{U}{U}
 type=Sorcery
 [/card]
+[card]
+name=Pulsar Squadron Ace
+auto=name(Look top 5 cards) reveal:5 optionone name(Reveal a Spacecraft) target(<upto:1>spacecraft|reveal) bottomoflibrary and!( becomes(tobecast) ueot )! optiononeend optiontwo name(Put the rest on the bottom) all(*|reveal) bottomoflibrary optiontwoend afterrevealed if type(tobecast|mylibrary)~equalto~0 then counter(1/1) else all(tobecast|mylibrary) moveto(hand) afterrevealedend revealend
+text=When this creature enters, look at the top five cards of your library. You may reveal a Spacecraft card from among them and put it into your hand. Put the rest on the bottom of your library in a random order. If you didn't put a card into your hand this way, put a +1/+1 counter on this creature.
+mana={1}{W}
+type=Creature
+subtype=Human Pilot
+power=1
+toughness=2
+[/card]
+[card]
+name=Goblin Negotiation
+autostack=emblem transforms((,newability[@damaged(creature|battlefield) from(sorcery[Goblin Negotiation]|*) once:name(Create Goblins) _GOBLINTOKEN_*excessdamage])) ueot
+auto=damage:X target(creature)
+text=Goblin Negotiation deals X damage to target creature. Create a number of 1/1 red Goblin creature tokens equal to the amount of excess damage dealt to that creature this way.
+mana={X}{R}{R}
+type=Sorcery
+[/card]
+[card]
+name=Undead Sprinter
+abilities=trample,haste
+autograveyard=this(variable{bothalldeadcreatureminusbothalldeadzombieminusend}>0) canPlayFromGraveyard
+auto=if gravecast then counter(1/1)
+text=Trample, haste -- You may cast this card from your graveyard if a non-Zombie creature died this turn. If you do, this creature enters with a +1/+1 counter on it.
+mana={B}{R}
+type=Creature
+subtype=Zombie
+power=2
+toughness=2
+[/card]

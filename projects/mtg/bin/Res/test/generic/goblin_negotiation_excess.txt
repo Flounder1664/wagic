@@ -1,0 +1,21 @@
+#Goblin Negotiation X=5 on Grizzly Bears (2/2): 3 excess damage makes three 1/1 red Goblins.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Goblin Negotiation
+manapool:{R}{R}{5}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Goblin Negotiation
+choice 5
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Goblin Negotiation
+inplay:Goblin,Goblin,Goblin
+manapool:{0}
+[PLAYER2]
+graveyard:Grizzly Bears
+[END]

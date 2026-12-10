@@ -400,7 +400,9 @@ int AbilityFactory::parseCastRestrictions(MTGCardInstance * card, Player * playe
                 for(unsigned int k = 0; k < player->game->stack->cardsSeenThisTurn.size(); k++)
                 {
                     MTGCardInstance * stackCard = player->game->stack->cardsSeenThisTurn[k];
-                    if(stackCard->next && stackCard->next == card && (card->previousZone == card->controller()->game->graveyard||card->previousZone == card->controller()->opponent()->game->graveyard))
+                    //A resolved permanent came from the stack, so where it was cast from is the stack
+                    //card's previous zone, not its own (Undead Sprinter: "if you do, it enters with").
+                    if(stackCard->next && stackCard->next == card && (stackCard->previousZone == card->controller()->game->graveyard||stackCard->previousZone == card->controller()->opponent()->game->graveyard))
                         count++;
                     if(stackCard == card && (card->previousZone == card->controller()->game->graveyard||card->previousZone == card->controller()->opponent()->game->graveyard))
                         count++;

@@ -1,0 +1,24 @@
+#Undead Sprinter: Grizzly Bears (not a Zombie) died this turn, so it can be cast from the graveyard,
+#and it enters with a +1/+1 counter (3/3).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+graveyard:Undead Sprinter
+manapool:{R}{B}{R}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Shock
+Grizzly Bears
+Undead Sprinter
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Undead Sprinter
+graveyard:Shock
+manapool:{0}
+pt:Undead Sprinter=3/3
+[PLAYER2]
+graveyard:Grizzly Bears
+[END]

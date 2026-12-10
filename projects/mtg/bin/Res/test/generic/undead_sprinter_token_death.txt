@@ -1,0 +1,23 @@
+#Undead Sprinter: a dying token counts - a Soldier from Raise the Alarm is shocked, then the
+#Sprinter is cast from the graveyard with a +1/+1 counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock,Raise the Alarm
+graveyard:Undead Sprinter
+manapool:{R}{B}{R}{1}{W}
+[PLAYER2]
+[DO]
+Raise the Alarm
+Shock
+Soldier
+Undead Sprinter
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Undead Sprinter,Soldier
+graveyard:Shock,Raise the Alarm
+manapool:{0}
+pt:Undead Sprinter=3/3
+[PLAYER2]
+[END]

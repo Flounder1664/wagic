@@ -1,0 +1,22 @@
+#Gandalf's Sanction with three instants in the graveyard deals 3 to Grizzly Bears (2/2); the 1
+#excess damage goes to its controller (20 -> 19).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Gandalf's Sanction
+graveyard:Shock,Giant Growth,Counterspell
+manapool:{1}{U}{R}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Gandalf's Sanction
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Shock,Giant Growth,Counterspell,Gandalf's Sanction
+manapool:{0}
+[PLAYER2]
+graveyard:Grizzly Bears
+life:19
+[END]

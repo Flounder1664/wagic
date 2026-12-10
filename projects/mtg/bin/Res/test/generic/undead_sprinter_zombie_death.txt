@@ -1,0 +1,21 @@
+#Undead Sprinter: only a Zombie (Scathe Zombies) died this turn, so it can't be cast from the graveyard.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+graveyard:Undead Sprinter
+manapool:{R}{B}{R}
+[PLAYER2]
+inplay:Scathe Zombies
+[DO]
+Shock
+Scathe Zombies
+Undead Sprinter
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Undead Sprinter,Shock
+manapool:{B}{R}
+[PLAYER2]
+graveyard:Scathe Zombies
+[END]

@@ -1,0 +1,24 @@
+#Pulsar Squadron Ace enters: top five (library is listed BOTTOM first) holds Oberth-Class Starship;
+#it goes to hand, the other four go to the bottom, and the Ace gets no counter (1/2).
+#Ornithopter is sixth from the top and stays where it is.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Pulsar Squadron Ace
+library:Ornithopter,Grizzly Bears,Hill Giant,Oberth-Class Starship,Air Elemental,Juggernaut
+manapool:{1}{W}
+[PLAYER2]
+[DO]
+Pulsar Squadron Ace
+choice 0
+Oberth-Class Starship
+revealdone
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Pulsar Squadron Ace
+hand:Oberth-Class Starship
+library:Ornithopter,Grizzly Bears,Hill Giant,Air Elemental,Juggernaut
+pt:Pulsar Squadron Ace=1/2
+[PLAYER2]
+[END]

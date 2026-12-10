@@ -1,0 +1,22 @@
+#Pulsar Squadron Ace enters with no Spacecraft taken: nothing goes to hand, so it gets a +1/+1
+#counter (2/3).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Pulsar Squadron Ace
+library:Ornithopter,Grizzly Bears,Hill Giant,Shock,Air Elemental,Juggernaut
+manapool:{1}{W}
+[PLAYER2]
+[DO]
+Pulsar Squadron Ace
+choice 0
+revealdone
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Pulsar Squadron Ace
+hand:
+library:Ornithopter,Grizzly Bears,Hill Giant,Shock,Air Elemental,Juggernaut
+pt:Pulsar Squadron Ace=2/3
+[PLAYER2]
+[END]
