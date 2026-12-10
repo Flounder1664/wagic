@@ -453,8 +453,26 @@ int MTGCardInstance::abilityCostReduction(bool manaAbility)
     for (size_t i = 0; i < abilityCostReducers.size(); i++)
     {
         AAbilityCostLess * r = dynamic_cast<AAbilityCostLess *>(abilityCostReducers[i]);
-        if (r && !(manaAbility && r->nonMana))
+        if (r && !r->equipTarget && !(manaAbility && r->nonMana))
             total += r->currentAmount();
+    }
+    return total;
+}
+
+//Total of the abilitycostless(N,eqptarget) effects on this card that apply to an equip ability
+//the given player activates targeting it ("Equip abilities you activate that target ...").
+int MTGCardInstance::equipTargetCostReduction(Player * activator)
+{
+    int total = 0;
+    for (size_t i = 0; i < abilityCostReducers.size(); i++)
+    {
+        AAbilityCostLess * r = dynamic_cast<AAbilityCostLess *>(abilityCostReducers[i]);
+        if (!r || !r->equipTarget)
+            continue;
+        MTGCardInstance * from = r->granter ? r->granter : (MTGCardInstance *) r->source;
+        if (activator && from && from->controller() != activator)
+            continue;
+        total += r->currentAmount();
     }
     return total;
 }

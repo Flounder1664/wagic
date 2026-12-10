@@ -355,6 +355,7 @@ public:
     //A new mana-only copy of cost less the source's abilitycostless effects (never below one mana),
     //or NULL when none apply. The caller deletes it.
     ManaCost * reducedActivationCost(ManaCost * cost);
+    int equipTargetReduction();
     virtual int resolve() = 0;
     void activateSideEffect();
     virtual ActivatedAbility* clone() const = 0; 

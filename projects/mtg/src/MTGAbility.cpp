@@ -5996,20 +5996,25 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         return NEW AVanishing(observer, id, card, NULL, restrictions, nb, "fade");
     }
 
-    //Activated abilities cost less (Training Grounds): abilitycostless(N) or abilitycostless(N,nonmana)
+    //Activated abilities cost less (Training Grounds): abilitycostless(N) or abilitycostless(N,nonmana).
+    //abilitycostless(N,eqptarget): equip abilities its controller activates that target this card
+    //cost N less, and may go below one mana (Fervent Champion). Not "equiptarget": any line holding
+    //"equip" is taken by the equip branch above.
     vector<string> splitCostLess = parseBetween(s, "abilitycostless(", ")", false);
     if (splitCostLess.size())
     {
         string amount = splitCostLess[1];
         bool nonMana = false;
+        bool equipTarget = false;
         size_t comma = amount.find(",");
         if (comma != string::npos)
         {
             nonMana = amount.substr(comma + 1).find("nonmana") != string::npos;
+            equipTarget = amount.substr(comma + 1).find("eqptarget") != string::npos;
             amount = amount.substr(0, comma);
         }
         MTGCardInstance * t = dynamic_cast<MTGCardInstance *>(target);
-        return NEW AAbilityCostLess(observer, id, card, t ? t : card, amount, nonMana);
+        return NEW AAbilityCostLess(observer, id, card, t ? t : card, amount, nonMana, equipTarget);
     }
 
     //Alter cost
@@ -8611,22 +8616,64 @@ int ActivatedAbility::reactToTargetClick(Targetable * object)
 
 ManaCost * ActivatedAbility::reducedActivationCost(ManaCost * cost)
 {
-    if (!cost || !source || !source->abilityCostReducers.size())
+    if (!cost || !source)
         return NULL;
-    AbilityFactory af(game);
-    MTGAbility * core = af.getCoreAbility(this);
-    bool manaAbility = dynamic_cast<AManaProducer *>(this) || dynamic_cast<AManaProducer *>(core);
-    int less = source->abilityCostReduction(manaAbility);
     int generic = cost->getCost(Constants::MTG_COLOR_ARTIFACT);
-    int take = less < generic ? less : generic;
-    if (cost->getConvertedCost() - take < 1) //can't reduce the mana in that cost to less than one mana
-        take = cost->getConvertedCost() - 1;
+    int take = 0;
+    if (source->abilityCostReducers.size())
+    {
+        AbilityFactory af(game);
+        MTGAbility * core = af.getCoreAbility(this);
+        bool manaAbility = dynamic_cast<AManaProducer *>(this) || dynamic_cast<AManaProducer *>(core);
+        int less = source->abilityCostReduction(manaAbility);
+        take = less < generic ? less : generic;
+        if (cost->getConvertedCost() - take < 1) //can't reduce the mana in that cost to less than one mana
+            take = cost->getConvertedCost() - 1;
+        if (take < 0)
+            take = 0;
+    }
+    //"Equip abilities you activate that target this cost N less" has no one-mana floor.
+    int equipLess = equipTargetReduction();
+    if (equipLess > generic - take)
+        equipLess = generic - take;
+    if (equipLess > 0)
+        take += equipLess;
     if (take <= 0)
         return NULL;
     ManaCost * reduced = NEW ManaCost();
     reduced->copyManaOnly(cost);
     reduced->remove(Constants::MTG_COLOR_ARTIFACT, take);
     return reduced;
+}
+
+//The discount an equip ability gets from its target (abilitycostless(N,eqptarget), Fervent
+//Champion). Before a target is chosen (the click that starts the ability) it is the best discount
+//among the cards it could target, so the ability can start; the chosen target's discount is what
+//is paid.
+int ActivatedAbility::equipTargetReduction()
+{
+    AEquip * eq = dynamic_cast<AEquip *>(this);
+    if (!eq || eq->isReconfiguration || !eq->getActionTc())
+        return 0;
+    TargetChooser * etc = eq->getActionTc();
+    Player * activator = game->currentlyActing();
+    MTGCardInstance * chosen = etc->getNextCardTarget();
+    if (chosen)
+        return chosen->equipTargetCostReduction(activator);
+    if (!activator)
+        return 0;
+    int best = 0;
+    MTGGameZone * bf = activator->game->inPlay;
+    for (size_t i = 0; i < bf->cards.size(); i++)
+    {
+        MTGCardInstance * c = bf->cards[i];
+        if (!c->abilityCostReducers.size() || !etc->canTarget(c))
+            continue;
+        int d = c->equipTargetCostReduction(activator);
+        if (d > best)
+            best = d;
+    }
+    return best;
 }
 
 int ActivatedAbility::activateAbility()

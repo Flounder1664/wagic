@@ -81,6 +81,7 @@ CardPrimitive::CardPrimitive(CardPrimitive * source)
         magicTexts[it->first] = source->magicTexts[it->first];
     spellTargetType = source->spellTargetType;
     targetDiscount = source->targetDiscount;
+    asFlashMaxX = source->asFlashMaxX;
     alias = source->alias;
     grade = source->grade;
 }
@@ -101,6 +102,7 @@ int CardPrimitive::init()
     magicTexts.clear();
     spellTargetType = "";
     targetDiscount = "";
+    asFlashMaxX = -1;
     alias = 0;
     grade = Constants::GRADE_SUPPORTED;
     restrictions = NULL;

@@ -377,4 +377,41 @@ public:
   virtual CounterCost * clone() const;
 };
 
+//{gypair(*|graveyard)}: put two cards from a single graveyard on the bottom of their owner's
+//library (Jotun Grunt's cumulative upkeep, which repeats the cost once per age counter).
+class GraveyardPairBottomCost : public ExtraCost
+{
+public:
+  GraveyardPairBottomCost(TargetChooser * _tc);
+  int chosenStillThere();
+  virtual int setPayment(MTGCardInstance * card);
+  virtual int isPaymentSet();
+  virtual int canPay();
+  virtual int doPay();
+  virtual GraveyardPairBottomCost * clone() const;
+};
+
+//{camong(1/1,-N),creature|mybattlefield}: remove N counters from among the cards the filter matches,
+//one click per counter; a card may be clicked again while it has counters left (Retribution of the
+//Ancients). It keeps its own chooser instead of tc: tc holds each card once, and ExtraCosts would
+//refuse a second click on a card that is already a cost's target.
+class CountersAmongCost : public ExtraCost
+{
+public:
+  Counter * counter;
+  int needed;
+  int total;
+  TargetChooser * amongTc;
+  std::map<MTGCardInstance *, int> reserved;
+  CountersAmongCost(Counter * _counter, TargetChooser * _amongTc);
+  ~CountersAmongCost();
+  int available(MTGCardInstance * card);
+  virtual int setSource(MTGCardInstance * _source);
+  virtual int setPayment(MTGCardInstance * card);
+  virtual int isPaymentSet();
+  virtual int canPay();
+  virtual int doPay();
+  virtual CountersAmongCost * clone() const;
+};
+
 #endif

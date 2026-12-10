@@ -1,0 +1,31 @@
+#Jotun Grunt's cumulative upkeep (one age counter): put two cards from a single graveyard on the
+#bottom of their owner's library. Grizzly Bears (your graveyard) is refused once Hill Giant (the
+#opponent's) is chosen, so Hill Giant and Shock go; Grizzly Bears stays. The Grunt survives.
+[INIT]
+UNTAP
+[PLAYER1]
+inplay:Jotun Grunt
+graveyard:Grizzly Bears
+library:Island,Forest
+[PLAYER2]
+graveyard:Hill Giant,Shock
+library:Mountain
+[DO]
+next
+Jotun Grunt
+Hill Giant
+Grizzly Bears
+Shock
+next
+[ASSERT]
+DRAW
+[PLAYER1]
+inplay:Jotun Grunt
+graveyard:Grizzly Bears
+hand:Forest
+library:Island
+counter:Jotun Grunt=age:1
+[PLAYER2]
+graveyard:
+library:Mountain,Hill Giant,Shock
+[END]

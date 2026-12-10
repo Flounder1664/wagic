@@ -541,6 +541,14 @@ PermanentAbility(observer, _id)
     defaultPlayName = "";
 }
 
+//asflashmaxx=N (Silver Scrutiny): castable as though it had flash if X is N or less. Before X is
+//announced the cast may start (X=0 is always open), and MTGPutInPlayRule::reactToClick caps the
+//X menu at N; once X is announced it must be N or less.
+static bool castsAsFlashByX(MTGCardInstance * card)
+{
+    return card->asFlashMaxX >= 0 && (card->setX == -1 || card->setX <= card->asFlashMaxX);
+}
+
 int MTGPutInPlayRule::isReactingToClick(MTGCardInstance * card, ManaCost *)
 {
     //Emblem / ongoing-effect cards sit in the command zone only to be visible
@@ -604,7 +612,7 @@ int MTGPutInPlayRule::isReactingToClick(MTGCardInstance * card, ManaCost *)
         else
             return 0;
     }
-    else if ((card->hasType(Subtypes::TYPE_INSTANT)) || card->has(Constants::FLASH) || card->has(Constants::ASFLASH) || (card->StackIsEmptyandSorcerySpeed()))
+    else if ((card->hasType(Subtypes::TYPE_INSTANT)) || card->has(Constants::FLASH) || card->has(Constants::ASFLASH) || (card->StackIsEmptyandSorcerySpeed()) || castsAsFlashByX(card))
     {
         if(card->controller()->epic)
             return 0;
@@ -707,6 +715,10 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
             }
         }
         options += discountx;
+        //Cast only through asflashmaxx=N (not at sorcery speed, no flash): X may be at most N.
+        if (card->asFlashMaxX >= 0 && options > card->asFlashMaxX + 1 && !card->hasType(Subtypes::TYPE_INSTANT)
+            && !card->has(Constants::FLASH) && !card->has(Constants::ASFLASH) && !card->StackIsEmptyandSorcerySpeed())
+            options = card->asFlashMaxX + 1;
         //you can set up to 20 for specific X, if you cant afford it, it cancels. I couldnt think of a equation that would 
         //give me the correct amount sorry.
         for (int i = 0; i < options; ++i)

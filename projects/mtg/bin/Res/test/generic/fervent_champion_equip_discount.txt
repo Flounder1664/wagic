@@ -1,0 +1,19 @@
+#Fervent Champion: equip abilities that target it cost {3} less - Behemoth Sledge's {3} equip costs {0}
+#(no one-mana floor), so the {1} in the pool is untouched.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Fervent Champion,Behemoth Sledge
+manapool:{1}
+[PLAYER2]
+[DO]
+Behemoth Sledge
+Fervent Champion
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Fervent Champion,Behemoth Sledge
+manapool:{1}
+pt:Fervent Champion=3/3
+[PLAYER2]
+[END]

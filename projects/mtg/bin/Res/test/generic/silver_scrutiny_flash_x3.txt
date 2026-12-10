@@ -1,0 +1,21 @@
+#Silver Scrutiny cast in the upkeep (not sorcery speed) with X=3: it may be cast as though it had
+#flash because X is 3 or less. Draws 3; {2} of the 5 spare mana is left.
+[INIT]
+UPKEEP
+[PLAYER1]
+hand:Silver Scrutiny
+library:Island,Forest,Mountain,Swamp,Plains
+manapool:{U}{U}{5}
+[PLAYER2]
+[DO]
+Silver Scrutiny
+choice 3
+[ASSERT]
+UPKEEP
+[PLAYER1]
+graveyard:Silver Scrutiny
+hand:Swamp,Mountain,Plains
+library:Island,Forest
+manapool:{2}
+[PLAYER2]
+[END]

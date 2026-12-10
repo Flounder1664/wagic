@@ -372,6 +372,17 @@ ManaCost * ManaCost::parseManaCost(string s, ManaCost * _manaCost, MTGCardInstan
                                 }
                                 manaCost->addExtraCost(NEW TapTargetCost(tc,true,crewPowerNeeded));
                             }
+                            else if(value.substr(0,7) == "camong(")
+                            {//{camong(1/1,-N),filter}: remove N counters from among the cards the filter matches
+                                size_t counter_end = value.find(")", 7);
+                                AbilityFactory abf(g);
+                                Counter * counter = abf.parseCounter(value.substr(7, counter_end - 7), c);
+                                SAFE_DELETE(tc);
+                                size_t target_start = value.find(",", counter_end + 1);
+                                string target = target_start != string::npos ? value.substr(target_start + 1) : "creature|mybattlefield";
+                                manaCost->addExtraCost(NEW CountersAmongCost(counter, tcf.createTargetChooser(target, c)));
+                                break;
+                            }
                             else if(value.find("(") != string::npos)
                             {
                                 size_t counter_start = value.find("(");
@@ -412,6 +423,13 @@ ManaCost * ManaCost::parseManaCost(string s, ManaCost * _manaCost, MTGCardInstan
                         if(value == "unattach")
                         {
                             manaCost->addExtraCost(NEW UnattachCost(c));
+                            break;
+                        }
+                        //{gypair(*|graveyard)}: two cards from a single graveyard to the library bottom.
+                        //Here, not in a case 'g': that would take the {g/u} hybrid symbols.
+                        if (value.substr(0,7) == "gypair(")
+                        {
+                            manaCost->addExtraCost(NEW GraveyardPairBottomCost(tc));
                             break;
                         }
                         int intvalue = atoi(value.c_str());

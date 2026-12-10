@@ -78,6 +78,11 @@ int MTGAllCards::processConfLine(string &s, MTGCard *card, CardPrimitive * primi
             if (!primitive) primitive = NEW CardPrimitive();
             primitive->alias = atoi(val.c_str());
         }
+        else if (key == "asflashmaxx")
+        { //asflashmaxx=N: may be cast as though it had flash if X is N or less (Silver Scrutiny)
+            if (!primitive) primitive = NEW CardPrimitive();
+            primitive->asFlashMaxX = atoi(val.c_str());
+        }
         else if (key == "abilities")
         {
             if (!primitive) primitive = NEW CardPrimitive();

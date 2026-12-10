@@ -10076,8 +10076,8 @@ GenericTargetAbility::~GenericTargetAbility()
 
 //Alter Cost
 //abilitycostless
-AAbilityCostLess::AAbilityCostLess(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target, string amount, bool nonMana) :
-    MTGAbility(observer, id, source, target), amount(amount), nonMana(nonMana), granter(source)
+AAbilityCostLess::AAbilityCostLess(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target, string amount, bool nonMana, bool equipTarget) :
+    MTGAbility(observer, id, source, target), amount(amount), nonMana(nonMana), equipTarget(equipTarget), granter(source)
 {
 }
 

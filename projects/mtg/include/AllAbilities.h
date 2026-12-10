@@ -6314,8 +6314,9 @@ class AAbilityCostLess: public MTGAbility
 public:
     string amount;
     bool nonMana;
+    bool equipTarget; //abilitycostless(N,eqptarget): equip abilities that target this card cost less (Fervent Champion)
     MTGCardInstance * granter; //the card the effect comes from: a lord repoints source to each card it covers
-    AAbilityCostLess(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target, string amount, bool nonMana);
+    AAbilityCostLess(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target, string amount, bool nonMana, bool equipTarget = false);
     int currentAmount();
     int addToGame();
     int destroy();

@@ -1,0 +1,19 @@
+#Silver Scrutiny at sorcery speed is not capped: X=5 draws 5.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Silver Scrutiny
+library:Island,Forest,Mountain,Swamp,Plains
+manapool:{U}{U}{5}
+[PLAYER2]
+[DO]
+Silver Scrutiny
+choice 5
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Silver Scrutiny
+hand:Island,Forest,Mountain,Swamp,Plains
+manapool:{0}
+[PLAYER2]
+[END]

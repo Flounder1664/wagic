@@ -1,0 +1,34 @@
+#Retribution of the Ancients X=2: one +1/+1 counter each from Grizzly Bears and Llanowar Elves.
+#The second click on Grizzly Bears is refused (its only counter is already set aside), so the
+#Elves click pays the cost and Hill Giant is the target.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Retribution of the Ancients,Grizzly Bears,Llanowar Elves
+hand:Battlegrowth,Battlegrowth
+manapool:{G}{G}{B}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Battlegrowth
+Grizzly Bears
+Battlegrowth
+Llanowar Elves
+Retribution of the Ancients
+choice 1
+Grizzly Bears
+Grizzly Bears
+Llanowar Elves
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Retribution of the Ancients,Grizzly Bears,Llanowar Elves
+graveyard:Battlegrowth,Battlegrowth
+manapool:{0}
+pt:Grizzly Bears=2/2
+pt:Llanowar Elves=1/1
+[PLAYER2]
+inplay:Hill Giant
+pt:Hill Giant=1/1
+[END]

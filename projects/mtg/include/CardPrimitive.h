@@ -72,6 +72,7 @@ public:
     int alias;
     int grade;   // Constants::GRADE_* — persisted implementation grade (file default + grade= override)
     string spellTargetType;
+    int asFlashMaxX; //asflashmaxx=N: may be cast as though it had flash if X is N or less; -1 = no such rule
     string targetDiscount; //"{N} filter": this spell costs {N} less to cast if it targets something matching filter
     int power;
     int toughness;

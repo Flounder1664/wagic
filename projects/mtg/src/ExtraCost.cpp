@@ -1849,6 +1849,209 @@ CounterCost::~CounterCost()
     SAFE_DELETE(counter);
 }
 
+//two cards from a single graveyard to the bottom of their owner's library
+GraveyardPairBottomCost::GraveyardPairBottomCost(TargetChooser * _tc) :
+ExtraCost("Put two cards from one graveyard on the bottom of the library", _tc)
+{
+    if (tc)
+    {
+        tc->maxtargets = 2;
+        tc->targetMin = false;
+    }
+}
+
+GraveyardPairBottomCost * GraveyardPairBottomCost::clone() const
+{
+    GraveyardPairBottomCost * ec = NEW GraveyardPairBottomCost(*this);
+    if (tc)
+        ec->tc = tc->clone();
+    return ec;
+}
+
+//How many chosen cards are still in a graveyard, dropping any that have left.
+int GraveyardPairBottomCost::chosenStillThere()
+{
+    if (!tc)
+        return 0;
+    int n = 0;
+    vector<Targetable*> chosen = tc->getTargetsFrom();
+    for (size_t i = 0; i < chosen.size(); i++)
+    {
+        MTGCardInstance * t = dynamic_cast<MTGCardInstance *>(chosen[i]);
+        if (t && t->owner && t->owner->game->graveyard->hasCard(t))
+            n++;
+        else if (t)
+        {
+            tc->removeTarget(t);
+            if (target == t)
+                target = NULL;
+        }
+    }
+    return n;
+}
+
+int GraveyardPairBottomCost::setPayment(MTGCardInstance * card)
+{
+    if (!tc || !card || !card->owner || !card->owner->game->graveyard->hasCard(card))
+        return 0;
+    if (chosenStillThere() >= 2)
+        return 0;
+    vector<Targetable*> chosen = tc->getTargetsFrom();
+    MTGCardInstance * first = chosen.size() ? dynamic_cast<MTGCardInstance *>(chosen[0]) : NULL;
+    if (first && first->owner != card->owner)
+        return 0; //both from a single graveyard
+    if (first == card)
+        return 0;
+    if (!tc->addTarget(card))
+        return 0;
+    target = card;
+    return 1;
+}
+
+int GraveyardPairBottomCost::isPaymentSet()
+{
+    return chosenStillThere() >= 2;
+}
+
+int GraveyardPairBottomCost::canPay()
+{
+    if (!source)
+        return 0;
+    if (isPaymentSet())
+        return 1;
+    GameObserver * g = source->getObserver();
+    for (int p = 0; p < 2; p++)
+        if (g->players[p]->game->graveyard->cards.size() >= 2)
+            return 1;
+    return 0;
+}
+
+//ExtraCosts::doPay calls this once for each chosen card, as target.
+int GraveyardPairBottomCost::doPay()
+{
+    MTGCardInstance * card = target;
+    target = NULL;
+    if (!card || !card->owner || !card->owner->game->graveyard->hasCard(card))
+        return 0;
+    MTGCardInstance * moved = card->owner->game->putInLibrary(card);
+    if (moved)
+    {
+        MTGLibrary * library = moved->owner->game->library;
+        vector<MTGCardInstance *> newOrder;
+        newOrder.push_back(moved);
+        for (size_t k = 0; k < library->cards.size(); ++k)
+            if (library->cards[k] != moved)
+                newOrder.push_back(library->cards[k]);
+        library->cards = newOrder;
+    }
+    return 1;
+}
+
+//remove N counters from among several cards
+CountersAmongCost::CountersAmongCost(Counter * _counter, TargetChooser * _amongTc) :
+ExtraCost("Remove counters", NULL), counter(_counter), total(0), amongTc(_amongTc)
+{
+    needed = counter && counter->nb < 0 ? -counter->nb : 1;
+    if (amongTc)
+        amongTc->targetter = NULL;
+    std::ostringstream s;
+    s << "Remove " << needed << " counter" << (needed > 1 ? "s" : "") << " from among your cards";
+    mCostRenderString = s.str();
+}
+
+CountersAmongCost * CountersAmongCost::clone() const
+{
+    CountersAmongCost * ec = NEW CountersAmongCost(*this);
+    ec->amongTc = amongTc ? amongTc->clone() : NULL;
+    ec->counter = counter ? NEW Counter(counter->target, counter->name.c_str(), counter->power, counter->toughness) : NULL;
+    if (ec->counter)
+        ec->counter->nb = counter->nb;
+    return ec;
+}
+
+CountersAmongCost::~CountersAmongCost()
+{
+    SAFE_DELETE(counter);
+    SAFE_DELETE(amongTc);
+}
+
+int CountersAmongCost::setSource(MTGCardInstance * _source)
+{
+    source = _source;
+    target = NULL; //no single target: see the class comment
+    if (amongTc)
+    {
+        amongTc->source = _source;
+        amongTc->targetter = NULL;
+        amongTc->Owner = source->controller();
+    }
+    return 1;
+}
+
+//Counters of the kind on card that are not yet set aside for this payment.
+int CountersAmongCost::available(MTGCardInstance * card)
+{
+    if (!card || !counter || !amongTc || !amongTc->canTarget(card, true))
+        return 0;
+    Counter * c = card->counters->hasCounter(counter->name.c_str(), counter->power, counter->toughness);
+    int have = c ? c->nb : 0;
+    std::map<MTGCardInstance *, int>::iterator it = reserved.find(card);
+    if (it != reserved.end())
+        have -= it->second;
+    return have > 0 ? have : 0;
+}
+
+int CountersAmongCost::setPayment(MTGCardInstance * card)
+{
+    if (total >= needed || !available(card))
+        return 0;
+    reserved[card]++;
+    total++;
+    return 1;
+}
+
+int CountersAmongCost::isPaymentSet()
+{
+    return total >= needed;
+}
+
+int CountersAmongCost::canPay()
+{
+    if (total >= needed)
+        return 1;
+    if (!source)
+        return 0;
+    GameObserver * g = source->getObserver();
+    int count = total;
+    for (int p = 0; p < 2; p++)
+    {
+        MTGGameZone * z = g->players[p]->game->inPlay;
+        for (size_t i = 0; i < z->cards.size(); i++)
+            count += available(z->cards[i]);
+    }
+    return count >= needed;
+}
+
+int CountersAmongCost::doPay()
+{
+    if (total < needed)
+        return 0;
+    for (std::map<MTGCardInstance *, int>::iterator it = reserved.begin(); it != reserved.end(); ++it)
+    {
+        MTGCardInstance * card = it->first;
+        int removed = 0;
+        for (int i = 0; i < it->second; i++)
+            if (card->counters->removeCounter(counter->name.c_str(), counter->power, counter->toughness))
+                removed++;
+        WEvent * w = NEW WEventTotalCounters(card->counters, counter->name.c_str(), counter->power, counter->toughness, false, true, removed, true, source);
+        dynamic_cast<WEventTotalCounters*>(w)->targetCard = card->counters->target;
+        card->getObserver()->receiveEvent(w);
+    }
+    reserved.clear();
+    total = 0;
+    return 1;
+}
+
 //
 //Container
 //

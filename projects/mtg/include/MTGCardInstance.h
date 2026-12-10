@@ -238,6 +238,7 @@ public:
     //that much less, never below one mana. Pointers to live AAbilityCostLess objects, which unregister.
     vector<MTGAbility *> abilityCostReducers;
     int abilityCostReduction(bool manaAbility);
+    int equipTargetCostReduction(Player * activator);
     MTGCardInstance * myPair;
     MTGCardInstance * createSnapShot();
     MTGCardInstance * storedSourceCard;
