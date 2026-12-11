@@ -1,0 +1,19 @@
+#Galadhrim Brigade with squad paid twice: two token copies enter. Each Brigade gets +1/+1 from
+#each of the other two, so all are 4/4; {2}{G} + 2 x {1}{G} = 7 of the 8 mana.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Galadhrim Brigade
+manapool:{G}{G}{G}{G}{G}{G}{G}{G}
+[PLAYER2]
+[DO]
+Galadhrim Brigade
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Galadhrim Brigade,Galadhrim Brigade,Galadhrim Brigade
+pt:Galadhrim Brigade=4/4
+manapool:{G}
+[PLAYER2]
+[END]

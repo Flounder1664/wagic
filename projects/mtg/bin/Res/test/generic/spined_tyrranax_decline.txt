@@ -1,0 +1,18 @@
+#Spined Tyrranax: decline the {2}{G} payment at the beginning of combat - Grizzly Bears stays 2/2
+#with no counter, and no land is tapped.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Spined Tyrranax,Grizzly Bears,Forest,Mountain,Swamp
+[PLAYER2]
+[DO]
+next
+choice 1
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+inplay:Spined Tyrranax,Grizzly Bears,Forest,Mountain,Swamp
+pt:Grizzly Bears=2/2
+manapool:{0}
+[PLAYER2]
+[END]

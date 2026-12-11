@@ -165046,3 +165046,42 @@ subtype=Zombie
 power=2
 toughness=2
 [/card]
+[card]
+name=Galadhrim Brigade
+kicker=multi{1}{G}
+auto=if paid(kicker) then thisforeach(variable{kicked}>0) clone
+auto=lord(other elf|myBattlefield) 1/1
+text=Squad {1}{G} (As an additional cost to cast this spell, you may pay {1}{G} any number of times. When this creature enters, create that many tokens that are copies of it.) -- Other Elves you control get +1/+1.
+mana={2}{G}
+type=Creature
+subtype=Elf Soldier
+power=2
+toughness=2
+[/card]
+[card]
+name=Arboreal Alliance
+auto=create(Treefolk:Creature Treefolk:X/X:green:tnum.=113104)
+auto=@combat(attacking) source(elf|myBattlefield) turnLimited:_POPULATE_
+text=When Arboreal Alliance enters, create an X/X green Treefolk creature token. -- Whenever you attack with one or more Elves, populate. (Create a token that's a copy of a creature token you control.)
+mana={X}{G}{G}
+type=Enchantment
+[/card]
+[card]
+name=Spined Tyrranax
+auto=@each my combatbegins:pay({2}{G}):name(Counter and trample) target(creature) transforms((,newability[counter(1/1)],trample)) ueot
+text=At the beginning of combat on your turn, you may pay {2}{G}. When you do, put a +1/+1 counter on target creature. That creature gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)
+mana={4}{G}
+type=Creature
+subtype=Dinosaur Beast
+power=5
+toughness=5
+[/card]
+[card]
+name=Treefolk
+grade=borderline
+type=Creature
+subtype=Treefolk
+power=*
+toughness=*
+color=green
+[/card]

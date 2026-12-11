@@ -1,0 +1,22 @@
+#Spined Tyrranax: at the beginning of combat, pay {2}{G} (Forest, Mountain, Swamp) to put a +1/+1 counter on
+#Grizzly Bears (3/3) and give it trample.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Spined Tyrranax,Grizzly Bears,Forest,Mountain,Swamp
+[PLAYER2]
+[DO]
+next
+choice 0
+Forest
+Mountain
+Swamp
+Grizzly Bears
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+inplay:Spined Tyrranax,Grizzly Bears,Forest,Mountain,Swamp
+pt:Grizzly Bears=3/3
+manapool:{0}
+[PLAYER2]
+[END]
