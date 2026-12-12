@@ -340,7 +340,10 @@ int GameObserver::cancelCurrentAction()
         waiting->getManaCost()->remove(Constants::MTG_COLOR_ARTIFACT, waiting->setX);
         waiting->getManaCost()->add(Constants::NB_Colors, 1);
         waiting->setX = -1;
+        waiting->costBeforeX = -1;
     }
+    if (targetChooser && targetChooser->source && targetChooser->source == cardWaitingForTargets)
+        cardWaitingForTargets->forgetX(); //the player will choose X again
     SAFE_DELETE(targetChooser);
     return mLayers->actionLayer()->cancelCurrentAction();
 }

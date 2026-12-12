@@ -753,6 +753,7 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
     //then, and adding it again charged X twice (Banefire with {3}{R} could only be cast for X=1).
     if (card->setX > -1 && (cost->hasX() || cost->hasSpecificX()))
     {
+        card->costBeforeX = cost->getCost(Constants::MTG_COLOR_ARTIFACT);
         ManaCost * Xcost = NEW ManaCost();
         Xcost->copy(cost);
         Xcost->add(Constants::MTG_COLOR_ARTIFACT, card->setX);
