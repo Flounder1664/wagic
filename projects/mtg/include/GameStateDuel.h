@@ -206,6 +206,19 @@ private:
     int OpponentsDeckid;
     string musictrack;
 
+    // Rematch support: the decks loaded for the current game, replayed by "Rematch (same decks)"
+    struct RematchDeck
+    {
+        bool valid;
+        PlayerType type;
+        int number;
+        bool premade;
+    };
+    RematchDeck rematchDecks[2];
+    int gameOverChoice; // item picked in the end-of-game menu, acted upon once the menu is closed
+    void loadPlayerDeck(int playerId, PlayerType playerType = PLAYER_TYPE_HUMAN, int decknb = 0, bool premade = false);
+    void restartDuel(bool sameDecks);
+
     bool MusicExist(string FileName);
     void ConstructOpponentMenu(); //loads the opponentMenu if it doesn't exist
     void initScroller();
@@ -300,6 +313,8 @@ public:
         MENUITEM_CONFIRM_SELECT_ALL = -35,
         MENUITEM_RANDOM_AI_LEAST_PLAYED = -36,
         MENUITEM_KEEP_HAND = -37,
+        MENUITEM_REMATCH = -38,
+        MENUITEM_NEW_DUEL = -39,
         MENUITEM_MORE_INFO = kInfoMenuID
     };
 
