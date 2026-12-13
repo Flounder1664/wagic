@@ -9849,7 +9849,7 @@ int AManaProducer::resolve()
         source->getProducedMana()->copy(output);
         WEventCardManaProduced * ev = NEW WEventCardManaProduced(source);
         if(ev)
-            source->getObserver()->receiveEvent(ev);
+            (source->getObserver() ? source->getObserver() : game)->receiveEvent(ev); //a card that knows no game: the ability does
     }
 
     if(andAbility)
