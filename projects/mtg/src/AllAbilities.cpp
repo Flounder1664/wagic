@@ -683,6 +683,10 @@ void MTGScryCards::Update(float dt)
         return;
     if (game->mLayers->actionLayer()->menuObject)
         return;
+    //Another ability of the card is still asking for its target (Plunge into Winter taps a creature,
+    //then scries). Starting now marked the scry as begun without opening it, and it was lost.
+    if (!initCD && !revealDisplay && game->mLayers->actionLayer()->getCurrentTargetChooser())
+        return;
     if (!source->getObserver()->mLayers->actionLayer()->getCurrentTargetChooser() && !revealDisplay && !initCD)
     {
         WParsedInt nbCardP(number, NULL, source);

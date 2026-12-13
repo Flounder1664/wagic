@@ -1,0 +1,24 @@
+#Plunge into Winter declining the tap ("up to one"): Grizzly Bears stays untapped; still scry, then draw.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Plunge into Winter
+library:Forest,Island,Swamp
+manapool:{1}{W}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Plunge into Winter
+choice 1
+revealdone
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Plunge into Winter
+hand:Island
+library:Swamp,Forest
+manapool:{0}
+[PLAYER2]
+inplay:Grizzly Bears
+tappedinplay:0
+[END]

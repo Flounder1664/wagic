@@ -47683,7 +47683,7 @@ toughness=1
 [card]
 name=Gnawing Crescendo
 auto=all(creature|myBattlefield) 2/0
-auto=emblem transforms((,newability[@movedto(creature[-token]|graveyard) from(mybattlefield):create(rat:creature rat:1/1:black:cantblock)])) ueot
+auto=emblem transforms((,newability[@movedto(creature[-token]|graveyard) from(mybattlefield):create(rat:creature rat:1/1:black:cantblock:tnum.=629632)])) ueot
 text=Creatures you control get +2/+0 until end of turn. Whenever a nontoken creature you control dies this turn, create a 1/1 black Rat creature token with "This creature can't block."
 mana={2}{R}
 type=Instant
@@ -79949,7 +79949,7 @@ toughness=2
 [/card]
 [card]
 name=Occult Epiphany
-auto=emblem transforms((,newability[@discarded(creature|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying)],newability[@discarded(land|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying)],newability[@discarded(planeswalker|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying)],newability[@discarded(artifact[-creature;-land]|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying)],newability[@discarded(enchantment[-creature;-land]|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying)],newability[@discarded(kindred|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying)],newability[@discarded(instant|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying)],newability[@discarded(sorcery|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying)])) ueot
+auto=emblem transforms((,newability[@discarded(creature|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying^tnum.=546978)],newability[@discarded(land|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying^tnum.=546978)],newability[@discarded(planeswalker|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying^tnum.=546978)],newability[@discarded(artifact[-creature;-land]|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying^tnum.=546978)],newability[@discarded(enchantment[-creature;-land]|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying^tnum.=546978)],newability[@discarded(kindred|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying^tnum.=546978)],newability[@discarded(instant|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying^tnum.=546978)],newability[@discarded(sorcery|myhand) turnlimited:name(Create spirit) token(Spirit^Creature Spirit^1/1^white^flying^tnum.=546978)])) ueot
 auto=draw:x controller && all(this|mystack) transforms((,newability[name(Discard cards) target(<x>*|myhand) reject])) oneshot
 text=Draw X cards, then discard X cards. Create a 1/1 white Spirit creature token with flying for each card type among cards discarded this way.
 mana={X}{U}
@@ -165018,6 +165018,7 @@ type=Sorcery
 [/card]
 [card]
 name=Pulsar Squadron Ace
+#VERIFIED IN GAME 2026-12-13 (John, scenario queue): reveal window shows the top five, taking a Spacecraft puts it in hand, declining gives the +1/+1 counter.
 auto=name(Look top 5 cards) reveal:5 optionone name(Reveal a Spacecraft) target(<upto:1>spacecraft|reveal) bottomoflibrary and!( becomes(tobecast) ueot )! optiononeend optiontwo name(Put the rest on the bottom) all(*|reveal) bottomoflibrary optiontwoend afterrevealed if type(tobecast|mylibrary)~equalto~0 then counter(1/1) else all(tobecast|mylibrary) moveto(hand) afterrevealedend revealend
 text=When this creature enters, look at the top five cards of your library. You may reveal a Spacecraft card from among them and put it into your hand. Put the rest on the bottom of your library in a random order. If you didn't put a card into your hand this way, put a +1/+1 counter on this creature.
 mana={1}{W}
@@ -165028,7 +165029,8 @@ toughness=2
 [/card]
 [card]
 name=Goblin Negotiation
-autostack=emblem transforms((,newability[@damaged(creature|battlefield) from(sorcery[Goblin Negotiation]|*) once:name(Create Goblins) _GOBLINTOKEN_*excessdamage])) ueot
+#VERIFIED IN GAME 2026-12-13 (John, scenario queue): X prompt, target list and excess-damage Goblin; token picture failed and was fixed, retest queued.
+autostack=emblem transforms((,newability[@damaged(creature|battlefield) from(sorcery[Goblin Negotiation]|*) once:name(Create Goblins) create(Goblin:Creature Goblin:1/1:red:tnum.=679165)*excessdamage])) ueot
 auto=damage:X target(creature)
 text=Goblin Negotiation deals X damage to target creature. Create a number of 1/1 red Goblin creature tokens equal to the amount of excess damage dealt to that creature this way.
 mana={X}{R}{R}
@@ -165036,6 +165038,7 @@ type=Sorcery
 [/card]
 [card]
 name=Undead Sprinter
+#VERIFIED IN GAME 2026-12-13 (John, scenario queue): graveyard cast offered only after a non-Zombie creature died; enters 3/3.
 abilities=trample,haste
 autograveyard=this(variable{bothalldeadcreatureminusbothalldeadzombieminusend}>0) canPlayFromGraveyard
 auto=if gravecast then counter(1/1)
@@ -165048,6 +165051,7 @@ toughness=2
 [/card]
 [card]
 name=Galadhrim Brigade
+#VERIFIED IN GAME 2026-12-13 (John, scenario queue): squad paid twice from the menu makes three 4/4 Brigades.
 kicker=multi{1}{G}
 auto=if paid(kicker) then thisforeach(variable{kicked}>0) clone
 auto=lord(other elf|myBattlefield) 1/1
@@ -165060,6 +165064,7 @@ toughness=2
 [/card]
 [card]
 name=Arboreal Alliance
+#VERIFIED IN GAME 2026-12-13 (John, scenario queue): X=3 Treefolk with its picture; populate on an Elf attack copies it.
 auto=create(Treefolk:Creature Treefolk:X/X:green:tnum.=113104)
 auto=@combat(attacking) source(elf|myBattlefield) turnLimited:_POPULATE_
 text=When Arboreal Alliance enters, create an X/X green Treefolk creature token. -- Whenever you attack with one or more Elves, populate. (Create a token that's a copy of a creature token you control.)
@@ -165068,6 +165073,7 @@ type=Enchantment
 [/card]
 [card]
 name=Spined Tyrranax
+#VERIFIED IN GAME 2026-12-13 (John, scenario queue): beginning-of-combat payment, target choice, and trample damage through a block.
 auto=@each my combatbegins:pay({2}{G}):name(Counter and trample) target(creature) transforms((,newability[counter(1/1)],trample)) ueot
 text=At the beginning of combat on your turn, you may pay {2}{G}. When you do, put a +1/+1 counter on target creature. That creature gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)
 mana={4}{G}
@@ -165087,6 +165093,7 @@ color=green
 [/card]
 [card]
 name=Hell to Pay
+#VERIFIED IN GAME 2026-12-13 (John, scenario queue): X prompt; tapped Treasures with their picture.
 autostack=emblem transforms((,newability[@damaged(creature|battlefield) from(sorcery[Hell to Pay]|*) once:name(Create tapped Treasures) token(Treasure)*excessdamage and!( tap(noevent) )!])) ueot
 auto=damage:X target(creature)
 text=Hell to Pay deals X damage to target creature. Create a number of tapped Treasure tokens equal to the amount of excess damage dealt to that creature this way.
@@ -165095,8 +165102,7 @@ type=Sorcery
 [/card]
 [card]
 name=Plunge into Winter
-target=<upto:1>creature
-auto=tap
+auto=may name(Tap a creature) target(creature) tap
 auto=name(Scry 1 and draw) scry:1 scrycore delayed dontshow draw:1 controller scrycoreend scryend
 text=Tap up to one target creature. Scry 1, then draw a card.
 mana={1}{W}
@@ -165104,6 +165110,7 @@ type=Instant
 [/card]
 [card]
 name=A Realm Reborn
+#VERIFIED IN GAME 2026-12-13 (John, scenario queue): a creature offers all five colours.
 auto=lord(other *|myBattlefield) transforms((,newability[{T}:Add{G}],newability[{T}:Add{R}],newability[{T}:Add{U}],newability[{T}:Add{B}],newability[{T}:Add{W}]))
 text=Other permanents you control have "{T}: Add one mana of any color."
 mana={4}{G}{G}
@@ -165111,6 +165118,7 @@ type=Enchantment
 [/card]
 [card]
 name=Mona Lisa, Science Geek
+#VERIFIED IN GAME 2026-12-13 (John, scenario queue): mana menu offers all five colours.
 abilities=reach
 auto={T}:thisforeach(power>=1) Add{G}
 auto={T}:thisforeach(power>=1) Add{R}
@@ -165126,6 +165134,7 @@ toughness=3
 [/card]
 [card]
 name=First Responder
+#VERIFIED IN GAME 2026-12-13 (John, scenario queue): end-step prompt offers other creatures only; counters equal the returned creature's power.
 abilities=vigilance
 auto=@each my endofturn:name(Return a creature) pay[[{H(other creature|myBattlefield)}]] name(Return a creature) counter(1/1,storedpower)
 text=Vigilance -- At the beginning of your end step, you may return another creature you control to its owner's hand, then put a number of +1/+1 counters equal to that creature's power on this creature.
