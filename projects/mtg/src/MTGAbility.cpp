@@ -2750,6 +2750,14 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
     if (found != string::npos && storedPayString.empty())
     {
         vector<string> splitMayPaystr = parseBetween(s, "pay[[", " ", true);
+        //A cost with a space in it ("pay[[{H(other creature|myBattlefield)}]]", First Responder) was
+        //cut at that space, and what was left cost nothing. Split after its closing brackets instead.
+        size_t payEnd = s.find("]] ", found);
+        if(splitMayPaystr.size() && payEnd != string::npos && s.find(" ", found) < payEnd)
+        {
+            splitMayPaystr[1] = s.substr(found + 5, payEnd + 2 - (found + 5));
+            splitMayPaystr[2] = s.substr(payEnd + 3);
+        }
         if(splitMayPaystr.size())
         {
             storedPayString.append(splitMayPaystr[2]);

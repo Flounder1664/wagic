@@ -165085,3 +165085,53 @@ power=*
 toughness=*
 color=green
 [/card]
+[card]
+name=Hell to Pay
+autostack=emblem transforms((,newability[@damaged(creature|battlefield) from(sorcery[Hell to Pay]|*) once:name(Create tapped Treasures) token(Treasure)*excessdamage and!( tap(noevent) )!])) ueot
+auto=damage:X target(creature)
+text=Hell to Pay deals X damage to target creature. Create a number of tapped Treasure tokens equal to the amount of excess damage dealt to that creature this way.
+mana={X}{R}
+type=Sorcery
+[/card]
+[card]
+name=Plunge into Winter
+target=<upto:1>creature
+auto=tap
+auto=name(Scry 1 and draw) scry:1 scrycore delayed dontshow draw:1 controller scrycoreend scryend
+text=Tap up to one target creature. Scry 1, then draw a card.
+mana={1}{W}
+type=Instant
+[/card]
+[card]
+name=A Realm Reborn
+auto=lord(other *|myBattlefield) transforms((,newability[{T}:Add{G}],newability[{T}:Add{R}],newability[{T}:Add{U}],newability[{T}:Add{B}],newability[{T}:Add{W}]))
+text=Other permanents you control have "{T}: Add one mana of any color."
+mana={4}{G}{G}
+type=Enchantment
+[/card]
+[card]
+name=Mona Lisa, Science Geek
+abilities=reach
+auto={T}:thisforeach(power>=1) Add{G}
+auto={T}:thisforeach(power>=1) Add{R}
+auto={T}:thisforeach(power>=1) Add{U}
+auto={T}:thisforeach(power>=1) Add{B}
+auto={T}:thisforeach(power>=1) Add{W}
+text=Reach -- {T}: Add X mana of any one color, where X is Mona Lisa's power.
+mana={2}{G}
+type=Legendary Creature
+subtype=Lizard Mutant
+power=1
+toughness=3
+[/card]
+[card]
+name=First Responder
+abilities=vigilance
+auto=@each my endofturn:name(Return a creature) pay[[{H(other creature|myBattlefield)}]] name(Return a creature) counter(1/1,storedpower)
+text=Vigilance -- At the beginning of your end step, you may return another creature you control to its owner's hand, then put a number of +1/+1 counters equal to that creature's power on this creature.
+mana={3}{G}
+type=Creature
+subtype=Ogre Citizen
+power=3
+toughness=3
+[/card]

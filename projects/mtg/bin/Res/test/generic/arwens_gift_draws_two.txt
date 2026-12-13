@@ -1,0 +1,20 @@
+#Arwen's Gift: scry 2, then draw TWO cards. The "dontshow" scry ran its follow-up twice when the
+#window closed with nothing left to choose, so this drew four.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Arwen's Gift
+library:Forest,Island,Swamp,Mountain,Plains,Hill Giant
+manapool:{3}{U}
+[PLAYER2]
+[DO]
+Arwen's Gift
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Arwen's Gift
+hand:Swamp,Mountain
+library:Hill Giant,Plains,Forest,Island
+manapool:{0}
+[PLAYER2]
+[END]

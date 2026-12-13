@@ -116,6 +116,7 @@ public:
     int nbCard;
     bool delayed;
     bool dontRevealAfter;
+    bool ignoreInput;
     int revealTopAmount;
     string delayedAbilityString;
     string abilityString;

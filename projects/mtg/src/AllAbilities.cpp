@@ -657,6 +657,7 @@ MTGScryCards::MTGScryCards(GameObserver* observer, int _id, MTGCardInstance * ca
     }
 
     abilityOne = "name(Place on top) target(<anyamount>*|myreveal) moveto(mylibrary)";
+    ignoreInput = false;
     delayed = coreAbility.find("delayed") != string::npos;
     dontRevealAfter = coreAbility.find("dontshow") != string::npos;
     if(dontRevealAfter)
@@ -721,7 +722,12 @@ void MTGScryCards::initDisplay(int value)
             }
         } while (RevealZone->cards.size());  
 
+        //This update reaches our own Render, where an AI's window presses "done" by itself: the close
+        //already in progress ran a second time inside it, and so did the delayed ability (Arwen's
+        //Gift drew four for an AI). Ignore presses until the display is rebuilt.
+        ignoreInput = true;
         game->Update(0);
+        ignoreInput = false;
         revealDisplay = NULL;
         game->OpenedDisplay = revealDisplay;
     }
@@ -813,6 +819,8 @@ void MTGScryCards::Render()
 
 bool MTGScryCards::CheckUserInput(JButton key)
 {
+    if (ignoreInput)
+        return false;
     //DO NOT REFACTOR BELOW
     TargetChooser * tc = this->observer->mLayers->actionLayer()->getCurrentTargetChooser();
     if (this->source->controller()->isAI())

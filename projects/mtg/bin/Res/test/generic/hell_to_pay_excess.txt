@@ -1,0 +1,22 @@
+#Hell to Pay X=4 on Grizzly Bears (2/2): 2 excess damage makes two TAPPED Treasures.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hell to Pay
+manapool:{R}{4}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Hell to Pay
+choice 4
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Hell to Pay
+inplay:*,*
+tappedinplay:2
+manapool:{0}
+[PLAYER2]
+graveyard:Grizzly Bears
+[END]
