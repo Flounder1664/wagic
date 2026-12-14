@@ -1,0 +1,27 @@
+#Disorder in the Court X=2: two Clues
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Disorder in the Court
+manapool:{2}{W}{U}
+life:20
+[PLAYER2]
+inplay:Grizzly Bears,Llanowar Elves
+life:20
+[DO]
+Disorder in the Court
+menu! 2
+Grizzly Bears
+Llanowar Elves
+Disorder in the Court
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Disorder in the Court
+inplay:*,*
+manapool:{0}
+life:20
+[PLAYER2]
+exile:Grizzly Bears,Llanowar Elves
+life:20
+[END]

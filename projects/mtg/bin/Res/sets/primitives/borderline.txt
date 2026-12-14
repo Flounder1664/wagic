@@ -16237,7 +16237,7 @@ type=Sorcery
 [/card]
 [card]
 name=By Force
-target=<upto:X>artifact
+target=<prex>artifact
 auto=destroy
 text=Destroy X target artifacts.
 mana={X}{R}
@@ -29796,7 +29796,7 @@ toughness=2
 name=Disorder in the Court
 target=<prex>creature|battlefield
 auto=moveto(exile) and!( transforms((,newability[@each end:name(Return tapped) moveto(ownerbattlefield) and!( tap(noevent) )!])) ueot )!
-auto=_CLUE_
+auto=token(Clue)*X
 text=Exile X target creatures, then investigate X times. Return the exiled cards to the battlefield tapped under their owners' control at the beginning of the next end step. (To investigate, create a colorless Clue artifact token with "{2}, Sacrifice this artifact: Draw a card.")
 mana={X}{W}{U}
 type=Instant
@@ -53112,7 +53112,7 @@ type=Sorcery
 [/card]
 [card]
 name=Hearts on Fire
-target=<upto:2>creature
+target=<1upto:2>creature
 auto=2/1
 text=One or two target creatures each get +2/+1 until end of turn.
 mana={1}{R}
@@ -69635,7 +69635,7 @@ toughness=3
 [/card]
 [card]
 name=Mabel's Mettle
-target=<upto:2>creature
+target=<1upto:2>creature
 auto=1/1
 auto=becomes(MabelsMettle) ueot
 auto=target(creature[MabelsMettle]) 1/1 ueot
@@ -112181,7 +112181,7 @@ toughness=2
 [/card]
 [card]
 name=Succumb to the Cold
-target=<upto:2>creature|opponentBattlefield
+target=<1upto:2>creature|opponentBattlefield
 auto=transforms((,newability[tap],newability[counter(0/0.1.Stun)])) oneshot
 text=Tap one or two target creatures an opponent controls. Put a stun counter on each of them. (If a permanent with a stun counter would become untapped, remove one from it instead.)
 mana={2}{U}
@@ -134510,7 +134510,7 @@ abilities=altflash
 note=Sneak's payment is the H(...) extra cost, BounceTargetCost. An older note blamed {n} (Ninja), which really does hard-require MTG_PHASE_COMBATBLOCKERS (ExtraCost.cpp:1115) and made these uncastable; BounceTargetCost overrides only doPay() and inherits the ungated base canPay(), so no engine change was needed.
 other={1}{W}{H(creature[attacking&-blocked]|myBattlefield)} name(Sneak)
 otherrestriction=during battle,type(creature[attacking&-blocked]|mybattlefield)~morethan~0
-target=<upto:2>creature[manacost<=3]|mygraveyard
+target=<1upto:2>creature[manacost<=3]|mygraveyard
 auto=moveTo(myBattlefield)
 text=Sneak {1}{W} -- Return one or two target creature cards each with mana value 3 or less from your graveyard to the battlefield.
 mana={3}{W}
@@ -154386,7 +154386,7 @@ toughness=2
 [card]
 name=Common Goal
 #2026-11-19 Star Trek batch 2: written from existing working forms.
-target=<upto:2>creature|mybattlefield
+target=<1upto:2>creature|mybattlefield
 auto=transforms((,newability[target(creature|opponentbattlefield) dynamicability<!powerstrike!>])) oneshot
 text=One or two target creatures you control each deal damage equal to their power to target creature an opponent controls.
 mana={1}{G}
@@ -161128,7 +161128,7 @@ type=Instant
 name=Heroic Teamwork
 abilities=hasotherkicker
 other={2}{W}{crew3(creature|myBattlefield)} name(Teamwork)
-target=<upto:2>creature
+target=<1upto:2>creature
 auto=2/1 ueot
 auto=alternative draw:1 controller
 text=Teamwork 3 (As an additional cost to cast this spell, you may tap any number of creatures you control with total power 3 or more.) -- One or two target creatures each get +2/+1 until end of turn. If this spell was cast using teamwork, draw a card.
@@ -165102,7 +165102,8 @@ type=Sorcery
 [/card]
 [card]
 name=Plunge into Winter
-auto=may name(Tap a creature) target(creature) tap
+target=<upto:1>creature
+auto=tap
 auto=name(Scry 1 and draw) scry:1 scrycore delayed dontshow draw:1 controller scrycoreend scryend
 text=Tap up to one target creature. Scry 1, then draw a card.
 mana={1}{W}

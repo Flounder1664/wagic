@@ -7179,6 +7179,52 @@ int AbilityFactory::computeX(Spell * spell, MTGCardInstance * card)
     return 0;
 }
 
+//Does this auto= line act on the target the spell was cast with? A line without a target of its own
+//does (damage:2, destroy && life:2 controller); one that names whom it affects does not (draw:1
+//controller, token(...), all(...), target(...)). Only the first effect of a && chain decides, and text
+//nested in brackets is ignored. The second kind happens once however many targets were chosen:
+//Tandem Tactics gained 2 life per target (2026-12-14).
+static bool lineUsesSpellTarget(const string & line)
+{
+    string s = line;
+    std::transform(s.begin(), s.end(), s.begin(), ::tolower);
+    if (s.find("mytgt") != string::npos)
+        return true;
+    string flat = " ";
+    int depth = 0;
+    for (size_t i = 0; i < s.size(); ++i)
+    {
+        char c = s[i];
+        if (c == '(' || c == '[' || c == '{')
+        {
+            if (!depth) flat += c;
+            depth++;
+        }
+        else if (c == ')' || c == ']' || c == '}')
+        {
+            if (depth) depth--;
+        }
+        else if (!depth && c != '\r')
+            flat += c;
+    }
+    size_t end = flat.find("&&");
+    if (end != string::npos)
+        flat = flat.substr(0, end);
+    end = flat.find(" and!(");
+    if (end != string::npos)
+        flat = flat.substr(0, end);
+    flat += " ";
+    if (flat.find("targetcontroller") != string::npos || flat.find("targetedplayer") != string::npos
+        || flat.find("dynamicability") != string::npos)
+        return true;
+    static const char * own[] = { " controller ", " opponent ", "target(", "all(", "lord(", "token(", "create(",
+        "reveal:", "scry:", " emblem", "ability$!", " donothing " };
+    for (size_t i = 0; i < sizeof(own) / sizeof(own[0]); ++i)
+        if (flat.find(own[i]) != string::npos)
+            return false;
+    return true;
+}
+
 int AbilityFactory::getAbilities(vector<MTGAbility *> * v, Spell * spell, MTGCardInstance * card, int id, MTGGameZone * dest)
 {
     if (!card && spell)
@@ -7320,6 +7366,7 @@ int AbilityFactory::getAbilities(vector<MTGAbility *> * v, Spell * spell, MTGCar
         MTGAbility * a = parseMagicLine(line, result, spell, card, false, false, dest);
         if (a)
         {
+            a->usesSpellTarget = lineUsesSpellTarget(line);
             v->push_back(a);
             result++;
         }
@@ -7374,7 +7421,17 @@ int AbilityFactory::magicText(int id, Spell * spell, MTGCardInstance * card, int
                 a->canBeInterrupted = false;
         }
 
-        bool moreThanOneTarget = spell && spell->tc && spell->tc->getNbTargets() > 1;
+        //"Up to N" or "any number", cast with none: what would have happened to the targets happens to
+        //nothing. Left to run it hit the default target, the spell itself (moveto(hand) returned it).
+        if (a->usesSpellTarget && spell && spell->source && !spell->getNbTargets()
+            && observer->mayHaveNoTargets(spell->source)
+            && (spell->source->hasType(Subtypes::TYPE_INSTANT) || spell->source->hasType(Subtypes::TYPE_SORCERY)))
+        {
+            SAFE_DELETE(a);
+            continue;
+        }
+
+        bool moreThanOneTarget = a->usesSpellTarget && spell && spell->tc && spell->tc->getNbTargets() > 1;
 
         if(moreThanOneTarget)
             a->target = spell->getNextTarget();
@@ -8098,6 +8155,7 @@ MTGAbility::MTGAbility(const MTGAbility& a): ActionElement(a)
     menuPreviewCard2 = a.menuPreviewCard2;
     canBeInterrupted = a.canBeInterrupted;
     etbTrigger = a.etbTrigger;
+    usesSpellTarget = a.usesSpellTarget;
 
     //costs get copied, and will be deleted in the destructor
     mCost = a.mCost ? NEW ManaCost(a.mCost) : NULL;
@@ -8136,6 +8194,7 @@ MTGAbility::MTGAbility(GameObserver* observer, int id, MTGCardInstance * card) :
     oneShot = 0;
     canBeInterrupted = true;
     etbTrigger = false;
+    usesSpellTarget = true;
 }
 
 MTGAbility::MTGAbility(GameObserver* observer, int id, MTGCardInstance * _source, Targetable * _target) :
@@ -8153,6 +8212,7 @@ MTGAbility::MTGAbility(GameObserver* observer, int id, MTGCardInstance * _source
     oneShot = 0;
     canBeInterrupted = true;
     etbTrigger = false;
+    usesSpellTarget = true;
 }
 
 void MTGAbility::setCost(ManaCost * cost, bool forceDelete)

@@ -144,6 +144,8 @@ class GameObserver{
   bool removeObserver(ActionElement * observer);
   void startGame(GameType, Rules * rules);
   void untapPhase();
+  //"up to N target ..." / "any number of target ...": may be cast with no targets
+  bool mayHaveNoTargets(MTGCardInstance * card);
   MTGCardInstance * isCardWaiting(){ return cardWaitingForTargets; }
   int isInPlay(MTGCardInstance *  card);
   int isInGrave(MTGCardInstance *  card);

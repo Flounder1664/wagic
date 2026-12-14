@@ -1,0 +1,29 @@
+#Dregs of Sorrow X=2: both destroyed, exactly two cards drawn
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Dregs of Sorrow
+library:Island,Swamp,Forest,Plains
+manapool:{6}{B}
+life:20
+[PLAYER2]
+inplay:Grizzly Bears,Llanowar Elves
+life:20
+[DO]
+Dregs of Sorrow
+menu! 2
+Grizzly Bears
+Llanowar Elves
+Dregs of Sorrow
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Dregs of Sorrow
+hand:Plains,Forest
+library:Island,Swamp
+manapool:{0}
+life:20
+[PLAYER2]
+graveyard:Grizzly Bears,Llanowar Elves
+life:20
+[END]

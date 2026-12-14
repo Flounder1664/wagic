@@ -5818,6 +5818,23 @@ public:
 };
 
 /*announce card X*/
+//The menu entry shown when an "up to N target" spell is clicked again with nothing chosen.
+class AACastWithNoTargets : public ActivatedAbility
+{
+public:
+    AACastWithNoTargets(GameObserver* observer, int id, MTGCardInstance * card) : ActivatedAbility(observer, id, card, NULL, 0) {}
+    int resolve()
+    {
+        TargetChooser * tc = game->targetChooser;
+        if (!tc || tc->getNbTargets() || game->isCardWaiting() != source)
+            return 0;
+        tc->forceTargetListReadyByPlayer = 1;
+        return game->cardClick(source, 0, false);
+    }
+    const string getMenuText() { return "Cast with no targets"; }
+    AACastWithNoTargets * clone() const { return NEW AACastWithNoTargets(*this); }
+};
+
 class AAWhatsX : public ActivatedAbility
 {
 public:

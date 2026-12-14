@@ -1,0 +1,27 @@
+#Declining the no-targets menu leaves the targeting open: the Bears can still be chosen
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Dual Shot
+manapool:{R}
+life:20
+[PLAYER2]
+inplay:Grizzly Bears,Llanowar Elves
+life:20
+[DO]
+Dual Shot
+Dual Shot
+menu! Cancel
+Llanowar Elves
+Dual Shot
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Dual Shot
+manapool:{0}
+life:20
+[PLAYER2]
+inplay:Grizzly Bears
+graveyard:Llanowar Elves
+life:20
+[END]

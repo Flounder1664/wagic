@@ -4836,7 +4836,7 @@ name=Appeal to Eirdu
 mana={3}{W}
 type=Instant
 other={convoke} name(Convoke)
-target=<upto:2>creature
+target=<1upto:2>creature
 auto=2/1 ueot
 text=Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.) -- One or two target creatures each get +2/+1 until end of turn.
 [/card]
@@ -16225,7 +16225,7 @@ type=Instant
 [/card]
 [card]
 name=Broken Dam
-target=<upto:2>creature[-horsemanship]
+target=<1upto:2>creature[-horsemanship]
 auto=tap
 text=Tap one or two target creatures without horsemanship.
 mana={U}
@@ -16622,7 +16622,7 @@ toughness=2
 [/card]
 [card]
 name=Builder's Bane
-target=<upto:prex>artifact
+target=<prex>artifact
 auto=destroy && damage:1 all(player)
 mana={X}{X}{R}
 type=Sorcery
@@ -22974,7 +22974,7 @@ type=Land
 [/card]
 [card]
 name=Command of Unsummoning
-target=<upto:2>creature[attacking]|opponentBattlefield
+target=<1upto:2>creature[attacking]|opponentBattlefield
 auto=moveTo(hand)
 restriction=opponentblockersonly
 text=Cast Command of Unsummoning only during the declare attackers step and only if you've been attacked this step. -- Return one or two target attacking creatures to their owner's hand.
@@ -24468,7 +24468,7 @@ type=Instant
 [/card]
 [card]
 name=Counterintelligence
-target=<upto:2>creature
+target=<1upto:2>creature
 auto=moveTo(hand)
 text=Return one or two target creatures to their owners' hands.
 mana={2}{U}{U}
@@ -34074,7 +34074,7 @@ toughness=3
 name=Dregs of Sorrow
 target=<prex>creature[-black]
 auto=destroy
-auto=draw:1 controller
+auto=draw:x controller
 text=Destroy X target nonblack creatures. Draw X cards.
 mana={X}{4}{B}
 type=Sorcery
@@ -41454,7 +41454,7 @@ type=Instant
 [card]
 name=Fancy Footwork
 grade=borderline
-target=<upto:2>creature|battlefield
+target=<1upto:2>creature|battlefield
 auto=2/2 ueot
 auto=untap
 text=Untap one or two target creatures. They each get +2/+2 until end of turn.
@@ -99338,7 +99338,7 @@ type=Sorcery
 [/card]
 [card]
 name=Release the Gremlins
-target=<upto:prex>artifact
+target=<prex>artifact
 auto=destroy
 auto=create(Gremlin:Creature Gremlin:2/2:red)*xx
 text=Destroy X target artifacts. Create X 2/2 red Gremlin creature tokens.
@@ -116400,7 +116400,7 @@ toughness=6
 [/card]
 [card]
 name=Soul Parry
-target=<upto:2>creature
+target=<1upto:2>creature
 auto=preventalldamage from(mytgt) ueot
 mana={1}{W}
 type=Instant
@@ -126984,7 +126984,7 @@ toughness=*
 [/card]
 [card]
 name=Terrific Team-Up
-target=<upto:2>creature[mybattlefield]
+target=<1upto:2>creature[mybattlefield]
 auto=2/2 ueot
 auto=lifelink ueot
 mana={3}{G}
@@ -140072,9 +140072,8 @@ mana={5}{U}{U}
 type=Kindred Sorcery
 subtype=Merfolk
 other={convoke} name(Convoke)
-target=<upto:2>*[-land]
-auto=moveto(ownerhand)
-auto=if type(merfolk|mybattlefield)~morethan~0 then token(-697108)
+target=<1upto:2>*[-land]
+auto=moveto(ownerhand) and!( if type(merfolk|mybattlefield)~morethan~0 then token(-697108) )!
 text=Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.) -- Return one or two target nonland permanents to their owners' hands. Then if you control a Merfolk, create a 1/1 white and blue Merfolk creature token for each permanent returned to its owner's hand this way.
 [/card]
 [card]
@@ -142877,7 +142876,7 @@ toughness=2
 [/card]
 [card]
 name=Wind Sail
-target=<upto:2>creature
+target=<1upto:2>creature
 auto=flying
 text=One or two target creatures gain flying until end of turn.
 mana={1}{U}

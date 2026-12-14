@@ -1,0 +1,27 @@
+#Malicious Advice X=2 loses 2 life, not 4
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Malicious Advice
+manapool:{2}{U}{B}
+life:20
+[PLAYER2]
+inplay:Grizzly Bears,Llanowar Elves
+life:20
+[DO]
+Malicious Advice
+menu! 2
+Grizzly Bears
+Llanowar Elves
+Malicious Advice
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Malicious Advice
+manapool:{0}
+life:18
+[PLAYER2]
+inplay:Grizzly Bears,Llanowar Elves
+tappedinplay:2
+life:20
+[END]

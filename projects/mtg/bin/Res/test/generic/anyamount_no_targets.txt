@@ -1,0 +1,24 @@
+#Renounce ("any number") sacrificing nothing: no life
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Renounce
+manapool:{1}{W}
+inplay:Grizzly Bears
+life:20
+[PLAYER2]
+life:20
+[DO]
+Renounce
+Renounce
+menu! Cast with no targets
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Renounce
+inplay:Grizzly Bears
+manapool:{0}
+life:20
+[PLAYER2]
+life:20
+[END]

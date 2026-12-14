@@ -1,0 +1,24 @@
+#Wind Sail ("one or two target creatures") clicked twice with nothing chosen is not cast.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Wind Sail
+inplay:Grizzly Bears
+manapool:{1}{U}
+life:20
+[PLAYER2]
+life:20
+[DO]
+Wind Sail
+Wind Sail
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Wind Sail
+inplay:Grizzly Bears
+manapool:{1}{U}
+life:20
+[PLAYER2]
+life:20
+[END]

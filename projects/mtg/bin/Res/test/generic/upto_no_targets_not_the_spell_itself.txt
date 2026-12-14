@@ -1,0 +1,25 @@
+#Into the Void with no targets: goes to the graveyard, does not return itself to hand
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Into the Void
+manapool:{3}{U}
+life:20
+[PLAYER2]
+inplay:Grizzly Bears
+life:20
+[DO]
+Into the Void
+Into the Void
+menu! Cast with no targets
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Into the Void
+hand:
+manapool:{0}
+life:20
+[PLAYER2]
+inplay:Grizzly Bears
+life:20
+[END]

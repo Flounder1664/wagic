@@ -1797,6 +1797,21 @@ int GameObserver::cardClick(MTGCardInstance * card, Targetable * object, bool lo
             {
                 if (card == cardWaitingForTargets)
                 {
+                    //Clicked again with nothing chosen: "up to N" may be none. Asked first, so a double
+                    //click does not throw the spell away (John, Plunge into Winter, 2026-12-13).
+                    if (!targetChooser->getNbTargets() && !targetChooser->forceTargetListReadyByPlayer
+                        && mayHaveNoTargets(card) && currentlyActing()->playMode != Player::MODE_AI)
+                    {
+                        vector<MTGAbility*> selection;
+                        MTGAbility * none = NEW AACastWithNoTargets(this, mLayers->actionLayer()->getMaxId(), card);
+                        none->oneShot = true;
+                        selection.push_back(none);
+                        MTGAbility * menu = NEW MenuAbility(this, mLayers->actionLayer()->getMaxId(), card, card, false, selection);
+                        mLayers->actionLayer()->currentActionCard = card;
+                        menu->resolve();
+                        toReturn = 1;
+                        break;
+                    }
                     int _result = targetChooser->ForceTargetListReady();
                     if(targetChooser->targetMin && int(targetChooser->getNbTargets()) < targetChooser->maxtargets)
                         _result = 0;
@@ -2126,6 +2141,12 @@ Player * GameObserver::currentlyActing()
 }
 
 //TODO CORRECT THIS MESS
+bool GameObserver::mayHaveNoTargets(MTGCardInstance * card)
+{
+    return card && (card->spellTargetType.find("<upto:") != string::npos //"one or two target" is <1upto:2>
+        || card->spellTargetType.find("<anyamount>") != string::npos);
+}
+
 int GameObserver::targetListIsSet(MTGCardInstance * card)
 {
     if (targetChooser == NULL)
@@ -2143,7 +2164,7 @@ int GameObserver::targetListIsSet(MTGCardInstance * card)
         return (targetChooser->targetListSet());
     }
     //"Up to N target ..." with nothing to target: the spell is still cast, with no targets (Tam's Resistance).
-    if (targetChooser && card && card->spellTargetType.find("upto:") != string::npos)
+    if (targetChooser && mayHaveNoTargets(card))
     {
         SAFE_DELETE(targetChooser);
         return 1;

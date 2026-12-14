@@ -140,6 +140,9 @@ public:
     //A permanent's bare auto= ETB effect, put on the stack as a trigger (ActionStack::etbOnStack) so a
     //"copy target triggered ability" card can copy it. Such an ability is an ActivatedAbility subclass.
     bool etbTrigger;
+    //The spell's line this came from acts on the spell's target (damage:2), as opposed to a line that
+    //does not concern it (life:2 controller, token(...)). Set by getAbilities, read by magicText.
+    bool usesSpellTarget;
     ManaCost* alternative;
     ManaCost* BuyBack;
     ManaCost* FlashBack;
