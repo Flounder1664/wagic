@@ -1,0 +1,29 @@
+#Here Comes a New Hero! with X=2: I draw two and copy Grizzly Bears (MV 2); Hill Giant (MV 4) cannot be chosen.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729011
+inplay:Grizzly Bears
+library:Swamp,Plains,Mountain
+manapool:{2}{2}{U}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+729011
+choice 2
+p1
+choice 0
+Hill Giant
+Grizzly Bears
+729011
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,Grizzly Bears
+hand:Plains,Mountain
+library:Swamp
+graveyard:729011
+manapool:{0}
+[PLAYER2]
+inplay:Hill Giant
+[END]

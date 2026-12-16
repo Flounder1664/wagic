@@ -1,0 +1,22 @@
+#Chase Stein discards Forest; at my end step Mysterio's Mirage makes a 3/3 Illusion Villain.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Forest
+inplay:Mysterio's Mirage,711073
+library:Grizzly Bears,Hill Giant
+[PLAYER2]
+[DO]
+711073
+Forest
+goto end
+goto cleanup
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:Mysterio's Mirage,711073,*
+graveyard:Forest
+exile:Hill Giant
+library:Grizzly Bears
+[PLAYER2]
+[END]

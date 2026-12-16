@@ -836,8 +836,9 @@ int AbilityFactory::parseCastRestrictions(MTGCardInstance * card, Player * playe
             }
         }
 
+        //only the bare keyword: compare(pdiscardedthisturn) and type(*[discarded]|...) also contain it
         check = restriction[i].find("discarded");
-        if(check != string::npos)
+        if(check != string::npos && restriction[i].find("(") == string::npos)
         {
             if(!card->discarded)
                 return 0;
