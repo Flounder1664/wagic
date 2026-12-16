@@ -1,0 +1,27 @@
+#Doorman on Hill Giant: Craw Wurm (6/4, not a Wall) can still block it.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Doorman,Hill Giant
+[PLAYER2]
+inplay:Craw Wurm
+life:20
+[DO]
+Doorman
+Hill Giant
+next
+next
+Hill Giant
+next
+Craw Wurm
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Doorman
+graveyard:Hill Giant
+[PLAYER2]
+inplay:Craw Wurm
+life:20
+[END]

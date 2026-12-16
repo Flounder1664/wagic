@@ -165248,3 +165248,55 @@ text=This spell costs {2} less to cast if a player's life total is less than or 
 mana={3}{B}{B}
 type=Sorcery
 [/card]
+[card]
+name=Cut Down
+#Total power and toughness 5 or less, as a list of power/toughness pairs (toughness 0 or less dies anyway).
+target=creature[power<=0;toughness<=5],creature[power=1;toughness<=4],creature[power=2;toughness<=3],creature[power=3;toughness<=2],creature[power=4;toughness<=1]|battlefield
+auto=destroy
+text=Destroy target creature with total power and toughness 5 or less.
+mana={B}
+type=Instant
+[/card]
+[card]
+name=Break the Spell
+target=enchantment
+#The draw is decided before the destroy, while the target is still on the battlefield.
+auto=if cantargetcard(*|mybattlefield) then draw:1 controller
+auto=if cantargetcard(*[token]|opponentbattlefield) then draw:1 controller
+auto=destroy
+text=Destroy target enchantment. If a permanent you controlled or a token was destroyed this way, draw a card.
+mana={W}
+type=Instant
+[/card]
+[card]
+name=Depower
+other={U} name(Target attacking creature)
+otherrestriction=type(creature[attacking]|battlefield)~morethan~0
+auto=alternative target(creature[attacking]|battlefield) -4/-0 ueot
+auto=ifnot paid(alternative) then target(creature|battlefield) -4/-0 ueot
+auto=draw:1 controller
+text=This spell costs {2} less to cast if it targets an attacking creature. -- Target creature gets -4/-0 until end of turn. -- Draw a card.
+mana={2}{U}
+type=Instant
+[/card]
+[card]
+name=Renet, Temporal Apprentice
+abilities=flash
+auto=all(other *[-land;fresh]|battlefield) moveto(ownerhand)
+text=Flash -- When Renet enters, return each other nonland permanent that entered this turn to its owner's hand.
+mana={3}{U}{U}
+type=Legendary Creature
+subtype=Human Wizard
+power=4
+toughness=3
+[/card]
+[card]
+name=Doorman
+auto={T}:name(Evade small blockers and Walls) target(creature) transforms((,newability[cantbeblockedby(creature[power<=2])],newability[cantbeblockedby(creature[wall])])) ueot
+text={T}: Until end of turn, target creature can't be blocked by creatures with power 2 or less and/or Walls.
+mana={1}{G}
+type=Legendary Creature
+subtype=Mutant Hero
+power=2
+toughness=3
+[/card]

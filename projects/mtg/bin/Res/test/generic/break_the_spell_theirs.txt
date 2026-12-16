@@ -1,0 +1,22 @@
+#Break the Spell on the opponent's nontoken Glorious Anthem: destroyed, no draw.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Break the Spell
+library:Forest,Island
+manapool:{W}
+[PLAYER2]
+inplay:Glorious Anthem
+[DO]
+Break the Spell
+Glorious Anthem
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Break the Spell
+hand:
+library:Forest,Island
+manapool:{0}
+[PLAYER2]
+graveyard:Glorious Anthem
+[END]

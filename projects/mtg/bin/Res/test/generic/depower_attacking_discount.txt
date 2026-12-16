@@ -1,0 +1,27 @@
+#Depower for {U} (its discount) on my attacking Hill Giant: it deals 0, I draw.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Depower
+inplay:Hill Giant,Island
+library:Grizzly Bears,Craw Wurm
+[PLAYER2]
+life:20
+[DO]
+goto combatattackers
+Hill Giant
+Island
+Depower
+choice 1
+Hill Giant
+goto end
+[ASSERT]
+END
+[PLAYER1]
+inplay:Hill Giant,Island
+graveyard:Depower
+hand:Craw Wurm
+library:Grizzly Bears
+[PLAYER2]
+life:20
+[END]

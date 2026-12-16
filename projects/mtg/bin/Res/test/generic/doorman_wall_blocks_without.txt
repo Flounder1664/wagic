@@ -1,0 +1,25 @@
+#Without Doorman, Carnivorous Plant blocks Hill Giant: no damage to the opponent.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Doorman,Hill Giant
+[PLAYER2]
+inplay:Carnivorous Plant
+life:20
+[DO]
+next
+next
+Hill Giant
+next
+Carnivorous Plant
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Doorman
+graveyard:Hill Giant
+[PLAYER2]
+inplay:Carnivorous Plant
+life:20
+[END]

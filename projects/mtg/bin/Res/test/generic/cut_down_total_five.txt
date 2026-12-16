@@ -1,0 +1,21 @@
+#Cut Down: Hill Giant (3+3=6) cannot be chosen, Horned Turtle (1+4=5) can.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Cut Down
+manapool:{B}
+[PLAYER2]
+inplay:Hill Giant,Horned Turtle
+[DO]
+Cut Down
+Hill Giant
+Horned Turtle
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Cut Down
+manapool:{0}
+[PLAYER2]
+inplay:Hill Giant
+graveyard:Horned Turtle
+[END]

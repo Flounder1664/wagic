@@ -1,0 +1,28 @@
+#Depower at full {2}{U} before combat; Hill Giant then attacks for 0 (3-4), and I draw.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Depower
+inplay:Hill Giant,Island,Plains,Swamp
+library:Grizzly Bears,Craw Wurm
+[PLAYER2]
+life:20
+[DO]
+Island
+Plains
+Swamp
+Depower
+Hill Giant
+goto combatattackers
+Hill Giant
+goto combatend
+[ASSERT]
+END
+[PLAYER1]
+inplay:Hill Giant,Island,Plains,Swamp
+graveyard:Depower
+hand:Craw Wurm
+library:Grizzly Bears
+[PLAYER2]
+life:20
+[END]
