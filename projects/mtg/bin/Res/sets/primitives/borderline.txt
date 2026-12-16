@@ -7725,7 +7725,7 @@ toughness=2
 [/card]
 [card]
 name=Bane, Lord of Darkness
-auto=this(variable{phalfinitlife}) indestructible
+auto=this(variable{patmosthalfinitlife}) indestructible
 auto=@movedTo(other creature[-token;toughness=0]|graveyard) from(myBattlefield):name(Draw or play) ability$!name(Choose one) choice name(Opponent draws 1 card) draw:1 opponent _ choice name(Opponent plays a creature) all(*[zpos=1]|opponenthand) transforms((,newability[name(Put creature in play) target(creature[toughness<=0]|myhand) moveto(mybattlefield)]))oneshot !$ opponent
 auto=@movedTo(other creature[-token;toughness=1]|graveyard) from(myBattlefield):name(Draw or play) ability$!name(Choose one) choice name(Opponent draws 1 card) draw:1 opponent _ choice name(Opponent plays a creature) all(*[zpos=1]|opponenthand) transforms((,newability[name(Put creature in play) target(creature[toughness<=1]|myhand) moveto(mybattlefield)]))oneshot !$ opponent
 auto=@movedTo(other creature[-token;toughness=2]|graveyard) from(myBattlefield):name(Draw or play) ability$!name(Choose one) choice name(Opponent draws 1 card) draw:1 opponent _ choice name(Opponent plays a creature) all(*[zpos=1]|opponenthand) transforms((,newability[name(Put creature in play) target(creature[toughness<=2]|myhand) moveto(mybattlefield)]))oneshot !$ opponent
@@ -10704,7 +10704,7 @@ toughness=2
 [/card]
 [card]
 name=Bhaal, Lord of Murder
-auto=this(variable{phalfinitlife}) indestructible
+auto=this(variable{patmosthalfinitlife}) indestructible
 auto=@movedTo(other creature[-token]|graveyard) from(myBattlefield):name(Put 1/1 counter and goad) target(creature|battlefield) transforms((,newability[counter(1/1)],newability[counter(0/0.1.Goaded) notrg],newability[this(counter{0/0.1.Goaded}>0) mustattack],newability[phaseaction[myupkeep next once sourceinplay] counter(0/0.-hascntgoaded.Goaded) notrg])) forever
 text=As long as your life total is less than or equal to half your starting life total, Bhaal, Lord of Murder has indestructible. -- Whenever another nontoken creature you control dies, put a +1/+1 counter on target creature and goad it.
 mana={2}{B}{R}{G}
@@ -76442,7 +76442,7 @@ toughness=3
 [/card]
 [card]
 name=Myrkul, Lord of Bones
-auto=this(variable{phalfinitlife}) indestructible
+auto=this(variable{patmosthalfinitlife}) indestructible
 auto=@movedTo(other creature[-token]|graveyard) from(myBattlefield):may name(Exile and copy) all(trigger[to]) moveto(myexile) and!( clone and!( transforms((removetypes,newability[becomes(enchantment)])) )! )!
 text=As long as your life total is less than or equal to half your starting life total, Myrkul, Lord of Bones has indestructible. -- Whenever another nontoken creature you control dies, you may exile it. If you do, create a token that's a copy of that card, except it's an enchantment and loses all other card types.
 mana={4}{W}{B}{G}
@@ -165208,4 +165208,43 @@ type=Creature
 subtype=Human Knight
 power=3
 toughness=4
+[/card]
+[card]
+name=A Good Day to Die
+target=creature
+auto=+2/+0
+auto=if cantargetcard(creature|mybattlefield) then transforms((,newability[_DIES_name(Draw a card) draw:1 controller])) ueot
+auto=if cantargetcard(creature|opponentbattlefield) then transforms((,newability[_DIES_name(Draw a card) draw:1 opponent])) ueot
+text=Target creature gets +2/+0 until end of turn. When that creature dies this turn, you draw a card.
+mana={B}
+type=Instant
+[/card]
+[card]
+name=Malevolent Witchkite
+abilities=flying
+auto=may name(Sacrifice artifacts, enchantments, tokens) notaTarget(<anyamount>*[artifact;enchantment],*[token]|mybattlefield) sacrifice && draw:1 controller
+text=Flying -- When this creature enters, sacrifice any number of artifacts, enchantments, and/or tokens, then draw that many cards.
+mana={4}{B}{B}
+type=Creature
+subtype=Dragon Warlock
+power=5
+toughness=4
+[/card]
+[card]
+name=Map the Frontier
+auto=may name(Search for lands) target(<upto:2>land[basic;desert]|mylibrary) moveto(mybattlefield) and!( tap(noevent) )!
+auto=shuffle
+text=Search your library for up to two basic land cards and/or Desert cards, put them onto the battlefield tapped, then shuffle.
+mana={3}{G}
+type=Sorcery
+[/card]
+[card]
+name=Game Over
+other={1}{B}{B} name(Cast for 2 less)
+otherrestriction=compare(patmosthalfinitlifeplusoatmosthalfinitlifeplusend)~morethan~0
+restriction=compare(patmosthalfinitlifeplusoatmosthalfinitlifeplusend)~equalto~0
+auto=bury all(creature)
+text=This spell costs {2} less to cast if a player's life total is less than or equal to half their starting life total. -- Destroy all creatures.
+mana={3}{B}{B}
+type=Sorcery
 [/card]

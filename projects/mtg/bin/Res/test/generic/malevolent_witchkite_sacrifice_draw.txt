@@ -1,0 +1,26 @@
+#Malevolent Witchkite sacrifices Ornithopter (artifact) and Glorious Anthem (enchantment), draws two. Grizzly Bears cannot be chosen.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Malevolent Witchkite
+inplay:Ornithopter,Glorious Anthem,Grizzly Bears
+library:Forest,Island,Swamp
+manapool:{4}{B}{B}
+[PLAYER2]
+[DO]
+Malevolent Witchkite
+choice 0
+Ornithopter
+Glorious Anthem
+Grizzly Bears
+Malevolent Witchkite
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Malevolent Witchkite,Grizzly Bears
+graveyard:Ornithopter,Glorious Anthem
+hand:Island,Swamp
+library:Forest
+manapool:{0}
+[PLAYER2]
+[END]

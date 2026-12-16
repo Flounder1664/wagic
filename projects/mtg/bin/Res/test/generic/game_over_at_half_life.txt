@@ -1,0 +1,34 @@
+#Five Shocks take me from 20 to exactly 10 (half): Game Over costs {1}{B}{B} and destroys every creature.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock,Shock,Shock,Shock,Shock,Game Over
+inplay:Grizzly Bears
+manapool:{R}{R}{R}{R}{R}{1}{B}{B}
+life:20
+[PLAYER2]
+inplay:Hill Giant
+life:20
+[DO]
+Shock
+p1
+Shock
+p1
+Shock
+p1
+Shock
+p1
+Shock
+p1
+Game Over
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Shock,Shock,Shock,Shock,Shock,Game Over,Grizzly Bears
+manapool:{0}
+life:10
+[PLAYER2]
+graveyard:Hill Giant
+life:20
+[END]

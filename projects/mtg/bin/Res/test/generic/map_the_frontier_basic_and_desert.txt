@@ -1,0 +1,24 @@
+#Map the Frontier fetches Forest and Desert of the True, both tapped; Grizzly Bears and Hill Giant stay in the library.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Map the Frontier
+library:Grizzly Bears,Forest,Desert of the True,Hill Giant
+manapool:{3}{G}
+[PLAYER2]
+[DO]
+Map the Frontier
+choice 0
+Forest
+Desert of the True
+Map the Frontier
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Map the Frontier
+inplay:Forest,Desert of the True
+tappedinplay:2
+library:Grizzly Bears,Hill Giant
+manapool:{0}
+[PLAYER2]
+[END]

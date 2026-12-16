@@ -1,0 +1,27 @@
+#A Good Day to Die on the opponent's Grizzly Bears, then Lightning Bolt kills it: I draw, not its controller.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:A Good Day to Die,Lightning Bolt
+library:Forest,Island
+manapool:{B}{R}
+[PLAYER2]
+inplay:Grizzly Bears
+library:Swamp,Plains
+[DO]
+A Good Day to Die
+Grizzly Bears
+Lightning Bolt
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:A Good Day to Die,Lightning Bolt
+hand:Island
+library:Forest
+manapool:{0}
+[PLAYER2]
+graveyard:Grizzly Bears
+hand:
+library:Swamp,Plains
+[END]

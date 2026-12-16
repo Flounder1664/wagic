@@ -713,6 +713,13 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
             intValue = (target->controller()->opponent()->initLife > 2*target->controller()->opponent()->life)?1:0;
         }
     }
+    else if (s == "patmosthalfinitlife" || s == "oatmosthalfinitlife")
+    {
+        //"less than or equal to half their starting life total" (Bhaal, Game Over). phalfinitlife above is
+        //"less than half" (Anya, Merciless Angel): at 10 of 20 it is 0.
+        Player * p = (s == "patmosthalfinitlife") ? target->controller() : target->controller()->opponent();
+        intValue = (2 * p->life <= p->initLife) ? 1 : 0;
+    }
     else if (s == "abundantlife")//current life is morethan or equal to starting life
     {
         intValue = (target->controller()->life >= target->controller()->initLife)?1:0;
