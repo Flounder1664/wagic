@@ -705,20 +705,14 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
     {
         intValue = (s == "pdiffinitlife")?(target->controller()->life - target->controller()->initLife):(target->controller()->opponent()->life - target->controller()->opponent()->initLife);
     }
-    else if (s == "phalfinitlife" || s == "ohalfinitlife")
+    else if (s == "phalfinitlife" || s == "ohalfinitlife" || s == "patmosthalfinitlife" || s == "oatmosthalfinitlife")
     {
-        if(s == "phalfinitlife"){
-            intValue = (target->controller()->initLife > 2*target->controller()->life)?1:0;
-        } else {
-            intValue = (target->controller()->opponent()->initLife > 2*target->controller()->opponent()->life)?1:0;
-        }
-    }
-    else if (s == "patmosthalfinitlife" || s == "oatmosthalfinitlife")
-    {
-        //"less than or equal to half their starting life total" (Bhaal, Game Over). phalfinitlife above is
-        //"less than half" (Anya, Merciless Angel): at 10 of 20 it is 0.
-        Player * p = (s == "patmosthalfinitlife") ? target->controller() : target->controller()->opponent();
-        intValue = (2 * p->life <= p->initLife) ? 1 : 0;
+        //phalfinitlife: "less than half your starting life total" (Anya, Merciless Angel).
+        //patmosthalfinitlife: "less than or equal to half" (Bhaal, Game Over): at 10 of 20 only this one is 1.
+        //One branch for all four: another else-if here hits MSVC's nesting limit (C1061).
+        Player * p = (s[0] == 'p') ? target->controller() : target->controller()->opponent();
+        bool atMost = (s.find("atmost") != string::npos);
+        intValue = (atMost ? (2 * p->life <= p->initLife) : (p->initLife > 2 * p->life)) ? 1 : 0;
     }
     else if (s == "abundantlife")//current life is morethan or equal to starting life
     {
