@@ -165145,3 +165145,67 @@ subtype=Ogre Citizen
 power=3
 toughness=3
 [/card]
+[card]
+name=Indebted Spirit
+auto=_DIES__AFTERLIFETOKEN_
+auto=bestow bstw
+auto=bestow teach(creature) +1/+1
+auto=bestow teach(creature) transforms((,newability[_DIES_create(Spirit:Creature Spirit:1/1:white:black:flying:tnum.=662183)]))
+bestow={2}{W}
+text=Bestow {2}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.) -- Afterlife 1 (When this permanent is put into a graveyard from the battlefield, create a 1/1 white and black Spirit creature token with flying.) -- Enchanted creature gets +1/+1 and has afterlife 1.
+mana={W}
+type=Enchantment Creature
+subtype=Spirit
+power=1
+toughness=1
+[/card]
+[card]
+name=Nyxborn Unicorn
+auto=_MENTOR_
+auto=bestow bstw
+auto=bestow teach(creature) +2/+2
+auto=bestow teach(creature) transforms((,newability[_MENTOR_]))
+bestow={3}{W}
+text=Bestow {3}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.) -- Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.) -- Enchanted creature gets +2/+2 and has mentor.
+mana={1}{W}
+type=Enchantment Creature
+subtype=Unicorn
+power=2
+toughness=2
+[/card]
+[card]
+name=Ravenous Tyrannosaurus
+auto=may notaTarget(<anyamount>other creature|mybattlefield) sacrifice && counter(1/1,3) all(this)
+auto=_ATTACKING_may name(Deal damage equal to power) target(other creature) dynamicability<!powerstrike!>
+auto=@noncombatdamaged(creature|opponentbattlefield) from(this) restriction{compare(excessdamage)~morethan~0}:name(Excess damage to controller) damage:excessdamage opponent
+auto=@noncombatdamaged(creature|mybattlefield) from(this) restriction{compare(excessdamage)~morethan~0}:name(Excess damage to controller) damage:excessdamage controller
+text=Devour 3 (As this creature enters, you may sacrifice any number of creatures. It enters with three times that many +1/+1 counters on it.) -- Whenever this creature attacks, it deals damage equal to its power to up to one other target creature. Excess damage is dealt to that creature's controller instead.
+mana={4}{R}{G}
+type=Creature
+subtype=Dinosaur
+power=6
+toughness=6
+[/card]
+[card]
+name=Angelic Aberration
+abilities=devoid,flying,vigilance
+#"Base power or toughness 1 or less" reads current power and toughness: no filter sees base values.
+auto=may name(Sacrifice creatures) notaTarget(<anyamount>creature[power<=1],creature[toughness<=1]|mybattlefield) sacrifice && create(Eldrazi Angel:Creature Eldrazi Angel:4/4:flying:vigilance)
+text=Devoid (This card has no color.) -- Flying, vigilance -- When this creature enters, sacrifice any number of creatures each with base power or toughness 1 or less. Create that many 4/4 colorless Eldrazi Angel creature tokens with flying and vigilance.
+mana={5}{W}
+type=Creature
+subtype=Eldrazi Angel
+power=4
+toughness=4
+[/card]
+[card]
+name=Rosecot Knight
+abilities=vigilance
+auto=name(Look top 6 cards) reveal:6 optionone name(Reveal an artifact or enchantment) target(<upto:1>*[artifact;enchantment]|reveal) bottomoflibrary and!( becomes(tobecast) ueot )! optiononeend optiontwo name(Put the rest on the bottom) all(*|reveal) bottomoflibrary optiontwoend afterrevealed if type(tobecast|mylibrary)~equalto~0 then counter(1/1) else all(tobecast|mylibrary) moveto(hand) afterrevealedend revealend
+text=Vigilance -- When this creature enters, look at the top six cards of your library. You may reveal an artifact or enchantment card from among them and put it into your hand. Put the rest on the bottom of your library in a random order. If you didn't put a card into your hand this way, put a +1/+1 counter on this creature.
+mana={4}{W}
+type=Creature
+subtype=Human Knight
+power=3
+toughness=4
+[/card]

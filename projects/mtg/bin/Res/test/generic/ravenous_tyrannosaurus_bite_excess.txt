@@ -1,0 +1,29 @@
+#Ravenous Tyrannosaurus (6/6) attacks and bites the opponent's Grizzly Bears: Bears die, 4 excess to the opponent, then 6 combat.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Ravenous Tyrannosaurus
+[PLAYER2]
+inplay:Grizzly Bears
+life:20
+[DO]
+next
+#begin
+next
+#attackers
+Ravenous Tyrannosaurus
+next
+choice 0
+Grizzly Bears
+#blockers
+next
+#damage
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Ravenous Tyrannosaurus
+[PLAYER2]
+graveyard:Grizzly Bears
+life:10
+[END]

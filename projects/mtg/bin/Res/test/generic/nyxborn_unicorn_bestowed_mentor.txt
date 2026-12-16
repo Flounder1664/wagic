@@ -1,0 +1,35 @@
+#Nyxborn Unicorn bestowed on Grizzly Bears: 4/4 with mentor. It attacks with Raging Goblin, which gets the counter: 4 + 2 damage.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Nyxborn Unicorn
+inplay:Grizzly Bears,Raging Goblin
+manapool:{3}{W}
+[PLAYER2]
+life:20
+[DO]
+Nyxborn Unicorn
+choice 1
+Grizzly Bears
+next
+#begin
+next
+#attackers
+Grizzly Bears
+Raging Goblin
+next
+Raging Goblin
+#blockers
+next
+#damage
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Grizzly Bears,Raging Goblin,Nyxborn Unicorn
+pt:Grizzly Bears=4/4
+pt:Raging Goblin=2/2
+manapool:{0}
+[PLAYER2]
+life:14
+[END]

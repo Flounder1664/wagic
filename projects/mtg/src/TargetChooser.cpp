@@ -1550,6 +1550,24 @@ TargetChooser * TargetChooserFactory::createTargetChooser(string s, MTGCardInsta
 
                 tc = NEW DescriptorTargetChooser(observer, cd, zones, nbzones, card, maxtargets, other, targetMin);
             }
+            else if (DescriptorTargetChooser * either = dynamic_cast<DescriptorTargetChooser *>(tc))
+            {
+                //A second [..] group after a comma is an alternative. It used to make the whole chooser
+                //NULL, so "creature[power<=1],creature[toughness<=1]" could pick nothing (Angelic Aberration).
+                if (typeName.compare("*") != 0)
+                {
+                    if (cd->mode == CardDescriptor::CD_OR)
+                    {
+                        std::shared_ptr<CardDescriptor> base(NEW CardDescriptor());
+                        base->setSubtype(typeName);
+                        cd->andAlso.push_back(base);
+                    }
+                    else
+                        cd->setSubtype(typeName);
+                }
+                either->cd->orElse.push_back(std::shared_ptr<CardDescriptor>(cd));
+                cd = NULL;
+            }
             else
             {
                 delete (cd);

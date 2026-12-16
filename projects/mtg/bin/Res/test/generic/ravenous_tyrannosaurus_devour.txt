@@ -1,0 +1,23 @@
+#Ravenous Tyrannosaurus devours two creatures: six +1/+1 counters, 12/12.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Ravenous Tyrannosaurus
+inplay:Grizzly Bears,Llanowar Elves,Ornithopter
+manapool:{4}{R}{G}
+[PLAYER2]
+[DO]
+Ravenous Tyrannosaurus
+choice 0
+Grizzly Bears
+Llanowar Elves
+Ravenous Tyrannosaurus
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Grizzly Bears,Llanowar Elves
+inplay:Ravenous Tyrannosaurus,Ornithopter
+pt:Ravenous Tyrannosaurus=12/12
+manapool:{0}
+[PLAYER2]
+[END]

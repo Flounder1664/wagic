@@ -1,0 +1,23 @@
+#Indebted Spirit bestowed on Grizzly Bears, then the Bears are bolted: the granted afterlife makes a Spirit,
+#and Indebted Spirit stays on the battlefield as a creature.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Indebted Spirit,Lightning Bolt
+inplay:Grizzly Bears
+manapool:{2}{W}{R}
+[PLAYER2]
+[DO]
+Indebted Spirit
+choice 1
+Grizzly Bears
+Lightning Bolt
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Grizzly Bears,Lightning Bolt
+inplay:Indebted Spirit,*
+manapool:{0}
+[PLAYER2]
+[END]

@@ -27,10 +27,14 @@ class CardDescriptor: public MTGCardInstance
     //Further [..] groups that must ALSO match: "*[creature;planeswalker][manacost<=6]". Shared because
     //DescriptorTargetChooser::clone copies the descriptor.
     std::vector< std::shared_ptr<CardDescriptor> > andAlso;
+    //Further comma-separated groups, any of which may match instead: "creature[power<=1],creature[toughness<=1]".
+    //Quantities inside one group are always AND-ed, so this is the only way to say "power OR toughness".
+    std::vector< std::shared_ptr<CardDescriptor> > orElse;
  protected:
     MTGCardInstance * match_or(MTGCardInstance * card);
     MTGCardInstance * match_and(MTGCardInstance * card);
     MTGCardInstance * match_not(MTGCardInstance * card);
+    MTGCardInstance * matchOne(MTGCardInstance * card);
   bool valueInRange(int comparisonMode, int value, int criterion);
  public:
   enum Operator{

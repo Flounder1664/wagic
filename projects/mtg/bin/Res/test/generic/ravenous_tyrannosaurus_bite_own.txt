@@ -1,0 +1,32 @@
+#Ravenous Tyrannosaurus bites my own Grizzly Bears: 4 excess comes to me, the opponent only takes the 6 combat damage.
+#"choice 1" first: placing it on the battlefield during setup offers its devour, which is declined.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Ravenous Tyrannosaurus,Grizzly Bears
+life:20
+[PLAYER2]
+life:20
+[DO]
+choice 1
+next
+#begin
+next
+#attackers
+Ravenous Tyrannosaurus
+next
+choice 0
+Grizzly Bears
+#blockers
+next
+#damage
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Ravenous Tyrannosaurus
+graveyard:Grizzly Bears
+life:16
+[PLAYER2]
+life:14
+[END]

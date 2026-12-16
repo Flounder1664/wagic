@@ -427,6 +427,14 @@ MTGCardInstance * CardDescriptor::match_and(MTGCardInstance * card)
 
 MTGCardInstance * CardDescriptor::match(MTGCardInstance * card)
 {
+    MTGCardInstance * found = matchOne(card);
+    for (size_t i = 0; !found && i < orElse.size(); ++i)
+        found = orElse[i]->match(card);
+    return found;
+}
+
+MTGCardInstance * CardDescriptor::matchOne(MTGCardInstance * card)
+{
     MTGCardInstance * match = card;
     if (mode == CD_AND)
     {
