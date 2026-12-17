@@ -1,0 +1,21 @@
+#Four card types in my graveyard: Drag to the Roots costs {B}{G} and destroys Glorious Anthem.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Drag to the Roots
+graveyard:Forest,Grizzly Bears,Shock,Divination
+manapool:{B}{G}
+[PLAYER2]
+inplay:Glorious Anthem
+[DO]
+Drag to the Roots
+choice 1
+Glorious Anthem
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Forest,Grizzly Bears,Shock,Divination,Drag to the Roots
+manapool:{0}
+[PLAYER2]
+graveyard:Glorious Anthem
+[END]

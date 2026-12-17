@@ -165336,3 +165336,48 @@ text=Target player draws X cards. Create a token that's a copy of up to one targ
 mana={X}{2}{U}
 type=Sorcery
 [/card]
+[card]
+name=Night Nurse, Healer of Heroes
+abilities=flash,lifelink
+auto=may name(Return a permanent card) target(*[permanent;fresh]|mygraveyard) moveto(myhand)
+text=Flash -- Lifelink -- When Night Nurse enters, choose target permanent card in your graveyard that was put there from anywhere this turn. Return it to your hand.
+mana={1}{W}
+type=Legendary Creature
+subtype=Human Doctor Hero
+power=2
+toughness=1
+[/card]
+[card]
+name=South Wind Avatar
+abilities=deathtouch
+auto=@movedto(other creature|graveyard) from(mybattlefield):name(Gain life) all(trigger[to]) transforms((,newability[life:toughness controller])) oneshot
+auto=@lifeof(player) from(*[-lifefaker]|*):name(Opponent loses 1 life) life:-1 opponent
+text=Deathtouch -- Whenever another creature you control dies, you gain life equal to its toughness. -- Whenever you gain life, each opponent loses 1 life.
+mana={3}{B}
+type=Creature
+subtype=Snake Spirit Avatar
+power=3
+toughness=4
+[/card]
+[card]
+name=War Machine, Legacy of Iron
+abilities=flying
+auto=@each my combatbegins:name(Give power) target(other creature|mybattlefield) dynamicability<!powerpumppow!> ueot
+text=Flying -- At the beginning of combat on your turn, another target creature you control gets +X/+0 until end of turn, where X is War Machine's power.
+mana={2}{R/W}
+type=Legendary Artifact Creature
+subtype=Human Hero
+power=1
+toughness=3
+[/card]
+[card]
+name=Drag to the Roots
+target=*[-land]
+other={B}{G} name(Delirium: cast for 2 less)
+otherrestriction=compare(mygravecardtypes)~morethan~3
+restriction=compare(mygravecardtypes)~lessthan~4
+auto=destroy
+text=Delirium -- This spell costs {2} less to cast as long as there are four or more card types among cards in your graveyard. -- Destroy target nonland permanent.
+mana={2}{B}{G}
+type=Instant
+[/card]
