@@ -6234,7 +6234,13 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
                 color = 0;
             if(ccParameters[0].size() && ccParameters[1].size())
             {
-                MTGAbility * a = NEW AAlterCost(observer, id, card, target, amount, color);
+                AAlterCost * a = NEW AAlterCost(observer, id, card, target, amount, color);
+                //"recompute": a formula (Volcanic Salvo's -powertotalinplay) is re-read every update. Without it the
+                //amount is fixed when the ability is made (Kaza, Elminster: "as this ability resolves").
+                string amt = ccParameters[1];
+                size_t firstNon = amt.find_first_not_of("+-0123456789");
+                if (firstNon != string::npos && s.find("recompute") != string::npos)
+                    a->amountExpr = amt;
                 return a;
             }
         }

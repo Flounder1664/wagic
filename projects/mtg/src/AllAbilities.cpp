@@ -10235,6 +10235,40 @@ AAlterCost * AAlterCost::clone() const
     return NEW AAlterCost(*this);
 }
 
+void AAlterCost::applyAmount(MTGCardInstance * card, int amt, bool add)
+{
+    if (!amt)
+        return;
+    ManaCost * pool = (amt > 0) ? card->getIncreasedManaCost() : card->getReducedManaCost();
+    if (add)
+        pool->add(type, abs(amt));
+    else
+        pool->remove(type, abs(amt));
+}
+
+void AAlterCost::Update(float dt)
+{
+    MTGAbility::Update(dt);
+    if (amountExpr.empty())
+        return;
+    MTGCardInstance * _target = dynamic_cast<MTGCardInstance *>(target);
+    if (!_target || _target->hasType("land"))
+        return;
+    //A spell already on the stack has paid: leave its cost alone.
+    if (_target->currentZone == _target->controller()->game->stack)
+        return;
+    WParsedInt value(amountExpr, NULL, source);
+    int now = value.getValue();
+    if (amountExpr[0] == '-' && now > 0)
+        now = -now;
+    if (now == amount)
+        return;
+    applyAmount(_target, amount, false);
+    applyAmount(_target, now, true);
+    amount = now;
+    refreshCost(_target);
+}
+
 AAlterCost::~AAlterCost()
 {
 }

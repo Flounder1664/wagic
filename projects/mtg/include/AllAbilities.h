@@ -6351,6 +6351,11 @@ MTGCardInstance * manaReducer;
     int type;
     AAlterCost(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target, int amount, int type);
     int addToGame();
+    //changecost(colorless:-powertotalinplay) recompute: the formula is kept and re-read every update,
+    //so the discount follows the board (Volcanic Salvo). A plain number never changes.
+    string amountExpr;
+    void Update(float dt);
+    void applyAmount(MTGCardInstance * card, int amt, bool add);
     int destroy();
     int testDestroy();
     void refreshCost(MTGCardInstance * card = NULL);
