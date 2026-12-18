@@ -165463,3 +165463,83 @@ text=At the beginning of your upkeep, you may add {C} or {C}{C}. You can't spend
 mana={1}
 type=Artifact
 [/card]
+[card]
+name=Claws Out
+anyzone=affinity(cat|mybattlefield) reduce({1})
+auto=all(creature|mybattlefield) 2/2 ueot
+text=Affinity for Cats (This spell costs {1} less to cast for each Cat you control.) -- Creatures you control get +2/+2 until end of turn.
+mana={3}{W}{W}
+type=Instant
+[/card]
+[card]
+name=Travel the Overworld
+anyzone=affinity(town|mybattlefield) reduce({1})
+auto=draw:4 controller
+text=Affinity for Towns (This spell costs {1} less to cast for each Town you control.) -- Draw four cards.
+mana={5}{U}{U}
+type=Sorcery
+[/card]
+[card]
+name=Space-Time Anomaly
+target=player
+auto=deplete:lifetotal
+text=Target player mills cards equal to your life total.
+mana={2}{W}{U}
+type=Sorcery
+[/card]
+[card]
+name=Ring of the Lucii
+auto={T}:add{C}{C}
+auto={2}{T}{L:1}:target(*[-land]) tap
+text={T}: Add {C}{C}. -- {2}, {T}, Pay 1 life: Tap target nonland permanent.
+mana={4}
+type=Legendary Artifact
+[/card]
+[card]
+name=Road Rage
+target=creature,planeswalker
+auto=damage:type:*[mount],*[vehicle]:mybattlefieldplus2plusend
+text=Road Rage deals X damage to target creature or planeswalker, where X is 2 plus the number of Mounts and Vehicles you control.
+mana={R}
+type=Instant
+[/card]
+[card]
+name=Thunder Salvo
+target=creature
+#pstormcount includes Thunder Salvo itself, so 2 + other spells = pstormcount + 1.
+auto=damage:pstormcountplus1plusend
+text=Thunder Salvo deals X damage to target creature, where X is 2 plus the number of other spells you've cast this turn.
+mana={1}{R}
+type=Instant
+[/card]
+[card]
+name=Stoic Sphinx
+abilities=flash,flying
+auto=this(variable{pstormcount}<1) hexproof
+text=Flash -- Flying -- This creature has hexproof as long as you haven't cast a spell this turn.
+mana={2}{U}{U}
+type=Creature
+subtype=Sphinx
+power=5
+toughness=3
+[/card]
+[card]
+name=Rowdy Research
+#Counts creatures on the battlefield that attacked this turn: one that attacked and then left is not counted. (changecost() would read pattackedcount once, at load.)
+anyzone=affinity(creature[attackedthisturn]|battlefield) reduce({1})
+auto=draw:3 controller
+text=This spell costs {1} less to cast for each creature that attacked this turn. -- Draw three cards.
+mana={6}{U}
+type=Instant
+[/card]
+[card]
+name=Volshe Tideturner
+#"A kicked spell" is read as a spell with a kicker cost (as Throne of Makindi): the kicker is decided after the mana check, so *[kicked>=1] never lets this mana pay a kicker, and a bare [kicked] matches every spell.
+auto={T}:add{U} spendspells(instant,sorcery or *[haskicker])
+text={T}: Add {U}. Spend this mana only to cast an instant or sorcery spell or a kicked spell.
+mana={1}{U}
+type=Creature
+subtype=Merfolk Wizard
+power=1
+toughness=3
+[/card]

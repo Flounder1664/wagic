@@ -1,0 +1,21 @@
+#Two Towns: Travel the Overworld costs {3}{U}{U} and draws four.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Travel the Overworld
+inplay:702278,702280
+library:Swamp,Mountain,Plains,Forest,Island
+manapool:{3}{U}{U}
+[PLAYER2]
+[DO]
+Travel the Overworld
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Mountain,Plains,Forest,Island
+graveyard:Travel the Overworld
+inplay:702278,702280
+library:Swamp
+manapool:{0}
+[PLAYER2]
+[END]

@@ -1,0 +1,27 @@
+#Nothing attacked: five lands are not enough for Rowdy Research ({6}{U}).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Rowdy Research
+inplay:Grizzly Bears,Serra Angel,Island,Plains,Swamp,Mountain,Forest
+library:Hill Giant,Craw Wurm,Air Elemental,Ornithopter
+[PLAYER2]
+life:20
+[DO]
+goto secondmain
+Island
+Plains
+Swamp
+Mountain
+Forest
+Rowdy Research
+[ASSERT]
+SECONDMAIN
+[PLAYER1]
+hand:Rowdy Research
+inplay:Grizzly Bears,Serra Angel,Island,Plains,Swamp,Mountain,Forest
+library:Hill Giant,Craw Wurm,Air Elemental,Ornithopter
+manapool:{U}{W}{B}{R}{G}
+[PLAYER2]
+life:20
+[END]

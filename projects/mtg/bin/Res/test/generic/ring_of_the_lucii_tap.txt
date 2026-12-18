@@ -1,0 +1,24 @@
+#Ring of the Lucii: {2}, {T}, pay 1 life taps the opponent's Hill Giant.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Ring of the Lucii
+manapool:{2}
+life:20
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Ring of the Lucii
+choice 1
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Ring of the Lucii
+manapool:{0}
+life:19
+tappedinplay:1
+[PLAYER2]
+inplay:Hill Giant
+tappedinplay:1
+[END]

@@ -1,0 +1,22 @@
+#After I cast Shock, Stoic Sphinx loses hexproof.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+inplay:Stoic Sphinx
+manapool:{R}
+[PLAYER2]
+life:20
+[DO]
+Shock
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Shock
+inplay:Stoic Sphinx
+manapool:{0}
+type:Stoic Sphinx=-hexproof,flying
+[PLAYER2]
+life:18
+[END]

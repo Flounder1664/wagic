@@ -1,0 +1,23 @@
+#One other spell (Shock) cast first: Thunder Salvo deals 3, killing Hill Giant (3 toughness).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock,Thunder Salvo
+manapool:{R}{1}{R}
+[PLAYER2]
+inplay:Hill Giant
+life:20
+[DO]
+Shock
+p2
+Thunder Salvo
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Shock,Thunder Salvo
+manapool:{0}
+[PLAYER2]
+graveyard:Hill Giant
+life:18
+[END]

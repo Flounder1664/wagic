@@ -1,0 +1,32 @@
+#Two creatures attacked (Serra Angel has vigilance, so stays untapped): Rowdy Research costs {4}{U} in my second main and draws three.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Rowdy Research
+inplay:Grizzly Bears,Serra Angel,Island,Plains,Swamp,Mountain,Forest
+library:Hill Giant,Craw Wurm,Air Elemental,Ornithopter
+[PLAYER2]
+life:20
+[DO]
+next
+next
+Grizzly Bears
+Serra Angel
+goto secondmain
+Island
+Plains
+Swamp
+Mountain
+Forest
+Rowdy Research
+[ASSERT]
+SECONDMAIN
+[PLAYER1]
+hand:Craw Wurm,Air Elemental,Ornithopter
+graveyard:Rowdy Research
+inplay:Grizzly Bears,Serra Angel,Island,Plains,Swamp,Mountain,Forest
+library:Hill Giant
+manapool:{0}
+[PLAYER2]
+life:14
+[END]
