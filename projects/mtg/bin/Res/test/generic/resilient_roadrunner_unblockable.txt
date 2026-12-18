@@ -1,0 +1,26 @@
+#After {3}, Runeclaw Bear (no haste) cannot block Resilient Roadrunner: 2 damage goes through.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Resilient Roadrunner
+manapool:{3}
+[PLAYER2]
+inplay:Runeclaw Bear
+life:20
+[DO]
+Resilient Roadrunner
+next
+next
+Resilient Roadrunner
+next
+Runeclaw Bear
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Resilient Roadrunner
+[PLAYER2]
+inplay:Runeclaw Bear
+life:18
+[END]

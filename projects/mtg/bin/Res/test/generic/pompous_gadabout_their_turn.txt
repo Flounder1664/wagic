@@ -1,0 +1,20 @@
+#On the opponent's turn Pompous Gadabout has no hexproof.
+[INIT]
+SECONDMAIN
+[PLAYER1]
+inplay:Pompous Gadabout
+library:Hill Giant,Craw Wurm
+[PLAYER2]
+library:Raging Goblin,Horned Turtle
+[DO]
+goto firstmain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Pompous Gadabout
+library:Hill Giant,Craw Wurm
+type:Pompous Gadabout=-hexproof
+[PLAYER2]
+hand:Horned Turtle
+library:Raging Goblin
+[END]

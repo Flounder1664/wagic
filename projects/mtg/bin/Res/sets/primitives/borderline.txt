@@ -165543,3 +165543,59 @@ subtype=Merfolk Wizard
 power=1
 toughness=3
 [/card]
+[card]
+name=Resilient Roadrunner
+abilities=haste
+auto=protection from(*[coyote])
+auto={3}:name(Only haste creatures can block) transforms((,newability[cantbeblockedby(creature[-haste])])) ueot
+text=Haste, protection from Coyotes -- {3}: This creature can't be blocked this turn except by creatures with haste.
+mana={1}{R}
+type=Creature
+subtype=Bird
+power=2
+toughness=2
+[/card]
+[card]
+name=Obsidian Obelisk
+auto=tap(noevent)
+auto={T}:add{C}
+auto={T}:add{W} spendspells(*[multicolor])
+auto={T}:add{U} spendspells(*[multicolor])
+auto={T}:add{B} spendspells(*[multicolor])
+auto={T}:add{R} spendspells(*[multicolor])
+auto={T}:add{G} spendspells(*[multicolor])
+text=This artifact enters tapped. -- {T}: Add {C}. -- {T}: Add one mana of any color. Spend this mana only to cast a multicolored spell.
+mana={2}
+type=Artifact
+[/card]
+[card]
+name=Cosmogoyf
+anyzone=type:*:myexile/type:*:myexileplus1plusend cdaactive
+text=Cosmogoyf's power is equal to the number of cards you own in exile and its toughness is equal to that number plus 1.
+mana={B}{G}
+type=Creature
+subtype=Elemental Lhurgoyf
+power=*
+toughness=*
+[/card]
+[card]
+name=Luxknight Breacher
+auto=foreach(other creature,artifact|mybattlefield) counter(1/1)
+text=This creature enters with a +1/+1 counter on it for each other creature and/or artifact you control.
+mana={3}{W}
+type=Creature
+subtype=Human Knight
+power=2
+toughness=2
+[/card]
+[card]
+name=Pompous Gadabout
+auto=this(variable{controllerturn}>0) hexproof
+auto=cantbeblockedby(creature[facedown])
+text=During your turn, this creature has hexproof. -- This creature can't be blocked by creatures that don't have a name.
+mana={2}{G}
+type=Creature
+subtype=Human Citizen
+power=4
+toughness=2
+[/card]
