@@ -1,0 +1,22 @@
+#Two cards in my graveyard, Quag Feast mills two more: four, so Hill Giant (mana value 4) is destroyed.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Quag Feast
+graveyard:Forest,Island
+library:Swamp,Mountain,Plains
+manapool:{1}{B}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Quag Feast
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Forest,Island,Mountain,Plains,Quag Feast
+library:Swamp
+manapool:{0}
+[PLAYER2]
+graveyard:Hill Giant
+[END]

@@ -1,0 +1,26 @@
+#Greed twice pays 4 life: Font of Agonies gets four blood counters and removes them to destroy Grizzly Bears.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Font of Agonies,Greed
+library:Swamp,Mountain,Plains
+manapool:{B}{B}{1}{B}
+life:20
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Greed
+Greed
+Font of Agonies
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Mountain,Plains
+inplay:Font of Agonies,Greed
+library:Swamp
+manapool:{0}
+life:16
+[PLAYER2]
+graveyard:Grizzly Bears
+[END]

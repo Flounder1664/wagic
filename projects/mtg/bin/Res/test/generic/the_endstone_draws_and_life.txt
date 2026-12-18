@@ -1,0 +1,24 @@
+#The Endstone: playing Forest draws a card, casting Llanowar Elves draws another, and at my end step my life becomes 10 (from 7).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Forest,Llanowar Elves
+inplay:The Endstone
+library:Swamp,Mountain,Plains
+manapool:{G}
+life:7
+[PLAYER2]
+[DO]
+Forest
+Llanowar Elves
+goto end
+goto cleanup
+[ASSERT]
+CLEANUP
+[PLAYER1]
+hand:Mountain,Plains
+inplay:The Endstone,Forest,Llanowar Elves
+library:Swamp
+life:10
+[PLAYER2]
+[END]

@@ -1,0 +1,22 @@
+#I Shock myself: Sun Droplet gets two charge counters.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+inplay:Sun Droplet
+manapool:{R}
+life:20
+[PLAYER2]
+[DO]
+Shock
+p1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Shock
+inplay:Sun Droplet
+counter:Sun Droplet=charge:2
+manapool:{0}
+life:18
+[PLAYER2]
+[END]

@@ -1,0 +1,25 @@
+#Two charge counters from a Shock; in the next upkeep (the opponent's) I remove one and gain 1 life.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+inplay:Sun Droplet
+manapool:{R}
+life:20
+[PLAYER2]
+library:Raging Goblin,Horned Turtle
+[DO]
+Shock
+p1
+goto upkeep
+choice 0
+[ASSERT]
+UPKEEP
+[PLAYER1]
+graveyard:Shock
+inplay:Sun Droplet
+counter:Sun Droplet=charge:1
+life:19
+[PLAYER2]
+library:Raging Goblin,Horned Turtle
+[END]

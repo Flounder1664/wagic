@@ -42424,7 +42424,7 @@ subtype=Background
 [/card]
 [card]
 name=Font of Agonies
-auto=@lifelostof(player):counter(0/0,Blood,thatmuch) all(this)
+auto=@lifelostof(player):counter(0/0,thatmuch,Blood) all(this)
 auto={1}{B}{C(0/0,-4,Blood)}:target(creature) destroy
 text=Whenever you pay life, put that many blood counters on Font of Agonies. -- {1}{B}, Remove four blood counters from Font of Agonies: Destroy target creature.
 mana={B}
@@ -165380,4 +165380,48 @@ auto=destroy
 text=Delirium -- This spell costs {2} less to cast as long as there are four or more card types among cards in your graveyard. -- Destroy target nonland permanent.
 mana={2}{B}{G}
 type=Instant
+[/card]
+[card]
+name=Crossroads Village
+auto=tap(noevent)
+auto=chooseacolor transforms((,newability[{T}:add{chosencolor}])) forever chooseend
+text=This land enters tapped. As it enters, choose a color. -- {T}: Add one mana of the chosen color.
+type=Land
+subtype=Town
+[/card]
+[card]
+name=Sphere Grid
+auto=@combatdamaged(player) from(creature|myBattlefield):all(trigger[from]) counter(1/1)
+auto=lord(creature[counter{1/1}]|myBattlefield) reach
+auto=lord(creature[counter{1/1}]|myBattlefield) trample
+text=Whenever a creature you control deals combat damage to a player, put a +1/+1 counter on that creature. -- Unlock Ability - Creatures you control with +1/+1 counters on them have reach and trample.
+mana={1}{G}
+type=Enchantment
+[/card]
+[card]
+name=Sun Droplet
+auto=@damageof(player):name(Put charge counters) counter(0/0,thatmuch,Charge) all(this)
+auto=@each upkeep restriction{compare(hascntcharge)~morethan~0}:may name(Remove a charge counter: gain 1 life) counter(0/0,-1,Charge) && life:1 controller
+text=Whenever you're dealt damage, put that many charge counters on Sun Droplet. -- At the beginning of each upkeep, you may remove a charge counter from Sun Droplet. If you do, you gain 1 life.
+mana={2}
+type=Artifact
+[/card]
+[card]
+name=Quag Feast
+target=creature,planeswalker,vehicle
+auto=deplete:2 controller
+auto=teach(*[manacost<=type:*:mygraveyard]) destroy
+text=Choose target creature, planeswalker, or Vehicle. Mill two cards, then destroy the chosen permanent if its mana value is less than or equal to the number of cards in your graveyard.
+mana={1}{B}
+type=Sorcery
+[/card]
+[card]
+name=The Endstone
+#"Play a land" is read as a land entering from your hand.
+auto=@movedTo(land|myBattlefield) from(myhand):draw:1 controller
+auto=@movedTo(*|mystack):draw:1 controller
+auto=@each my end:lifeset:startinglifehalfup controller
+text=Whenever you play a land or cast a spell, draw a card. -- At the beginning of your end step, your life total becomes half your starting life total, rounded up.
+mana={7}
+type=Legendary Artifact
 [/card]

@@ -1,0 +1,22 @@
+#One card in my graveyard, Quag Feast mills two: three, so Hill Giant (mana value 4) survives.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Quag Feast
+graveyard:Forest
+library:Swamp,Mountain,Plains
+manapool:{1}{B}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Quag Feast
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Forest,Mountain,Plains,Quag Feast
+library:Swamp
+manapool:{0}
+[PLAYER2]
+inplay:Hill Giant
+[END]
