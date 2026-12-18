@@ -1,0 +1,29 @@
+#Runeclaw Bear has a name, so it blocks Pompous Gadabout: I take nothing and both die.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Runeclaw Bear
+library:Hill Giant,Craw Wurm
+life:20
+[PLAYER2]
+inplay:Pompous Gadabout
+library:Raging Goblin,Horned Turtle
+[DO]
+goto secondmain
+goto combatattackers
+Pompous Gadabout
+next
+Runeclaw Bear
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+graveyard:Runeclaw Bear
+library:Hill Giant,Craw Wurm
+life:20
+[PLAYER2]
+graveyard:Pompous Gadabout
+hand:Horned Turtle
+library:Raging Goblin
+[END]

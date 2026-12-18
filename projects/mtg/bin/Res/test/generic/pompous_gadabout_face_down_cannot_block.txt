@@ -1,0 +1,32 @@
+#My face-down Bolrac-Clan Basher (no name) cannot block the opponent's Pompous Gadabout: I take 4.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Bolrac-Clan Basher
+manapool:{3}
+library:Hill Giant,Craw Wurm
+life:20
+[PLAYER2]
+inplay:Pompous Gadabout
+library:Raging Goblin,Horned Turtle
+[DO]
+Bolrac-Clan Basher
+choice 1
+goto secondmain
+goto combatattackers
+Pompous Gadabout
+next
+Bolrac-Clan Basher
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Bolrac-Clan Basher
+library:Hill Giant,Craw Wurm
+life:16
+[PLAYER2]
+inplay:Pompous Gadabout
+hand:Horned Turtle
+library:Raging Goblin
+[END]

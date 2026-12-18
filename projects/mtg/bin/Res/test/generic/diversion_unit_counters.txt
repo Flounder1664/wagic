@@ -1,0 +1,29 @@
+#The caster does not pay {3}: Diversion Unit counters their Divination.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Divination
+manapool:{2}{U}
+library:Hill Giant,Craw Wurm,Air Elemental
+offerinterruptonphase:firstmain
+[PLAYER2]
+inplay:Diversion Unit
+manapool:{U}
+[DO]
+Divination
+no
+yes
+Diversion Unit
+Divination
+choice 1
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Divination
+library:Hill Giant,Craw Wurm,Air Elemental
+manapool:{0}
+[PLAYER2]
+graveyard:Diversion Unit
+manapool:{0}
+[END]

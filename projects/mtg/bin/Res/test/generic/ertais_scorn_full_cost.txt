@@ -1,0 +1,29 @@
+#Only one spell cast this turn: {1}{U} is not enough for Ertai's Scorn, Divination resolves.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Divination
+manapool:{2}{U}
+library:Hill Giant,Craw Wurm,Air Elemental
+offerinterruptonphase:firstmain
+[PLAYER2]
+hand:Ertai's Scorn
+manapool:{1}{U}
+[DO]
+Divination
+no
+yes
+Ertai's Scorn
+Divination
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Craw Wurm,Air Elemental
+graveyard:Divination
+library:Hill Giant
+manapool:{0}
+[PLAYER2]
+hand:Ertai's Scorn
+manapool:{1}{U}
+[END]

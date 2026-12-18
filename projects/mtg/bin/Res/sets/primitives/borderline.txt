@@ -165599,3 +165599,76 @@ subtype=Human Citizen
 power=4
 toughness=2
 [/card]
+[card]
+name=Emissary Escort
+auto=thisforeach(variable{otherconvertedcost:highest:artifact:mybattlefield}>0) 1/0
+text=This creature gets +X/+0, where X is the greatest mana value among other artifacts you control.
+mana={1}{U}
+type=Artifact Creature
+subtype=Robot Soldier
+power=0
+toughness=4
+[/card]
+[card]
+name=Intruding Soulrager
+abilities=vigilance
+auto={T}{S(room|mybattlefield)}:damage:2 opponent && draw:1 controller
+text=Vigilance -- {T}, Sacrifice a Room: This creature deals 2 damage to each opponent. Draw a card.
+mana={U}{R}
+type=Creature
+subtype=Spirit
+power=2
+toughness=2
+[/card]
+[card]
+name=Fanatic of the Harrowing
+auto=if type(*|myhand)~morethan~0 then ability$!name(Discard a card) notaTarget(*|myhand) reject!$ controller
+auto=if type(*|myhand)~morethan~0 then draw:1 controller
+auto=ability$!name(Discard a card) notaTarget(*|myhand) reject!$ opponent
+text=When this creature enters, each player discards a card. If you discarded a card this way, draw a card.
+mana={3}{B}
+type=Creature
+subtype=Human Cleric
+power=2
+toughness=2
+[/card]
+[card]
+name=Temur Battlecrier
+auto=this(variable{controllerturn}>0) foreach(creature[power>=4]|mybattlefield) lord(*|mycastingzone) altercost(colorless,-1)
+text=During your turn, spells you cast cost {1} less to cast for each creature you control with power 4 or greater.
+mana={G}{U}{R}
+type=Creature
+subtype=Orc Ranger
+power=4
+toughness=3
+[/card]
+[card]
+name=Diversion Unit
+abilities=flying
+auto={U}{S}:target(instant,sorcery|stack) transforms((,newability[pay[[{3}]] name(pay 3 mana) donothing?fizzle])) forever
+text=Flying -- {U}, Sacrifice this creature: Counter target instant or sorcery spell unless its controller pays {3}.
+mana={1}{U}
+type=Artifact Creature
+subtype=Robot
+power=2
+toughness=1
+[/card]
+[card]
+name=Self-Destruct
+target=creature|mybattlefield
+auto=transforms((,newability[name(Deal damage to any other target) target(other anytarget) damage:power],newability[damage:power all(this)])) oneshot
+text=Target creature you control deals X damage to any other target and X damage to itself, where X is its power.
+mana={1}{R}
+type=Instant
+[/card]
+[card]
+name=Ertai's Scorn
+target=*|stack
+other={1}{U} name(Opponent cast two or more spells)
+otherrestriction=compare(ostormcount)~morethan~1
+restriction=compare(ostormcount)~lessthan~2
+auto=fizzle
+text=This spell costs {U} less to cast if an opponent cast two or more spells this turn. -- Counter target spell.
+mana={1}{U}{U}
+type=Instant
+[/card]

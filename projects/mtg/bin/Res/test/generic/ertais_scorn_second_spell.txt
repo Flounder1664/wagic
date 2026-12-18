@@ -1,0 +1,32 @@
+#Divination is the opponent's second spell this turn: Ertai's Scorn costs {1}{U} and counters it.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Ornithopter,Divination
+manapool:{2}{U}
+library:Hill Giant,Craw Wurm,Air Elemental
+offerinterruptonphase:firstmain
+[PLAYER2]
+hand:Ertai's Scorn
+manapool:{1}{U}
+[DO]
+Ornithopter
+no
+no
+Divination
+no
+yes
+Ertai's Scorn
+Divination
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Ornithopter
+graveyard:Divination
+library:Hill Giant,Craw Wurm,Air Elemental
+manapool:{0}
+[PLAYER2]
+graveyard:Ertai's Scorn
+manapool:{0}
+[END]

@@ -1,0 +1,30 @@
+#The opponent pays {3}: Diversion Unit is sacrificed but their Divination resolves.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Divination
+manapool:{5}{U}
+library:Hill Giant,Craw Wurm,Air Elemental
+offerinterruptonphase:firstmain
+[PLAYER2]
+inplay:Diversion Unit
+manapool:{U}
+[DO]
+Divination
+no
+yes
+Diversion Unit
+Divination
+choice 0
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Craw Wurm,Air Elemental
+graveyard:Divination
+library:Hill Giant
+manapool:{0}
+[PLAYER2]
+graveyard:Diversion Unit
+manapool:{0}
+[END]
