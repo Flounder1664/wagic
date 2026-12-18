@@ -165425,3 +165425,41 @@ text=Whenever you play a land or cast a spell, draw a card. -- At the beginning 
 mana={7}
 type=Legendary Artifact
 [/card]
+[card]
+name=Minion Missile
+target=creature
+other={1}{B}{D(other *|myHand)} name(Discard a card)
+otherrestriction=type(*|myhand)~morethan~0
+restriction=type(creature|myBattlefield)~morethan~0
+auto=destroy
+auto=damage:2 targetcontroller
+text=As an additional cost to cast this spell, sacrifice a creature or discard a card. -- Destroy target creature. Minion Missile deals 2 damage to that creature's controller.
+mana={1}{B}{S(creature|myBattlefield)}
+type=Sorcery
+[/card]
+[card]
+name=Queen Mother Ramonda
+auto=_MONARCH_CONTROLLER_
+auto=this(variable{pmonarch}>0) lord(creature[power<=2]|opponentBattlefield) cantattack
+text=When Queen Mother Ramonda enters, you become the monarch. -- As long as you're the monarch, creatures with power 2 or less can't attack you.
+mana={3}{W}{W}
+type=Legendary Creature
+subtype=Human Noble
+power=3
+toughness=5
+[/card]
+[card]
+name=Hide on the Ceiling
+auto=(blink)ueot target(<X>artifact,creature)
+text=Exile X target artifacts and/or creatures. Return the exiled cards to the battlefield under their owners' control at the beginning of the next end step.
+mana={X}{U}
+type=Instant
+[/card]
+[card]
+name=Thran Turbine
+#"{C} or {C}{C}" is offered as {C}{C}: the mana can only pay for abilities, so the larger amount is never worse.
+auto=@each my upkeep:may name(Add {C}{C}) add{C}{C} spendabilities(*)
+text=At the beginning of your upkeep, you may add {C} or {C}{C}. You can't spend this mana to cast spells.
+mana={1}
+type=Artifact
+[/card]

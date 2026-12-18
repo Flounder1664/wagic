@@ -1,0 +1,20 @@
+#Queen Mother Ramonda makes me the monarch: the opponent's Grizzly Bears (power 2) can't attack, their Hill Giant (power 3) can.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Queen Mother Ramonda
+manapool:{3}{W}{W}
+[PLAYER2]
+inplay:Grizzly Bears,Hill Giant
+[DO]
+Queen Mother Ramonda
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Queen Mother Ramonda,*
+manapool:{0}
+[PLAYER2]
+inplay:Grizzly Bears,Hill Giant
+type:Grizzly Bears=cantattack
+type:Hill Giant=-cantattack
+[END]

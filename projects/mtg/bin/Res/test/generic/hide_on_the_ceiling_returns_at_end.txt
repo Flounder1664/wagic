@@ -1,0 +1,24 @@
+#The two cards Hide on the Ceiling exiled come back at the next end step, each under its owner's control.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hide on the Ceiling
+inplay:Grizzly Bears
+manapool:{2}{U}
+[PLAYER2]
+inplay:Ornithopter,Hill Giant
+[DO]
+Hide on the Ceiling
+choice 2
+Grizzly Bears
+Ornithopter
+goto end
+goto cleanup
+[ASSERT]
+CLEANUP
+[PLAYER1]
+graveyard:Hide on the Ceiling
+inplay:Grizzly Bears
+[PLAYER2]
+inplay:Ornithopter,Hill Giant
+[END]

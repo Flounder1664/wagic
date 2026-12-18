@@ -1,0 +1,24 @@
+#Hide on the Ceiling with X=2 exiles my Grizzly Bears and the opponent's Ornithopter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hide on the Ceiling
+inplay:Grizzly Bears
+manapool:{2}{U}
+[PLAYER2]
+inplay:Ornithopter,Hill Giant
+[DO]
+Hide on the Ceiling
+choice 2
+Grizzly Bears
+Ornithopter
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Hide on the Ceiling
+exile:Grizzly Bears
+manapool:{0}
+[PLAYER2]
+inplay:Hill Giant
+exile:Ornithopter
+[END]

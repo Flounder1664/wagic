@@ -1,0 +1,24 @@
+#Minion Missile, sacrificing Grizzly Bears: destroys the opponent's Hill Giant and deals 2 damage to them.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Minion Missile
+inplay:Grizzly Bears
+manapool:{1}{B}
+[PLAYER2]
+inplay:Hill Giant
+life:20
+[DO]
+Minion Missile
+choice 0
+Grizzly Bears
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Grizzly Bears,Minion Missile
+manapool:{0}
+[PLAYER2]
+graveyard:Hill Giant
+life:18
+[END]

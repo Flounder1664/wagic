@@ -1,0 +1,25 @@
+#Minion Missile, discarding Swamp instead: Grizzly Bears stays, Hill Giant is destroyed and the opponent takes 2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Minion Missile,Swamp
+inplay:Grizzly Bears
+manapool:{1}{B}
+[PLAYER2]
+inplay:Hill Giant
+life:20
+[DO]
+Minion Missile
+choice 1
+Swamp
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:Swamp,Minion Missile
+manapool:{0}
+[PLAYER2]
+graveyard:Hill Giant
+life:18
+[END]
