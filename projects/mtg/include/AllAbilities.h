@@ -5031,27 +5031,36 @@ class APaired: public MTGAbility, public NestedAbility
 {
 public:
     MTGAbility * a;
+    bool removed; //see removeFromGame
     MTGAbility * b;
     APaired(GameObserver* observer, int _id, MTGCardInstance * _source, Damageable * _target, MTGAbility * ability) :
         MTGAbility(observer, _id, _source, _target), NestedAbility(ability)
     {
+        removed = false;
         ability->source = source;
         ability->target = target;
         a = NULL;
     }
 
+    //A transforms that ends takes its abilities away through here, but this wrapper stays in the
+    //action layer until the next testDestroy. Its Update() ran once more before that and gave the
+    //effect back for good: equipment left its "during your turn" bonus on the creature it moved off.
     int removeFromGame()
     {
+        removed = true;
         return removeAbilityFromGame();
     }
 
     int addToGame()
     {
+        removed = false;
         return MTGAbility::addToGame();
     }
 
     void Update(float)
     {
+        if (removed)
+            return;
         resolve();
     }
 
@@ -5219,6 +5228,7 @@ class AThis: public MTGAbility, public NestedAbility
 {
 public:
     MTGAbility * a;
+    bool removed; //see removeFromGame
     ThisDescriptor * td;
     string restrictionCheck;
     bool keepWatching; //"while" in the line: keep checking the condition after a trigger resolves it
@@ -5228,24 +5238,32 @@ public:
         td = _td;
         restrictionCheck = restriction;
         keepWatching = false;
+        removed = false;
         ability->source = source;
         ability->target = target;
         a = NULL;
         SAFE_DELETE(tc);
     }
 
+    //A transforms that ends takes its abilities away through here, but this wrapper stays in the
+    //action layer until the next testDestroy. Its Update() ran once more before that and gave the
+    //effect back for good: equipment left its "during your turn" bonus on the creature it moved off.
     int removeFromGame()
     {
+        removed = true;
         return removeAbilityFromGame();
     }
 
     int addToGame()
     {
+        removed = false;
         return MTGAbility::addToGame();
     }
 
     void Update(float)
     {
+        if (removed)
+            return;
         resolve();
     }
 
@@ -5339,29 +5357,38 @@ class AThisForEach: public MTGAbility, public NestedAbility
 {
 public:
     ThisDescriptor * td;
+    bool removed; //see removeFromGame
     vector<MTGAbility *> abilities;
     AThisForEach(GameObserver* observer, int _id, MTGCardInstance * _source, Damageable * _target, ThisDescriptor * _td, MTGAbility * ability) :
         MTGAbility(observer, _id, _source, _target), NestedAbility(ability)
     {
         td = _td;
+        removed = false;
         ability->source = source;
         ability->target = target;
         SAFE_DELETE(tc);
         aType = FOREACH;
     }
 
+    //A transforms that ends takes its abilities away through here, but this wrapper stays in the
+    //action layer until the next testDestroy. Its Update() ran once more before that and gave the
+    //effect back for good: equipment left its "during your turn" bonus on the creature it moved off.
     int removeFromGame()
     {
+        removed = true;
         return removeAbilityFromGame();
     }
 
     int addToGame()
     {
+        removed = false;
         return MTGAbility::addToGame();
     }
 
     void Update(float)
     {
+        if (removed)
+            return;
         resolve();
     }
 
