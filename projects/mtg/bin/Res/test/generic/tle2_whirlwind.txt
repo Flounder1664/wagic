@@ -1,0 +1,26 @@
+#I draw two and discard one; both their creatures are airbent.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Whirlwind Technique
+library:Plains,Forest,Swamp
+manapool:{4}{U}{U}
+[PLAYER2]
+inplay:Hill Giant,Grizzly Bears
+[DO]
+Whirlwind Technique
+p1
+Swamp
+Hill Giant
+Grizzly Bears
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Whirlwind Technique,Swamp
+hand:Forest
+library:Plains
+manapool:{0}
+[PLAYER2]
+exile:Hill Giant,Grizzly Bears
+[END]

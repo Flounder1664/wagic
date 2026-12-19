@@ -1,0 +1,22 @@
+#Hill Giant goes back to its owner and I get a Spirit.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Lost in the Spirit World
+manapool:{2}{U}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Lost in the Spirit World
+choice 0
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Lost in the Spirit World
+inplay:*
+pt:Spirit Tla=1/1
+manapool:{0}
+[PLAYER2]
+hand:Hill Giant
+[END]

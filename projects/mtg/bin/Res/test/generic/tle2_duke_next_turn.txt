@@ -1,0 +1,22 @@
+#The counter stays and the hexproof goes.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:726076,Grizzly Bears
+[PLAYER2]
+library:Plains,Plains
+[DO]
+726076
+Grizzly Bears
+goto cleanup
+goto upkeep
+[ASSERT]
+UPKEEP
+[PLAYER1]
+inplay:726076,Grizzly Bears
+pt:Grizzly Bears=3/3
+type:Grizzly Bears=-hexproof
+tappedinplay:1
+[PLAYER2]
+library:Plains,Plains
+[END]

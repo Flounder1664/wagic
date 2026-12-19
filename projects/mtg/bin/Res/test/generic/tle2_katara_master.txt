@@ -1,0 +1,37 @@
+#A spell on my turn gives the opponent an experience counter; her attack on theirs draws one and discards one.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Ornithopter
+inplay:Gray Ogre
+offerinterruptonphase:firstmain
+[PLAYER2]
+inplay:726093
+hand:Shock
+manapool:{R}
+library:Island,Mountain,Swamp
+[DO]
+Ornithopter
+no
+yes
+Shock
+Gray Ogre
+endinterruption
+eot
+goto attackers
+726093
+goto blockers
+choice 0
+Mountain
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:Ornithopter
+graveyard:Gray Ogre
+[PLAYER2]
+inplay:726093
+hand:Swamp
+graveyard:Shock,Mountain
+library:Island
+tappedinplay:1
+[END]

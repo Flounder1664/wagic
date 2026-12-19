@@ -1,0 +1,23 @@
+#Equipping Hill Giant moves the bonus to it.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hook Swords
+inplay:Hill Giant
+manapool:{5}{W}
+[PLAYER2]
+[DO]
+Hook Swords
+Hook Swords
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Hook Swords,Hill Giant,*
+pt:Hill Giant=4/4
+pt:Ally=1/1
+type:Hill Giant=first strike
+type:Ally=-first strike
+manapool:{0}
+[PLAYER2]
+[END]

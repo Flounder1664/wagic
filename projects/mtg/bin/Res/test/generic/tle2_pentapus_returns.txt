@@ -1,0 +1,19 @@
+#Tapping Hill Giant returns it tapped.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Purple Pentapus
+inplay:Hill Giant
+manapool:{2}{B}
+[PLAYER2]
+[DO]
+Purple Pentapus
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Hill Giant,Purple Pentapus
+tappedinplay:2
+manapool:{0}
+[PLAYER2]
+[END]

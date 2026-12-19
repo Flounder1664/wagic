@@ -1,0 +1,22 @@
+#One land played: attacking earthbends 1 (on top of none).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Forest
+inplay:726145,Hill Giant
+[PLAYER2]
+[DO]
+Forest
+goto attackers
+Hill Giant
+goto blockers
+Forest
+goto blockers
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:726145,Hill Giant,Forest
+pt:Forest=1/1
+[PLAYER2]
+[END]

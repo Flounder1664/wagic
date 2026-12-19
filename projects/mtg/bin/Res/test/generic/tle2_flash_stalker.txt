@@ -1,0 +1,24 @@
+#In combat Oakshade Stalker costs {4}{G}: three mana is not enough.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Oakshade Stalker
+inplay:Savannah Lions,Forest,Swamp,Island
+[PLAYER2]
+inplay:Craw Wurm
+[DO]
+goto attackers
+Savannah Lions
+Forest
+Swamp
+Island
+Oakshade Stalker
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:Savannah Lions,Forest,Swamp,Island
+hand:Oakshade Stalker
+manapool:{G}{B}{U}
+[PLAYER2]
+inplay:Craw Wurm
+[END]

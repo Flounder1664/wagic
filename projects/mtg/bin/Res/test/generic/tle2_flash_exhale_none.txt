@@ -1,0 +1,24 @@
+#Molten Exhale without a Dragon has no flash.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Molten Exhale
+inplay:Savannah Lions,Mountain,Swamp
+[PLAYER2]
+inplay:Craw Wurm
+[DO]
+goto attackers
+Savannah Lions
+Mountain
+Swamp
+Molten Exhale
+Craw Wurm
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:Savannah Lions,Mountain,Swamp
+hand:Molten Exhale
+manapool:{R}{B}
+[PLAYER2]
+inplay:Craw Wurm
+[END]

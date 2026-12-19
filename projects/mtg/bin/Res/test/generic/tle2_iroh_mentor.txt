@@ -1,0 +1,23 @@
+#Mentor puts a counter on the smaller attacker.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:726119,Grizzly Bears
+[PLAYER2]
+[DO]
+goto attackers
+Grizzly Bears
+726119
+goto blockers
+Grizzly Bears
+goto blockers
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:726119,Grizzly Bears
+pt:Grizzly Bears=3/3
+type:726119=haste
+tappedinplay:2
+[PLAYER2]
+[END]

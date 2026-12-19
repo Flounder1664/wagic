@@ -1,0 +1,23 @@
+#Quick-Draw Katana moved from Grizzly Bears to Hill Giant takes its on-my-turn bonus along.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Quick-Draw Katana,Grizzly Bears,Hill Giant
+manapool:{4}
+[PLAYER2]
+[DO]
+Quick-Draw Katana
+Grizzly Bears
+Quick-Draw Katana
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Quick-Draw Katana,Grizzly Bears,Hill Giant
+pt:Grizzly Bears=2/2
+type:Grizzly Bears=-first strike
+pt:Hill Giant=5/3
+type:Hill Giant=first strike
+manapool:{0}
+[PLAYER2]
+[END]

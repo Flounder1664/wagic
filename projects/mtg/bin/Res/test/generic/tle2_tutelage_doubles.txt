@@ -1,0 +1,27 @@
+#Two of them: two counters become four, then eight.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+hand:Seismic Tutelage,Seismic Tutelage
+manapool:{6}{G}{G}
+[PLAYER2]
+[DO]
+Seismic Tutelage
+Grizzly Bears
+Seismic Tutelage
+Grizzly Bears
+goto attackers
+Grizzly Bears
+goto blockers
+goto blockers
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:Grizzly Bears,Seismic Tutelage,Seismic Tutelage
+pt:Grizzly Bears=10/10
+tappedinplay:1
+manapool:{0}
+[PLAYER2]
+[END]

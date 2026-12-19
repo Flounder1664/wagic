@@ -1,0 +1,22 @@
+#Attacking puts two counters on the land creature only.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Forest,726248,Hill Giant
+[PLAYER2]
+[DO]
+Forest
+goto attackers
+726248
+goto blockers
+goto blockers
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:726248,Forest,Hill Giant
+pt:Forest=3/3
+pt:Hill Giant=3/3
+tappedinplay:1
+[PLAYER2]
+[END]

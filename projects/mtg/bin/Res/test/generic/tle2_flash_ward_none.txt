@@ -1,0 +1,25 @@
+#Timely Ward without a commander has no flash.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Timely Ward
+inplay:Savannah Lions,Island,Swamp,Plains
+[PLAYER2]
+inplay:Craw Wurm
+[DO]
+goto attackers
+Savannah Lions
+Island
+Swamp
+Plains
+Timely Ward
+Savannah Lions
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:Savannah Lions,Island,Swamp,Plains
+hand:Timely Ward
+manapool:{U}{B}{W}
+[PLAYER2]
+inplay:Craw Wurm
+[END]

@@ -52142,7 +52142,7 @@ toughness=2
 [/card]
 [card]
 name=Harbinger of the Tides
-abilities=asflash
+abilities=altflash
 other={2}{U}{U} name(Cast with flash)
 restriction=can play creature
 auto=may name(Return tapped creature) target(creature[tapped]|opponentbattlefield) moveto(hand)
@@ -74880,7 +74880,7 @@ type=Enchantment
 [card]
 name=Molten Exhale
 #VERIFIED IN GAME 2026-12-06 (John, scenario queue): behold a Dragon from hand gives flash on the opponent's end step, Dragon stays in hand (02).
-abilities=asflash
+abilities=altflash
 restriction=can play Sorcery
 other={1}{R} name(Behold a Dragon)
 otherrestriction=type(Dragon|mybattlefieldhand)~morethan~0
@@ -79578,7 +79578,7 @@ toughness=2
 [/card]
 [card]
 name=Oakshade Stalker
-abilities=daybound,asflash
+abilities=daybound,altflash
 backside=Moonlit Ambusher
 other={4}{G} name(Play as flash)
 restriction=compare(isflipped)~equalto~0,can play creature
@@ -119428,12 +119428,12 @@ type=Instant
 [/card]
 [card]
 name=Timely Ward
-abilities=flash
+abilities=altflash
 target=creature
 auto=teach(creature) indestructible
 other={2}{W} name(Cast as it has flash)
 restriction=myturnonly
-otherrestriction=type(*[iscommander]|mybattlefield)~morethan~0,opponentTurnOnly
+otherrestriction=type(*[iscommander]|battlefield)~morethan~0
 text=You may cast this spell as though it had flash if it targets a commander. -- Enchant creature -- Enchanted creature has indestructible.
 mana={2}{W}
 type=Enchantment
@@ -134657,7 +134657,7 @@ auto={19}{T(*[artifact;creature]|mybattlefield)} restriction{compare(hascntexhau
 auto={18}{T(*[artifact;creature]|mybattlefield)}{T(*[artifact;creature]|mybattlefield)} restriction{compare(hascntexhaust)~equalto~0}:name(Waterbend {20} - tap 2) counter(0/0,1,exhaust) && turns:+1
 auto={17}{T(*[artifact;creature]|mybattlefield)}{T(*[artifact;creature]|mybattlefield)}{T(*[artifact;creature]|mybattlefield)} restriction{compare(hascntexhaust)~equalto~0}:name(Waterbend {20} - tap 3) counter(0/0,1,exhaust) && turns:+1
 auto={16}{T(*[artifact;creature]|mybattlefield)}{T(*[artifact;creature]|mybattlefield)}{T(*[artifact;creature]|mybattlefield)}{T(*[artifact;creature]|mybattlefield)} restriction{compare(hascntexhaust)~equalto~0}:name(Waterbend {20} - tap 4) counter(0/0,1,exhaust) && turns:+1
-missing=its Spirit tokens can block non-Spirit creatures; waterbend can tap at most four artifacts and creatures to help pay
+missing=waterbend can tap at most four artifacts and creatures to help pay
 text=Whenever you cast a spell, create a 1/1 colorless Spirit creature token with "This token can't block or be blocked by non-Spirit creatures." -- Exhaust - Waterbend {20}: Take an extra turn after this one.
 type=Legendary Creature
 subtype=Avatar
@@ -139367,12 +139367,12 @@ toughness=4
 [card]
 name=The Boulder, Ready to Rumble
 grade=borderline
-auto=@combat(attacking) source(this):name(Earthbend X) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1,type:creature[power>=4]:mybattlefield)],haste,newability[@movedTo(this|graveyard) from(battlefield):moveto(mybattlefield) tapped])) forever
-#Earthbend X now scales: counter(1/1,<count>) takes a dynamic amount, the shape
-#counter(1/1,type:creature:mygraveyard) already ships on other cards. Written out rather
+auto=@combat(attacking) source(this):name(Earthbend X) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.type:creature[power>=4]:mybattlefield)],haste,newability[@movedTo(this|graveyard) from(battlefield):moveto(mybattlefield) tapped],newability[@movedTo(this|exile) from(battlefield):moveto(mybattlefield) tapped])) forever
+#Earthbend X scales: counter(1/1.<count>). Use the dot: inside transforms((...)) the comma form
+#counter(1/1,<count>) adds the toughness but not the power (tle2_boulder). Written out rather
 #than using _EARTHBEND2_ because the macros hardcode their counter count, and those
 #macros are validated in game and should not be disturbed.
-text=Whenever The Boulder attacks, earthbend X, where X is the number of creatures you control with power 4 or greater. (Fixed at 2.)
+text=Whenever The Boulder attacks, earthbend X, where X is the number of creatures you control with power 4 or greater.
 mana={3}{G}
 type=Legendary Creature
 subtype=Human Warrior
@@ -142060,6 +142060,9 @@ type=Sorcery
 name=Bard's Company
 grade=borderline
 # REVIEW 2026-08-02 [P:low] HOB preview build; conditional-flash-if-you-control-a-Human not implemented, recruit approximated inline
+abilities=altflash
+other={2}{W}{U} name(Cast with flash)
+otherrestriction=type(human|mybattlefield)~morethan~0
 auto=lord(other creature|mybattlefield) 1/1
 auto=_RECRUIT_
 auto=_ATTACKING__RECRUIT_
@@ -145897,7 +145900,7 @@ name=Spirit Tla
 #by non-Spirit creatures - a different body from the shared 1/1 white flying Spirit, so it gets
 #its own primitive. Registered in TLA at -1510503 (TLA 1510000 + 500 + collector 3).
 auto=cantbeblockedby(creature[-spirit])
-missing=it can block non-Spirit creatures; only the can't-be-blocked half has a DSL form
+auto=cantbeblockerof(creature[-spirit])
 text=This token can't block or be blocked by non-Spirit creatures.
 type=Creature
 subtype=Spirit
@@ -166028,4 +166031,400 @@ text=Earthbend 3, then earthbend 3. You gain 3 life.
 mana={4}{G}
 type=Sorcery
 subtype=Lesson
+[/card]
+[card]
+name=Swampbenders
+anyzone=type:swamp:battlefield/type:swamp:battlefield cdaactive
+auto=lord(land|mybattlefield) transforms((swamp))
+text=Swampbenders's power and toughness are each equal to the number of Swamps on the battlefield. -- Lands you control are Swamps in addition to their other types.
+mana={4}{G}{G}
+type=Creature
+subtype=Human Druid Ally
+power=*
+toughness=*
+[/card]
+[card]
+name=The Duke, Rebel Sentry
+auto=counter(1/1)
+auto={T}{C(1/1,-1)}:name(Give a counter) target(other creature|mybattlefield) counter(1/1) && hexproof ueot
+text=The Duke enters with a +1/+1 counter on him. -- {T}, Remove a counter from The Duke: Put a +1/+1 counter on another target creature you control. It gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)
+mana={W}
+type=Legendary Creature
+subtype=Human Rebel Ally
+power=0
+toughness=1
+[/card]
+[card]
+name=Fire Nation Occupation
+auto=token(Soldier,creature soldier,2/2,red) and!( transforms((,newability[_FIREBEND1_])) forever )!
+auto=@movedto(*|mystack) restriction{opponentturnonly}:token(Soldier,creature soldier,2/2,red) and!( transforms((,newability[_FIREBEND1_])) forever )!
+text=When this enchantment enters, create a 2/2 red Soldier creature token with firebending 1. (Whenever it attacks, add {R}. This mana lasts until end of combat.) -- Whenever you cast a spell during an opponent's turn, create a 2/2 red Soldier creature token with firebending 1.
+mana={2}{B}
+type=Enchantment
+[/card]
+[card]
+name=Founding of Omashu
+auto=counter(0/0,1,Lore)
+auto=@each my firstmain:counter(0/0,1,Lore)
+auto=token(Ally,Creature Ally,1/1,white)*2
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.2.Lore}=) ability$!may name(Discard then draw) reject notaTarget(*|myhand) && draw:1 controller!$ controller
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) all(creature|mybattlefield) 1/0 ueot
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) sacrifice(this)
+text=(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.) -- I - Create two 1/1 white Ally creature tokens. -- II - You may discard a card. If you do, draw a card. -- III - Creatures you control get +1/+0 until end of turn.
+mana={2}{R}
+type=Enchantment
+subtype=Saga
+[/card]
+[card]
+name=Bosco, Just a Bear
+auto=name(Create Food) _FOOD_*type:creature[legendary]:mybattlefield
+auto={2}{G}{S(food|mybattlefield)}:name(Two counters and trample) counter(1/1,2) && trample ueot
+text=When Bosco enters, create a Food token for each legendary creature you control. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.") -- {2}{G}, Sacrifice a Food: Put two +1/+1 counters on Bosco. He gains trample until end of turn.
+mana={4}{G}
+type=Legendary Creature
+subtype=Bear
+power=4
+toughness=4
+[/card]
+[card]
+name=Bumi's Feast Lecture
+auto=_FOOD_
+auto=ability$!name(Earthbend X) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.type:food:mybattlefield)],newability[counter(1/1.type:food:mybattlefield)],haste,newability[@movedTo(this|graveyard) from(battlefield):moveto(mybattlefield) tapped],newability[@movedTo(this|exile) from(battlefield):moveto(mybattlefield) tapped])) forever!$ controller
+text=Create a Food token. Then earthbend X, where X is twice the number of Foods you control. (A Food token is an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life." To earthbend X, target land you control becomes a 0/0 creature with haste that's still a land. Put X +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+mana={1}{G}
+type=Sorcery
+subtype=Lesson
+[/card]
+[card]
+name=Creeping Crystal Coating
+abilities=flash
+target=creature
+auto=0/3
+auto=@combat(attacking) source(mytgt):_FOOD_
+text=Flash -- Enchant creature -- Enchanted creature gets +0/+3 and has "Whenever this creature attacks, create a Food token." (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+mana={2}{G}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Elephant-Mandrill
+abilities=reach
+auto=_FOOD_
+auto=token(Food) opponent
+auto=@each my combatbegins:type:artifact:opponentbattlefield/type:artifact:opponentbattlefield ueot
+text=Reach -- When this creature enters, each player creates a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.") -- At the beginning of combat on your turn, this creature gets +1/+1 until end of turn for each artifact your opponents control.
+mana={2}{G}
+type=Creature
+subtype=Elephant Monkey
+power=3
+toughness=2
+[/card]
+[card]
+name=Hook Swords
+auto=teach(creature) transforms((,newability[this(variable{controllerturn}>0) 1/1],newability[this(variable{controllerturn}>0) first strike]))
+auto={3}:equip
+auto=livingweapontoken(Ally,Creature Ally,1/1,white)
+text=When this Equipment enters, create a 1/1 white Ally creature token, then attach this Equipment to it. -- During your turn, equipped creature gets +1/+1 and has first strike. -- Equip {3}
+mana={2}{RW}
+type=Artifact
+subtype=Equipment
+[/card]
+[card]
+name=Zuko, Seeking Honor
+auto=_FIREBEND1_
+auto=@movedTo(*[-creature]|mystack):first strike ueot
+auto=@combatdamaged(player) from(this):counter(1/1)
+text=Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.) -- Whenever you cast a noncreature spell, Zuko gains first strike until end of turn. -- Whenever Zuko deals combat damage to a player, put a +1/+1 counter on him.
+mana={2}{BR}
+type=Legendary Creature
+subtype=Human Noble
+power=2
+toughness=2
+[/card]
+[card]
+name=Lost in the Spirit World
+auto=may name(Return a creature) target(creature) moveto(ownerhand)
+auto=token(-1510503)
+text=Return up to one target creature to its owner's hand. Create a 1/1 colorless Spirit creature token with "This token can't block or be blocked by non-Spirit creatures."
+mana={2}{U}
+type=Sorcery
+[/card]
+[card]
+name=Purple Pentapus
+auto=_SURVEIL1_
+autograveyard={2}{B}{T(creature[-tapped]|mybattlefield)}:name(Return to battlefield) moveto(mybattlefield) and!( tap(noevent) )!
+text=When this creature enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.) -- {2}{B}, Tap an untapped creature you control: Return this card from your graveyard to the battlefield tapped.
+mana={B}
+type=Creature
+subtype=Octopus Starfish
+power=1
+toughness=1
+[/card]
+[card]
+name=Bumi, Eclectic Earthbender
+auto=_EARTHBEND1_
+auto=_ATTACKING_all(creature[land]|mybattlefield) counter(1/1,2)
+text=When Bumi enters, earthbend 1. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.) -- Whenever Bumi attacks, put two +1/+1 counters on each land creature you control.
+mana={3}{G}{G}
+type=Legendary Creature
+subtype=Human Noble Ally
+power=4
+toughness=4
+[/card]
+[card]
+name=Seismic Tutelage
+target=creature
+auto=counter(1/1)
+auto=@combat(attacking) source(mytgt):transforms((,newability[thisforeach(counter{1/1.1}) counter(1/1) all(this)])) oneshot
+text=Enchant creature -- When this Aura enters, put a +1/+1 counter on enchanted creature. -- Whenever enchanted creature attacks, double the number of +1/+1 counters on it.
+mana={3}{G}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Hog-Monkey Rampage
+target=creature|mybattlefield
+auto=teach(creature[power>=4]) counter(1/1)
+auto=_FIGHT_
+text=Choose target creature you control and target creature an opponent controls. Put a +1/+1 counter on the creature you control if it has power 4 or greater. Then those creatures fight each other. (Each deals damage equal to its power to the other.)
+mana={1}{RG}
+type=Instant
+[/card]
+[card]
+name=Avatar Kyoshi, Earthbender
+auto=this(variable{controllerturn}>0) hexproof
+auto=@each my combatbegins:name(Earthbend 8) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.8)],newability[untap],haste,newability[@movedTo(this|graveyard) from(battlefield):moveto(mybattlefield) tapped],newability[@movedTo(this|exile) from(battlefield):moveto(mybattlefield) tapped])) forever
+text=During your turn, Avatar Kyoshi has hexproof. -- At the beginning of combat on your turn, earthbend 8, then untap that land. (Target land you control becomes a 0/0 creature with haste that's still a land. Put eight +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+mana={5}{G}{G}{G}
+type=Legendary Creature
+subtype=Human Avatar
+power=6
+toughness=6
+[/card]
+[card]
+name=Fang, Roku's Companion
+abilities=flying
+auto=_ATTACKING_target(other creature[legendary]|mybattlefield) power/0 ueot
+auto=@movedto(this|graveyard) from(battlefield):all(trigger) moveto(mybattlefield) and!( transforms((Spirit,newability[loseabilities],newability[flying],newability[_ATTACKING_target(other creature[legendary]|mybattlefield) power/0 ueot])) forever )!
+text=Flying -- Whenever Fang attacks, another target legendary creature you control gets +X/+0 until end of turn, where X is Fang's power. -- When Fang dies, if he wasn't a Spirit, return this card to the battlefield under your control. He's a Spirit in addition to his other types.
+mana={3}{R}{R}
+type=Legendary Creature
+subtype=Dragon
+power=4
+toughness=4
+[/card]
+[card]
+name=Avatar Roku, Firebender
+auto=@combat(attacking) source(creature|battlefield) turnlimited:Add{R}{R}{R}{R}{R}{R} untilendofcombat
+auto={R}{R}{R}:target(creature) 3/0 ueot
+text=Whenever a player attacks, add six {R}. Until end of combat, you don't lose this mana as steps end. -- {R}{R}{R}: Target creature gets +3/+0 until end of turn.
+mana={3}{R}{R}{R}
+type=Legendary Creature
+subtype=Human Avatar
+power=6
+toughness=6
+[/card]
+[card]
+name=Iroh, Dragon of the West
+abilities=haste
+auto=_MENTOR_
+auto=@each my combatbegins:all(creature[counter{any}]|mybattlefield) transforms((,newability[_FIREBEND2_])) ueot
+text=Haste -- Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.) -- At the beginning of combat on your turn, each creature you control with a counter on it gains firebending 2 until end of turn. (Whenever it attacks, add {R}{R}. This mana lasts until end of combat.)
+mana={2}{R}{R}
+type=Legendary Creature
+subtype=Human Noble Ally
+power=4
+toughness=4
+[/card]
+[card]
+name=Baboon Spirit
+auto=@movedTo(other spirit[-token]|mybattlefield):token(-1510503)
+auto={3}{U}:name(Exile until end step) (blink)ueot target(other creature|mybattlefield)
+text=Whenever another nontoken Spirit you control enters, create a 1/1 colorless Spirit creature token with "This token can't block or be blocked by non-Spirit creatures." -- {3}{U}: Exile another target creature you control. Return it to the battlefield under its owner's control at the beginning of the next end step.
+mana={2}{U}
+type=Creature
+subtype=Monkey Spirit
+power=2
+toughness=4
+[/card]
+[card]
+name=The Cabbage Merchant
+auto=@movedTo(*[-creature]|opponentstack):_FOOD_
+auto=@combatdamageof(player) from(creature):ability$!name(Sacrifice a Food) notaTarget(food[token]|mybattlefield) sacrifice!$ controller
+auto={T(food[-tapped]|mybattlefield)}{T(food[-tapped]|mybattlefield)}:_MANAOFANYCOLOR_
+text=Whenever an opponent casts a noncreature spell, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.") -- Whenever a creature deals combat damage to you, sacrifice a Food token. -- Tap two untapped Foods you control: Add one mana of any color.
+mana={2}{G}
+type=Legendary Creature
+subtype=Human Citizen
+power=2
+toughness=2
+[/card]
+[card]
+name=Master's Guidance
+auto=@each my blockers restriction{type(creature[legendary&attacking]|mybattlefield)~morethan~1}:target(<upto:2>creature[attacking]) counter(1/1)
+auto=@each my end restriction{type(creature[power>=4]|mybattlefield)~morethan~0}:draw:1 controller
+text=Whenever you attack with two or more legendary creatures, put a +1/+1 counter on each of up to two target attacking creatures. -- At the beginning of your end step, if you control a creature with power 4 or greater, draw a card.
+mana={2}{G}
+type=Enchantment
+[/card]
+[card]
+name=Toph, Earthbending Master
+auto=@movedTo(land|mybattlefield):alterexperience:1 controller
+auto=@each my blockers restriction{type(creature[attacking]|mybattlefield)~morethan~0}:name(Earthbend X) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.pexperience)],haste,newability[@movedTo(this|graveyard) from(battlefield):moveto(mybattlefield) tapped],newability[@movedTo(this|exile) from(battlefield):moveto(mybattlefield) tapped])) forever
+text=Landfall - Whenever a land you control enters, you get an experience counter. -- Whenever you attack, earthbend X, where X is the number of experience counters you have. (Target land you control becomes a 0/0 creature with haste that's still a land. Put X +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
+mana={3}{G}
+type=Legendary Creature
+subtype=Human Warrior Ally
+power=2
+toughness=4
+[/card]
+[card]
+name=Zuko, Firebending Master
+abilities=first strike
+auto=_ATTACKING_transforms((,newability[thisforeach(variable{pexperience}>0) Add{R} untilendofcombat])) oneshot
+auto=@movedto(*|mystack) restriction{compare(currentphase)~morethan~4,compare(currentphase)~lessthan~10}:alterexperience:1 controller
+text=First strike -- Firebending X, where X is the number of experience counters you have. (Whenever this creature attacks, add X {R}. This mana lasts until end of combat.) -- Whenever you cast a spell during combat, you get an experience counter.
+mana={1}{R}
+type=Legendary Creature
+subtype=Human Noble Ally
+power=2
+toughness=2
+[/card]
+[card]
+name=Katara, Waterbending Master
+auto=@movedto(*|mystack) restriction{opponentturnonly}:alterexperience:1 controller
+auto=@combat(attacking) source(this) restriction{compare(pexperience)~morethan~0}:may name(Draw then discard) draw:pexperience && transforms((,newability[notatarget(*|myhand) reject])) forever
+text=Whenever you cast a spell during an opponent's turn, you get an experience counter. -- Whenever Katara attacks, you may draw a card for each experience counter you have. If you do, discard a card.
+mana={1}{U}
+type=Legendary Creature
+subtype=Human Warrior Ally
+power=1
+toughness=3
+[/card]
+[card]
+name=Reckless Blaze
+auto=all(creature|mybattlefield) transforms((,newability[_DIES_add{R}])) ueot
+#The damage goes through an emblem so it comes after the creatures have gained the trigger; as a plain damage line it kills them first.
+auto=emblem transforms((,newability[damage:5 all(creature)])) oneshot
+text=Reckless Blaze deals 5 damage to each creature. Whenever a creature you control dealt damage this way dies this turn, add {R}.
+mana={3}{R}{R}
+type=Sorcery
+subtype=Lesson
+[/card]
+[card]
+name=Jet, Rebel Leader
+auto=_ATTACKING_name(look) reveal:5 optionone name(Attack with a creature) target(<upto:1>creature[manacost<=3]|reveal) moveto(mybattlefield) and!( transforms((,newability[readytofight])) oneshot )! optiononeend optiontwo name(Bottom of library) all(*|reveal) bottomoflibrary optiontwoend revealend
+text=Whenever Jet attacks, look at the top five cards of your library. You may put a creature card with mana value 3 or less from among them onto the battlefield tapped and attacking. Put the rest on the bottom of your library in a random order.
+mana={3}{W}
+type=Legendary Creature
+subtype=Human Rebel Ally
+power=3
+toughness=4
+[/card]
+[card]
+name=Sokka, Swordmaster
+abilities=vigilance
+auto=foreach(ally|mybattlefield) lord(equipment|mycastingzone) altercost(colorless,-1)
+auto=@each my combatbegins:transforms((,newability[may name(Attach an Equipment) target(equipment|mybattlefield) newhook])) oneshot
+text=Vigilance -- Equipment spells you cast cost {1} less to cast for each Ally you control. -- At the beginning of combat on your turn, attach up to one target Equipment you control to Sokka.
+mana={2}{W}
+type=Legendary Creature
+subtype=Human Warrior Ally
+power=3
+toughness=3
+[/card]
+[card]
+name=Monk Gyatso
+auto=@targeted(other creature|mybattlefield):may name(Airbend it) all(trigger[to]) _AIRBEND_
+text=Whenever another creature you control becomes the target of a spell or ability, you may airbend that creature. (Exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.)
+mana={3}{W}
+type=Legendary Creature
+subtype=Human Monk
+power=3
+toughness=3
+[/card]
+[card]
+name=Nyla, Shirshu Sleuth
+auto=may name(Exile a creature card) target(creature|mygraveyard) moveto(myexile) and!( transforms((,newability[counter(0/0.1.Sleuthed)],newability[life:-manacost controller],newability[token(Clue)*manacost])) oneshot )!
+auto=@each my end restriction{type(clue|mybattlefield)~equalto~0}:name(Return exiled card) target(*[counter{0/0.1.Sleuthed}]|myexile) moveto(ownerhand)
+text=When Nyla enters, exile up to one target creature card from your graveyard. If you do, you lose X life and create X Clue tokens, where X is that card's mana value. (A Clue token is an artifact with "{2}, Sacrifice this token: Draw a card.") -- At the beginning of your end step, if you control no Clues, return target card exiled with Nyla to its owner's hand.
+mana={4}{B}
+type=Legendary Creature
+subtype=Mole Beast
+power=4
+toughness=5
+[/card]
+[card]
+name=Mai and Zuko
+auto=_FIREBEND3_
+auto=lord(*[ally]|mycastingzone) asflash
+auto=lord(*[artifact]|mycastingzone) asflash
+text=Firebending 3 -- You may cast Ally spells and artifact spells as though they had flash.
+mana={1}{U}{B}{R}
+type=Legendary Creature
+subtype=Human Noble Ally
+power=3
+toughness=5
+[/card]
+[card]
+name=Whirlwind Technique
+target=player
+auto=draw:2 targetedplayer
+auto=ability$!name(Discard a card) reject notaTarget(*|myhand)!$ targetedplayer
+auto=ability$!name(Airbend up to two) target(<upto:2>creature) _AIRBEND_!$ controller
+text=Target player draws two cards, then discards a card. -- Airbend up to two target creatures. (To airbend a creature, exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.)
+mana={4}{U}{U}
+type=Instant
+subtype=Lesson
+[/card]
+[card]
+name=Chakra Meditation
+auto=may name(Return a spell) target(*[instant;sorcery]|mygraveyard) moveto(hand)
+auto=@movedTo(*[instant;sorcery]|mystack):draw:1 controller && transforms((,newability[if type(*[lesson]|mygraveyard)~lessthan~3 then ability$!name(Discard a card) reject notaTarget(*|myhand)!$ controller])) oneshot
+text=When this enchantment enters, return up to one target instant or sorcery card from your graveyard to your hand. -- Whenever you cast an instant or sorcery spell, draw a card. Then discard a card unless there are three or more Lesson cards in your graveyard.
+mana={2}{U}
+type=Enchantment
+[/card]
+[card]
+name=Fire Nation Turret
+auto=@each my combatbegins:name(+2/+0 and firebending 2) target(<upto:1>creature) transforms((,newability[2/0],newability[_FIREBEND2_])) ueot
+auto={R}:name(Add a charge counter) counter(0/0,1,Charge)
+auto={C(0/0,-50,Charge)}:name(Deal 50 damage) damage:50 target(anytarget)
+text=At the beginning of combat on your turn, up to one target creature gets +2/+0 and gains firebending 2 until end of turn. -- {R}: Put a charge counter on this artifact. -- Remove fifty charge counters from this artifact: It deals 50 damage to any target.
+mana={2}{R}
+type=Artifact
+[/card]
+[card]
+name=Ruthless Waterbender
+auto={2}:name(Waterbend {2}) 1/1 ueot myturnonly
+auto={1}{T(*[artifact;creature]|mybattlefield)}:name(Waterbend {2} - tap 1) 1/1 ueot myturnonly
+auto={T(*[artifact;creature]|mybattlefield)}{T(*[artifact;creature]|mybattlefield)}:name(Waterbend {2} - tap 2) 1/1 ueot myturnonly
+text=Waterbend {2}: This creature gets +1/+1 until end of turn. Activate only during your turn. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)
+mana={1}{B}
+type=Creature
+subtype=Human Soldier Ally
+power=1
+toughness=3
+[/card]
+[card]
+name=Scarring Memories
+abilities=altflash
+other={3}{B} name(Cast in combat)
+otherrestriction=type(creature[legendary&attacking]|mybattlefield)~morethan~0
+target=opponent
+auto=ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ targetedplayer
+auto=ability$!name(Discard a card) reject notaTarget(*|myhand)!$ targetedplayer
+auto=life:-3 targetedplayer
+text=You may cast this spell as though it had flash if you control an attacking legendary creature. -- Target opponent sacrifices a creature of their choice, discards a card, and loses 3 life.
+mana={3}{B}
+type=Sorcery
+subtype=Lesson
+[/card]
+[card]
+name=Solid Ground
+auto=_EARTHBEND3_
+auto=@totalcounteradded(1/1) from(*|mybattlefield) plus(1):ability$!name(That many plus 1) donothing!$ controller
+text=When this enchantment enters, earthbend 3. (Target land you control becomes a 0/0 creature with haste that's still a land. Put three +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.) -- If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on it instead.
+mana={3}{G}
+type=Enchantment
 [/card]

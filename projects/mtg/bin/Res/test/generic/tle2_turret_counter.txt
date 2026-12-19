@@ -1,0 +1,20 @@
+#{R}: a charge counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Fire Nation Turret
+manapool:{R}{R}
+[PLAYER2]
+[DO]
+Fire Nation Turret
+choice 0
+Fire Nation Turret
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Fire Nation Turret
+counter:Fire Nation Turret=Charge:2
+manapool:{0}
+[PLAYER2]
+[END]

@@ -1,0 +1,35 @@
+#The reborn Fang flies and still pumps on attacking.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Terror
+inplay:726115,726083
+manapool:{1}{B}
+library:Craw Wurm,Gray Ogre
+[PLAYER2]
+library:War Mammoth,Wall of Wood
+[DO]
+Terror
+726115
+eot
+eot
+goto attackers
+726115
+goto blockers
+726083
+goto blockers
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+graveyard:Terror
+inplay:726115,726083
+hand:Gray Ogre
+library:Craw Wurm
+pt:726083=7/3
+type:726115=flying
+tappedinplay:1
+[PLAYER2]
+library:War Mammoth
+hand:Wall of Wood
+[END]

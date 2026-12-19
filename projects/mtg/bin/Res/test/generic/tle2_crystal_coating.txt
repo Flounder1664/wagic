@@ -1,0 +1,25 @@
+#Grizzly Bears are 2/5 and make a Food on attacking; Hill Giant attacking makes none.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Creeping Crystal Coating
+inplay:Grizzly Bears,Hill Giant
+manapool:{2}{G}
+[PLAYER2]
+[DO]
+Creeping Crystal Coating
+Grizzly Bears
+goto attackers
+Grizzly Bears
+Hill Giant
+goto blockers
+goto blockers
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:Grizzly Bears,Hill Giant,Creeping Crystal Coating,*
+pt:Grizzly Bears=2/5
+tappedinplay:2
+[PLAYER2]
+[END]

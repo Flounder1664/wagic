@@ -1,0 +1,27 @@
+#Returns Shock; casting it draws, then discards (no Lessons).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Chakra Meditation
+graveyard:Shock
+library:Plains,Forest
+manapool:{2}{U}{R}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Chakra Meditation
+choice 0
+Shock
+Shock
+Grizzly Bears
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Chakra Meditation
+graveyard:Shock,Forest
+library:Plains
+manapool:{0}
+[PLAYER2]
+graveyard:Grizzly Bears
+[END]

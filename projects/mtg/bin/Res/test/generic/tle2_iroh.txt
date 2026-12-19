@@ -1,0 +1,23 @@
+#Duke has a counter and firebends 2 when attacking; Hill Giant adds nothing.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:726119,726076,Hill Giant
+[PLAYER2]
+[DO]
+goto combatbegins
+goto attackers
+726076
+choice 0
+Hill Giant
+goto blockers
+goto blockers
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:726119,726076,Hill Giant
+tappedinplay:2
+manapool:{R}{R}
+[PLAYER2]
+[END]

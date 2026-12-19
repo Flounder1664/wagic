@@ -1,0 +1,21 @@
+#Each player gets a Food; with an Ornithopter too, two opposing artifacts make it 5/4.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Elephant-Mandrill
+manapool:{2}{G}
+[PLAYER2]
+inplay:Ornithopter
+[DO]
+Elephant-Mandrill
+goto combatbegins
+goto attackers
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:Elephant-Mandrill,*
+pt:Elephant-Mandrill=5/4
+type:Elephant-Mandrill=reach
+[PLAYER2]
+inplay:Ornithopter,*
+[END]

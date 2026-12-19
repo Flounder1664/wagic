@@ -1,0 +1,23 @@
+#While I have Clues the card stays exiled.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:726109
+graveyard:Grizzly Bears
+manapool:{4}{B}
+life:20
+[PLAYER2]
+[DO]
+726109
+choice 0
+Grizzly Bears
+goto end
+Grizzly Bears
+[ASSERT]
+ENDOFTURN
+[PLAYER1]
+inplay:726109,*,*
+exile:Grizzly Bears
+life:18
+[PLAYER2]
+[END]

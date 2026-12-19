@@ -1,0 +1,25 @@
+#Jet attacks: Bears arrive tapped and attacking, the rest go to the bottom.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:726078
+library:Plains,Forest,Swamp,Craw Wurm,Grizzly Bears
+[PLAYER2]
+life:20
+[DO]
+goto attackers
+726078
+goto blockers
+choice 0
+Grizzly Bears
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:726078,Grizzly Bears
+tappedinplay:2
+[PLAYER2]
+life:15
+[END]

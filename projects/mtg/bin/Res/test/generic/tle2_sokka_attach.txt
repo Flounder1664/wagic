@@ -1,0 +1,23 @@
+#At combat Hook Swords moves to Sokka: 4/4.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hook Swords
+inplay:726083
+manapool:{1}{W}
+[PLAYER2]
+[DO]
+Hook Swords
+goto combatbegins
+choice 0
+Hook Swords
+goto attackers
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:726083,Hook Swords,*
+pt:726083=4/4
+pt:Ally=1/1
+type:726083=vigilance
+[PLAYER2]
+[END]

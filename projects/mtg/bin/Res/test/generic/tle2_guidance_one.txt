@@ -1,0 +1,25 @@
+#Only one legendary attacker: no counters.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Master's Guidance,726083,Grizzly Bears,Hill Giant
+[PLAYER2]
+[DO]
+goto attackers
+726083
+Grizzly Bears
+Hill Giant
+goto blockers
+Hill Giant
+Grizzly Bears
+goto blockers
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:Master's Guidance,726083,Grizzly Bears,Hill Giant
+pt:Grizzly Bears=2/2
+pt:726083=3/3
+pt:Hill Giant=3/3
+[PLAYER2]
+[END]

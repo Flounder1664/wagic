@@ -1,0 +1,22 @@
+#Two attackers, six red mana.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:726112,Hill Giant
+[PLAYER2]
+[DO]
+goto attackers
+726112
+choice 0
+Hill Giant
+goto blockers
+goto blockers
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:726112,Hill Giant
+tappedinplay:2
+manapool:{R}{R}{R}{R}{R}{R}
+[PLAYER2]
+[END]

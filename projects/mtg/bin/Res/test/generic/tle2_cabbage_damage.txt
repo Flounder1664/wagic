@@ -1,0 +1,26 @@
+#Combat damage costs them that Food.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Mox Ruby
+inplay:Hill Giant
+[PLAYER2]
+inplay:The Cabbage Merchant
+life:20
+[DO]
+Mox Ruby
+goto attackers
+Hill Giant
+next
+next
+next
+Food
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Hill Giant,Mox Ruby
+tappedinplay:1
+[PLAYER2]
+inplay:The Cabbage Merchant
+life:17
+[END]

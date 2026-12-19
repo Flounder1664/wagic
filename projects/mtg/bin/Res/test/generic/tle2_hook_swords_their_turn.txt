@@ -1,0 +1,22 @@
+#On the other turn the Ally is a plain 1/1.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Hook Swords
+manapool:{2}{W}
+[PLAYER2]
+library:Island,Mountain
+[DO]
+Hook Swords
+eot
+goto firstmain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Hook Swords,*
+pt:Ally=1/1
+type:Ally=-first strike
+[PLAYER2]
+hand:Mountain
+library:Island
+[END]

@@ -1,0 +1,23 @@
+#{U}{U} in combat is not enough.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Harbinger of the Tides
+inplay:Savannah Lions,Island,Mox Sapphire
+[PLAYER2]
+inplay:Craw Wurm
+[DO]
+goto attackers
+Savannah Lions
+Island
+Mox Sapphire
+Harbinger of the Tides
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:Savannah Lions,Island,Mox Sapphire
+hand:Harbinger of the Tides
+manapool:{U}{U}
+[PLAYER2]
+inplay:Craw Wurm
+[END]

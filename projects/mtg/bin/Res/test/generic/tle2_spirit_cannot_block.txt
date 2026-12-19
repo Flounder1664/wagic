@@ -1,0 +1,24 @@
+#The Spirit cannot block a Hill Giant.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Hill Giant
+[PLAYER2]
+inplay:-1510503
+life:20
+[DO]
+goto attackers
+Hill Giant
+goto blockers
+-1510503
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Hill Giant
+tappedinplay:1
+[PLAYER2]
+inplay:-1510503
+life:17
+[END]

@@ -1,0 +1,27 @@
+#With two Lessons and a Divination a card is discarded.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Chakra Meditation
+graveyard:Shock,Cracked Earth Technique,Match the Odds,Divination
+library:Plains,Hill Giant
+manapool:{2}{U}{R}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Chakra Meditation
+choice 0
+Shock
+Shock
+Grizzly Bears
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Chakra Meditation
+graveyard:Cracked Earth Technique,Match the Odds,Divination,Shock,Hill Giant
+library:Plains
+manapool:{0}
+[PLAYER2]
+graveyard:Grizzly Bears
+[END]

@@ -1,0 +1,22 @@
+#Earthbend 8 at combat and the tapped Forest untaps; hexproof on my turn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:726130,Forest
+[PLAYER2]
+library:Plains
+[DO]
+Forest
+goto combatbegins
+Forest
+goto attackers
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:726130,Forest
+pt:Forest=8/8
+type:726130=hexproof
+tappedinplay:0
+[PLAYER2]
+library:Plains
+[END]

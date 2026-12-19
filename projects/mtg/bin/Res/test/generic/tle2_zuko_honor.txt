@@ -1,0 +1,26 @@
+#A noncreature spell gives first strike; combat damage gives a counter; {R} from attacking.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Mox Ruby
+inplay:726150
+[PLAYER2]
+life:20
+[DO]
+Mox Ruby
+goto attackers
+726150
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:726150,Mox Ruby
+pt:726150=3/3
+type:726150=first strike
+tappedinplay:1
+manapool:{R}
+[PLAYER2]
+life:18
+[END]

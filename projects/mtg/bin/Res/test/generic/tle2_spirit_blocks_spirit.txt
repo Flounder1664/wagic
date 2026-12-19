@@ -1,0 +1,25 @@
+#The Spirit can block a Spirit.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Baboon Spirit
+[PLAYER2]
+inplay:-1510503
+life:20
+[DO]
+goto attackers
+Baboon Spirit
+choice 0
+goto blockers
+-1510503
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Baboon Spirit
+tappedinplay:1
+[PLAYER2]
+graveyard:-1510503
+life:20
+[END]

@@ -1,0 +1,26 @@
+#Two legendary attackers: a counter on each of two attackers.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Master's Guidance,726083,726150,Grizzly Bears
+[PLAYER2]
+[DO]
+goto attackers
+726083
+726150
+Grizzly Bears
+goto blockers
+726150
+Grizzly Bears
+goto blockers
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:Master's Guidance,726083,726150,Grizzly Bears
+pt:Grizzly Bears=3/3
+pt:726150=3/3
+pt:726083=3/3
+manapool:{R}
+[PLAYER2]
+[END]

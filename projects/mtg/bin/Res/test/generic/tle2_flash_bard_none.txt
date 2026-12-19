@@ -1,0 +1,25 @@
+#Without a Human it does not.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Bard's Company
+inplay:Savannah Lions,Island,Swamp,Forest,Plains
+[PLAYER2]
+inplay:Craw Wurm
+[DO]
+goto attackers
+Savannah Lions
+Island
+Swamp
+Forest
+Plains
+Bard's Company
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:Savannah Lions,Island,Swamp,Forest,Plains
+hand:Bard's Company
+manapool:{U}{B}{G}{W}
+[PLAYER2]
+inplay:Craw Wurm
+[END]

@@ -1,0 +1,31 @@
+#Chapter II: Shock discarded for a card. Chapter III: the Allies are 2/1 and it goes.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Founding of Omashu,Shock
+manapool:{2}{R}
+library:Ornithopter,Craw Wurm,Gray Ogre,Hill Giant
+[PLAYER2]
+library:Savannah Lions,Wall of Wood,War Mammoth
+[DO]
+Founding of Omashu
+eot
+eot
+goto firstmain
+choice 0
+Shock
+eot
+eot
+goto firstmain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:*,*
+pt:Ally=2/1
+graveyard:Founding of Omashu,Shock
+hand:Craw Wurm,Gray Ogre,Hill Giant
+library:Ornithopter
+[PLAYER2]
+library:Savannah Lions
+hand:Wall of Wood,War Mammoth
+[END]

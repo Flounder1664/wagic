@@ -1,0 +1,26 @@
+#The doubled counters stay.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Seismic Tutelage
+inplay:Grizzly Bears
+manapool:{3}{G}
+[PLAYER2]
+library:Island
+[DO]
+Seismic Tutelage
+Grizzly Bears
+goto attackers
+Grizzly Bears
+goto cleanup
+goto upkeep
+[ASSERT]
+UPKEEP
+[PLAYER1]
+inplay:Grizzly Bears,Seismic Tutelage
+pt:Grizzly Bears=4/4
+tappedinplay:1
+[PLAYER2]
+library:Island
+life:16
+[END]

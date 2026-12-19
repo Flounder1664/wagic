@@ -1,0 +1,28 @@
+#With three Lessons the card stays.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Chakra Meditation
+graveyard:Shock,Cracked Earth Technique,Match the Odds,The Art of Tea
+library:Plains,Hill Giant
+manapool:{2}{U}{R}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Chakra Meditation
+choice 0
+Shock
+Shock
+Grizzly Bears
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Chakra Meditation
+graveyard:Cracked Earth Technique,Match the Odds,The Art of Tea,Shock
+library:Plains
+manapool:{0}
+hand:Hill Giant
+[PLAYER2]
+graveyard:Grizzly Bears
+[END]

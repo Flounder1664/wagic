@@ -1,0 +1,30 @@
+#A spell cast on the opponent turn makes a second Soldier; the first came with it.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Ornithopter
+inplay:Gray Ogre
+library:Plains
+offerinterruptonphase:firstmain
+[PLAYER2]
+inplay:Fire Nation Occupation
+hand:Shock
+manapool:{R}
+[DO]
+Ornithopter
+no
+yes
+Shock
+Gray Ogre
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Ornithopter
+graveyard:Gray Ogre
+library:Plains
+[PLAYER2]
+inplay:Fire Nation Occupation,*,*
+graveyard:Shock
+manapool:{0}
+[END]

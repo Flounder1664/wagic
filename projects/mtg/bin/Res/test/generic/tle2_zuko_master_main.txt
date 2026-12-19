@@ -1,0 +1,27 @@
+#A spell cast before combat gives none: no mana.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:726127,Mox Ruby
+hand:Shock
+[PLAYER2]
+life:20
+[DO]
+Mox Ruby
+Shock
+p2
+goto attackers
+726127
+goto blockers
+goto blockers
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:726127,Mox Ruby
+graveyard:Shock
+tappedinplay:2
+manapool:{0}
+[PLAYER2]
+life:18
+[END]

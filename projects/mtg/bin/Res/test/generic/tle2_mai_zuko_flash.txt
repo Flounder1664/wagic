@@ -1,0 +1,23 @@
+#Ornithopter (artifact) and Inspired Insurgent (Ally) are cast in combat, Grizzly Bears with {G}{G} ready are not.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Mai and Zuko,Forest,Mox Emerald,Mox Pearl
+hand:Ornithopter,Inspired Insurgent,Grizzly Bears
+[PLAYER2]
+[DO]
+goto attackers
+Ornithopter
+Forest
+Mox Emerald
+Grizzly Bears
+Mox Pearl
+Inspired Insurgent
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:Mai and Zuko,Forest,Mox Emerald,Mox Pearl,Ornithopter,Inspired Insurgent
+hand:Grizzly Bears
+manapool:{G}
+[PLAYER2]
+[END]
