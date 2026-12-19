@@ -1,0 +1,20 @@
+#Mechanical Glider attaches as it enters: Bears fly, Hill Giant does not.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Mechanical Glider
+inplay:Grizzly Bears,Hill Giant
+manapool:{1}
+[PLAYER2]
+[DO]
+Mechanical Glider
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Mechanical Glider,Grizzly Bears,Hill Giant
+type:Grizzly Bears=flying
+type:Hill Giant=-flying
+manapool:{0}
+[PLAYER2]
+[END]

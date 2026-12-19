@@ -1,0 +1,23 @@
+#Attacking with Loyal Fire Sage adds {R}, still there in the blockers step; Hill Giant attacking adds none.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Loyal Fire Sage,Hill Giant
+[PLAYER2]
+life:20
+[DO]
+goto attackers
+Loyal Fire Sage
+Hill Giant
+goto blockers
+goto blockers
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:Loyal Fire Sage,Hill Giant
+tappedinplay:2
+manapool:{R}
+[PLAYER2]
+life:20
+[END]

@@ -138042,7 +138042,7 @@ toughness=2
 name=Dai Li Agents
 grade=borderline
 auto=_EARTHBEND1_
-auto=_EARTHBEND1_
+auto=ability$!_EARTHBEND1_!$ controller
 text=When this creature enters, earthbend 1, then earthbend 1. (To earthbend 1, target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.)
 mana={3}{B}{G}
 type=Creature
@@ -165671,4 +165671,361 @@ auto=fizzle
 text=This spell costs {U} less to cast if an opponent cast two or more spells this turn. -- Counter target spell.
 mana={1}{U}{U}
 type=Instant
+[/card]
+[card]
+name=Aardvark Sloth
+abilities=lifelink
+text=Lifelink
+mana={3}{W}
+type=Creature
+subtype=Sloth Beast
+power=3
+toughness=3
+[/card]
+[card]
+name=Sokka, Wolf Cove's Protector
+abilities=vigilance
+text=Vigilance
+mana={2}{W}
+type=Legendary Creature
+subtype=Human Warrior Ally
+power=3
+toughness=3
+[/card]
+[card]
+name=Tundra Wall
+abilities=defender
+text=Defender
+mana={1}{W}
+type=Creature
+subtype=Wall
+power=0
+toughness=4
+[/card]
+[card]
+name=Wolf Cove Villager
+auto=tap(noevent)
+text=This creature enters tapped.
+mana={W}
+type=Creature
+subtype=Human Peasant
+power=2
+toughness=2
+[/card]
+[card]
+name=Flying Dolphin-Fish
+abilities=flying
+text=Flying
+mana={1}{U}
+type=Creature
+subtype=Whale Fish
+power=1
+toughness=3
+[/card]
+[card]
+name=The Terror of Serpent's Pass
+abilities=hexproof
+text=Hexproof
+mana={5}{U}{U}
+type=Legendary Creature
+subtype=Serpent
+power=8
+toughness=8
+[/card]
+[card]
+name=Turtle-Seals
+abilities=vigilance
+text=Vigilance
+mana={3}{U}
+type=Creature
+subtype=Turtle Seal
+power=2
+toughness=4
+[/card]
+[card]
+name=Elephant-Rat
+abilities=menace
+text=Menace
+mana={1}{B}
+type=Creature
+subtype=Elephant Rat
+power=1
+toughness=3
+[/card]
+[card]
+name=Fire Nation Ambushers
+abilities=flash
+text=Flash
+mana={2}{B}
+type=Creature
+subtype=Human Soldier
+power=3
+toughness=2
+[/card]
+[card]
+name=Gilacorn
+abilities=deathtouch
+text=Deathtouch
+mana={B}
+type=Creature
+subtype=Lizard
+power=1
+toughness=1
+[/card]
+[card]
+name=Dragon Moose
+abilities=haste
+text=Haste
+mana={3}{R}
+type=Creature
+subtype=Dragon Elk
+power=3
+toughness=3
+[/card]
+[card]
+name=Fire Nation Soldier
+abilities=haste
+text=Haste
+mana={2}{R}
+type=Creature
+subtype=Human Soldier
+power=3
+toughness=2
+[/card]
+[card]
+name=Komodo Rhino
+abilities=trample
+text=Trample
+mana={3}{R}
+type=Creature
+subtype=Lizard Rhino
+power=5
+toughness=2
+[/card]
+[card]
+name=Zhao, the Seething Flame
+abilities=menace
+text=Menace
+mana={4}{R}
+type=Legendary Creature
+subtype=Human Soldier
+power=5
+toughness=5
+[/card]
+[card]
+name=Frog-Squirrels
+abilities=reach
+text=Reach
+mana={1}{G}
+type=Creature
+subtype=Frog Squirrel
+power=2
+toughness=2
+[/card]
+[card]
+name=Hippo-Cows
+abilities=trample
+text=Trample
+mana={4}{G}
+type=Creature
+subtype=Hippo Ox
+power=5
+toughness=4
+[/card]
+[card]
+name=Deer-Dog
+abilities=first strike
+text=First strike
+mana={1}{R}
+type=Creature
+subtype=Elk Dog
+power=1
+toughness=3
+[/card]
+[card]
+name=Sledding Otter-Penguin
+auto={3}:counter(1/1)
+text={3}: Put a +1/+1 counter on this creature.
+mana={2}{W}
+type=Creature
+subtype=Otter Bird
+power=2
+toughness=3
+[/card]
+[card]
+name=Inspired Insurgent
+auto={1}{S}:destroy target(artifact,enchantment)
+text={1}, Sacrifice this creature: Destroy target artifact or enchantment.
+mana={1}{W}
+type=Creature
+subtype=Human Peasant Ally
+power=2
+toughness=2
+[/card]
+[card]
+name=Sokka's Charge
+auto=this(variable{controllerturn}>0) lord(*[ally]|mybattlefield) double strike
+auto=this(variable{controllerturn}>0) lord(*[ally]|mybattlefield) lifelink
+text=During your turn, Allies you control have double strike and lifelink.
+mana={3}{W}
+type=Enchantment
+[/card]
+[card]
+name=Sokka's Sword Training
+target=creature
+auto=2/2
+auto=_CLUE_
+text=Target creature gets +2/+2 until end of turn. -- Create a Clue token.
+mana={1}{W}
+type=Instant
+subtype=Lesson
+[/card]
+[card]
+name=Suki, Kyoshi Captain
+auto=lord(other creature[warrior]|mybattlefield) 1/1
+auto={3}{W}:all(creature[warrior&attacking]|mybattlefield) double strike ueot
+text=Other Warriors you control get +1/+1. -- {3}{W}: Attacking Warriors you control gain double strike until end of turn.
+mana={2}{W}
+type=Legendary Creature
+subtype=Human Warrior Ally
+power=3
+toughness=3
+[/card]
+[card]
+name=Freedom Fighter Recruit
+auto=type:creature:mybattlefield/2 cdaactive
+text=Freedom Fighter Recruit's power is equal to the number of creatures you control.
+mana={1}{R}
+type=Creature
+subtype=Human Rebel Ally
+power=*
+toughness=2
+[/card]
+[card]
+name=Aang, Air Nomad
+abilities=flying,vigilance
+auto=lord(other creature|mybattlefield) vigilance
+text=Flying -- Vigilance -- Other creatures you control have vigilance.
+mana={3}{W}{W}
+type=Legendary Creature
+subtype=Human Avatar Ally
+power=5
+toughness=4
+[/card]
+[card]
+name=Loyal Fire Sage
+auto=_FIREBEND1_
+auto={5}:token(Ally,Creature Ally,1/1,white)
+text=Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.) -- {5}: Create a 1/1 white Ally creature token.
+mana={2}{R}
+type=Creature
+subtype=Human Cleric Ally
+power=3
+toughness=3
+[/card]
+[card]
+name=Fire Nation Archers
+abilities=reach
+auto={5}:damage:2 opponent && token(Soldier,creature soldier,2/2,red)
+text=Reach -- {5}: This creature deals 2 damage to each opponent. Create a 2/2 red Soldier creature token.
+mana={3}{R}
+type=Creature
+subtype=Human Archer
+power=3
+toughness=4
+[/card]
+[card]
+name=Crystalline Armor
+target=creature
+auto=foreach(land|mybattlefield) 1/1
+auto=trample
+text=Enchant creature -- Enchanted creature gets +1/+1 for each land you control and has trample.
+mana={3}{G}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Kyoshi Warrior Exemplars
+auto=_ATTACKING_if type(land|mybattlefield)~morethan~7 then all(creature|mybattlefield) 2/2 ueot
+text=Whenever this creature attacks, if you control eight or more lands, creatures you control get +2/+2 until end of turn.
+mana={3}{G}
+type=Creature
+subtype=Human Warrior Ally
+power=4
+toughness=3
+[/card]
+[card]
+name=Dai Li Censor
+auto={1}{S(other creature|mybattlefield)}:2/2 ueot limit:1
+text={1}, Sacrifice another creature: This creature gets +2/+2 until end of turn. Activate only once each turn.
+mana={1}{B}
+type=Creature
+subtype=Human Soldier Advisor
+power=2
+toughness=1
+[/card]
+[card]
+name=The Art of Tea
+auto=may target(creature|mybattlefield) counter(1/1)
+auto=_FOOD_
+text=Put a +1/+1 counter on up to one target creature you control. Create a Food token.
+mana={1}{G}
+type=Instant
+subtype=Lesson
+[/card]
+[card]
+name=Unagi's Spray
+target=creature
+auto=-4/0
+auto=if type(*[fish;octopus;otter;seal;serpent;whale]|mybattlefield)~morethan~0 then draw:1 controller
+text=Target creature gets -4/-0 until end of turn. If you control a Fish, Octopus, Otter, Seal, Serpent, or Whale, draw a card.
+mana={U}
+type=Instant
+[/card]
+[card]
+name=Roku's Mastery
+auto=damage:X target(creature)
+auto=if compare(X)~morethan~3 then _SCRY2_
+text=Roku's Mastery deals X damage to target creature. If X is 4 or more, scry 2.
+mana={X}{R}{R}
+type=Instant
+[/card]
+[card]
+name=Match the Odds
+auto=token(Ally,Creature Ally,1/1,white) and!( counter(1/1,type:creature:opponentbattlefield) )!
+text=Create a 1/1 white Ally creature token. Put a +1/+1 counter on it for each creature your opponents control.
+mana={2}{G}
+type=Sorcery
+subtype=Lesson
+[/card]
+[card]
+name=Mechanical Glider
+auto=name(Attach to creature) rehook target(creature|mybattlefield)
+auto=teach(creature) flying
+auto={2}:equip
+text=When this Equipment enters, attach it to target creature you control. -- Equipped creature has flying. -- Equip {2}
+mana={1}
+type=Artifact
+subtype=Equipment
+[/card]
+[card]
+name=Earthbending Student
+auto=_EARTHBEND2_
+auto=lord(creature[land]|mybattlefield) vigilance
+text=When this creature enters, earthbend 2. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.) -- Land creatures you control have vigilance.
+mana={2}{G}
+type=Creature
+subtype=Human Warrior Ally
+power=1
+toughness=3
+[/card]
+[card]
+name=Cracked Earth Technique
+auto=_EARTHBEND3_
+auto=ability$!_EARTHBEND3_!$ controller
+auto=life:3 controller
+text=Earthbend 3, then earthbend 3. You gain 3 life.
+mana={4}{G}
+type=Sorcery
+subtype=Lesson
 [/card]

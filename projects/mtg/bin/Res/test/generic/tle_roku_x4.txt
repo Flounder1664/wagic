@@ -1,0 +1,24 @@
+#X = 4: kills Hill Giant and scries 2. The harness closes the window at once, which bottoms both cards, so the next draw is the third card, Grizzly Bears.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Roku's Mastery,Reach Through Mists
+library:Grizzly Bears,Craw Wurm,Air Elemental
+manapool:{4}{R}{R}{U}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Roku's Mastery
+choice 4
+Hill Giant
+Reach Through Mists
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Grizzly Bears
+graveyard:Roku's Mastery,Reach Through Mists
+library:Air Elemental,Craw Wurm
+manapool:{0}
+[PLAYER2]
+graveyard:Hill Giant
+[END]

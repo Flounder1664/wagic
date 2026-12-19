@@ -1,0 +1,20 @@
+#{3}: a +1/+1 counter, twice.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Sledding Otter-Penguin
+manapool:{6}
+[PLAYER2]
+[DO]
+Sledding Otter-Penguin
+Sledding Otter-Penguin
+goto cleanup
+goto upkeep
+[ASSERT]
+UPKEEP
+[PLAYER1]
+inplay:Sledding Otter-Penguin
+pt:Sledding Otter-Penguin=4/5
+manapool:{0}
+[PLAYER2]
+[END]

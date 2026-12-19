@@ -1,0 +1,21 @@
+#Earthbend 2: Forest is a 2/2 haste land with vigilance, Swamp is not.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Earthbending Student
+inplay:Forest,Swamp
+manapool:{2}{G}
+[PLAYER2]
+[DO]
+Earthbending Student
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Earthbending Student,Forest,Swamp
+pt:Forest=2/2
+type:Forest=haste,vigilance
+type:Swamp=-vigilance,-haste
+manapool:{0}
+[PLAYER2]
+[END]

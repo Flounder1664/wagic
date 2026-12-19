@@ -1,0 +1,22 @@
+#Eight lands: attacking Exemplars are 6/5, Bears at home 4/4; 6 damage.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Kyoshi Warrior Exemplars,Grizzly Bears,Forest,Forest,Forest,Forest,Forest,Forest,Forest,Forest
+[PLAYER2]
+life:20
+[DO]
+goto combatattackers
+Kyoshi Warrior Exemplars
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Kyoshi Warrior Exemplars,Grizzly Bears,Forest,Forest,Forest,Forest,Forest,Forest,Forest,Forest
+pt:Grizzly Bears=4/4
+tappedinplay:1
+[PLAYER2]
+life:14
+[END]

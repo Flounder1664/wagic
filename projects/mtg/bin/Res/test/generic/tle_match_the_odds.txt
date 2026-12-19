@@ -1,0 +1,21 @@
+#The opponent has three creatures: the Ally is 4/4.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Match the Odds
+inplay:Grizzly Bears
+manapool:{2}{G}
+[PLAYER2]
+inplay:Hill Giant,Craw Wurm,Ornithopter,Forest
+[DO]
+Match the Odds
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Match the Odds
+inplay:Grizzly Bears,*
+pt:Ally=4/4
+manapool:{0}
+[PLAYER2]
+inplay:Hill Giant,Craw Wurm,Ornithopter,Forest
+[END]

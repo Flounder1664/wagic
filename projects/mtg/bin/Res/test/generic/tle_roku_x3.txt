@@ -1,0 +1,24 @@
+#X = 3: kills Hill Giant, no scry, so the next draw is the top card, Air Elemental.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Roku's Mastery,Reach Through Mists
+library:Grizzly Bears,Craw Wurm,Air Elemental
+manapool:{3}{R}{R}{U}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Roku's Mastery
+choice 3
+Hill Giant
+Reach Through Mists
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Air Elemental
+graveyard:Roku's Mastery,Reach Through Mists
+library:Grizzly Bears,Craw Wurm
+manapool:{0}
+[PLAYER2]
+graveyard:Hill Giant
+[END]

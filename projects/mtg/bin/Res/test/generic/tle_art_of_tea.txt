@@ -1,0 +1,23 @@
+#A counter on Bears and a Food.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:The Art of Tea
+inplay:Grizzly Bears
+manapool:{1}{G}
+[PLAYER2]
+[DO]
+The Art of Tea
+choice 0
+Grizzly Bears
+goto cleanup
+goto upkeep
+[ASSERT]
+UPKEEP
+[PLAYER1]
+graveyard:The Art of Tea
+inplay:Grizzly Bears,*
+pt:Grizzly Bears=3/3
+manapool:{0}
+[PLAYER2]
+[END]

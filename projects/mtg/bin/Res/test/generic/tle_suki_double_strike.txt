@@ -1,0 +1,29 @@
+#Attacking Kyoshi Warrior Exemplars (5/4 with Suki) gets double strike and deals 10; Bears, not a Warrior, deal 2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:726085,Kyoshi Warrior Exemplars,Grizzly Bears,Plains,Forest,Swamp,Island
+[PLAYER2]
+life:20
+[DO]
+goto attackers
+Kyoshi Warrior Exemplars
+Grizzly Bears
+Plains
+Forest
+Swamp
+Island
+726085
+choice 1
+next
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:726085,Kyoshi Warrior Exemplars,Grizzly Bears,Plains,Forest,Swamp,Island
+tappedinplay:6
+[PLAYER2]
+life:8
+[END]
