@@ -1,0 +1,29 @@
+#X=4: from the library with four counters and haste.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712260
+manapool:{4}{U}{R}
+library:Grizzly Bears,Swamp,Ornithopter,Island
+[PLAYER2]
+life:20
+[DO]
+712260
+choice 4
+Ornithopter
+goto attackers
+Ornithopter
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Ornithopter
+graveyard:712260
+library:*,*,*
+pt:Ornithopter=4/6
+tappedinplay:1
+[PLAYER2]
+life:16
+[END]

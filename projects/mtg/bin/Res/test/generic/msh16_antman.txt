@@ -1,0 +1,25 @@
+#Pays: a counter on the Bears and an Insect.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Forest,712014,Grizzly Bears
+[PLAYER2]
+life:20
+[DO]
+goto attackers
+712014
+next
+choice 0
+Forest
+Grizzly Bears
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Forest,712014,Grizzly Bears,Insect
+pt:Grizzly Bears=3/3
+tappedinplay:2
+[PLAYER2]
+life:18
+[END]

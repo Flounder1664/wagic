@@ -1,0 +1,21 @@
+#Two cards exiled, two drawn; an exiled land can be played.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712103,Forest,Grizzly Bears
+manapool:{2}{R}
+library:Plains,Swamp,Island
+[PLAYER2]
+[DO]
+712103
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Forest
+exile:Grizzly Bears
+hand:Island,Swamp
+library:Plains
+graveyard:712103
+[PLAYER2]
+[END]

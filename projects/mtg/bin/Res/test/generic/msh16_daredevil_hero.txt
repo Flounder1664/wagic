@@ -1,0 +1,27 @@
+#A Hero on top: +2/+1, and it can be played.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Plains,712059
+library:Swamp,712007
+[PLAYER2]
+life:20
+[DO]
+goto attackers
+712059
+next
+choice 0
+next
+next
+goto secondmain
+Plains
+712007
+[ASSERT]
+SECONDMAIN
+[PLAYER1]
+inplay:Plains,712059,712007
+tappedinplay:1
+library:Swamp
+[PLAYER2]
+life:15
+[END]

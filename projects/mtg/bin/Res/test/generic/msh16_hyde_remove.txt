@@ -1,0 +1,31 @@
+#Next turn: remove it and draw.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712145
+library:Forest,Plains,Swamp,Island
+[PLAYER2]
+library:Forest,Forest
+[DO]
+eot
+eot
+next
+choice 0
+goto firstmain
+eot
+eot
+next
+choice 1
+712145
+choice 0
+goto firstmain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712145
+pt:712145=2/2
+hand:*,*,*
+library:Forest
+[PLAYER2]
+hand:*,*
+[END]

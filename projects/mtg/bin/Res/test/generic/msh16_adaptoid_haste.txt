@@ -1,0 +1,32 @@
+#A hasty creature: it can attack at once; then it copies flying.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712215
+inplay:712007,Lightning Elemental
+manapool:{2}
+[PLAYER2]
+life:20
+inplay:Serra Angel
+[DO]
+712215
+Lightning Elemental
+goto attackers
+712215
+next
+Serra Angel
+endinterruption
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712215,712007,Lightning Elemental
+tappedinplay:1
+type:712215=haste
+type:712215=flying
+type:712215=vigilance
+[PLAYER2]
+life:18
+inplay:Serra Angel
+[END]

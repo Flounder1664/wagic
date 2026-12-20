@@ -1,0 +1,26 @@
+#Not on a later turn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712278,Craw Wurm
+inplay:Grizzly Bears
+manapool:{3}{G}{G}
+library:Island
+[PLAYER2]
+library:Swamp
+[DO]
+712278
+eot
+eot
+goto firstmain
+Grizzly Bears
+Craw Wurm
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712278,Grizzly Bears
+hand:Craw Wurm,Island
+pt:Grizzly Bears=5/5
+[PLAYER2]
+hand:*
+[END]

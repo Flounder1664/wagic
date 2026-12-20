@@ -1,0 +1,22 @@
+#Enters, sacrifices an artifact: 2 damage.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712041
+inplay:Ornithopter,Sol Ring
+manapool:{2}{B}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+712041
+choice 0
+Ornithopter
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712041,Sol Ring
+graveyard:Ornithopter
+[PLAYER2]
+graveyard:Grizzly Bears
+[END]

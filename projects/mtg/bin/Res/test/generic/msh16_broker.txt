@@ -1,0 +1,30 @@
+#Another counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712169,Grizzly Bears
+hand:Battlegrowth
+library:Island
+manapool:{G}
+[PLAYER2]
+library:Swamp
+[DO]
+Battlegrowth
+Grizzly Bears
+eot
+eot
+goto firstmain
+712169
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712169,Grizzly Bears
+graveyard:Battlegrowth
+hand:Island
+pt:Grizzly Bears=4/4
+tappedinplay:1
+[PLAYER2]
+hand:Swamp
+[END]

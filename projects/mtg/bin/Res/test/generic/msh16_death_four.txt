@@ -1,0 +1,35 @@
+#The fourth: 4 and 3 damage.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock,Lightning Bolt,Burst Lightning,Lava Spike
+inplay:712062
+manapool:{R}{R}{R}{R}
+[PLAYER2]
+life:20
+inplay:Hill Giant,Craw Wurm
+[DO]
+Shock
+p2
+Lightning Bolt
+p2
+Lava Spike
+p2
+Burst Lightning
+p2
+Craw Wurm
+Craw Wurm
+Craw Wurm
+Craw Wurm
+Hill Giant
+Hill Giant
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:*,*,*,*
+graveyard:*,*,*,*,*
+[PLAYER2]
+life:10
+graveyard:Hill Giant,Craw Wurm
+[END]

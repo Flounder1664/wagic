@@ -1,0 +1,29 @@
+#Food. Three life: three creatures.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712102,Healing Salve
+inplay:Grizzly Bears,Elite Vanguard,Hill Giant,Llanowar Elves
+manapool:{2}{G}{W}
+life:20
+[PLAYER2]
+[DO]
+712102
+Healing Salve
+choice 0
+p1
+Grizzly Bears
+Elite Vanguard
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712102,Food,Grizzly Bears,Elite Vanguard,Hill Giant,Llanowar Elves
+graveyard:Healing Salve
+life:23
+pt:Grizzly Bears=3/3
+pt:Elite Vanguard=3/2
+pt:Hill Giant=4/4
+pt:Llanowar Elves=1/1
+[PLAYER2]
+[END]

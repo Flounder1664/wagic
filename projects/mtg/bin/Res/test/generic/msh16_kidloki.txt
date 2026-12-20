@@ -1,0 +1,22 @@
+#A counter: hexproof this turn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Battlegrowth,Shock
+inplay:712126,Grizzly Bears
+manapool:{G}{R}
+[PLAYER2]
+[DO]
+Battlegrowth
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712126,Grizzly Bears
+graveyard:Battlegrowth
+hand:Shock
+type:Grizzly Bears=hexproof
+type:712126=-hexproof
+manapool:{R}
+[PLAYER2]
+[END]

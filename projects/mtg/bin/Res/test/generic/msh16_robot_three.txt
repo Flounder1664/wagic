@@ -1,0 +1,28 @@
+#Three at different times: three Robots.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Murder,Murder,Shock
+inplay:712186,Grizzly Bears,Hill Giant,Elite Vanguard
+manapool:{2}{B}{B}{B}{B}{R}
+library:Plains,Swamp,Island
+life:20
+[PLAYER2]
+life:20
+[DO]
+Murder
+Grizzly Bears
+Murder
+Hill Giant
+Shock
+Elite Vanguard
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:*,*,*
+graveyard:*,*,*,*,*,*,712186
+hand:*,*,*
+life:17
+[PLAYER2]
+life:20
+[END]

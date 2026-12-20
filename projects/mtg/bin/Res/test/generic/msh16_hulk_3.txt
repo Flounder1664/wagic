@@ -1,0 +1,31 @@
+#III: doubled, with trample.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712278
+inplay:Grizzly Bears
+manapool:{3}{G}{G}
+library:Forest,Island
+[PLAYER2]
+library:Swamp,Swamp
+[DO]
+712278
+eot
+eot
+goto firstmain
+Grizzly Bears
+eot
+eot
+goto firstmain
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:712278
+pt:Grizzly Bears=10/10
+type:Grizzly Bears=trample
+hand:*,*
+[PLAYER2]
+hand:*,*
+[END]

@@ -1,0 +1,32 @@
+#Or cast it with any mana.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712035,Mountain,Plains
+[PLAYER2]
+life:20
+library:Forest,Grizzly Bears,Swamp
+[DO]
+goto attackers
+712035
+next
+next
+next
+Grizzly Bears
+revealdone
+choice 1
+goto secondmain
+Mountain
+Plains
+Grizzly Bears
+[ASSERT]
+SECONDMAIN
+[PLAYER1]
+inplay:712035,Mountain,Plains,Grizzly Bears
+pt:712035=2/1
+tappedinplay:3
+[PLAYER2]
+life:18
+library:Forest
+exile:Swamp
+[END]

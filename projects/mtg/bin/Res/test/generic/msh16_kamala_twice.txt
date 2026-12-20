@@ -1,0 +1,24 @@
+#Two spells: two cards, the power counts the hand once.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Giant Growth,Giant Growth,Elite Vanguard,Hill Giant
+inplay:712154,Grizzly Bears
+manapool:{G}{G}
+library:Swamp,Island
+[PLAYER2]
+[DO]
+Giant Growth
+Grizzly Bears
+Giant Growth
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712154,Grizzly Bears
+graveyard:*,*
+hand:*,*,*,*
+pt:712154=4/4
+pt:Grizzly Bears=8/8
+[PLAYER2]
+[END]

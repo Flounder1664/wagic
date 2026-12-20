@@ -1,0 +1,23 @@
+#I: draw for two artifacts; the opponent draws one.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712017
+inplay:Ornithopter,Sol Ring
+manapool:{2}{U}{R}
+library:Forest,Swamp,Island
+[PLAYER2]
+library:Mountain,Plains
+[DO]
+712017
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712017,Ornithopter,Sol Ring
+hand:Island,Swamp
+library:Forest
+[PLAYER2]
+hand:Plains
+library:Mountain
+[END]

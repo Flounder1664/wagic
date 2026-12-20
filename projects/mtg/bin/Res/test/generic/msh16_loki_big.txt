@@ -1,0 +1,35 @@
+#A bigger spell is not copied.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Mountain,Forest,Plains,Plains,Mox Ruby,712136
+hand:Open Fire
+library:Island
+[PLAYER2]
+life:20
+library:Swamp
+[DO]
+eot
+eot
+goto firstmain
+Forest
+712136
+choice 0
+endinterruption
+Mountain
+Plains
+Mox Ruby
+Open Fire
+p2
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:*,*,*,*,*,*
+graveyard:Open Fire
+hand:*
+tappedinplay:5
+[PLAYER2]
+life:17
+hand:*
+[END]

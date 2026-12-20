@@ -1,0 +1,30 @@
+#The counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712035
+[PLAYER2]
+life:20
+library:Forest,Grizzly Bears,Swamp
+[DO]
+goto attackers
+712035
+next
+next
+next
+Grizzly Bears
+revealdone
+choice 0
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712035
+exile:Grizzly Bears
+pt:712035=3/2
+tappedinplay:1
+type:712035=menace
+[PLAYER2]
+life:18
+library:Forest
+exile:Swamp
+[END]

@@ -1,0 +1,30 @@
+#Second from the top, and the Elves connive.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712251,Elite Vanguard
+inplay:Llanowar Elves
+manapool:{3}{U}
+library:Island
+[PLAYER2]
+inplay:Grizzly Bears,Hill Giant
+library:Forest,Swamp
+[DO]
+712251
+Grizzly Bears
+choice 0
+endinterruption
+Llanowar Elves
+choice 0
+Elite Vanguard
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Llanowar Elves
+hand:Island
+graveyard:712251,Elite Vanguard
+pt:Llanowar Elves=2/2
+[PLAYER2]
+inplay:Hill Giant
+library:Swamp,Grizzly Bears,Forest
+[END]

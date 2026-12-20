@@ -1,0 +1,23 @@
+#A card from hand.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712051
+manapool:{1}{W}{B}
+[PLAYER2]
+hand:Hill Giant,Forest
+inplay:Grizzly Bears
+[DO]
+712051
+choice 0
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712051
+type:712051=deathtouch
+[PLAYER2]
+hand:Forest
+inplay:Grizzly Bears
+exile:Hill Giant
+[END]

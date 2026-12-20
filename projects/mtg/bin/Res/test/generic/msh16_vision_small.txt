@@ -1,0 +1,25 @@
+#X=1: from the graveyard, no haste.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712260
+manapool:{1}{U}{R}
+library:Island
+graveyard:Ornithopter
+[PLAYER2]
+life:20
+[DO]
+712260
+choice 1
+Ornithopter
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Ornithopter
+graveyard:712260
+library:Island
+pt:Ornithopter=1/3
+type:Ornithopter=-haste
+[PLAYER2]
+life:20
+[END]

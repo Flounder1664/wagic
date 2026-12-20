@@ -1,0 +1,29 @@
+#II: +1/+1 and vigilance.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712235
+inplay:Llanowar Elves
+manapool:{3}{R}{W}
+library:Island
+[PLAYER2]
+inplay:Grizzly Bears,Craw Wurm
+library:Swamp
+[DO]
+712235
+Grizzly Bears
+712235
+eot
+eot
+goto firstmain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712235,Grizzly Bears,Llanowar Elves
+pt:Grizzly Bears=3/3
+type:Llanowar Elves=vigilance
+hand:*
+[PLAYER2]
+inplay:Craw Wurm
+hand:*
+[END]

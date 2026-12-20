@@ -1,0 +1,25 @@
+#Two cards exiled, the land played.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712120
+library:Plains,Forest,Swamp,Island
+[PLAYER2]
+library:Mountain
+[DO]
+eot
+eot
+goto firstmain
+712120
+Swamp
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712120,Swamp
+hand:Island
+exile:Forest
+library:Plains
+tappedinplay:1
+[PLAYER2]
+hand:Mountain
+[END]

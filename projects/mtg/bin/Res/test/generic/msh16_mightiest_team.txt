@@ -1,0 +1,26 @@
+#Teamwork 5: any number.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712069
+inplay:Craw Wurm
+library:Wall of Wood,Mountain,Plains,Forest,Elite Vanguard,Swamp,Island,Hill Giant,Grizzly Bears
+manapool:{4}{G}{G}
+[PLAYER2]
+[DO]
+712069
+choice 1
+Craw Wurm
+Hill Giant
+Grizzly Bears
+Elite Vanguard
+revealdone
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Craw Wurm,Hill Giant,Grizzly Bears,Elite Vanguard
+tappedinplay:1
+library:Wall of Wood
+graveyard:*,*,*,*,*,712069
+[PLAYER2]
+[END]

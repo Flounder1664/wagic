@@ -1,0 +1,33 @@
+#III: a fight, then the Saga leaves and the Wurm goes back.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712235
+inplay:Llanowar Elves
+manapool:{3}{R}{W}
+library:Forest,Island
+[PLAYER2]
+inplay:Grizzly Bears,Craw Wurm
+library:Plains,Swamp
+[DO]
+712235
+Craw Wurm
+eot
+eot
+goto firstmain
+eot
+eot
+goto firstmain
+Craw Wurm
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:712235
+inplay:Llanowar Elves
+hand:*,*
+[PLAYER2]
+inplay:Craw Wurm
+graveyard:Grizzly Bears
+hand:*,*
+[END]

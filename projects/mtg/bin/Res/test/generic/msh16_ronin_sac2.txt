@@ -1,0 +1,31 @@
+#Sacrifices an attached Equipment: -4/-4.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Forest,712187,Bonesplitter
+library:Island
+[PLAYER2]
+inplay:Craw Wurm
+library:Swamp
+[DO]
+eot
+eot
+goto firstmain
+Forest
+Bonesplitter
+712187
+712187
+choice 5
+Bonesplitter
+Craw Wurm
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Forest,712187
+graveyard:Bonesplitter
+hand:Island
+tappedinplay:2
+[PLAYER2]
+hand:Swamp
+graveyard:Craw Wurm
+[END]

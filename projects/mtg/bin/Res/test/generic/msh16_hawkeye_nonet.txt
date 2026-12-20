@@ -1,0 +1,30 @@
+#Without it, the Wall blocks.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Swamp,712095
+library:Island
+[PLAYER2]
+life:20
+inplay:Wall of Wood
+[DO]
+goto attackers
+712095
+next
+choice 1
+choice 1
+choice 1
+Wall of Wood
+712095
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Swamp,712095
+library:Island
+tappedinplay:1
+[PLAYER2]
+life:20
+inplay:Wall of Wood
+[END]

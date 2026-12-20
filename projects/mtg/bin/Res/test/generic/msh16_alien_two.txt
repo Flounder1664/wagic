@@ -1,0 +1,31 @@
+#Second turn: the new Alien has a counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712012
+library:Swamp,Island
+[PLAYER2]
+life:20
+library:Forest
+[DO]
+goto attackers
+next
+next
+next
+eot
+eot
+goto firstmain
+goto attackers
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712012,*,*
+hand:*
+library:*
+[PLAYER2]
+life:16
+hand:*
+[END]

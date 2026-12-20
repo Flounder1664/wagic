@@ -1,0 +1,37 @@
+#All three.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Mountain,Plains,Swamp,712095
+hand:Grizzly Bears
+library:Island
+[PLAYER2]
+life:20
+inplay:Wall of Wood
+[DO]
+goto attackers
+712095
+next
+choice 0
+Mountain
+Grizzly Bears
+choice 0
+Plains
+p2
+choice 0
+Swamp
+Wall of Wood
+endinterruption
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Mountain,Plains,Swamp,712095
+graveyard:Grizzly Bears
+hand:Island
+tappedinplay:4
+[PLAYER2]
+life:16
+inplay:Wall of Wood
+[END]

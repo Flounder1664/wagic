@@ -1,0 +1,22 @@
+#Two counters in a turn: one Insect.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Battlegrowth,Travel Preparations
+inplay:712014,Grizzly Bears,Llanowar Elves
+manapool:{G}{G}{1}
+[PLAYER2]
+[DO]
+Battlegrowth
+Grizzly Bears
+Travel Preparations
+Grizzly Bears
+Llanowar Elves
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712014,Grizzly Bears,Llanowar Elves,Insect
+graveyard:*,*
+pt:Grizzly Bears=4/4
+[PLAYER2]
+[END]

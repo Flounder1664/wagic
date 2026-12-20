@@ -1,0 +1,25 @@
+#Ornithopter becomes a Myr Enforcer.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Forest,712199,Ornithopter,Myr Enforcer
+library:Island
+[PLAYER2]
+library:Swamp
+[DO]
+eot
+eot
+goto firstmain
+Forest
+712199
+Ornithopter
+Myr Enforcer
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Forest,712199,*,*
+hand:*
+tappedinplay:2
+[PLAYER2]
+hand:*
+[END]

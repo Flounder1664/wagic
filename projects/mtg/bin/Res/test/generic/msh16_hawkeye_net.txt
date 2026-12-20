@@ -1,0 +1,32 @@
+#Net: it cannot block.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Swamp,712095
+library:Island
+[PLAYER2]
+life:20
+inplay:Wall of Wood
+[DO]
+goto attackers
+712095
+next
+choice 1
+choice 1
+choice 0
+Swamp
+Wall of Wood
+Wall of Wood
+712095
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Swamp,712095
+library:Island
+tappedinplay:2
+[PLAYER2]
+life:18
+inplay:Wall of Wood
+[END]

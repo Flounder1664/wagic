@@ -1,0 +1,21 @@
+#A creature keeps its own size.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Myr Enforcer
+inplay:712255,Forest,Plains
+manapool:{6}
+[PLAYER2]
+[DO]
+Myr Enforcer
+choice 0
+Forest
+Plains
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712255,Forest,Plains,*,*
+tappedinplay:2
+pt:Myr Enforcer=4/4
+[PLAYER2]
+[END]

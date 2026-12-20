@@ -1,0 +1,26 @@
+#A discarded card can be played.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Faithless Looting,Forest,Elite Vanguard
+inplay:712152
+manapool:{R}
+library:Swamp,Island
+[PLAYER2]
+[DO]
+Faithless Looting
+Forest
+Elite Vanguard
+choice 0
+choice 1
+endinterruption
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712152,Forest
+hand:Island,Swamp
+graveyard:Faithless Looting,Elite Vanguard
+type:712152=flying
+[PLAYER2]
+[END]

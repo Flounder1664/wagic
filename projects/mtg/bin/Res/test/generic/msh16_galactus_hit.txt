@@ -1,0 +1,46 @@
+#He attacks: a land is destroyed.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712226
+manapool:{2}{B}{B}{G}
+library:Mountain,Plains,Forest,Swamp,Island
+[PLAYER2]
+life:40
+inplay:Sol Ring,Wastes
+library:Mountain,Plains,Forest,Swamp,Island
+[DO]
+712226
+Sol Ring
+eot
+eot
+goto firstmain
+eot
+eot
+goto firstmain
+eot
+eot
+goto firstmain
+eot
+eot
+goto firstmain
+goto attackers
+Galactus
+next
+Wastes
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Galactus
+graveyard:712226
+hand:*,*,*,*
+library:*
+tappedinplay:1
+[PLAYER2]
+life:20
+graveyard:Sol Ring,Wastes
+hand:*,*,*,*
+library:*
+[END]

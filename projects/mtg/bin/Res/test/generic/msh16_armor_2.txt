@@ -1,0 +1,34 @@
+#II: artifacts cost {1} less. III: damage equal to the greatest mana value.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712017,Mind Stone
+inplay:Myr Enforcer,Forest
+manapool:{2}{U}{R}
+library:Swamp,Island
+[PLAYER2]
+library:Mountain,Plains
+life:20
+[DO]
+712017
+choice 1
+eot
+eot
+goto firstmain
+endinterruption
+Forest
+Mind Stone
+eot
+eot
+goto firstmain
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:712017
+inplay:Myr Enforcer,Forest,Mind Stone
+hand:*,*
+[PLAYER2]
+life:13
+hand:*,*
+[END]

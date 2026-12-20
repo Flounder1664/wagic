@@ -1,0 +1,25 @@
+#The copy is a 2/2 creature: Pyroclasm kills it, not the original.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Pyroclasm,Sol Ring
+inplay:712255,Forest,Plains,Mountain,Swamp
+manapool:{1}
+[PLAYER2]
+[DO]
+Sol Ring
+choice 0
+Forest
+Plains
+endinterruption
+Mountain
+Swamp
+Pyroclasm
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712255,Forest,Plains,Mountain,Swamp,Sol Ring
+graveyard:Pyroclasm
+tappedinplay:4
+[PLAYER2]
+[END]

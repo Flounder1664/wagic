@@ -1,0 +1,20 @@
+#Harnessed: the tapped creature comes back untapped at my end step.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712230,Llanowar Elves,Grizzly Bears
+manapool:{5}{W}
+[PLAYER2]
+[DO]
+Llanowar Elves
+712230
+choice 1
+goto endofturn
+Llanowar Elves
+[ASSERT]
+ENDOFTURN
+[PLAYER1]
+inplay:712230,Grizzly Bears,Llanowar Elves
+tappedinplay:1
+[PLAYER2]
+[END]

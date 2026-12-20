@@ -1,0 +1,28 @@
+#Two attackers: one loot.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712184,Grizzly Bears,Hill Giant
+hand:Elite Vanguard
+library:Swamp,Island
+[PLAYER2]
+life:20
+[DO]
+goto attackers
+Grizzly Bears
+Hill Giant
+next
+Elite Vanguard
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712184,Grizzly Bears,Hill Giant
+hand:Island
+library:Swamp
+graveyard:Elite Vanguard
+tappedinplay:2
+[PLAYER2]
+life:15
+[END]

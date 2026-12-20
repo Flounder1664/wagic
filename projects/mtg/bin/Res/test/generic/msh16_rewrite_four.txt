@@ -1,0 +1,31 @@
+#The fourth: two spells come back.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Elite Vanguard,Elite Vanguard,Elite Vanguard,Elite Vanguard
+inplay:712184,Llanowar Elves,Fyndhorn Elves,Elvish Mystic,Boreal Druid
+graveyard:Shock,Divination,Grizzly Bears
+library:Mountain,Plains,Forest,Swamp,Island
+[PLAYER2]
+[DO]
+Llanowar Elves
+Elite Vanguard
+Fyndhorn Elves
+Elite Vanguard
+Elvish Mystic
+Elite Vanguard
+Boreal Druid
+Shock
+Divination
+Elite Vanguard
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:*,*,*,*
+tappedinplay:4
+hand:*,*,*,*,Shock,Divination
+graveyard:*,*,*,*,*,712184
+library:Mountain
+manapool:{G}{G}{G}{C}
+[PLAYER2]
+[END]

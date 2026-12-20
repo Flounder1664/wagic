@@ -1,0 +1,23 @@
+#It returns when they leave.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712051,Murder
+manapool:{1}{W}{B}{1}{B}{B}
+[PLAYER2]
+hand:Hill Giant,Forest
+inplay:Grizzly Bears
+[DO]
+712051
+choice 0
+Hill Giant
+Murder
+712051
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:712051,Murder
+[PLAYER2]
+hand:Forest,Hill Giant
+inplay:Grizzly Bears
+[END]

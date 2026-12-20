@@ -1,0 +1,31 @@
+#A counter: flying this turn; damage draws.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Battlegrowth
+inplay:712031
+manapool:{G}
+library:Island
+[PLAYER2]
+inplay:Wall of Wood
+life:20
+[DO]
+Battlegrowth
+712031
+goto attackers
+712031
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712031
+graveyard:Battlegrowth
+hand:Island
+tappedinplay:1
+type:712031=flying
+[PLAYER2]
+inplay:Wall of Wood
+life:16
+[END]

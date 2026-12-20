@@ -1,0 +1,30 @@
+#A worthy creature (legendary, white): double damage.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712147
+inplay:712007,Grizzly Bears
+manapool:{3}{R}{1}
+[PLAYER2]
+life:20
+inplay:Craw Wurm
+[DO]
+712147
+choice 0
+Craw Wurm
+712147
+712007
+goto attackers
+712007
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712147,712007,Grizzly Bears
+tappedinplay:1
+[PLAYER2]
+life:16
+graveyard:Craw Wurm
+[END]

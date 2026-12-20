@@ -1,0 +1,26 @@
+#Attacks: Equipment attaches.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712217
+inplay:Bonesplitter,Grizzly Bears
+manapool:{1}{W}
+[PLAYER2]
+life:20
+[DO]
+712217
+Grizzly Bears
+goto attackers
+Grizzly Bears
+next
+Bonesplitter
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712217,Bonesplitter,Grizzly Bears
+pt:Grizzly Bears=6/4
+[PLAYER2]
+life:14
+[END]

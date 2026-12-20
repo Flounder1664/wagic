@@ -1,0 +1,22 @@
+#One creature card in the graveyard: two revealed, one discarded.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712130
+graveyard:Grizzly Bears
+manapool:{2}{B}
+[PLAYER2]
+hand:Elite Vanguard,Hill Giant
+[DO]
+712130
+choice 0
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712130
+graveyard:Grizzly Bears
+[PLAYER2]
+hand:Elite Vanguard
+graveyard:Hill Giant
+[END]

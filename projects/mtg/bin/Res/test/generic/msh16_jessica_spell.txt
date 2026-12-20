@@ -1,0 +1,27 @@
+#The exiled card only this turn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712120
+library:Plains,Forest,Swamp,Island
+[PLAYER2]
+library:Mountain,Mountain
+[DO]
+eot
+eot
+goto firstmain
+712120
+eot
+eot
+goto firstmain
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712120
+hand:*,*
+exile:*,*
+tappedinplay:1
+[PLAYER2]
+hand:*,*
+[END]
