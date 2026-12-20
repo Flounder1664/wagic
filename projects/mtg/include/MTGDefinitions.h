@@ -382,7 +382,11 @@ class Constants
       GRANTDELVE = 252,     //likewise delve (Teval)
       ROLLEXTRADIE = 253,   //its controller rolls one more die and ignores the lowest (Barbarian Class, Wyll, Pixie Guide)
       AUGMENT = 254,        //an Unstable augment card: combines with a host (combinehost); its autoaugment= lines are the trigger halves
-      NB_BASIC_ABILITIES = 255,
+      AMPLIFYDEALT = 255,   //all damage it would deal is doubled (Mjolnir: teach(creature) amplifydealt)
+      HEALSFIRST = 256,     //damage already marked on it is removed as new damage is dealt (Wolverine, Fierce Fighter)
+      AMPLIFYNONCOMBAT = 257, //noncombat damage its controller's sources deal to an opponent's side is raised by its power (Hawkeye, Young Avenger)
+      ACTIVATEASREADY = 258, //its {T} abilities ignore summoning sickness, but it cannot attack (Shang-Chi)
+      NB_BASIC_ABILITIES = 259,
 
     RARITY_S = 'S',   //Special Rarity
     RARITY_M = 'M',   //Mythics

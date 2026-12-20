@@ -37,11 +37,39 @@ void Damage::init(MTGCardInstance * _source, Damageable * _target, int _damage, 
     type = ACTION_DAMAGE;
 }
 
+//"If a source you control would deal damage ... it deals that much plus X / double that instead."
+//Raised here, on the damage itself, so lifelink, deathtouch and the triggers all see one
+//event of the larger amount from the real source.
+int Damage::amplified()
+{
+    if (!source || !target || !source->controller())
+        return damage;
+    int result = damage;
+    if (typeOfDamage != DAMAGE_COMBAT)
+    {
+        Player * you = source->controller();
+        Player * hit = (target->type_as_damageable == Damageable::DAMAGEABLE_PLAYER) ? (Player *) target
+            : ((MTGCardInstance *) target)->controller();
+        if (hit != you)
+        {
+            MTGGameZone * z = you->game->battlefield;
+            for (int i = 0; i < z->nb_cards; ++i)
+                if (z->cards[i]->has(Constants::AMPLIFYNONCOMBAT) && !z->cards[i]->isPhased)
+                    result += MAX(0, z->cards[i]->getPower());
+        }
+    }
+    if (source->has(Constants::AMPLIFYDEALT))
+        result *= 2;
+    return result;
+}
+
 int Damage::resolve()
 {
     if (damage < 0)
         damage = 0; //Negative damages cannot happen
     state = RESOLVED_OK;
+    if (damage > 0)
+        damage = amplified();
     WEvent * e = NEW WEventDamage(this);
     //Replacement Effects
     e = observer->replacementEffects->replace(e);
@@ -182,6 +210,11 @@ int Damage::resolve()
             return 0;
         }
         _target->doDamageTest = 1;
+        //Wolverine, Fierce Fighter: earlier damage is healed as the new damage lands. Damage dealt
+        //in the same batch (two blockers striking at once) is one event and adds up.
+        if (_target->has(Constants::HEALSFIRST) && _target->damageBatch != observer->resolveCount && _target->life < _target->toughness)
+            _target->life = _target->toughness;
+        _target->damageBatch = observer->resolveCount;
     }
     if (target->type_as_damageable == Damageable::DAMAGEABLE_PLAYER)
     {//Ajani Steadfast

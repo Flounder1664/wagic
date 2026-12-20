@@ -579,10 +579,11 @@ int TestSuiteAI::Act(float)
             //press appended. Pressed from here instead, the next pass ran testDestroy first and threw
             //away a forceDestroy option two such as "all(*|reveal) bottomoflibrary" before it ever
             //moved a card (Cosmic Cube). Give the new abilities their update now, as the game does.
-            size_t before = al->mObjects.size();
+            //Compared by pointer: taking nothing removes option one first, so the list may not be longer.
+            vector<JGuiObject *> before(al->mObjects.begin(), al->mObjects.end());
             open->CheckUserInput(JGE_BTN_NEXT);
-            for (size_t i = before; i < al->mObjects.size(); i++)
-                if (al->mObjects[i])
+            for (size_t i = 0; i < al->mObjects.size(); i++)
+                if (al->mObjects[i] && std::find(before.begin(), before.end(), al->mObjects[i]) == before.end())
                     ((ActionElement *) al->mObjects[i])->Update(0);
         }
     }

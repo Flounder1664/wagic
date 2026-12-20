@@ -339,6 +339,7 @@ void MTGCardInstance::initMTGCI()
     paymenttype = MTGAbility::PUT_INTO_PLAY;
     reduxamount = 0;
     summoningSickness = 1;
+    damageBatch = -1;
     preventable = 0;
     thatmuch = 0;
     flanked = 0;
@@ -979,6 +980,11 @@ int MTGCardInstance::hasSummoningSickness()
     if (!isCreature())
         return 0;
     return 1;
+}
+
+int MTGCardInstance::tooSickToActivate()
+{
+    return hasSummoningSickness() && !has(Constants::ACTIVATEASREADY);
 }
 
 MTGCardInstance * MTGCardInstance::changeController(Player * newController,bool notZone)

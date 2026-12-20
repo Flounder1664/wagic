@@ -743,7 +743,7 @@ TapCost::TapCost()
 
 int TapCost::isPaymentSet()
 {
-    if (source && (source->isTapped() || source->hasSummoningSickness()))
+    if (source && (source->isTapped() || source->tooSickToActivate()))
     {
         return 0;
     }
@@ -784,7 +784,7 @@ int UnTapCost::isPaymentSet()
  * controller's control since the start of his or her most recent turn.
  * Ignore this rule for creatures with haste (see rule 702.10). As of 6/1/2014 Comprehensive Rules
  */
-    if (source && (!source->isTapped() || source->hasSummoningSickness()))
+    if (source && (!source->isTapped() || source->tooSickToActivate()))
     {
         return 0;
     }

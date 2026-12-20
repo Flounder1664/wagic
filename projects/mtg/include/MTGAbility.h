@@ -305,6 +305,10 @@ private:
     bool mActiveTrigger;
 
 public:
+    //"whenever one or more ...": a single trigger for everything that happens in one batch (one
+    //resolving effect, one declaration of attackers), counted by observer->resolveCount
+    bool batchOnce;
+    int batchSeen;
     Trigger(GameObserver* observer, int id, MTGCardInstance * source, bool once, TargetChooser * _tc = NULL);
     int resolve()
     {

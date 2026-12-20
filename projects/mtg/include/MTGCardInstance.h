@@ -184,6 +184,8 @@ public:
 
     // The recommended method to test for summoning Sickness !
     int hasSummoningSickness();
+    int tooSickToActivate(); //summoning sickness as it counts for {T} and {Q} abilities
+    int damageBatch; //observer->resolveCount when damage was last dealt to it (healsfirst)
     MTGCardInstance * changeController(Player * newcontroller,bool notZone = false);
     Player * owner;
     Counters * counters;

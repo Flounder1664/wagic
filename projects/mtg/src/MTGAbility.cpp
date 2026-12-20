@@ -2809,6 +2809,10 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
     if (splitTrigger.size())
     {
         TriggeredAbility * trigger = parseTrigger(splitTrigger[1], s, id, spell, card, target);
+        //the other trigger kinds that know "oneormore" group their events themselves
+        if (trigger && splitTrigger[1].find("oneormore") != string::npos
+            && (dynamic_cast<TrCardTapped *>(trigger) || dynamic_cast<TrCardAddedToZone *>(trigger)))
+            ((Trigger *) trigger)->batchOnce = true;
         //parseTrigger returns NULL for a trigger name it does not recognise. The
         //`if (trigger)` test below shows that was already known -- but these two
         //restriction assignments run BEFORE it and dereferenced the null, so ANY card
@@ -8515,7 +8519,7 @@ int ActivatedAbility::isReactingToClick(MTGCardInstance * card, ManaCost * mana)
     if (anyPlayer && card == source && player)
         player = source->controller();
     if (card == source && source->controller() == player && (!needsTapping || (!source->isTapped()
-                    && !source->hasSummoningSickness())))
+                    && !source->tooSickToActivate())))
     {
         player = actingPlayer; //the one who pays (anyPlayer: not always the controller)
         if (anyPlayer)
@@ -9215,7 +9219,7 @@ ostream& TriggeredAbility::toString(ostream& out) const
 
 // Trigger
 Trigger::Trigger(GameObserver* observer, int id, MTGCardInstance * source, bool once, TargetChooser * _tc)
-    : TriggeredAbility(observer, id, source), mOnce(once), mActiveTrigger(true)
+    : TriggeredAbility(observer, id, source), mOnce(once), mActiveTrigger(true), batchOnce(false), batchSeen(-1)
 {
     tc = _tc;
 }
@@ -9229,6 +9233,13 @@ int  Trigger::triggerOnEvent(WEvent * event) {
 
     if (!triggerOnEventImpl(event))
         return 0;
+
+    if (batchOnce)
+    {
+        if (batchSeen == game->resolveCount)
+            return 0;
+        batchSeen = game->resolveCount;
+    }
 
     if(mOnce && mActiveTrigger)
         mActiveTrigger = false;
@@ -9780,9 +9791,9 @@ int AManaProducer::isReactingToClick(MTGCardInstance * _card, ManaCost * mana)
     //and far to prone to bugs.
     if (_card == source)
     {
-        if (!tap || (tap && (!source->isTapped() && !source->hasSummoningSickness())))
+        if (!tap || (tap && (!source->isTapped() && !source->tooSickToActivate())))
         {
-            if (game->currentlyActing()->game->inPlay->hasCard(source) && (source->hasType(Subtypes::TYPE_LAND) || !tap || !source->hasSummoningSickness()))
+            if (game->currentlyActing()->game->inPlay->hasCard(source) && (source->hasType(Subtypes::TYPE_LAND) || !tap || !source->tooSickToActivate()))
             {
                 if (!source->isPhased)
                 {

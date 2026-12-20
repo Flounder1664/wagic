@@ -285,7 +285,11 @@ const char* Constants::MTGBasicAbilities[] = {
     "grantimprovise", //Granted by another card: may be cast with improvise
     "grantdelve", //Granted by another card: may be cast with delve
     "rollextradie", //Its controller rolls one more die and ignores the lowest roll
-    "augment" //An Unstable augment card: it can combine with a host creature
+    "augment", //An Unstable augment card: it can combine with a host creature
+    "amplifydealt", //All damage it would deal is doubled
+    "healsfirst", //Earlier damage on it is removed when new damage is dealt to it
+    "amplifynoncombat", //Noncombat damage to an opponent's side is raised by this card's power
+    "activateasready" //It may use {T} abilities as though it had haste
 };
 
 map<string,int> Constants::MTGBasicAbilitiesMap;
