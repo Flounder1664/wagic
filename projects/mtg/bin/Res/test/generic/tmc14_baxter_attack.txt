@@ -1,0 +1,28 @@
+#Attacks: those with counters fly.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729010,Grizzly Bears,Llanowar Elves
+hand:Battlegrowth,Battlegrowth
+manapool:{G}{G}
+[PLAYER2]
+life:20
+[DO]
+Battlegrowth
+Grizzly Bears
+Battlegrowth
+729010
+goto attackers
+729010
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:729010,Grizzly Bears,Llanowar Elves
+graveyard:Battlegrowth,Battlegrowth
+type:Grizzly Bears=flying
+type:729010=flying
+type:Llanowar Elves=-flying
+[PLAYER2]
+life:20
+[END]

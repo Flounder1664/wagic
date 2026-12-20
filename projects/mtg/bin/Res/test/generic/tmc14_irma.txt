@@ -1,0 +1,24 @@
+#Two turns: first a copy of Hill Giant, then of Craw Wurm, with a counter each time.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729012,Hill Giant,Craw Wurm
+library:Island
+[PLAYER2]
+library:Swamp
+[DO]
+goto combatbegins
+Hill Giant
+eot
+eot
+goto combatbegins
+Craw Wurm
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+inplay:729012,Hill Giant,Craw Wurm
+pt:729012=8/6
+hand:*
+[PLAYER2]
+hand:*
+[END]

@@ -1,0 +1,27 @@
+#8/8 with two counters has power 10: a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729031
+inplay:Plated Slagwurm
+manapool:{1}{G}
+library:Island
+[PLAYER2]
+life:30
+[DO]
+729031
+Plated Slagwurm
+goto attackers
+Plated Slagwurm
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:729031,Plated Slagwurm
+pt:Plated Slagwurm=10/10
+hand:Island
+[PLAYER2]
+life:20
+[END]

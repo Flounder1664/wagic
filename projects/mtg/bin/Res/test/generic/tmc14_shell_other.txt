@@ -1,0 +1,27 @@
+#Other damage later that turn makes none.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729025,Shock,Lightning Bolt
+inplay:Mountain,Mountain
+manapool:{1}{R}
+[PLAYER2]
+inplay:Wall of Wood,Grizzly Bears
+[DO]
+729025
+choice 1
+Wall of Wood
+Mountain
+Lightning Bolt
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Mutagen,Mountain,Mountain
+hand:Shock
+graveyard:729025,Lightning Bolt
+tappedinplay:1
+[PLAYER2]
+graveyard:Grizzly Bears
+inplay:Wall of Wood
+[END]

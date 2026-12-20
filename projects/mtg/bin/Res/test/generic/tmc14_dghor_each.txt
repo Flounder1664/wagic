@@ -1,0 +1,23 @@
+#D'Ghor Bloodletter: each player sacrifices a creature, with no extra choice.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:D'Ghor Bloodletter
+inplay:Grizzly Bears
+manapool:{2}{B}
+[PLAYER2]
+inplay:Hill Giant,Runeclaw Bear
+[DO]
+D'Ghor Bloodletter
+choice 1
+Hill Giant
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:D'Ghor Bloodletter
+graveyard:Grizzly Bears
+[PLAYER2]
+inplay:Runeclaw Bear
+graveyard:Hill Giant
+[END]

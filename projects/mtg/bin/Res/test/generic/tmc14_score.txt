@@ -1,0 +1,27 @@
+#One more counter; and the greatest power draws a card at the end.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Battlegrowth
+inplay:729029,Grizzly Bears
+manapool:{G}
+library:Island,Swamp
+[PLAYER2]
+inplay:Hill Giant
+library:Forest
+[DO]
+Battlegrowth
+Grizzly Bears
+goto end
+[ASSERT]
+ENDOFTURN
+[PLAYER1]
+inplay:729029,Grizzly Bears
+graveyard:Battlegrowth
+pt:Grizzly Bears=4/4
+hand:*
+library:*
+[PLAYER2]
+inplay:Hill Giant
+library:Forest
+[END]

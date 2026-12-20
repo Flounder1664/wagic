@@ -1,0 +1,22 @@
+#Two nontoken creatures die in one turn: once only.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Lightning Bolt,Lightning Bolt
+inplay:729028,Grizzly Bears,Llanowar Elves
+manapool:{R}{R}
+[PLAYER2]
+[DO]
+Lightning Bolt
+Grizzly Bears
+Lightning Bolt
+Llanowar Elves
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729028,Treasure
+graveyard:Lightning Bolt,Lightning Bolt,Grizzly Bears,Llanowar Elves
+pt:729028=4/4
+type:729028=first strike
+[PLAYER2]
+[END]

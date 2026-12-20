@@ -134257,8 +134257,7 @@ name=Dark Leo & Shredder
 #token with no id and rendered blank (John, scenario, 2026-10-13).
 autohand={W}{B}{N}:ninjutsu
 auto=lord(ninja[attacking]|mybattlefield) deathtouch
-auto=@combatdamaged(player) from(this):token(-1520505)
-missing=then if you control five or more Ninjas, that player loses half their life, rounded up
+auto=@combatdamaged(player) from(this):token(-1520505) && transforms((,newability[if type(ninja|mybattlefield)~morethan~4 then life:-halfupopponentlifetotal opponent])) oneshot
 text=Sneak {W}{B} -- Attacking Ninjas you control have deathtouch. -- Whenever Dark Leo & Shredder deal combat damage to a player, create a 1/1 black Ninja creature token. Then if you control five or more Ninjas, that player loses half their life, rounded up.
 mana={W}{B}
 type=Legendary Creature
@@ -144906,7 +144905,7 @@ color=blue
 [card]
 name=Mutagen
 grade=borderline
-auto={1}{T}{S}:name(Put a +1/+1 counter) target(creature) counter(1/1)
+auto={1}{T}{S}:name(Put a +1/+1 counter) target(creature) counter(1/1) asSorcery
 text={1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.
 type=Artifact
 subtype=Mutagen
@@ -162973,7 +162972,7 @@ type=Sorcery
 [/card]
 [card]
 name=Michelangelo, the Heart
-abilities=trample
+abilities=trample,partner
 auto=@each my secondmain restriction{raid}:counter(1/1) target(creature)
 auto=@each my secondmain restriction{raid}:_FOOD_
 text=Trample -- Raid (the Fridge) — At the beginning of your second main phase, if you attacked this turn, put a +1/+1 counter on target creature and create a Food token. -- Partner—Character select (You can have two commanders if both have this ability.)
@@ -167056,4 +167055,570 @@ text=Flash -- Enchant creature you control -- Enchanted creature has flying and 
 mana={1}{W}
 type=Enchantment
 subtype=Aura
+[/card]
+[card]
+name=Leonardo, the Balance
+abilities=partner
+auto=@movedTo(*[token]|mybattlefield):if type(*[LeonardoDone]|mybattlefield)~equalto~0 then may name(Put +1/+1 counters) all(creature|mybattlefield) counter(1/1) && all(this) becomes(LeonardoDone) ueot
+auto={W}{U}{B}{R}{G}:all(creature|mybattlefield) transforms((,menace,trample,lifelink)) ueot
+text=Whenever a token you control enters, you may put a +1/+1 counter on each creature you control. Do this only once each turn. -- {W}{U}{B}{R}{G}: Creatures you control gain menace, trample, and lifelink until end of turn. -- Partner-Character select (You can have two commanders if both have this ability.)
+mana={3}{W}
+type=Legendary Creature
+subtype=Mutant Ninja Turtle
+power=3
+toughness=3
+[/card]
+[card]
+name=Donatello, the Brains
+abilities=partner
+auto=@tokencreated(*|mybattlefield) oneormore:token(Mutagen,notrigger)
+text=If one or more tokens would be created under your control, those tokens plus a Mutagen token are created instead. -- Partner-Character select (You can have two commanders if both have this ability.)
+mana={2}{U}
+type=Legendary Creature
+subtype=Mutant Ninja Turtle
+power=2
+toughness=4
+[/card]
+[card]
+name=Splinter, the Mentor
+abilities=menace,partner
+auto=@movedTo(this|nonbattlezone) from(mybattlefield):token(Mutagen)
+auto=@movedTo(other creature[-token]|nonbattlezone) from(mybattlefield):token(Mutagen)
+text=Menace -- Whenever Splinter or another nontoken creature you control leaves the battlefield, create a Mutagen token. -- Partner-Character select (You can have two commanders if both have this ability.)
+mana={1}{B}
+type=Legendary Creature
+subtype=Mutant Ninja Rat
+power=2
+toughness=2
+[/card]
+[card]
+name=Raphael, the Muscle
+abilities=partner
+auto=token(Mutagen)
+auto=@damaged(creature) from(creature[counter{any}]|mybattlefield):damage:thatmuch all(trigger[to])
+auto=@damaged(player) from(creature[counter{any}]|mybattlefield):damage:thatmuch all(trigger[to])
+auto=@damaged(planeswalker) from(creature[counter{any}]|mybattlefield):damage:thatmuch all(trigger[to])
+text=Double all damage that creatures you control with counters on them would deal. -- When Raphael enters, create a Mutagen token. -- Partner-Character select (You can have two commanders if both have this ability.)
+mana={4}{R}
+type=Legendary Creature
+subtype=Mutant Ninja Turtle
+power=4
+toughness=4
+[/card]
+[card]
+name=Continue?
+auto=target(<upto:4>creature[fresh;fromplay]|mygraveyard) moveto(mybattlefield)
+text=Choose up to four target creature cards in your graveyard that were put there from the battlefield this turn. Return them to the battlefield.
+mana={1}{W}
+type=Instant
+[/card]
+[card]
+name=Endless Foot Assault
+kicker=multi{1}{W}
+auto=if paid(kicker) then thisforeach(variable{kicked}>0) clone
+auto=@combat(attacking) source(creature|mybattlefield) turnlimited:token(-1520505,battleready)
+text=Squad {1}{W} (As an additional cost to cast this spell, you may pay {1}{W} any number of times. When this enchantment enters, create that many tokens that are copies of it.) -- Whenever you attack, for each opponent, create a 1/1 black Ninja creature token that's tapped and attacking that player.
+mana={2}{W}
+type=Enchantment
+[/card]
+[card]
+name=Baxter, Fly in the Ointment
+auto=all(creature[counter{any}]|mybattlefield) flying ueot
+auto=_ATTACKING_all(creature[counter{any}]|mybattlefield) flying ueot
+auto=@drawof(player):counter(1/1)
+text=Whenever Baxter enters or attacks, each creature you control with a counter on it gains flying until end of turn. -- Whenever you draw a card, put a +1/+1 counter on Baxter.
+mana={3}{U}
+type=Legendary Creature
+subtype=Insect Mutant Scientist
+power=2
+toughness=2
+[/card]
+[card]
+name=Irma, Part-Time Mutant
+auto=transforms((Irma)) forever
+auto=emblem transforms((,newability[lord(creature[Irma]|mybattlefield) transforms((,newability[@each my combatbegins:if cantargetcard(*[-IrmaDone]|*) then transforms((,newability[becomes(IrmaDone) ueot],newability[counter(1/1)],newability[name(Copy a creature) target(<upto:1>other creature|mybattlefield) copy and!( transforms((Legendary Irma,newability[becomes(IrmaDone) ueot])) forever )!])) oneshot]))])) forever dontremove
+text=At the beginning of combat on your turn, Irma becomes a copy of up to one other target creature you control, except her name is Irma, Part-Time Mutant and she has this ability. Then put a +1/+1 counter on her.
+mana={2}{U}
+type=Legendary Creature
+subtype=Human Mutant Shapeshifter
+power=1
+toughness=1
+[/card]
+[card]
+name=Krang, the All-Powerful
+auto=doubletrigger(*|mybattlefield) cause(draw)
+auto=_SECOND_DRAW_counter(1/1)
+auto=@drawfoeof(player) restriction{compare(odrewcount)~equalto~2}:counter(1/1)
+text=If a player drawing a card causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time. -- Whenever a player draws their second card each turn, put a +1/+1 counter on Krang.
+mana={4}{U}
+type=Legendary Artifact Creature
+subtype=Utrom Robot
+power=3
+toughness=3
+[/card]
+[card]
+name=Ray Fillet, Wave Warrior
+abilities=flying
+auto=evolve
+auto=@combatdamaged(player) from(creature[counter{any}]|mybattlefield):draw:1 controller
+text=Flying -- Evolve (Whenever a creature you control enters, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.) -- Whenever a creature you control with a counter on it deals combat damage to a player, draw a card.
+mana={2}{U}
+type=Legendary Creature
+subtype=Fish Mutant
+power=0
+toughness=2
+[/card]
+[card]
+name=Bebop, Skull & Crossbones
+abilities=deathtouch,partner
+partner=Rocksteady, Mutant Marauder
+auto=_PARTNER_
+auto=@combatdamaged(player) from(this):may name(Draw X cards and lose X life) draw:hascntanycnt controller && life:-hascntanycnt controller
+text=Partner with Rocksteady, Mutant Marauder (When this creature enters, target player may put Rocksteady into their hand from their library, then shuffle.) -- Deathtouch -- Whenever Bebop deals combat damage to a player, you may draw X cards, where X is the number of counters on Bebop. If you do, you lose X life.
+mana={1}{B}
+type=Legendary Creature
+subtype=Boar Mutant
+power=2
+toughness=1
+[/card]
+[card]
+name=Dimension X Pizzasaur
+auto=target(creature) transforms((,newability[counter(1/1.2)],newability[name(Destroy a creature) target(<upto:1>creature[manacost<=totcntallanycnt]) destroy])) oneshot
+auto={2}{T}{S}:life:3 controller && life:-3 opponent
+text=When this creature enters, put two +1/+1 counters on target creature. When you do, destroy up to one target creature with mana value less than or equal to the number of counters among permanents you control. -- {2}, {T}, Sacrifice this creature: You gain 3 life and each opponent loses 3 life.
+mana={3}{B}
+type=Artifact Creature
+subtype=Food Alien Mutant
+power=2
+toughness=1
+[/card]
+[card]
+name=Foot Chopper
+auto=teach(creature) flying
+auto=teach(creature) transforms((,newability[@combatdamaged(player) from(this):may name(Sacrifice it and draw) transforms((,newability[draw:power controller],newability[sacrifice])) oneshot]))
+auto={2}:equip
+auto=livingweapontoken(Ninja,Creature Ninja,1/1,black)
+text=When this Equipment enters, create a 1/1 black Ninja creature token, then attach this Equipment to it. -- Equipped creature has flying. -- Whenever equipped creature deals combat damage to a player, you may sacrifice it. If you do, draw cards equal to its power. -- Equip {2}
+mana={1}{B}
+type=Artifact
+subtype=Equipment
+[/card]
+[card]
+name=Rat King, Pale Piper
+abilities=menace
+auto=@movedTo(this|nonbattlezone) from(mybattlefield):token(Rat,Creature Rat,1/1,black)
+auto=@movedTo(other creature[-token]|nonbattlezone) from(mybattlefield):token(Rat,Creature Rat,1/1,black)
+auto={2}{S(*[token]|mybattlefield)}:name(Draw a card) draw:1 controller
+text=Menace -- Whenever Rat King or another nontoken creature you control leaves the battlefield, create a 1/1 black Rat creature token. -- {2}, Sacrifice a token: Draw a card.
+mana={3}{B}
+type=Legendary Creature
+subtype=Rat Avatar
+power=3
+toughness=3
+[/card]
+[card]
+name=Shredder, Shadow Master
+#The copies attack each OTHER opponent: with one opponent there is never another.
+auto=@combatdamaged(player) from(this):life:-halfupopponentlifetotal opponent
+text=Whenever Shredder attacks a player, for each other opponent, create a token that's a copy of Shredder tapped and attacking that player, except it isn't legendary. Sacrifice those tokens at end of combat. -- Whenever Shredder deals combat damage to a player, that player loses half their life, rounded up.
+mana={3}{B}{B}
+type=Legendary Creature
+subtype=Human Ninja
+power=5
+toughness=5
+[/card]
+[card]
+name=Electric Seaweed
+abilities=defender,haste
+auto=transforms((,newability[@movedTo(other creature|graveyard) from(battlefield):damage:1 all(creature[-wall])])) ueot
+auto={T}:damage:1 target(anytarget)
+text=Defender, haste -- When this creature enters, until end of turn, whenever another creature dies, this creature deals 1 damage to each non-Wall creature. -- {T}: This creature deals 1 damage to any target.
+mana={2}{R}{R}
+type=Creature
+subtype=Plant Wall
+power=0
+toughness=4
+[/card]
+[card]
+name=Shellshock
+target=creature|opponentbattlefield
+autostack=emblem transforms((,newability[@damaged(creature|opponentbattlefield) from(instant[Shellshock]|*):token(Mutagen)])) ueot
+auto=damage:X
+text=For each opponent, choose up to one target creature that player controls. Shellshock deals X damage to each of those creatures. You create a Mutagen token for each creature dealt damage this way. (They're artifacts with "{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.")
+mana={X}{R}
+type=Instant
+[/card]
+[card]
+name=Special Move
+auto=choice name(Jump Kick and Dash Attack) target(artifact) destroy && ability$!name(Dash Attack) target(creature[attacking],creature[blocking]|mybattlefield) counter(1/1,2)!$ controller
+auto=choice name(Jump Kick and Foot Toss) target(artifact) destroy && ability$!name(Foot Toss) target(creature|mybattlefield) transforms((,newability[choice name(Deal damage to any other target) target(other anytarget) dynamicability<!powerstrike!> && all(this) sacrifice])) oneshot!$ controller
+auto=choice name(Dash Attack and Foot Toss) target(creature[attacking],creature[blocking]|mybattlefield) counter(1/1,2) && ability$!name(Foot Toss) target(creature|mybattlefield) transforms((,newability[choice name(Deal damage to any other target) target(other anytarget) dynamicability<!powerstrike!> && all(this) sacrifice])) oneshot!$ controller
+text=Choose two - -- * Jump Kick - Destroy target artifact. -- * Dash Attack - Put two +1/+1 counters on target attacking or blocking creature you control. -- * Foot Toss - Target creature you control deals damage equal to its power to any other target. Then sacrifice it.
+mana={2}{R}
+type=Instant
+[/card]
+[card]
+name=Tempestra, Dame of Games
+auto={2}{R}{T}{S(artifact|mybattlefield)}:target(other creature|mybattlefield) clone with(treason,haste) options(nolegend)
+text={2}{R}, {T}, Sacrifice an artifact: Create a token that's a copy of another target creature you control, except it isn't legendary. It gains haste. Sacrifice it at the beginning of the next end step.
+mana={1}{R}
+type=Legendary Creature
+subtype=Elemental Illusion
+power=1
+toughness=3
+[/card]
+[card]
+name=Tokka & Rahzar, Unsupervised
+abilities=first strike
+auto=@movedTo(other creature[-token]|nonbattlezone) from(mybattlefield) turnlimited:all(this) counter(1/1) && _TREASURE_
+text=First strike -- Whenever another nontoken creature you control leaves the battlefield, put a +1/+1 counter on Tokka & Rahzar and create a Treasure token. This ability triggers only once each turn.
+mana={2}{R}
+type=Legendary Creature
+subtype=Turtle Wolf Mutant
+power=3
+toughness=3
+[/card]
+[card]
+name=High Score
+auto=@totalcounteradded(1/1) from(creature|mybattlefield) plus(1):ability$!name(That many plus 1) donothing!$ controller
+auto=@each my end restriction{type(creature|mybattlefield)~morethan~0}:if compare(power:highest:creature:battlefield)~equalto~compare(power:highest:creature:mybattlefield) then draw:1 controller
+text=If one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead. -- At the beginning of your end step, draw a card if you control a creature with the greatest power among creatures on the battlefield.
+mana={2}{G}
+type=Enchantment
+[/card]
+[card]
+name=Level Up
+target=creature
+auto=counter(1/1)
+auto=transforms((,newability[_ATTACKING_transforms((,newability[thisforeach(counter{1/1.1}) counter(1/1)],newability[if compare(power)~morethan~9 then draw:1 controller])) oneshot]))
+text=Enchant creature -- When this Aura enters, put a +1/+1 counter on enchanted creature. -- Enchanted creature has "Whenever this creature attacks, double the number of +1/+1 counters on it. Then if it has power 10 or greater, draw a card."
+mana={1}{G}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Ninja Pizza
+auto=lord(food|mybattlefield) {T}{S}:add{W}
+auto=lord(food|mybattlefield) {T}{S}:add{U}
+auto=lord(food|mybattlefield) {T}{S}:add{B}
+auto=lord(food|mybattlefield) {T}{S}:add{R}
+auto=lord(food|mybattlefield) {T}{S}:add{G}
+auto=@each my secondmain:_FOOD_
+text=Foods you control have "{T}, Sacrifice this artifact: Add one mana of any color." -- At the beginning of your second main phase, create a Food token. (It's an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life.")
+mana={2}{G}
+type=Enchantment
+[/card]
+[card]
+name=Rocksteady, Mutant Marauder
+abilities=trample,partner
+partner=Bebop, Skull & Crossbones
+auto=_PARTNER_
+auto=@movedTo(other creature[-token]|mybattlefield):target(creature) counter(1/1)
+text=Partner with Bebop, Skull & Crossbones (When this creature enters, target player may put Bebop into their hand from their library, then shuffle.) -- Trample -- Whenever another nontoken creature you control enters, put a +1/+1 counter on target creature.
+mana={2}{G}
+type=Legendary Creature
+subtype=Rhino Mutant
+power=3
+toughness=3
+[/card]
+[card]
+name=Super Combo
+abilities=hasnokicker,hasreplicate
+target=creature|mybattlefield
+kicker=multi{2} name(Replicate)
+auto=transforms((,newability[target(creature|opponentbattlefield) dynamicability<!powerstrike!>])) forever
+auto=thisforeach(variable{kicked}>0) ability$!name(Copy Super Combo) name(Copy Super Combo) activate castcard(copied noevent named!:Super Combo:!)!$ controller
+text=Replicate {2} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.) -- Target creature you control deals damage equal to its power to target creature an opponent controls.
+mana={1}{G}
+type=Sorcery
+[/card]
+[card]
+name=Double Jump // Flying Kick
+abilities=hasnokicker
+other={1}{R} name(Flying Kick)
+kicker={1}{R} name(Fuse)
+auto=if paid(kicker) then ability$!name(Flying Kick) name(Flying Kick) target(creature|mybattlefield) transforms((,newability[target(creature|opponentbattlefield) dynamicability<!powerstrike!>])) oneshot!$ controller
+auto=ifnot paid(alternative) then target(creature|mybattlefield) transforms((,newability[counter(0/0.1.Flying)],newability[transforms((,setpower=5,settoughness=5)) ueot])) oneshot
+auto=alternative name(Flying Kick) target(creature|mybattlefield) transforms((,newability[target(creature|opponentbattlefield) dynamicability<!powerstrike!>])) oneshot
+text=Put a flying counter on target creature you control. Until end of turn, it has base power and toughness 5/5. -- Fuse (You may cast one or both halves of this card from your hand.) // Target creature you control deals damage equal to its power to target creature an opponent controls. -- Fuse (You may cast one or both halves of this card from your hand.)
+mana={1}{U}
+type=Instant
+[/card]
+[card]
+name=Arcade Cabinet
+auto=target(<upto:4>creature) counter(1/1)
+auto={2}{T}{S(*[token]|mybattlefield)}:target(creature) duplicatecounters(all)
+text=When this artifact enters, put a +1/+1 counter on each of up to four target creatures. -- {2}, {T}, Sacrifice a token: Double the number of each kind of counter on target creature.
+mana={3}
+type=Artifact
+[/card]
+[card]
+name=Big Mother Mouser
+auto=counter(1/1,2)
+auto=_ATTACKING_thisforeach(counter{1/1.1}) counter(1/1)
+auto=_DIES_thisforeach(counter{1/1.1}) token(Robot,Artifact Creature Robot,1/1)
+text=This creature enters with two +1/+1 counters on it. -- Whenever this creature attacks, double the number of +1/+1 counters on it. -- When this creature dies, create a number of 1/1 colorless Robot artifact creature tokens equal to the number of +1/+1 counters on this creature.
+mana={4}
+type=Artifact Creature
+subtype=Robot
+power=0
+toughness=0
+[/card]
+[card]
+name=Coin of Mastery
+auto=@movedTo(creature|mybattlefield):all(trigger[to]) transforms((,newability[if compare(artifactmanaspent)~morethan~0 then counter(1/1.artifactmanaspent)])) oneshot
+auto={T}:_TREASURE_
+text=Each creature you control enters with an additional +1/+1 counter on it for each mana from an artifact source spent to cast it. -- {T}: Create a Treasure token. (It's an artifact with "{T}, Sacrifice this token: Add one mana of any color.")
+mana={4}
+type=Artifact
+[/card]
+[card]
+name=Exploding Barrel
+auto={T}:add{W} && counter(0/0,1,Pressure)
+auto={T}:add{U} && counter(0/0,1,Pressure)
+auto={T}:add{B} && counter(0/0,1,Pressure)
+auto={T}:add{R} && counter(0/0,1,Pressure)
+auto={T}:add{G} && counter(0/0,1,Pressure)
+auto=this(variable{hascntpressure}=0) {8}{T}{S}:name(Deal 20 damage) target(creature) damage:20 asSorcery
+auto=this(variable{hascntpressure}=1) {7}{T}{S}:name(Deal 20 damage) target(creature) damage:20 asSorcery
+auto=this(variable{hascntpressure}=2) {6}{T}{S}:name(Deal 20 damage) target(creature) damage:20 asSorcery
+auto=this(variable{hascntpressure}=3) {5}{T}{S}:name(Deal 20 damage) target(creature) damage:20 asSorcery
+auto=this(variable{hascntpressure}=4) {4}{T}{S}:name(Deal 20 damage) target(creature) damage:20 asSorcery
+auto=this(variable{hascntpressure}=5) {3}{T}{S}:name(Deal 20 damage) target(creature) damage:20 asSorcery
+auto=this(variable{hascntpressure}=6) {2}{T}{S}:name(Deal 20 damage) target(creature) damage:20 asSorcery
+auto=this(variable{hascntpressure}=7) {1}{T}{S}:name(Deal 20 damage) target(creature) damage:20 asSorcery
+auto=this(variable{hascntpressure}>7) {T}{S}:name(Deal 20 damage) target(creature) damage:20 asSorcery
+text={T}: Add one mana of any color. Put a pressure counter on this artifact. -- {8}, {T}, Sacrifice this artifact: It deals 20 damage to target creature. This ability costs {1} less to activate for each pressure counter on this artifact. Activate only as a sorcery.
+mana={3}
+type=Artifact
+[/card]
+[card]
+name=Roadkill Rodney
+abilities=deathtouch
+kicker=multi{3}
+auto=if paid(kicker) then thisforeach(variable{kicked}>0) clone
+auto=@combatdamaged(player) from(this):token(Mutagen)
+text=Squad {3} (As an additional cost to cast this spell, you may pay {3} any number of times. When this creature enters, create that many tokens that are copies of it.) -- Deathtouch -- Whenever this creature deals combat damage to a player, create a Mutagen token.
+mana={2}
+type=Artifact Creature
+subtype=Robot
+power=2
+toughness=1
+[/card]
+[card]
+name=Big Apple, 3 a.m.
+auto=tap(noevent)
+auto=chooseacolor transforms((,newability[{T}:add{chosencolor}])) forever chooseend
+auto={5}{T}:token(Rat,Creature Rat,1/1,black)
+text=This land enters tapped. As it enters, choose a color. -- {T}: Add one mana of the chosen color. -- {5}, {T}: Create a 1/1 black Rat creature token for each opponent you have.
+type=Land
+[/card]
+[card]
+name=Hidden Hideout
+auto=tap(noevent)
+auto=aslongas(*[iscommander&white]|myzones) {T}:add{W}
+auto=aslongas(*[iscommander&blue]|myzones) {T}:add{U}
+auto=aslongas(*[iscommander&black]|myzones) {T}:add{B}
+auto=aslongas(*[iscommander&red]|myzones) {T}:add{R}
+auto=aslongas(*[iscommander&green]|myzones) {T}:add{G}
+auto={2}{T}:target(creature[counter{any}]|mybattlefield) lifelink ueot
+text=This land enters tapped. -- {T}: Add one mana of any color in your commander's color identity. -- {2}, {T}: Target creature you control with a counter on it gains lifelink until end of turn.
+type=Land
+[/card]
+[card]
+name=Leonardo, Worldly Warrior
+abilities=affinitycontrollercreatures,double strike
+text=Affinity for creatures (This spell costs {1} less to cast for each creature you control.) -- Double strike (This creature deals both first-strike and regular combat damage.)
+mana={7}{W}
+type=Legendary Creature
+subtype=Mutant Ninja Turtle
+power=5
+toughness=5
+[/card]
+[card]
+name=Splinter & Leo, Father & Son
+auto=choice name(Mutant: you) token(Mutant,Creature Mutant,2/2,red)
+auto=choice name(Mutant: opponent) token(Mutant,Creature Mutant,2/2,red) opponent
+auto=choice name(Counters: you) all(other creature|mybattlefield) counter(1/1)
+auto=choice name(Counters: opponent) all(creature|opponentbattlefield) counter(1/1)
+auto=choice name(Mutant: you. Counters: opponent) token(Mutant,Creature Mutant,2/2,red) && all(creature|opponentbattlefield) counter(1/1)
+auto=choice name(Mutant: opponent. Counters: you) token(Mutant,Creature Mutant,2/2,red) opponent && all(other creature|mybattlefield) counter(1/1)
+text=When Splinter & Leo enter, choose one or both. Each mode must target a different player. -- * Target player creates a 2/2 red Mutant creature token. -- * Put a +1/+1 counter on each other creature target player controls.
+mana={2}{W}
+type=Legendary Creature
+subtype=Mutant Ninja Rat Turtle
+power=2
+toughness=2
+[/card]
+[card]
+name=Wooden Cane
+auto=teach(creature) 2/1
+auto={3}:equip
+auto=livingweapontoken(Mutant,Creature Mutant,2/2,red)
+text=When this Equipment enters, create a 2/2 red Mutant creature token, then attach this Equipment to it. -- Equipped creature gets +2/+1. -- Equip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)
+mana={3}{W}
+type=Artifact
+subtype=Equipment
+[/card]
+[card]
+name=April O'Neil, Human Element
+auto=@movedTo(*[artifact;instant;sorcery]|stack):token(Mutagen)
+text=Whenever a player casts an artifact, instant, or sorcery spell, you create a Mutagen token. (It's an artifact with "{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.")
+mana={3}{U}
+type=Legendary Creature
+subtype=Human Detective
+power=2
+toughness=5
+[/card]
+[card]
+name=Donnie & April, Adorkable Duo
+auto=choice name(Draw two: you) draw:2 controller
+auto=choice name(Draw two: opponent) draw:2 opponent
+auto=choice name(Return a card: you) ability$!name(Return a card) notaTarget(*[artifact;instant;sorcery]|mygraveyard) moveto(myhand)!$ controller
+auto=choice name(Return a card: opponent) ability$!name(Return a card) notaTarget(*[artifact;instant;sorcery]|mygraveyard) moveto(myhand)!$ opponent
+auto=choice name(Draw two: you. Return a card: opponent) draw:2 controller && ability$!name(Return a card) notaTarget(*[artifact;instant;sorcery]|mygraveyard) moveto(myhand)!$ opponent
+auto=choice name(Draw two: opponent. Return a card: you) draw:2 opponent && ability$!name(Return a card) notaTarget(*[artifact;instant;sorcery]|mygraveyard) moveto(myhand)!$ controller
+text=When Donnie & April enter, choose one or both. Each mode must target a different player. -- * Target player draws two cards. -- * Target player returns an artifact, instant, or sorcery card from their graveyard to their hand.
+mana={4}{U}
+type=Legendary Creature
+subtype=Mutant Ninja Human Turtle
+power=3
+toughness=3
+[/card]
+[card]
+name=Utrom Monitor
+abilities=affinityartifacts,flying
+text=Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.) -- Flying (This creature can't be blocked except by creatures with flying or reach.)
+mana={4}{U}
+type=Artifact Creature
+subtype=Utrom Scientist
+power=3
+toughness=3
+[/card]
+[card]
+name=Casey & Raph, Hotheads
+auto=choice name(Exile top card: you) all(*[zpos=1]|mylibrary) moveto(myexile) and!( transforms((,newability[zerocast],newability[canplayfromexile])) ueot )!
+auto=choice name(Exile top card: opponent) all(*[zpos=1]|opponentlibrary) moveto(opponentexile) and!( transforms((,newability[zerocast],newability[canplayfromexile])) uent )!
+auto=choice name(Two Treasures: you) _TREASURE_*2
+auto=choice name(Two Treasures: opponent) token(Treasure)*2 opponent
+auto=choice name(Exile top card: you. Two Treasures: opponent) all(*[zpos=1]|mylibrary) moveto(myexile) and!( transforms((,newability[zerocast],newability[canplayfromexile])) ueot )! && token(Treasure)*2 opponent
+auto=choice name(Exile top card: opponent. Two Treasures: you) all(*[zpos=1]|opponentlibrary) moveto(opponentexile) and!( transforms((,newability[zerocast],newability[canplayfromexile])) uent )! && _TREASURE_*2
+text=When Casey & Raph enter, choose one or both. Each mode must target a different player. -- * Target player exiles the top card of their library. Until that player's next end step, they may play that card without paying its mana cost. -- * Target player creates two Treasure tokens.
+mana={4}{R}
+type=Legendary Creature
+subtype=Mutant Ninja Human Turtle
+power=4
+toughness=4
+[/card]
+[card]
+name=Casey Jones, Asphalt Hooligan
+abilities=double strike
+auto={4}:name(Double its power) power/0 ueot anyplayer
+text=Double strike (This creature deals both first-strike and regular combat damage.) -- {4}: Double Casey Jones's power until end of turn. Any player may activate this ability.
+mana={2}{R}
+type=Legendary Creature
+subtype=Human Berserker
+power=2
+toughness=2
+[/card]
+[card]
+name=Monster Mashup
+abilities=reach,menace
+text=Reach (This creature can block creatures with flying.) -- Menace (This creature can't be blocked except by two or more creatures.)
+mana={3}{R}
+type=Creature
+subtype=Werewolf Fish Zombie Vampire
+power=4
+toughness=3
+[/card]
+[card]
+name=Raphael, Tag Team Tough
+abilities=menace
+auto=@combatdamaged(player) from(this) turnlimited:untap all(creature[attacking]|battlefield) && nextphasealter(add,combatphases,controller,after<combatends>)
+text=Menace (This creature can't be blocked except by two or more creatures.) -- Whenever Raphael deals combat damage to a player for the first time each turn, untap all attacking creatures. After this combat phase, there is an additional combat phase.
+mana={4}{R}{R}
+type=Legendary Creature
+subtype=Mutant Ninja Turtle
+power=5
+toughness=6
+[/card]
+[card]
+name=Raph's Bravado
+auto=this(variable{controllerturn}>0) lord(creature[attacking]|battlefield) 1/0
+text=During your turn, attacking creatures get +1/+0.
+mana={1}{R}
+type=Enchantment
+[/card]
+[card]
+name=Ticked Off
+target=creature
+auto=double strike ueot
+text=Target creature gains double strike until end of turn. (It deals both first-strike and regular combat damage.)
+mana={1}{R}
+type=Sorcery
+[/card]
+[card]
+name=Michelangelo, On the Scene
+abilities=trample
+auto=counter(1/1,type:land:mybattlefield)
+auto=_DIES_all(trigger[to]) moveto(hand)
+text=Trample (This creature can deal excess combat damage to the player it's attacking.) -- Michelangelo enters with a +1/+1 counter on him for each land you control. -- When Michelangelo dies, return this card to your hand.
+mana={4}{G}{G}
+type=Legendary Creature
+subtype=Mutant Ninja Turtle
+power=2
+toughness=2
+[/card]
+[card]
+name=Mikey & Mona, Mutant Sitters
+auto=choice name(Counters: you) ability$!name(Put two counters) notaTarget(creature|mybattlefield) counter(1/1,2)!$ controller
+auto=choice name(Counters: opponent) ability$!name(Put two counters) notaTarget(creature|mybattlefield) counter(1/1,2)!$ opponent
+auto=choice name(Return a card: you) ability$!name(Return a card) notaTarget(*[creature;land]|mygraveyard) moveto(myhand)!$ controller
+auto=choice name(Return a card: opponent) ability$!name(Return a card) notaTarget(*[creature;land]|mygraveyard) moveto(myhand)!$ opponent
+auto=choice name(Counters: you. Return a card: opponent) ability$!name(Put two counters) notaTarget(creature|mybattlefield) counter(1/1,2)!$ controller && ability$!name(Return a card) notaTarget(*[creature;land]|mygraveyard) moveto(myhand)!$ opponent
+auto=choice name(Counters: opponent. Return a card: you) ability$!name(Put two counters) notaTarget(creature|mybattlefield) counter(1/1,2)!$ opponent && ability$!name(Return a card) notaTarget(*[creature;land]|mygraveyard) moveto(myhand)!$ controller
+text=When Mikey & Mona enter, choose one or both. Each mode must target a different player. -- * Target player chooses a creature they control and puts two +1/+1 counters on it. -- * Target player returns a creature or land card from their graveyard to their hand.
+mana={2}{G}
+type=Legendary Creature
+subtype=Mutant Ninja Turtle Lizard
+power=2
+toughness=2
+[/card]
+[card]
+name=Mona Lisa, Ever Adaptable
+auto=@movedTo(creature|stack):token(Mutagen)
+text=Whenever a player casts a creature spell, you create a Mutagen token. (It's an artifact with "{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.")
+mana={3}{G}
+type=Legendary Creature
+subtype=Lizard Mutant
+power=4
+toughness=4
+[/card]
+[card]
+name=Prehistoric Turtlesaurus
+abilities=vigilance
+anyzone=this(variable{type:creature[counter{1/1}]:mybattlefield}>0)while changecost(colorless:-1) forcedalive
+text=This spell costs {1} less to cast if you control a creature with a +1/+1 counter on it. -- Vigilance (Attacking doesn't cause this creature to tap.)
+mana={4}{G}
+type=Creature
+subtype=Mutant Ninja Turtle Dinosaur
+power=4
+toughness=5
+[/card]
+[card]
+name=Turtle Tracks
+auto=ability$!may name(Search for a basic land) notaTarget(land[basic]|mylibrary) moveto(mybattlefield) and!( shuffle )!!$ controller
+auto=may name(Let your opponent search too) ability$!may name(Search for a basic land) notaTarget(land[basic]|mylibrary) moveto(mybattlefield) and!( shuffle )!!$ opponent
+text=Any number of target players may each search their library for a basic land card, put it onto the battlefield under their control, then shuffle.
+mana={2}{G}
+type=Sorcery
+[/card]
+[card]
+name=Manhole Cover
+abilities=flash
+auto=target(creature) indestructible ueot
+auto={2}{S}:target(player) draw:1
+text=Flash (You may cast this spell any time you could cast an instant.) -- When this artifact enters, target creature gains indestructible until end of turn. (Damage and effects that say "destroy" don't destroy it.) -- {2}, Sacrifice this artifact: Target player draws a card.
+mana={2}
+type=Artifact
 [/card]

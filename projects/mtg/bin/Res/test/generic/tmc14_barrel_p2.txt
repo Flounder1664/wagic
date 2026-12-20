@@ -1,0 +1,43 @@
+#Tapped for mana on 2 turn(s): the damage costs {6}.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729039,Plains,Island,Swamp,Mountain,Forest,Mox Ruby
+library:Ornithopter,Ornithopter,Ornithopter
+[PLAYER2]
+inplay:Craw Wurm
+library:Memnite,Memnite,Memnite
+[DO]
+729039
+choice 0
+eot
+eot
+goto firstmain
+729039
+choice 0
+eot
+eot
+goto firstmain
+Plains
+Island
+Swamp
+Mountain
+Forest
+Mox Ruby
+729039
+choice 5
+Craw Wurm
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Plains,Island,Swamp,Mountain,Forest,Mox Ruby
+tappedinplay:6
+graveyard:729039
+hand:*,*
+library:*
+manapool:{0}
+[PLAYER2]
+graveyard:Craw Wurm
+hand:*,*
+library:*
+[END]

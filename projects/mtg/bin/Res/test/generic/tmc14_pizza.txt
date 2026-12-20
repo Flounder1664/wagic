@@ -1,0 +1,23 @@
+#Two counters on the Vanguard: the Bears (2) can be destroyed, Hill Giant (4) cannot.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729016
+inplay:Elite Vanguard
+manapool:{3}{B}
+[PLAYER2]
+inplay:Hill Giant,Grizzly Bears
+[DO]
+729016
+Elite Vanguard
+Hill Giant
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729016,Elite Vanguard
+pt:Elite Vanguard=4/3
+[PLAYER2]
+inplay:Hill Giant
+graveyard:Grizzly Bears
+[END]

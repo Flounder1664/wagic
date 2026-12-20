@@ -1,0 +1,25 @@
+#Theirs: they cast it for free on their turn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729114
+library:Island
+manapool:{4}{R}
+[PLAYER2]
+library:Swamp,Forest,Craw Wurm
+[DO]
+729114
+choice 1
+eot
+goto firstmain
+Craw Wurm
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729114
+library:Island
+[PLAYER2]
+inplay:Craw Wurm
+library:Swamp
+hand:Forest
+[END]

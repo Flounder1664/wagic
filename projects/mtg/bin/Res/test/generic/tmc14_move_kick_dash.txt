@@ -1,0 +1,27 @@
+#Jump Kick and Dash Attack: only an attacker gets the counters.
+[INIT]
+COMBATATTACKERS
+[PLAYER1]
+hand:729026
+inplay:Grizzly Bears,Elite Vanguard
+manapool:{2}{R}
+[PLAYER2]
+inplay:Ornithopter
+[DO]
+Grizzly Bears
+729026
+choice 0
+Ornithopter
+Elite Vanguard
+Grizzly Bears
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+graveyard:729026
+inplay:Grizzly Bears,Elite Vanguard
+pt:Grizzly Bears=4/4
+pt:Elite Vanguard=2/1
+manapool:{0}
+[PLAYER2]
+graveyard:Ornithopter
+[END]

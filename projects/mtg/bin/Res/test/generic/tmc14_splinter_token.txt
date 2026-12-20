@@ -1,0 +1,21 @@
+#A creature token leaving does nothing, nor does a land.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Raise the Alarm,Stone Rain,Lightning Bolt
+inplay:729003,Forest
+manapool:{1}{W}{R}{2}{R}
+[PLAYER2]
+[DO]
+Raise the Alarm
+Lightning Bolt
+Soldier
+Stone Rain
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729003,*
+graveyard:Raise the Alarm,Lightning Bolt,Stone Rain,Forest
+[PLAYER2]
+[END]

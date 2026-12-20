@@ -1,0 +1,23 @@
+#Copies a legendary creature: both stay.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729027,729001,Ornithopter
+manapool:{2}{R}
+[PLAYER2]
+life:20
+[DO]
+729027
+Ornithopter
+729001
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729027,729001,*
+graveyard:Ornithopter
+tappedinplay:1
+manapool:{0}
+[PLAYER2]
+life:20
+[END]

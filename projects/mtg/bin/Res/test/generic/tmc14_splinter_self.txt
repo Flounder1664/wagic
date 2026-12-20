@@ -1,0 +1,19 @@
+#Splinter itself is returned to hand: a Mutagen token.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Unsummon
+inplay:729003
+manapool:{U}
+[PLAYER2]
+[DO]
+Unsummon
+729003
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Mutagen
+hand:729003
+graveyard:Unsummon
+[PLAYER2]
+[END]

@@ -1,0 +1,28 @@
+#Next turn deaths do nothing.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729023,Lightning Bolt
+inplay:Grizzly Bears,Llanowar Elves,Mountain
+manapool:{2}{R}{R}
+library:Island
+[PLAYER2]
+library:Swamp
+[DO]
+729023
+eot
+eot
+goto firstmain
+Mountain
+Lightning Bolt
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729023,Llanowar Elves,Mountain
+graveyard:Lightning Bolt,Grizzly Bears
+hand:*
+tappedinplay:1
+[PLAYER2]
+hand:*
+[END]

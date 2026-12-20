@@ -1,0 +1,31 @@
+#Two creatures that died this turn come back; one that was there before, and one discarded, do not.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729007,Lightning Bolt,Shock,Merfolk Looter
+inplay:Grizzly Bears,Llanowar Elves,Wild Mongrel
+graveyard:Hill Giant
+manapool:{R}{R}{1}{W}
+[PLAYER2]
+[DO]
+Wild Mongrel
+choice 0
+Merfolk Looter
+Lightning Bolt
+Grizzly Bears
+Shock
+Llanowar Elves
+729007
+Hill Giant
+Merfolk Looter
+Grizzly Bears
+Llanowar Elves
+729007
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Wild Mongrel,Grizzly Bears,Llanowar Elves
+graveyard:729007,Lightning Bolt,Shock,Hill Giant,Merfolk Looter
+manapool:{0}
+[PLAYER2]
+[END]

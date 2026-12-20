@@ -1,0 +1,22 @@
+#Returned to hand and cast again: still one trigger, one counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Unsummon
+inplay:729012,Hill Giant
+manapool:{U}{2}{U}
+[PLAYER2]
+[DO]
+Unsummon
+729012
+729012
+goto combatbegins
+Hill Giant
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+inplay:729012,Hill Giant
+graveyard:Unsummon
+pt:729012=4/4
+[PLAYER2]
+[END]

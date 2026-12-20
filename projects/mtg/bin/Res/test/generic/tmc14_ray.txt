@@ -1,0 +1,27 @@
+#Hill Giant makes Ray evolve; then Ray connects and I draw.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729014
+hand:Hill Giant
+manapool:{3}{R}
+library:Island
+[PLAYER2]
+life:20
+[DO]
+Hill Giant
+goto attackers
+729014
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:729014,Hill Giant
+hand:Island
+type:729014=flying
+pt:729014=1/3
+[PLAYER2]
+life:19
+[END]

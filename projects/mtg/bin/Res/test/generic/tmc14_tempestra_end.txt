@@ -1,0 +1,24 @@
+#The copy has haste (the test player attacks with it) and is gone by the next turn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729027,Grizzly Bears,Ornithopter
+manapool:{2}{R}
+[PLAYER2]
+life:20
+library:Island
+[DO]
+729027
+Ornithopter
+Grizzly Bears
+eot
+[ASSERT]
+UNTAP
+[PLAYER1]
+inplay:729027,Grizzly Bears
+tappedinplay:1
+graveyard:Ornithopter
+[PLAYER2]
+life:18
+library:Island
+[END]

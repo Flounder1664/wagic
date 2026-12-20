@@ -1,0 +1,26 @@
+#Squad paid once: two enchantments. One attack then: two Ninjas, tapped and attacking.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729008
+inplay:Grizzly Bears
+manapool:{2}{W}{1}{W}
+[PLAYER2]
+life:20
+[DO]
+729008
+choice 1
+goto attackers
+Grizzly Bears
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:729008,Grizzly Bears,*,*,*
+tappedinplay:3
+manapool:{0}
+[PLAYER2]
+life:16
+[END]

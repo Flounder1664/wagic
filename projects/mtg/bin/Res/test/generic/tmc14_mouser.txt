@@ -1,0 +1,29 @@
+#Two counters; four on the attack.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729037
+manapool:{4}
+library:Island
+[PLAYER2]
+life:20
+library:Swamp
+[DO]
+729037
+eot
+eot
+goto attackers
+729037
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:729037
+pt:729037=4/4
+hand:*
+[PLAYER2]
+life:16
+hand:*
+[END]

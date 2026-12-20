@@ -1,0 +1,23 @@
+#Bears die: 1 damage to each non-Wall creature, the Elves die and it happens again: Runeclaw Bear dies to 2, Hill Giant to 3.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729023,Lightning Bolt
+inplay:Grizzly Bears,Llanowar Elves
+manapool:{2}{R}{R}{R}
+[PLAYER2]
+inplay:Hill Giant,Runeclaw Bear,Craw Wurm,Wall of Wood
+[DO]
+729023
+Lightning Bolt
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729023
+graveyard:Lightning Bolt,Grizzly Bears,Llanowar Elves
+type:729023=defender
+[PLAYER2]
+graveyard:Runeclaw Bear,Hill Giant,Craw Wurm
+inplay:Wall of Wood
+[END]

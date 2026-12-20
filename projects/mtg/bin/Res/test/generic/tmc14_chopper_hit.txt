@@ -1,0 +1,30 @@
+#The carrier connects; sacrificed, it draws cards equal to its power.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729017
+inplay:Grizzly Bears
+library:Island,Swamp,Forest
+manapool:{1}{B}{2}
+[PLAYER2]
+life:20
+[DO]
+729017
+729017
+Grizzly Bears
+goto attackers
+Grizzly Bears
+next
+next
+next
+choice 0
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:729017,*
+graveyard:Grizzly Bears
+hand:*,*
+library:*
+[PLAYER2]
+life:18
+[END]

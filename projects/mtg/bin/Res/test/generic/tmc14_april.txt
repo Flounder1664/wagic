@@ -1,0 +1,27 @@
+#My artifact, their artifact: a token each; a creature: none.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729107
+hand:Ornithopter,Grizzly Bears
+library:Island
+manapool:{1}{G}
+[PLAYER2]
+hand:Mox Ruby,Forest
+library:Island,Plains
+[DO]
+Ornithopter
+Grizzly Bears
+eot
+goto firstmain
+Mox Ruby
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729107,Ornithopter,Grizzly Bears,Mutagen,Mutagen
+library:*
+[PLAYER2]
+inplay:Mox Ruby
+hand:Forest,*
+library:*
+[END]

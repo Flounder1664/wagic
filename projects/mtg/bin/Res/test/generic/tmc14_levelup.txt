@@ -1,0 +1,27 @@
+#One counter, doubled on the attack; power 4: no card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729031
+inplay:Grizzly Bears
+manapool:{1}{G}
+library:Island
+[PLAYER2]
+life:20
+[DO]
+729031
+Grizzly Bears
+goto attackers
+Grizzly Bears
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:729031,Grizzly Bears
+pt:Grizzly Bears=4/4
+library:Island
+[PLAYER2]
+life:16
+[END]

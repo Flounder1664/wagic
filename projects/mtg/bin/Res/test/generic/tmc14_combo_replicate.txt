@@ -1,0 +1,26 @@
+#Replicated once: two creatures die.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729034
+inplay:Grizzly Bears
+manapool:{1}{G}{2}
+[PLAYER2]
+inplay:Runeclaw Bear,Forest Bear
+[DO]
+729034
+choice 1
+Grizzly Bears
+choice 0
+Grizzly Bears
+Forest Bear
+Runeclaw Bear
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:729034
+manapool:{0}
+[PLAYER2]
+graveyard:Runeclaw Bear,Forest Bear
+[END]

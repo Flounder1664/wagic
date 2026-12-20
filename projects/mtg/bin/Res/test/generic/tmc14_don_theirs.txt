@@ -1,0 +1,28 @@
+#Their tokens do nothing for you.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729002
+library:Island
+[PLAYER2]
+hand:Raise the Alarm
+library:Island,Swamp
+inplay:Plains,Mox Pearl
+[DO]
+eot
+goto firstmain
+Plains
+Mox Pearl
+Raise the Alarm
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729002
+library:Island
+[PLAYER2]
+inplay:*,*,Plains,Mox Pearl
+tappedinplay:2
+hand:*
+library:*
+graveyard:Raise the Alarm
+[END]

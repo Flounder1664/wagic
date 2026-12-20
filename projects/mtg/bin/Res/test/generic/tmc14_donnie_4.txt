@@ -1,0 +1,26 @@
+#Choice 4.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729111
+graveyard:Lightning Bolt,Grizzly Bears
+library:Island,Swamp,Forest
+manapool:{4}{U}
+[PLAYER2]
+graveyard:Shock
+library:Island,Swamp,Forest
+[DO]
+729111
+choice 4
+Shock
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729111
+graveyard:Lightning Bolt,Grizzly Bears
+hand:*,*
+library:*
+[PLAYER2]
+hand:Shock
+library:*,*,*
+[END]

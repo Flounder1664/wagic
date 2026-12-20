@@ -1,0 +1,25 @@
+#Artifact mana spent on something else does not count.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Grizzly Bears,Shock
+inplay:729038,Mox Ruby,Forest,Island
+[PLAYER2]
+life:20
+[DO]
+Mox Ruby
+Shock
+p2
+Forest
+Island
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729038,Mox Ruby,Forest,Island,Grizzly Bears
+pt:Grizzly Bears=2/2
+tappedinplay:3
+graveyard:Shock
+[PLAYER2]
+life:18
+[END]

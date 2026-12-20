@@ -1,0 +1,28 @@
+#Blocked by a 0/8: 4 power with a counter is 5, doubled to 10.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Battlegrowth
+inplay:729004
+manapool:{G}
+[PLAYER2]
+life:20
+inplay:Wall of Stone
+[DO]
+Battlegrowth
+729004
+goto attackers
+729004
+goto blockers
+Wall of Stone
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:729004,Mutagen
+graveyard:Battlegrowth
+[PLAYER2]
+graveyard:Wall of Stone
+life:20
+[END]

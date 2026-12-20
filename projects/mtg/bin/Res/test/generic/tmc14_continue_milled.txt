@@ -1,0 +1,29 @@
+#A creature card discarded this turn is not from the battlefield; one that was sacrificed is.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729007,Merfolk Looter
+inplay:Wild Mongrel,Ornithopter,Goblin Bombardment
+manapool:{1}{W}
+[PLAYER2]
+life:20
+[DO]
+Wild Mongrel
+choice 0
+Merfolk Looter
+Goblin Bombardment
+Ornithopter
+p2
+729007
+Merfolk Looter
+Ornithopter
+729007
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Wild Mongrel,Ornithopter,Goblin Bombardment
+graveyard:729007,Merfolk Looter
+manapool:{0}
+[PLAYER2]
+life:19
+[END]

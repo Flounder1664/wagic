@@ -1,0 +1,35 @@
+#The opponent may do it too.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729115,Mountain
+hand:Shock
+[PLAYER2]
+inplay:Mox Ruby,Mox Pearl,Sol Ring
+hand:Forest
+life:20
+[DO]
+Mountain
+Shock
+p2
+no
+yes
+Mox Ruby
+Mox Pearl
+Sol Ring
+729115
+p1
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729115,Mountain
+graveyard:Shock
+tappedinplay:1
+pt:729115=4/2
+[PLAYER2]
+life:18
+inplay:Mox Ruby,Mox Pearl,Sol Ring
+hand:Forest
+tappedinplay:3
+[END]

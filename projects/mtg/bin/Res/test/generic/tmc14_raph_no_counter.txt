@@ -1,0 +1,24 @@
+#Without a counter: no doubling.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729004
+inplay:Grizzly Bears
+manapool:{4}{R}
+[PLAYER2]
+life:20
+[DO]
+729004
+goto attackers
+Grizzly Bears
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:729004,Grizzly Bears,Mutagen
+tappedinplay:1
+[PLAYER2]
+life:18
+[END]

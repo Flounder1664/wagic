@@ -1,0 +1,24 @@
+#Not squaded: one enchantment, one Ninja.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729008
+inplay:Grizzly Bears
+manapool:{2}{W}
+[PLAYER2]
+life:20
+[DO]
+729008
+goto attackers
+Grizzly Bears
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:729008,Grizzly Bears,*
+tappedinplay:2
+[PLAYER2]
+life:17
+[END]

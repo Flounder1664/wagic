@@ -1,0 +1,25 @@
+#Damage to a planeswalker is doubled: 1+1 from a Prodigal Sorcerer with a counter takes 2 of 3 loyalty.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Battlegrowth,729004
+inplay:Prodigal Sorcerer
+manapool:{G}{4}{R}
+[PLAYER2]
+inplay:Jace Beleren
+[DO]
+729004
+Battlegrowth
+Prodigal Sorcerer
+Prodigal Sorcerer
+Jace Beleren
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729004,Prodigal Sorcerer,Mutagen
+graveyard:Battlegrowth
+tappedinplay:1
+[PLAYER2]
+inplay:Jace Beleren
+counter:Jace Beleren=Loyalty:1
+[END]

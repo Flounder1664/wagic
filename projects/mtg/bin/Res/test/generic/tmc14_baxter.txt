@@ -1,0 +1,26 @@
+#Enters: the Bears with a counter fly, the Elf does not. Drawing a card adds a counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729010,Battlegrowth,Reach Through Mists
+library:Island
+inplay:Grizzly Bears,Llanowar Elves
+manapool:{G}{3}{U}{U}
+[PLAYER2]
+[DO]
+Battlegrowth
+Grizzly Bears
+729010
+Reach Through Mists
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729010,Grizzly Bears,Llanowar Elves
+hand:Island
+graveyard:Battlegrowth,Reach Through Mists
+type:Grizzly Bears=flying
+type:Llanowar Elves=-flying
+type:729010=-flying
+pt:729010=3/3
+[PLAYER2]
+[END]

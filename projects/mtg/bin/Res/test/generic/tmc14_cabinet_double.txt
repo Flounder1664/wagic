@@ -1,0 +1,26 @@
+#Two counters become four; a token pays.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729036,Grizzly Bears,729002
+hand:Battlegrowth,Battlegrowth,729106
+manapool:{G}{G}{3}{W}{2}
+[PLAYER2]
+[DO]
+Battlegrowth
+Grizzly Bears
+Battlegrowth
+Grizzly Bears
+729106
+729036
+Mutagen
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729036,Grizzly Bears,729002,729106,*
+graveyard:Battlegrowth,Battlegrowth
+pt:Grizzly Bears=6/6
+manapool:{0}
+[PLAYER2]
+[END]

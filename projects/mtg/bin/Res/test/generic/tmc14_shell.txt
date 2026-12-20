@@ -1,0 +1,21 @@
+#X=2 kills the Bears and makes a Mutagen token.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729025
+manapool:{2}{R}
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+729025
+choice 2
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Mutagen
+graveyard:729025
+manapool:{0}
+[PLAYER2]
+graveyard:Grizzly Bears
+[END]

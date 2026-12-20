@@ -1,0 +1,28 @@
+#Enters with a Mutagen token. The Bears with a counter deal 3, doubled to 6.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Battlegrowth,729004
+inplay:Grizzly Bears
+manapool:{G}{4}{R}
+[PLAYER2]
+life:20
+[DO]
+Battlegrowth
+Grizzly Bears
+729004
+goto attackers
+Grizzly Bears
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:729004,Grizzly Bears,Mutagen
+graveyard:Battlegrowth
+tappedinplay:1
+pt:Grizzly Bears=3/3
+[PLAYER2]
+life:14
+[END]

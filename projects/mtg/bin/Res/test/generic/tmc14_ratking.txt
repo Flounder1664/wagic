@@ -1,0 +1,25 @@
+#A nontoken creature dies: a Rat; sacrificed for a card, which makes no other Rat.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Lightning Bolt
+inplay:729019,Grizzly Bears
+library:Island,Swamp
+manapool:{R}{2}
+[PLAYER2]
+[DO]
+Lightning Bolt
+Grizzly Bears
+729019
+Rat
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729019
+graveyard:Lightning Bolt,Grizzly Bears
+hand:*
+library:*
+type:729019=menace
+manapool:{0}
+[PLAYER2]
+[END]

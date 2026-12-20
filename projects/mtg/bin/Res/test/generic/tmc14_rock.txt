@@ -1,0 +1,26 @@
+#Finds Bebop; a nontoken creature gives a counter to a target, a token does not.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:729033,Llanowar Elves,Raise the Alarm
+library:729015,Island
+manapool:{2}{G}{G}{1}{W}
+[PLAYER2]
+[DO]
+729033
+choice 0
+729015
+Llanowar Elves
+729033
+Raise the Alarm
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:729033,Llanowar Elves,*,*
+hand:729015
+library:Island
+graveyard:Raise the Alarm
+pt:729033=4/4
+type:729033=trample
+[PLAYER2]
+[END]

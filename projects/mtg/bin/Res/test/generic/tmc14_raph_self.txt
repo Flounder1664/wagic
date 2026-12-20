@@ -1,0 +1,25 @@
+#Raphael with a counter deals 5, doubled once to 10.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Battlegrowth
+inplay:729004
+manapool:{G}
+[PLAYER2]
+life:20
+[DO]
+Battlegrowth
+729004
+goto attackers
+729004
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:729004
+graveyard:Battlegrowth
+[PLAYER2]
+life:10
+[END]
