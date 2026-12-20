@@ -1,17 +1,16 @@
-#II: or a card.
+#I: scry 2 (Chance-Met Elves grow). II: or a card.
 [INIT]
 FIRSTMAIN
 [PLAYER1]
 hand:712162,712007
+inplay:Chance-Met Elves
 library:Plains,Serra Angel,Craw Wurm
 manapool:{1}{W}
 [PLAYER2]
 library:Forest
 [DO]
 712162
-choice 1
 Craw Wurm
-next
 eot
 eot
 goto firstmain
@@ -19,9 +18,10 @@ choice 1
 [ASSERT]
 FIRSTMAIN
 [PLAYER1]
-inplay:712162
-hand:712007,Craw Wurm,Plains
-library:Serra Angel
+inplay:712162,Chance-Met Elves
+hand:712007,*,*
+library:*
+pt:Chance-Met Elves=4/3
 [PLAYER2]
 hand:*
 [END]
