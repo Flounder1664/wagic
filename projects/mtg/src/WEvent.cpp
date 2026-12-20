@@ -183,6 +183,14 @@ WEventEngageManaExtra::WEventEngageManaExtra(int color, MTGCardInstance* card, M
         else if(card->controller()->opponent()->getManaPool() == destination)
             card->controller()->opponent()->caveMana += 1;
     }
+    //Mana from any artifact, the same way (Coin of Mastery).
+    if(card && card->hasType(Subtypes::TYPE_ARTIFACT))
+    {
+        if(card->controller()->getManaPool() == destination)
+            card->controller()->artifactMana += 1;
+        else if(card->controller()->opponent()->getManaPool() == destination)
+            card->controller()->opponent()->artifactMana += 1;
+    }
     //Treasure mana, counted the same way (Jetmir's Fixer, Smaug).
     if(card && card->hasType("treasure"))
     {
@@ -227,6 +235,14 @@ WEventEngageMana::WEventEngageMana(int color, MTGCardInstance* card, ManaPool * 
             card->controller()->caveMana += 1;
         else if(card->controller()->opponent()->getManaPool() == destination)
             card->controller()->opponent()->caveMana += 1;
+    }
+    //Mana from any artifact, the same way (Coin of Mastery).
+    if(card && card->hasType(Subtypes::TYPE_ARTIFACT))
+    {
+        if(card->controller()->getManaPool() == destination)
+            card->controller()->artifactMana += 1;
+        else if(card->controller()->opponent()->getManaPool() == destination)
+            card->controller()->opponent()->artifactMana += 1;
     }
     //Treasure mana, counted the same way (Jetmir's Fixer, Smaug).
     if(card && card->hasType("treasure"))

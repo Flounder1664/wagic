@@ -26,6 +26,15 @@ static bool wasCastFromHand(MTGCardInstance * card)
     return fromStack && fromHand;
 }
 
+//It was put where it is from the battlefield (Continue?).
+static bool cameFromPlay(MTGCardInstance * card)
+{
+    GameObserver * g = card->getObserver();
+    if (!g || !card->previousZone)
+        return false;
+    return card->previousZone == g->players[0]->game->inPlay || card->previousZone == g->players[1]->game->inPlay;
+}
+
 //Another card with this card's name in a graveyard, or a nontoken permanent with it on the
 //battlefield (Bazaar of Wonders).
 static bool nameElsewhere(MTGCardInstance * card, bool graveyard)
@@ -121,6 +130,7 @@ CardDescriptor::CardDescriptor()
     CDnameInGraveyard = 0;
     CDnameOnBattlefield = 0;
     CDcastFromHand = 0;
+    CDfromPlay = 0;
     CDnonManaActivated = 0;
     totalPTComparisonMode = 0;
     totalPT = 0;
@@ -574,6 +584,8 @@ MTGCardInstance * CardDescriptor::matchOne(MTGCardInstance * card)
         match = NULL;
 
     if (CDcastFromHand && (wasCastFromHand(card) != (CDcastFromHand == 1)))
+        match = NULL;
+    if (CDfromPlay && (cameFromPlay(card) != (CDfromPlay == 1)))
         match = NULL;
     if (CDnameInGraveyard && (nameElsewhere(card, true) != (CDnameInGraveyard == 1)))
         match = NULL;

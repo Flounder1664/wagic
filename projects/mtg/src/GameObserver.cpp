@@ -331,6 +331,16 @@ void GameObserver::nextGamePhase()
 
 int GameObserver::cancelCurrentAction()
 {
+    //An X spell called off while choosing its target: X goes back into its cost, so the next try asks again.
+    MTGCardInstance * waiting = targetChooser ? targetChooser->source : NULL;
+    if (waiting && waiting->setX > -1 && waiting->getManaCost() && !waiting->getManaCost()->hasX()
+        && waiting->model && waiting->model->data && waiting->model->data->getManaCost()->hasX()
+        && waiting->controller()->game->hand->hasCard(waiting))
+    {
+        waiting->getManaCost()->remove(Constants::MTG_COLOR_ARTIFACT, waiting->setX);
+        waiting->getManaCost()->add(Constants::NB_Colors, 1);
+        waiting->setX = -1;
+    }
     SAFE_DELETE(targetChooser);
     return mLayers->actionLayer()->cancelCurrentAction();
 }
@@ -773,6 +783,10 @@ void GameObserver::gameStateBasedEffects()
                 players[d]->treasureMana = poolTotal;
             if (players[d]->treasureMana < 0)
                 players[d]->treasureMana = 0;
+            if (players[d]->artifactMana > poolTotal)
+                players[d]->artifactMana = poolTotal;
+            if (players[d]->artifactMana < 0)
+                players[d]->artifactMana = 0;
         }
 
         MTGGameZone * dzones[] = { players[d]->game->inPlay, players[d]->game->graveyard, players[d]->game->hand, players[d]->game->library, players[d]->game->exile, players[d]->game->stack, players[d]->game->commandzone, players[d]->game->sideboard, players[d]->game->reveal };

@@ -128,6 +128,7 @@ class CardDescriptor: public MTGCardInstance
   int CDcombatSource; //[combatsource]: blocking, or blocked by, the source (Spitting Slug)
   int CDtoughGtPow; //toughgtpow: toughness greater than power (Doran, Besieged by Time)
   int CDcastFromHand; //casthand: cast, and the spell came from a hand (Wild Pair)
+  int CDfromPlay; //fromplay: it got where it is from the battlefield (Continue?)
   int CDnameInGraveyard; //nameingraveyard: a card with this name is in a graveyard (Bazaar of Wonders)
   int CDnameOnBattlefield; //nameonbattlefield: another nontoken permanent with this name (Bazaar of Wonders)
   int CDnotOwned; //notowned: controlled by a player other than its owner (Bronze Bombshell)

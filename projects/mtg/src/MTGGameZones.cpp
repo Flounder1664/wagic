@@ -949,6 +949,7 @@ MTGCardInstance * MTGGameZone::removeCard(MTGCardInstance * card, int createCopy
                 copy->kicked = card->kicked;
                 copy->caveManaSpent = card->caveManaSpent;
                 copy->treasureManaSpent = card->treasureManaSpent;
+                copy->artifactManaSpent = card->artifactManaSpent;
                 copy->ninjutsuTurn = card->ninjutsuTurn;
                 copy->storedCard = card->storedCard;
                 copy->storedSourceCard = card->storedSourceCard;

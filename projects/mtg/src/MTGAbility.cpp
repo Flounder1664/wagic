@@ -170,6 +170,25 @@ static size_t abilityMenuEnd(const string& s, size_t open)
     }
 }
 
+//Is "pos" in the body of an ability$!...!$? Only the line's first ability$! is lifted out before the
+//line's own target(...) is read, so "choice ability$!A!$ controller && ability$!notaTarget(x) B!$ opponent"
+//gave B's target to the whole option: it asked for the wrong card, and B, left without its own, crashed
+//the game (Mikey & Mona, Mutant Sitters).
+static bool insideAbilityMenu(const string& s, size_t pos)
+{
+    if (pos == string::npos)
+        return false;
+    size_t open = s.find("ability$!");
+    while (open != string::npos && open < pos)
+    {
+        size_t end = abilityMenuEnd(s, open);
+        if (end == string::npos || pos < end)
+            return true;
+        open = s.find("ability$!", end);
+    }
+    return false;
+}
+
 int AbilityFactory::parseCastRestrictions(MTGCardInstance * card, Player * player,string restrictions)
 {
     vector <string> restriction = split(restrictions, ',');
@@ -1912,7 +1931,11 @@ TriggeredAbility * AbilityFactory::parseTrigger(string s, string, int id, Spell 
 
     //Token has been created
     if (TargetChooser * tc = parseSimpleTC(s, "tokencreated", card))
-        return NEW TrTokenCreated(observer, id, card, tc, once, limitOnceATurn);
+    {
+        TrTokenCreated * trigger = NEW TrTokenCreated(observer, id, card, tc, once, limitOnceATurn);
+        trigger->oneOrMore = (s.find("oneormore") != string::npos);
+        return trigger;
+    }
 
     //Card is sacrificed
     if (TargetChooser * tc = parseSimpleTC(s, "sacrificed", card))
@@ -2880,10 +2903,12 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
     string tcString = "";
     //Target Abilities - We also handle the case "notatarget" here, for things such as copy effects
     bool isTarget = true;
-    vector<string> splitTarget = parseBetween(s, "notatarget(", ")");
+    vector<string> splitTarget;
+    if (!insideAbilityMenu(s, s.find("notatarget(")))
+        splitTarget = parseBetween(s, "notatarget(", ")");
     if (splitTarget.size())
         isTarget = false;
-    else
+    else if (!insideAbilityMenu(s, s.find("target(")))
         splitTarget = parseBetween(s, "target(", ")");
 
     if (splitTarget.size())
@@ -8581,6 +8606,7 @@ static void noteTreasureManaActivating(Player * player, MTGCardInstance * source
     int t = (spent < player->treasureMana) ? spent : player->treasureMana;
     source->treasureManaActivating = t;
     player->treasureMana -= t;
+    player->artifactMana -= (spent < player->artifactMana) ? spent : player->artifactMana;
 }
 
 //"myhand" in an anyplayer ability's cost is the hand of whoever activates it (Oona's Prowler:

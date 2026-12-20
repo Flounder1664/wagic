@@ -695,6 +695,11 @@ TargetChooser * TargetChooserFactory::createTargetChooser(string s, MTGCardInsta
                 {
                     cd->CDcastFromHand = minus ? -1 : 1;
                 }
+                //Put there from the battlefield (Continue?).
+                else if (attribute.find("fromplay") != string::npos)
+                {
+                    cd->CDfromPlay = minus ? -1 : 1;
+                }
                 //A card with the same name in a graveyard / another nontoken permanent with it on
                 //the battlefield (Bazaar of Wonders).
                 else if (attribute.find("nameingraveyard") != string::npos)

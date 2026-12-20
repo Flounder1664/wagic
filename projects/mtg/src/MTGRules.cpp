@@ -749,7 +749,9 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
     //////the announced value.While an activated ability is on the stack, any X in   //////
     //////its activation cost equals the announced value.                            //////
     ///////////////////////////////////////////////////////////////////////////////////////
-    if (card->setX > -1)
+    //A spell with a target comes back here once the target is chosen; its X is already generic mana by
+    //then, and adding it again charged X twice (Banefire with {3}{R} could only be cast for X=1).
+    if (card->setX > -1 && (cost->hasX() || cost->hasSpecificX()))
     {
         ManaCost * Xcost = NEW ManaCost();
         Xcost->copy(cost);
@@ -826,6 +828,7 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
     ManaCost * previousManaPool = NEW ManaCost(player->getManaPool());
     int caveManaBefore = player->caveMana;
     int treasureManaBefore = player->treasureMana;
+    int artifactManaBefore = player->artifactMana;
     int poolBeforeCast = previousManaPool->getConvertedCost();
     player->getManaPool()->setSpender(card, true);
     int payResult = player->getManaPool()->pay(card->getManaCost());
@@ -911,8 +914,10 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
             //Treasure mana the same way: the pool does not say which mana went where, so it is
             //taken to be spent first.
             card->treasureManaSpent = (spentNow < treasureManaBefore) ? spentNow : treasureManaBefore;
+            card->artifactManaSpent = (spentNow < artifactManaBefore) ? spentNow : artifactManaBefore;
             player->lastCastManaSpent = spentNow; //read by "whenever you cast" triggers, which fire as it moves to the stack
             player->treasureMana -= card->treasureManaSpent;
+            player->artifactMana -= card->artifactManaSpent;
         }
         presetCastX(card, spellCost);
         MTGCardInstance * copy = player->game->putInZone(card, card->currentZone, player->game->stack);
@@ -1039,6 +1044,7 @@ int MTGKickerRule::reactToClick(MTGCardInstance * card)
     ManaCost * previousManaPool = NEW ManaCost(player->getManaPool());
     int caveManaBefore = player->caveMana;
     int treasureManaBefore = player->treasureMana;
+    int artifactManaBefore = player->artifactMana;
     int poolBeforeCast = previousManaPool->getConvertedCost();
     player->getManaPool()->setSpender(card, true);
     int payResult = player->getManaPool()->pay(card->getManaCost());
@@ -1121,8 +1127,10 @@ int MTGKickerRule::reactToClick(MTGCardInstance * card)
             //Treasure mana the same way: the pool does not say which mana went where, so it is
             //taken to be spent first.
             card->treasureManaSpent = (spentNow < treasureManaBefore) ? spentNow : treasureManaBefore;
+            card->artifactManaSpent = (spentNow < artifactManaBefore) ? spentNow : artifactManaBefore;
             player->lastCastManaSpent = spentNow; //read by "whenever you cast" triggers, which fire as it moves to the stack
             player->treasureMana -= card->treasureManaSpent;
+            player->artifactMana -= card->artifactManaSpent;
         }
         presetCastX(card, spellCost);
         MTGCardInstance * copy = player->game->putInZone(card, card->currentZone, player->game->stack);

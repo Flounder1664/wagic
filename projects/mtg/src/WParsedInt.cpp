@@ -1485,6 +1485,10 @@ void WParsedInt::extendedParse(string s, Spell * spell, MTGCardInstance * card)
     {
         intValue = card->treasureManaSpent;
     }
+    else if (s == "artifactmanaspent")//mana from artifacts spent to cast this card (Coin of Mastery)
+    {
+        intValue = card->artifactManaSpent;
+    }
     else if (s == "treasuremanaactivated")//mana from Treasures spent on this card's last activation (Jetmir's Fixer)
     {
         intValue = card->treasureManaActivating;

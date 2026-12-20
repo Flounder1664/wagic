@@ -71,6 +71,7 @@ Player::Player(GameObserver *observer, string file, string fileSmall, MTGDeck * 
     snowManaG = 0;
     caveMana = 0;
     treasureMana = 0;
+    artifactMana = 0;
     lastCastManaSpent = 0;
     snowManaR = 0;
     snowManaB = 0;

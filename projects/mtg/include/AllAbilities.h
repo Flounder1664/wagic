@@ -1444,9 +1444,15 @@ public:
     bool thiscontroller, thisopponent;
     bool limitOnceATurn;
     int triggeredTurn;
+    bool oneOrMore; //"if one or more tokens would be created": once per resolving effect (Donatello, the Brains)
+    int lastBatch;
+    int lastBatchTurn;
     TrTokenCreated(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
+        oneOrMore = false;
+        lastBatch = -1;
+        lastBatchTurn = -1;
         triggeredTurn = -1;
     }
 
@@ -1457,6 +1463,12 @@ public:
         if (limitOnceATurn && triggeredTurn == game->turn)
             return 0;
         if (!tc->canTarget(e->card)) return 0;
+        if (oneOrMore)
+        {
+            if (lastBatch == game->resolveCount && lastBatchTurn == game->turn) return 0;
+            lastBatch = game->resolveCount;
+            lastBatchTurn = game->turn;
+        }
         triggeredTurn = game->turn;
         return 1;
     }

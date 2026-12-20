@@ -285,6 +285,7 @@ void MTGCardInstance::initMTGCI()
     kicked = 0;
     caveManaSpent = 0;
     treasureManaSpent = 0;
+    artifactManaSpent = 0;
     treasureManaActivating = 0;
     ninjutsuTurn = -1;
     dredge = 0;
