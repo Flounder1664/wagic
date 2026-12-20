@@ -1,0 +1,27 @@
+#Connects: {2} returns a creature with power 3 or less, tapped.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713899,Swamp,Mountain
+graveyard:Craw Wurm,Grizzly Bears
+library:Forest,Plains
+[PLAYER2]
+life:20
+[DO]
+goto attackers
+713899
+next
+next
+Swamp
+Mountain
+choice 0
+Grizzly Bears
+[ASSERT]
+COMBATDAMAGE
+[PLAYER1]
+inplay:713899,Swamp,Mountain,Grizzly Bears
+graveyard:Craw Wurm,Forest,Plains
+tappedinplay:4
+[PLAYER2]
+life:17
+[END]

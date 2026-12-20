@@ -1,0 +1,20 @@
+#Exiling Hill Giant (4) makes a 2/2 flyer.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713902
+graveyard:Hill Giant
+[PLAYER2]
+[DO]
+goto end
+choice 0
+Hill Giant
+[ASSERT]
+ENDOFTURN
+[PLAYER1]
+inplay:713902,*
+exile:Hill Giant
+pt:Spirit=2/2
+type:Spirit=flying
+[PLAYER2]
+[END]

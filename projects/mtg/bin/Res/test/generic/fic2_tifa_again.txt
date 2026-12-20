@@ -1,0 +1,30 @@
+#A 7-power creature connects: untap, and a second combat with it.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713890
+hand:Giant Growth
+manapool:{G}
+[PLAYER2]
+life:30
+[DO]
+Giant Growth
+713890
+goto attackers
+713890
+next
+next
+next
+goto attackers
+713890
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:713890
+graveyard:Giant Growth
+[PLAYER2]
+life:13
+[END]

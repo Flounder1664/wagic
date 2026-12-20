@@ -1,0 +1,32 @@
+#The Blackjack connects and the flip is lost: no Treasure.
+seed 1
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713917
+library:Island
+[PLAYER2]
+library:Island
+life:20
+[DO]
+eot
+eot
+goto firstmain
+The Blackjack
+713917
+goto attackers
+The Blackjack
+next
+next
+next
+choice 0
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:713917,*
+tappedinplay:2
+hand:*
+[PLAYER2]
+life:17
+hand:*
+[END]

@@ -1,0 +1,20 @@
+#Exiling Grizzly Bears from the other graveyard makes a 1/1 flyer for me.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713902
+[PLAYER2]
+graveyard:Grizzly Bears
+[DO]
+goto end
+choice 0
+Grizzly Bears
+[ASSERT]
+ENDOFTURN
+[PLAYER1]
+inplay:713902,*
+pt:Spirit=1/1
+type:Spirit=flying
+[PLAYER2]
+exile:Grizzly Bears
+[END]

@@ -1,0 +1,20 @@
+#Canyon Minotaur, a Warrior, costs {2}{R}; without a full party +1/+0.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713895
+hand:Canyon Minotaur
+manapool:{2}{R}
+[PLAYER2]
+[DO]
+Canyon Minotaur
+goto combatbegins
+goto attackers
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:713895,Canyon Minotaur
+pt:713895=4/3
+pt:Canyon Minotaur=4/3
+[PLAYER2]
+[END]

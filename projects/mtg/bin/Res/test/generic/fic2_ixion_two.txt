@@ -1,0 +1,32 @@
+#Chapter II: two counters and 2 life.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713907
+inplay:Grizzly Bears
+life:20
+library:Island
+manapool:{2}{W}
+[PLAYER2]
+inplay:Hill Giant
+library:Swamp
+[DO]
+713907
+Hill Giant
+eot
+eot
+goto firstmain
+713907
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713907,Grizzly Bears
+pt:713907=4/4
+pt:Grizzly Bears=3/3
+life:22
+hand:Island
+[PLAYER2]
+exile:Hill Giant
+hand:Swamp
+[END]

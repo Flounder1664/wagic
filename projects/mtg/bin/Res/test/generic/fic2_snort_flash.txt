@@ -1,0 +1,29 @@
+#Flashback, both discard: 5 damage to the opponent, Snort is exiled.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:713913
+hand:Island
+library:Forest,Forest,Forest,Forest,Forest,Forest
+manapool:{5}{R}
+[PLAYER2]
+hand:Swamp
+library:Forest,Forest,Forest,Forest,Forest,Forest
+life:20
+[DO]
+713913
+choice 0
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:Island
+exile:713913
+hand:*,*,*,*,*
+library:*
+[PLAYER2]
+life:15
+graveyard:Swamp
+hand:*,*,*,*,*
+library:*
+[END]

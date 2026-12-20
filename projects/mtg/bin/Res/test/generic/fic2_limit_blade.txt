@@ -1,0 +1,26 @@
+#Blade Beam: one tapped creature of each player.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713980,Lightning Bolt
+inplay:Grizzly Bears,Llanowar Elves,Icy Manipulator
+manapool:{W}{1}{1}
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+Icy Manipulator
+Hill Giant
+Llanowar Elves
+713980
+choice 0
+Hill Giant
+Llanowar Elves
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:713980,Llanowar Elves
+hand:Lightning Bolt
+inplay:Grizzly Bears,Icy Manipulator
+[PLAYER2]
+graveyard:Hill Giant
+[END]

@@ -1,0 +1,28 @@
+#The 2-mana artifact does nothing; the 5-mana one drains 2; they lost 5 in all: a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713877
+hand:Vulshok Morningstar,Coat of Arms,Lightning Bolt
+library:Island
+life:20
+manapool:{7}{R}
+[PLAYER2]
+life:20
+[DO]
+Vulshok Morningstar
+Coat of Arms
+Lightning Bolt
+p2
+goto end
+next
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:713877,Vulshok Morningstar,Coat of Arms
+graveyard:Lightning Bolt
+hand:Island
+life:22
+[PLAYER2]
+life:15
+[END]

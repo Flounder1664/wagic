@@ -1,0 +1,26 @@
+#Twin: after chapter I only, Hill Giant attacks.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713903
+manapool:{3}{W}
+life:20
+[PLAYER2]
+inplay:Hill Giant
+library:Island,Forest
+[DO]
+713903
+eot
+goto attackers
+Hill Giant
+goto secondmain
+[ASSERT]
+SECONDMAIN
+[PLAYER1]
+inplay:713903
+life:17
+[PLAYER2]
+inplay:Hill Giant
+hand:*
+library:*
+[END]

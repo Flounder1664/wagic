@@ -1,0 +1,25 @@
+#Attacking with a legendary creature: {2}{B} returns Interceptor attacking.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713981,Swamp,Mox Jet,Plains
+graveyard:713949
+[PLAYER2]
+life:20
+[DO]
+goto attackers
+713981
+goto blockers
+Swamp
+Mox Jet
+Plains
+choice 0
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:713981,Swamp,Mox Jet,Plains,713949
+[PLAYER2]
+life:14
+[END]

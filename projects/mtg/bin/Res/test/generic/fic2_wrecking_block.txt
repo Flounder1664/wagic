@@ -1,0 +1,27 @@
+#A 2/2 cannot block the carrier.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713878,713981
+manapool:{3}
+[PLAYER2]
+life:20
+inplay:Grizzly Bears
+[DO]
+713878
+713981
+goto attackers
+713981
+goto blockers
+Grizzly Bears
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:713878,713981
+pt:713981=7/7
+[PLAYER2]
+life:13
+inplay:Grizzly Bears
+[END]

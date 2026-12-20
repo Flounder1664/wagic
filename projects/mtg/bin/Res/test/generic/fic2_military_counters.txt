@@ -1,0 +1,20 @@
+#Second mode: counters on two Soldiers.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713922,Elite Vanguard,Eager Cadet,Grizzly Bears
+[PLAYER2]
+[DO]
+goto combatbegins
+choice 1
+Elite Vanguard
+Eager Cadet
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+inplay:713922,Elite Vanguard,Eager Cadet,Grizzly Bears
+pt:Elite Vanguard=3/2
+pt:Eager Cadet=2/2
+pt:Grizzly Bears=2/2
+[PLAYER2]
+[END]

@@ -1,0 +1,24 @@
+#Equipment costs {1} less; {2},{T} returns a Vehicle; flying on my turn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713981
+hand:Vulshok Morningstar
+graveyard:Smuggler's Copter,Grizzly Bears
+manapool:{3}
+[PLAYER2]
+[DO]
+Vulshok Morningstar
+713981
+Smuggler's Copter
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713981,Vulshok Morningstar
+hand:Smuggler's Copter
+graveyard:Grizzly Bears
+type:713981=flying
+tappedinplay:1
+manapool:{0}
+[PLAYER2]
+[END]

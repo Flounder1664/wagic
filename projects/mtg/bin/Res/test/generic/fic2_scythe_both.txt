@@ -1,0 +1,28 @@
+#Both players lost life: 3/3.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713928,Shock,Lightning Bolt
+life:20
+manapool:{2}{B}{R}{R}
+[PLAYER2]
+life:20
+[DO]
+713928
+Hero Fin
+Shock
+p2
+Lightning Bolt
+p1
+goto end
+next
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:713928,*
+graveyard:Shock,Lightning Bolt
+pt:Hero Fin=3/3
+life:17
+[PLAYER2]
+life:18
+[END]

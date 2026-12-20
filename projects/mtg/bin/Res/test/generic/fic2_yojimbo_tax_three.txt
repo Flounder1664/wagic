@@ -1,0 +1,33 @@
+#Chapter III: the tax holds on their next turn too.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713903
+library:Island,Forest
+manapool:{3}{W}
+life:20
+[PLAYER2]
+inplay:Hill Giant
+library:Island,Forest,Swamp
+[DO]
+713903
+eot
+eot
+goto firstmain
+eot
+eot
+goto firstmain
+eot
+goto attackers
+Hill Giant
+goto secondmain
+[ASSERT]
+SECONDMAIN
+[PLAYER1]
+inplay:713903
+hand:*,*
+life:20
+[PLAYER2]
+inplay:Hill Giant
+hand:*,*,*
+[END]

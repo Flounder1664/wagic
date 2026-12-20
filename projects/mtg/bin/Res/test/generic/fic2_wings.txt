@@ -1,0 +1,23 @@
+#Flying and hexproof; {1} moves it to the new creature.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713988,Grizzly Bears
+inplay:Elite Vanguard
+manapool:{1}{W}{1}{G}{1}
+[PLAYER2]
+[DO]
+713988
+Elite Vanguard
+Grizzly Bears
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713988,Elite Vanguard,Grizzly Bears
+type:Grizzly Bears=flying
+type:Elite Vanguard=-flying
+manapool:{0}
+[PLAYER2]
+[END]

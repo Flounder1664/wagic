@@ -1,0 +1,19 @@
+#A creature that is not attacking stays dead.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713923,Grizzly Bears
+hand:Shock
+manapool:{R}
+[PLAYER2]
+[DO]
+Shock
+Grizzly Bears
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713923
+graveyard:Shock,Grizzly Bears
+[PLAYER2]
+[END]

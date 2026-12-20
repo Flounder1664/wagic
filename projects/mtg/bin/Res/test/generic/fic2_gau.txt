@@ -1,0 +1,27 @@
+#Attacks: 3/3. A card left my graveyard: 3 damage at the end step.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713956
+graveyard:Grizzly Bears
+hand:Disentomb
+manapool:{B}
+[PLAYER2]
+life:20
+[DO]
+Disentomb
+Grizzly Bears
+goto attackers
+713956
+goto end
+next
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:713956
+graveyard:Disentomb
+hand:Grizzly Bears
+pt:713956=3/3
+[PLAYER2]
+life:14
+[END]

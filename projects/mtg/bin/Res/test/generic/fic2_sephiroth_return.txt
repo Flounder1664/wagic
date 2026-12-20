@@ -1,0 +1,24 @@
+#{3} and a modified creature return it tapped.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:713918
+inplay:Grizzly Bears,Hill Giant
+hand:Battlegrowth
+manapool:{G}{3}
+[PLAYER2]
+[DO]
+Battlegrowth
+Grizzly Bears
+713918
+Hill Giant
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713918,Hill Giant
+tappedinplay:1
+graveyard:Battlegrowth,Grizzly Bears
+manapool:{0}
+[PLAYER2]
+[END]

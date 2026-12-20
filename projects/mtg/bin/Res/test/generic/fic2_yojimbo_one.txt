@@ -1,0 +1,22 @@
+#Chapter I: the untapped Hill Giant cannot be exiled, the artifact can.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713903
+manapool:{3}{W}
+[PLAYER2]
+inplay:Hill Giant,Mox Ruby
+[DO]
+713903
+choice 0
+Hill Giant
+Mox Ruby
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713903
+type:713903=vigilance
+[PLAYER2]
+inplay:Hill Giant
+exile:Mox Ruby
+[END]

@@ -1,0 +1,21 @@
+#The cell counter makes Grizzly Bears modified: 7/5.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713918,Grizzly Bears,Hill Giant
+[PLAYER2]
+[DO]
+goto attackers
+713918
+goto blockers
+choice 0
+Grizzly Bears
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:713918,Grizzly Bears,Hill Giant
+pt:Grizzly Bears=7/5
+pt:Hill Giant=3/3
+[PLAYER2]
+[END]

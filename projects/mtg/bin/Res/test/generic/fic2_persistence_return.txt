@@ -1,0 +1,23 @@
+#My commander attacks: {2} returns it.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:713881
+inplay:Grizzly Bears,Swamp,Mountain
+commander:Grizzly Bears
+[PLAYER2]
+[DO]
+goto attackers
+Grizzly Bears
+goto blockers
+Swamp
+Mountain
+choice 0
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+hand:713881
+inplay:Grizzly Bears,Swamp,Mountain
+[PLAYER2]
+[END]

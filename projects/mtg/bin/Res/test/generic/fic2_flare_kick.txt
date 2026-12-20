@@ -1,0 +1,23 @@
+#Kicked: the Dragon comes first, so 6 damage kills Craw Wurm.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713937
+manapool:{5}{R}{R}{R}
+[PLAYER2]
+inplay:Craw Wurm
+[DO]
+713937
+choice 0
+Craw Wurm
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:*
+pt:Dragon=6/6
+type:Dragon=flying
+graveyard:713937
+manapool:{0}
+[PLAYER2]
+graveyard:Craw Wurm
+[END]

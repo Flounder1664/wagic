@@ -1,0 +1,24 @@
+#The attacker that died returns tapped with flying.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713923,Grizzly Bears
+[PLAYER2]
+inplay:Hill Giant
+[DO]
+goto attackers
+Grizzly Bears
+goto blockers
+Hill Giant
+next
+next
+choice 0
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:713923,Grizzly Bears
+type:Grizzly Bears=flying
+tappedinplay:1
+[PLAYER2]
+inplay:Hill Giant
+[END]

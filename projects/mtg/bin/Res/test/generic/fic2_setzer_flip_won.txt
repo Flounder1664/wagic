@@ -1,0 +1,32 @@
+#The Blackjack connects and the flip is won: two tapped Treasures.
+seed 2
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713917
+library:Island
+[PLAYER2]
+library:Island
+life:20
+[DO]
+eot
+eot
+goto firstmain
+The Blackjack
+713917
+goto attackers
+The Blackjack
+next
+next
+next
+choice 0
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:713917,*,*,*
+tappedinplay:4
+hand:*
+[PLAYER2]
+life:17
+hand:*
+[END]

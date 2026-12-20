@@ -1,0 +1,26 @@
+#Sacrificing Hill Giant (4): two cards, and they go from 20 to 13.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713916,Hill Giant
+library:Island,Forest,Swamp
+[PLAYER2]
+life:20
+[DO]
+goto attackers
+713916
+next
+next
+next
+choice 0
+Hill Giant
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:713916
+graveyard:Hill Giant
+hand:Forest,Swamp
+library:Island
+[PLAYER2]
+life:13
+[END]

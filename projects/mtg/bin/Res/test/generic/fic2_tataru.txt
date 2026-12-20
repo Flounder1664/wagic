@@ -1,0 +1,23 @@
+#I draw; the opponent draws too, and on my turn that makes a tapped Treasure.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713900
+library:Island,Forest
+manapool:{1}{W}
+[PLAYER2]
+library:Swamp,Mountain
+[DO]
+713900
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713900,*
+tappedinplay:1
+hand:Forest
+library:Island
+[PLAYER2]
+hand:Mountain
+library:Swamp
+[END]

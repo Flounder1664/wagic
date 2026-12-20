@@ -1,0 +1,20 @@
+#The Bird gets +1/+0 when a land enters.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713981,713982
+hand:Forest
+manapool:{2}{G}{G}
+[PLAYER2]
+[DO]
+713982
+choice 1
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713982,713981,Forest,*
+pt:Bird=3/2
+tappedinplay:1
+[PLAYER2]
+[END]

@@ -1,0 +1,21 @@
+#With a commander: both.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713922,Elite Vanguard,Eager Cadet
+commander:Elite Vanguard
+[PLAYER2]
+[DO]
+goto combatbegins
+choice 2
+Elite Vanguard
+Eager Cadet
+[ASSERT]
+COMBATBEGIN
+[PLAYER1]
+inplay:713922,Elite Vanguard,Eager Cadet,*
+pt:Elite Vanguard=3/2
+pt:Eager Cadet=2/2
+pt:Soldier=1/1
+[PLAYER2]
+[END]

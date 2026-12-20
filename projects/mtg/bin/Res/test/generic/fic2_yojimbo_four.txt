@@ -1,0 +1,29 @@
+#Four chapters: a Treasure (one opponent with a 4-power creature), then the Saga is sacrificed.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713903
+library:Island,Forest,Swamp
+manapool:{3}{W}
+[PLAYER2]
+inplay:Craw Wurm
+library:Island,Forest,Swamp
+[DO]
+713903
+eot
+eot
+eot
+eot
+eot
+eot
+goto firstmain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:*
+graveyard:713903
+hand:*,*,*
+[PLAYER2]
+inplay:Craw Wurm
+hand:*,*,*
+[END]

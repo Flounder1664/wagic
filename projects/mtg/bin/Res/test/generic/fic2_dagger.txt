@@ -1,0 +1,23 @@
+#My commander attacks: the legendary creature goes to hand.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713920,Grizzly Bears
+commander:Grizzly Bears
+library:Island,Forest,Swamp,Plains,Mountain,Hill Giant,713981
+[PLAYER2]
+[DO]
+goto attackers
+Grizzly Bears
+next
+choice 0
+Cid, Freeflier Pilot
+revealdone
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:713920,Grizzly Bears
+hand:713981
+library:Forest,Swamp,Plains,Mountain,Hill Giant,Island
+[PLAYER2]
+[END]

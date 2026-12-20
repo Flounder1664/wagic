@@ -1,0 +1,31 @@
+#Cast with an attacker and a blocker.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713963
+inplay:Craw Wurm,Elite Vanguard,Plains,Swamp,Island,Mox Pearl,Mox Ruby
+[PLAYER2]
+inplay:Wall of Stone,Hill Giant
+[DO]
+goto attackers
+Craw Wurm
+goto blockers
+Wall of Stone
+next
+Plains
+Swamp
+Island
+Mox Pearl
+Mox Ruby
+713963
+Craw Wurm
+Hill Giant
+[ASSERT]
+COMBATDAMAGE
+[PLAYER1]
+inplay:Craw Wurm,Plains,Swamp,Island,Mox Pearl,Mox Ruby
+graveyard:Elite Vanguard,713963
+[PLAYER2]
+inplay:Hill Giant
+graveyard:Wall of Stone
+[END]

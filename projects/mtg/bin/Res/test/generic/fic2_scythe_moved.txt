@@ -1,0 +1,36 @@
+#{2} moves it, with its counter, to Grizzly Bears: 3/3 and the Hero is 1/1 again.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713928,Shock
+inplay:Grizzly Bears,Swamp,Mountain
+library:Island
+manapool:{2}{B}{R}
+[PLAYER2]
+life:20
+library:Forest
+[DO]
+713928
+Hero Fin
+Shock
+p2
+eot
+eot
+goto firstmain
+Swamp
+Mountain
+713928
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713928,Grizzly Bears,Swamp,Mountain,*
+hand:Island
+graveyard:Shock
+pt:Grizzly Bears=3/3
+pt:Hero Fin=1/1
+counter:713928=Soul:1
+[PLAYER2]
+life:18
+hand:Forest
+[END]

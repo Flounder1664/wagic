@@ -1,0 +1,22 @@
+#A spell of mana value 2 returns Grizzly Bears, not Hill Giant.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713945
+hand:Vulshok Morningstar
+graveyard:Grizzly Bears,Hill Giant
+manapool:{2}
+[PLAYER2]
+[DO]
+Vulshok Morningstar
+choice 0
+Hill Giant
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713945,Vulshok Morningstar
+hand:Grizzly Bears
+graveyard:Hill Giant
+[PLAYER2]
+[END]

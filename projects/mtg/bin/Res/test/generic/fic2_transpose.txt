@@ -1,0 +1,25 @@
+#Draw, discard, lose 1, a Wizard, and it goes to exile for the rebound.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713889,Forest
+library:Island
+life:20
+manapool:{2}{B}
+[PLAYER2]
+life:20
+[DO]
+713889
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+hand:Island
+graveyard:Forest
+inplay:*
+pt:Wizard=0/1
+life:19
+exile:713889
+[PLAYER2]
+life:20
+[END]

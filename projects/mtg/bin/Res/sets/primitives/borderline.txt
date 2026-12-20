@@ -89872,7 +89872,6 @@ name=Rakdos Riteknife
 auto={2}:equip
 auto=teach(creature) transforms((,newability[{T}{S(creature|myBattlefield)}:name(Put a blood counter) target(Rakdos Riteknife[attached]|mybattlefield) counter(0/0.1.Blood)]))
 auto=thisforeach(variable{hascntblood}>0) teach(creature) 1/0
-auto=thisforeach(variable{halfdownhascntblood}>0) teach(creature) -1/0
 auto=this(variable{hascntblood}=1) {B}{R}{S}:name(Player sacrifices permanents) target(player) ability$!name(Sacrifice 1 permanent) name(Sacrifice 1 permanent) target(*|mybattlefield) sacrifice!$ targetedplayer
 auto=this(variable{hascntblood}=2) {B}{R}{S}:name(Player sacrifices permanents) target(player) ability$!name(Sacrifice 2 permanents) name(Sacrifice 2 permanents) target(<2>*|mybattlefield) sacrifice!$ targetedplayer
 auto=this(variable{hascntblood}=3) {B}{R}{S}:name(Player sacrifices permanents) target(player) ability$!name(Sacrifice 3 permanents) name(Sacrifice 3 permanents) target(<3>*|mybattlefield) sacrifice!$ targetedplayer
@@ -166427,4 +166426,634 @@ auto=@totalcounteradded(1/1) from(*|mybattlefield) plus(1):ability$!name(That ma
 text=When this enchantment enters, earthbend 3. (Target land you control becomes a 0/0 creature with haste that's still a land. Put three +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.) -- If one or more +1/+1 counters would be put on a permanent you control, that many plus one +1/+1 counters are put on it instead.
 mana={3}{G}
 type=Enchantment
+[/card]
+[card]
+name=Auron, Venerated Guardian
+abilities=vigilance
+auto=_ATTACKING_transforms((,newability[counter(1/1)],newability[name(Exile a weaker creature) target(creature[power<=powerminus1minusend]|opponentbattlefield) (blink)forsrc])) oneshot
+text=Vigilance -- Shooting Star - Whenever Auron attacks, put a +1/+1 counter on it. When you do, exile target creature defending player controls with power less than Auron's power until Auron leaves the battlefield.
+mana={3}{W}
+type=Legendary Creature
+subtype=Human Spirit Samurai
+power=2
+toughness=5
+[/card]
+[card]
+name=Cid, Freeflier Pilot
+auto=lord(*[equipment;vehicle]|mycastingzone) altercost(colorless,-1)
+auto=this(variable{controllerturn}>0) flying
+auto={2}{T}:name(Return Equipment or Vehicle) target(*[equipment;vehicle]|mygraveyard) moveto(hand)
+text=Equipment and Vehicle spells you cast cost {1} less to cast. -- Jump - During your turn, Cid has flying. -- {2}, {T}: Return target Equipment or Vehicle card from your graveyard to your hand.
+mana={1}{W}
+type=Legendary Creature
+subtype=Human Warrior Pilot
+power=2
+toughness=2
+[/card]
+[card]
+name=Cloud's Limit Break
+abilities=hasotherkicker
+kicker={1} name(Blade Beam)
+other={4}{W}{W} name(Omnislash)
+auto=ifnot paid(kicker) then ifnot paid(alternative) then name(Destroy tapped creature) target(creature[tapped]) destroy
+auto=if paid(kicker) then name(Destroy their tapped creature) target(<upto:1>creature[tapped]|opponentbattlefield) destroy && name(Destroy your tapped creature) target(<upto:1>creature[tapped]|mybattlefield) destroy
+auto=alternative destroy all(creature[tapped])
+text=Tiered (Choose one additional cost.) -- * Cross-Slash - {0} - Destroy target tapped creature. -- * Blade Beam - {1} - Destroy any number of target tapped creatures with different controllers. -- * Omnislash - {3}{W} - Destroy all tapped creatures.
+mana={1}{W}
+type=Instant
+[/card]
+[card]
+name=Elena, Turk Recruit
+auto=name(Return a historic card) target(*[-assassin&artifact],*[-assassin&legendary],saga[-assassin]|mygraveyard) moveto(hand)
+auto=_CASTHISTORIC_counter(1/1)
+text=When Elena enters, return target non-Assassin historic card from your graveyard to your hand. (Artifacts, legendaries, and Sagas are historic.) -- Whenever you cast a historic spell, put a +1/+1 counter on Elena.
+mana={2}{W}
+type=Legendary Creature
+subtype=Human Assassin
+power=1
+toughness=4
+[/card]
+[card]
+name=General Leo Cristophe
+auto=if type(creature[manacost<=3]|mygraveyard)~morethan~0 then choice name(Return a creature) target(creature[manacost<=3]|mygraveyard) moveto(mybattlefield) && counter(1/1,type:creature:mybattlefield) all(this)
+auto=if type(creature[manacost<=3]|mygraveyard)~morethan~0 then choice name(Return nothing) counter(1/1,type:creature:mybattlefield)
+auto=if type(creature[manacost<=3]|mygraveyard)~equalto~0 then counter(1/1,type:creature:mybattlefield)
+text=When General Leo Cristophe enters, return up to one target creature card with mana value 3 or less from your graveyard to the battlefield. Then put a +1/+1 counter on General Leo Cristophe for each creature you control.
+mana={4}{W}
+type=Legendary Creature
+subtype=Human Soldier
+power=2
+toughness=2
+[/card]
+[card]
+name=Heidegger, Shinra Executive
+auto=@each my combatbegins:target(creature|mybattlefield) type:soldier:mybattlefield/0 ueot
+auto=@each my end restriction{control less creatures}:token(Soldier,Creature Soldier,1/1,white)
+text=At the beginning of combat on your turn, target creature you control gets +X/+0 until end of turn, where X is the number of Soldiers you control. -- At the beginning of your end step, create a number of 1/1 white Soldier creature tokens equal to the number of opponents who control more creatures than you.
+mana={3}{W}
+type=Legendary Creature
+subtype=Human Soldier
+power=3
+toughness=3
+[/card]
+[card]
+name=Protection Magic
+target=<upto:3>creature
+auto=counter(0/0,1,Shield)
+text=Put a shield counter on each of up to three target creatures. (If a creature with a shield counter would be dealt damage or destroyed, remove a shield counter from it instead.)
+mana={1}{W}
+type=Instant
+[/card]
+[card]
+name=SOLDIER Military Program
+auto=@each my combatbegins:ability$!name(Choose one) choice name(Create a Soldier) token(Soldier,Creature Soldier,1/1,white) _ choice name(Put counters on Soldiers) notaTarget(<upto:2>creature[soldier]|mybattlefield) counter(1/1) _ if type(*[iscommander]|mybattlefield)~morethan~0 then choice name(Both) transforms((,newability[token(Soldier^Creature Soldier^1/1^white)],newability[notaTarget(<upto:2>creature[soldier]|mybattlefield) counter(1/1)])) oneshot!$ controller
+text=At the beginning of combat on your turn, choose one. If you control a commander, you may choose both instead. -- * Create a 1/1 white Soldier creature token. -- * Put a +1/+1 counter on each of up to two Soldiers you control.
+mana={2}{W}
+type=Enchantment
+[/card]
+[card]
+name=Summon: Ixion
+abilities=first strike
+auto=counter(0/0,1,Lore)
+auto=@each my firstmain:counter(0/0,1,Lore)
+auto=name(Exile a creature) target(creature|opponentbattlefield) (blink)forsrc
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.2.Lore}=2) target(<upto:2>creature|mybattlefield) counter(1/1)
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.2.Lore}=2) life:2 controller
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) target(<upto:2>creature|mybattlefield) counter(1/1)
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) life:2 controller
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}) sacrifice(this)
+text=(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.) -- I - Aerospark - Exile target creature an opponent controls until this Saga leaves the battlefield. -- II, III - Put a +1/+1 counter on each of up to two target creatures you control. You gain 2 life. -- First strike
+mana={2}{W}
+type=Enchantment Creature
+subtype=Saga Unicorn
+power=3
+toughness=3
+[/card]
+[card]
+name=Summon: Yojimbo
+abilities=vigilance
+auto=counter(0/0,1,Lore)
+auto=@each my firstmain:counter(0/0,1,Lore)
+auto=if type(*[artifact;enchantment]|opponentbattlefield)~morethan~0 then choice name(Exile artifact or enchantment) target(*[artifact;enchantment]|opponentbattlefield) moveto(exile)
+auto=if type(creature[tapped]|opponentbattlefield)~morethan~0 then choice name(Exile a tapped creature) target(creature[tapped]|opponentbattlefield) moveto(exile)
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.2.Lore}=2) emblem transforms((,newability[lord(creature|opponentbattlefield) transforms((,newability[attackcost:2]))])) uynt
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}=3) emblem transforms((,newability[lord(creature|opponentbattlefield) transforms((,newability[attackcost:2]))])) uynt
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.4.Lore}) if type(creature[power>=4]|opponentbattlefield)~morethan~0 then _TREASURE_
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.4.Lore}) sacrifice(this)
+text=(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.) -- I - Exile target artifact, enchantment, or tapped creature an opponent controls. -- II, III - Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures. -- IV - Create X Treasure tokens, where X is the number of opponents who control a creature with power 4 or greater. -- Vigilance
+mana={3}{W}
+type=Enchantment Creature
+subtype=Saga Samurai
+power=5
+toughness=5
+[/card]
+[card]
+name=Summoner's Sending
+auto=@each my end restriction{type(creature|graveyard)~morethan~0}:ability$!name(Exile a creature card) if type(creature[manacost<=3]|graveyard)~morethan~0 then choice name(Mana value 3 or less) target(creature[manacost<=3]|graveyard) moveto(exile) && token(Spirit,Creature Spirit,1/1,white,flying) _ if type(creature[manacost>=4]|graveyard)~morethan~0 then choice name(Mana value 4 or more) transforms((,newability[target(creature[manacost>=4]|graveyard) moveto(exile)],newability[token(Spirit^Creature Spirit^1/1^white^flying) and!( counter(1/1) )!])) oneshot _ choice name(Exile nothing) donothing!$ controller
+text=At the beginning of your end step, you may exile target creature card from a graveyard. If you do, create a 1/1 white Spirit creature token with flying. Put a +1/+1 counter on it if the exiled card's mana value is 4 or greater.
+mana={1}{W}
+type=Enchantment
+[/card]
+[card]
+name=Tataru Taru
+auto=draw:1 controller
+auto=ability$!may name(Draw a card) draw:1 controller!$ opponent
+auto=@drawfoeof(player) restriction{myturnonly} turnlimited:_TREASURE_ and!( tap(noevent) )!
+text=When Tataru Taru enters, you draw a card and target opponent may draw a card. -- Scions' Secretary - Whenever an opponent draws a card, if it isn't that player's turn, create a tapped Treasure token. This ability triggers only once each turn.
+mana={1}{W}
+type=Legendary Creature
+subtype=Dwarf Advisor
+power=0
+toughness=3
+[/card]
+[card]
+name=Thancred Waters
+abilities=flash
+auto=name(Indestructible) target(other *[legendary]|mybattlefield) transforms((,newability[counter(0/0.1.RoyalGuard)])) oneshot
+auto=lord(other *[counter{0/0.1.RoyalGuard}]|mybattlefield) indestructible
+auto=@movedTo(this|nonbattlezone) from(mybattlefield):all(*[counter{0/0.1.RoyalGuard}]|battlefield) counter(0/0,-1,RoyalGuard)
+auto=@movedTo(*[-creature]|mystack):indestructible ueot
+text=Flash -- Royal Guard - When Thancred Waters enters, another target legendary permanent you control gains indestructible for as long as you control Thancred Waters. -- Whenever you cast a noncreature spell, Thancred Waters gains indestructible until end of turn.
+mana={4}{W}
+type=Legendary Creature
+subtype=Human Warrior
+power=3
+toughness=5
+[/card]
+[card]
+name=Ultimate Magic: Holy
+auto=all(*|mybattlefield) indestructible ueot
+auto=if exilecast then preventalldamage to(controller) ueot
+autohand=_FORETELL_
+autoexile={2}{W} restriction{compare(canforetellcast)~morethan~0}:name(Cast with foretell) name(Cast with foretell) activate castcard(alternative)
+text=Permanents you control gain indestructible until end of turn. If this spell was cast from exile, prevent all damage that would be dealt to you this turn. -- Foretell {2}{W} (During your turn, you may pay {2} and exile this card from your hand face down. Cast it on a later turn for its foretell cost.)
+mana={2}{W}
+type=Instant
+[/card]
+[card]
+name=O'aka, Traveling Merchant
+auto={T}:name(Remove a counter and draw) notaTarget(*[-land&counter{any}]|mybattlefield) transforms((,newability[removesinglecountertype(1)],newability[draw:1 controller])) oneshot
+text={T}, Remove a counter from a nonland permanent you control: Draw a card.
+mana={1}{U}
+type=Legendary Creature
+subtype=Human Citizen
+power=1
+toughness=2
+[/card]
+[card]
+name=Interceptor, Shadow's Hound
+abilities=menace
+auto=lord(creature[assassin]|mybattlefield) menace
+autograveyard=@each my blockers restriction{type(creature[legendary&attacking]|mybattlefield)~morethan~0}:pay({2}{B}) readytofight
+text=Menace -- Assassins you control have menace. -- Whenever you attack with one or more legendary creatures, you may pay {2}{B}. If you do, return this card from your graveyard to the battlefield tapped and attacking.
+mana={2}{B}{B}
+type=Legendary Creature
+subtype=Dog
+power=4
+toughness=3
+[/card]
+[card]
+name=Reaper's Scythe
+auto=@each my end restriction{compare(oplifelost)~morethan~0}:counter(0/0,1,Soul)
+auto=@each my end restriction{compare(lifelost)~morethan~0}:counter(0/0,1,Soul)
+auto=thisforeach(counter{0/0.1.Soul}>0) teach(creature) 1/1
+auto=teach(creature) transforms((Assassin))
+auto={2}:name(Death Sickle) equip
+auto=token(-702633) and!( rehook target(hero[token;fresh]|mybattlefield) )!
+text=Job select -- At the beginning of your end step, put a soul counter on this Equipment for each player who lost life this turn. -- Equipped creature gets +1/+1 for each soul counter on this Equipment and is an Assassin in addition to its other types. -- Death Sickle - Equip {2}
+mana={2}{B}
+type=Artifact
+subtype=Equipment
+[/card]
+[card]
+name=Shadow, Mysterious Assassin
+abilities=deathtouch
+auto=@combatdamaged(player) from(this) restriction{type(other *[-land]|mybattlefield)~morethan~0}:may name(Sacrifice a permanent) notaTarget(other *[-land]|mybattlefield) transforms((,newability[life:-manacost opponent],newability[draw:2 controller],newability[sacrifice])) oneshot
+text=Deathtouch -- Throw - Whenever Shadow deals combat damage to a player, you may sacrifice another nonland permanent. If you do, draw two cards and each opponent loses life equal to the mana value of the sacrificed permanent.
+mana={2}{B}
+type=Legendary Creature
+subtype=Human Assassin
+power=3
+toughness=3
+[/card]
+[card]
+name=Transpose
+auto=draw:1 controller
+auto=ability$!name(Discard a card) reject notaTarget(*|myhand)!$ controller
+auto=life:-1 controller
+auto=ifnot exilecast then token(Wizard,creature wizard,0/1,black) and!( transforms((,newability[@movedTo(*[-creature]|mystack):damage:1 all(opponent)])) forever )!
+auto=_REBOUND_
+text=Draw a card, then discard a card. You lose 1 life. If this spell was cast from your hand, create a 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent." -- Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)
+mana={2}{B}
+type=Instant
+[/card]
+[card]
+name=Gau, Feral Youth
+auto=_ATTACKING_counter(1/1)
+auto=@movedto(*|mybattlefield,mystack,myhand,mylibrary,mysideboard,myexile,mycommandzone) from(mygraveyard):becomes(GauRage) ueot
+auto=@each end restriction{type(*[GauRage]|mybattlefield)~morethan~0}:damage:power opponent
+text=Rage - Whenever Gau attacks, put a +1/+1 counter on it. -- At the beginning of each end step, if a card left your graveyard this turn, Gau deals damage equal to its power to each opponent.
+mana={1}{R}
+type=Legendary Creature
+subtype=Human Berserker
+power=2
+toughness=2
+[/card]
+[card]
+name=Vincent, Vengeful Atoner
+abilities=menace
+#Chaos deals damage to each other opponent: with one opponent there is never another.
+auto=@each combatdamage restriction{opponentdamagedbycombat,myturnonly}:counter(1/1)
+text=Menace -- Whenever one or more creatures you control deal combat damage to a player, put a +1/+1 counter on Vincent. -- Chaos - Whenever Vincent deals combat damage to an opponent, it deals that much damage to each other opponent if Vincent's power is 7 or greater.
+mana={2}{R}
+type=Legendary Creature
+subtype=Assassin
+power=3
+toughness=3
+[/card]
+[card]
+name=Yuna's Decision
+auto=if type(creature|mybattlefield)~morethan~0 then choice name(Continue the Pilgrimage) notaTarget(creature|mybattlefield) sacrifice && draw:1 controller && ability$!may name(Put in a creature card) notaTarget(creature|myhand) moveto(mybattlefield)!$ controller && ability$!may name(Put in a land card) notaTarget(land|myhand) moveto(mybattlefield)!$ controller
+auto=choice name(Find Another Way) target(<upto:2>*[-instant;-sorcery]|mygraveyard) moveto(hand)
+text=Choose one - -- * Continue the Pilgrimage - Sacrifice a creature. If you do, draw a card, then you may put a creature card and/or a land card from your hand onto the battlefield. -- * Find Another Way - Return one or two target permanent cards from your graveyard to your hand.
+mana={3}{G}
+type=Sorcery
+[/card]
+[card]
+name=Aerith, Last Ancient
+abilities=lifelink
+auto=@each my end restriction{compare(lifegain)~morethan~0,compare(lifegain)~lessthan~7}:name(Return to hand) target(creature|mygraveyard) moveto(hand)
+auto=@each my end restriction{compare(lifegain)~morethan~6}:name(Return to battlefield) target(creature|mygraveyard) moveto(mybattlefield)
+text=Lifelink -- Raise - At the beginning of your end step, if you gained life this turn, return target creature card from your graveyard to your hand. If you gained 7 or more life this turn, return that card to the battlefield instead.
+mana={2}{G}{W}
+type=Legendary Creature
+subtype=Human Cleric Druid
+power=3
+toughness=5
+[/card]
+[card]
+name=Ardbert, Warrior of Darkness
+auto=@movedTo(*[white]|mystack):all(creature[legendary]|mybattlefield) transforms((,newability[counter(1/1)],vigilance)) ueot
+auto=@movedTo(*[black]|mystack):all(creature[legendary]|mybattlefield) transforms((,newability[counter(1/1)],menace)) ueot
+text=Whenever you cast a white spell, put a +1/+1 counter on each legendary creature you control. They gain vigilance until end of turn. -- Whenever you cast a black spell, put a +1/+1 counter on each legendary creature you control. They gain menace until end of turn.
+mana={1}{W}{B}
+type=Legendary Creature
+subtype=Spirit Warrior
+power=2
+toughness=2
+[/card]
+[card]
+name=Barret, Avalanche Leader
+abilities=reach
+auto=@movedTo(*[equipment]|mybattlefield):token(Rebel,Creature Rebel,2/2,red)
+auto=@each my combatbegins restriction{type(*[equipment]|mybattlefield)~morethan~0}:name(Attach an Equipment) target(creature[rebel]|mybattlefield) transforms((,newability[may name(Attach an Equipment) target(equipment|mybattlefield) newhook])) oneshot
+text=Reach -- Avalanche! - Whenever an Equipment you control enters, create a 2/2 red Rebel creature token. -- At the beginning of combat on your turn, attach up to one target Equipment you control to target Rebel you control.
+mana={2}{R}{G}
+type=Legendary Creature
+subtype=Human Rebel
+power=4
+toughness=4
+[/card]
+[card]
+name=Edgar, Master Machinist
+auto={0}:name(Cast an artifact) target(artifact|mygraveyard) transforms((,newability[canPlayFromGraveyard])) ueot limit:1 asSorcery
+auto=@movedTo(*[artifact]|mystack) from(mygraveyard):transforms((,newability[@movedTo(artifact|mybattlefield) from(mystack) turnlimited:all(trigger[to]) tap(noevent)])) ueot
+auto=_ATTACKING_convertedcost:highest:artifact:mybattlefield/0 ueot
+text=Once during each of your turns, you may cast an artifact spell from your graveyard. If you cast a spell this way, that artifact enters tapped. -- Tools - Whenever Edgar attacks, it gets +X/+0 until end of turn, where X is the greatest mana value among artifacts you control.
+mana={2}{R}{W}
+type=Legendary Creature
+subtype=Human Artificer Noble
+power=2
+toughness=4
+[/card]
+[card]
+name=Estinien Varlineau
+auto=@movedTo(*[-creature]|mystack):counter(1/1) && flying ueot
+auto=@combatdamaged(player) from(this):becomes(EstinienHit) ueot
+auto=@combatdamaged(player) from(other dragon|mybattlefield):becomes(EstinienHit) ueot
+auto=@each my secondmain restriction{type(*[EstinienHit]|mybattlefield)~morethan~0}:draw:1 controller && life:-1 controller
+text=Whenever you cast a noncreature spell, put a +1/+1 counter on Estinien Varlineau. It gains flying until end of turn. -- At the beginning of your second main phase, you draw X cards and lose X life, where X is the number of your opponents who were dealt combat damage by Estinien Varlineau or a Dragon this turn.
+mana={2}{W}{B}
+type=Legendary Creature
+subtype=Elf Warrior
+power=3
+toughness=3
+[/card]
+[card]
+name=Krile Baldesion
+abilities=lifelink
+auto=@movedTo(*[-creature]|mystack) turnlimited:all(trigger[to]) transforms((,newability[may name(Return a creature card) target(creature[manacost=manacost]|mygraveyard) moveto(hand)])) oneshot
+text=Lifelink -- Trace Aether - Whenever you cast a noncreature spell, you may return target creature card with mana value equal to that spell's mana value from your graveyard to your hand. Do this only once each turn.
+mana={W}{U}
+type=Legendary Creature
+subtype=Dwarf Wizard
+power=2
+toughness=1
+[/card]
+[card]
+name=Lyse Hext
+abilities=prowess
+auto=lord(*[-creature]|mycastingzone) altercost(colorless,-1)
+auto=if thisturn(*[-creature]|mystack)~morethan~1 then double strike ueot
+#The spell being cast is not counted yet when the trigger is checked: one before it makes two.
+auto=@movedTo(*[-creature]|mystack) restriction{thisturn(*[-creature]|mystack)~morethan~0}:double strike ueot
+text=Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.) -- Noncreature spells you cast cost {1} less to cast. -- As long as you've cast two or more noncreature spells this turn, Lyse Hext has double strike.
+mana={1}{W}{U}
+type=Legendary Creature
+subtype=Human Rebel Monk
+power=2
+toughness=2
+[/card]
+[card]
+name=Papalymo Totolymo
+auto=@movedTo(*[-creature]|mystack):damage:1 opponent && life:1 controller
+auto={4}{T}{S}:name(Opponent sacrifices) if compare(oplifelost)~morethan~0 then ability$!name(Sacrifice a creature) sacrifice notaTarget(creature[power=power:highest:creature:myBattlefield]|mybattlefield)!$ opponent
+text=Whenever you cast a noncreature spell, Papalymo Totolymo deals 1 damage to each opponent and you gain 1 life. -- {4}, {T}, Sacrifice Papalymo Totolymo: Each opponent who lost life this turn sacrifices a creature with the greatest power among creatures they control.
+mana={W}{B}
+type=Legendary Creature
+subtype=Dwarf Wizard
+power=1
+toughness=2
+[/card]
+[card]
+name=Red XIII, Proud Warrior
+abilities=vigilance,trample
+auto=lord(other creature[modified]|mybattlefield) vigilance
+auto=lord(other creature[modified]|mybattlefield) trample
+auto=name(Return Aura or Equipment) target(*[aura;equipment]|mygraveyard) moveto(hand)
+text=Vigilance, trample -- Other modified creatures you control have vigilance and trample. (Equipment, Auras you control, and counters are modifications.) -- Cosmo Memory - When Red XIII enters, return target Aura or Equipment card from your graveyard to your hand.
+mana={1}{R}{G}
+type=Legendary Creature
+subtype=Beast Warrior
+power=3
+toughness=3
+[/card]
+[card]
+name=Sephiroth, Fallen Hero
+auto=_ATTACKING_transforms((,newability[may name(Put a cell counter) target(creature) counter(0/0.1.Cell)],newability[lord(creature[modified]|mybattlefield) transforms((,setpower=7,settoughness=5))])) ueot
+autograveyard={3}{S(creature[modified]|mybattlefield)}:name(The Reunion) moveto(mybattlefield) and!( tap(noevent) )!
+text=Jenova Cells - Whenever Sephiroth attacks, you may put a cell counter on target creature. Until end of turn, each modified creature you control has base power and toughness 7/5. (Equipment, Auras you control, and counters are modifications.) -- The Reunion - {3}, Sacrifice a modified creature: Return this card from your graveyard to the battlefield tapped.
+mana={3}{R}{W}
+type=Legendary Creature
+subtype=Human Avatar Soldier
+power=7
+toughness=5
+[/card]
+[card]
+name=Setzer, Wandering Gambler
+auto=token(The Blackjack,Legendary Artifact Vehicle,3/3,flying) and!( transforms((,newability[_CREW2_])) forever )!
+auto=@combatdamaged(player) from(*[vehicle]|mybattlefield):flipacoin winability donothing winabilityend loseability donothing loseabilityend flipend
+auto=@coinflipped(*|battlefield) result(won) from(controller):_TREASURE_*2 and!( tap(noevent) )!
+text=When Setzer enters, create The Blackjack, a legendary 3/3 colorless Vehicle artifact token with flying and crew 2. -- Whenever a Vehicle you control deals combat damage to a player, flip a coin. -- Whenever you win a coin flip, create two tapped Treasure tokens.
+mana={1}{B}{R}
+type=Legendary Creature
+subtype=Human Rogue Pilot
+power=2
+toughness=2
+[/card]
+[card]
+name=Wakka, Devoted Guardian
+abilities=reach,trample
+auto=@combatdamaged(player) from(this):counter(1/1)
+auto=@combatdamaged(player) from(this) restriction{type(artifact|opponentbattlefield)~morethan~0}:may name(Destroy an artifact) target(artifact|opponentbattlefield) destroy
+auto=@totalcounteradded(any) from(this):becomes(WakkaCounted) ueot
+auto=@each my end:if this(cantargetcard(*[WakkaCounted])) then all(other creature|mybattlefield) counter(1/1)
+text=Reach, trample -- Whenever Wakka deals combat damage to a player, destroy up to one target artifact that player controls and put a +1/+1 counter on Wakka. -- Blitzball Captain - At the beginning of your end step, if a counter was put on Wakka this turn, put a +1/+1 counter on each other creature you control.
+mana={2}{G}{W}
+type=Legendary Creature
+subtype=Human Warrior
+power=4
+toughness=4
+[/card]
+[card]
+name=Wrecking Ball Arm
+auto=teach(creature) transforms((,setpower=7,settoughness=7))
+auto=teach(creature) transforms((,newability[cantbeblockedby(creature[power<=2])]))
+auto=name(Equip legendary) {3}:rehook target(creature[legendary]|mybattlefield) asSorcery
+auto={7}:equip
+text=Equipped creature has base power and toughness 7/7 and can't be blocked by creatures with power 2 or less. -- Equip legendary creature {3} -- Equip {7}
+mana={2}
+type=Legendary Artifact
+subtype=Equipment
+[/card]
+[card]
+name=Archfiend of Depravity
+abilities=flying
+auto=@each opponent end restriction{type(creature|opponentbattlefield)~morethan~2}:ability$!name(Sacrifice all but two) sacrifice notaTarget(<type:creature:mybattlefieldminus2minusend>creature|mybattlefield)!$ opponent
+text=Flying -- At the beginning of each opponent's end step, that player chooses up to two creatures they control, then sacrifices the rest.
+mana={3}{B}{B}
+type=Creature
+subtype=Demon
+power=5
+toughness=4
+[/card]
+[card]
+name=Conqueror's Flail
+auto=teach(creature) transforms((,newability[aslongas(*[white]|myBattlefield) 1/1],newability[aslongas(*[blue]|myBattlefield) 1/1],newability[aslongas(*[black]|myBattlefield) 1/1],newability[aslongas(*[red]|myBattlefield) 1/1],newability[aslongas(*[green]|myBattlefield) 1/1]))
+auto=teach(creature) transforms((,newability[this(variable{controllerturn}>0) maxCast(*)0 opponent]))
+auto={2}:equip
+text=Equipped creature gets +1/+1 for each color among permanents you control. -- As long as this Equipment is attached to a creature, your opponents can't cast spells during your turn. -- Equip {2}
+mana={2}
+type=Artifact
+subtype=Equipment
+[/card]
+[card]
+name=The Destined White Mage
+abilities=lifelink
+auto={W}{T}:target(other creature|mybattlefield) lifelink ueot
+auto=@lifeof(player) from(*[-lifefaker]|*):ability$!name(Put counters) if compare(calculateparty)~equalto~4 then target(creature|mybattlefield) counter(1/1,3) else target(creature|mybattlefield) counter(1/1)!$ controller
+text=Lifelink -- {W}, {T}: Another target creature you control gains lifelink until end of turn. -- Whenever you gain life, put a +1/+1 counter on target creature you control. If you have a full party, put three +1/+1 counters on that creature instead.
+mana={2}{W}
+type=Legendary Creature
+subtype=Human Cleric
+power=2
+toughness=3
+[/card]
+[card]
+name=The Destined Warrior
+abilities=first strike,vigilance,menace
+auto=lord(*[cleric;rogue;warrior;wizard]|mycastingzone) altercost(colorless,-1)
+auto=@each my combatbegins:if compare(calculateparty)~equalto~4 then all(creature|mybattlefield) 3/0 ueot else all(creature|mybattlefield) 1/0 ueot
+text=First strike, vigilance, menace -- Cleric, Rogue, Warrior, and Wizard spells you cast cost {1} less to cast. -- At the beginning of combat on your turn, creatures you control get +1/+0 until end of turn. If you have a full party, creatures you control get +3/+0 until end of turn instead.
+mana={1}{W}{U}{B}
+type=Legendary Creature
+subtype=Human Warrior
+power=3
+toughness=3
+[/card]
+[card]
+name=The Destined Thief
+abilities=unblockable
+auto={U}{T}:target(other creature|mybattlefield) unblockable ueot
+auto=@each combatdamage restriction{opponentdamagedbycombat,myturnonly}:if compare(calculateparty)~equalto~4 then draw:3 controller else ability$!draw:1 controller && transforms((,newability[name(Discard a card) reject notaTarget(*|myhand)])) oneshot!$ controller
+text=The Destined Thief can't be blocked. -- {U}, {T}: Another target creature you control can't be blocked this turn. -- Whenever one or more creatures you control deal combat damage to one or more players, draw a card, then discard a card. If you have a full party, instead draw three cards.
+mana={2}{U}
+type=Legendary Creature
+subtype=Human Rogue
+power=2
+toughness=2
+[/card]
+[card]
+name=The Destined Black Mage
+abilities=deathtouch
+auto={B}{T}:target(other creature|mybattlefield) deathtouch ueot
+auto=@movedTo(*[-creature]|mystack):if compare(calculateparty)~equalto~4 then damage:3 opponent else damage:1 opponent
+text=Deathtouch -- {B}, {T}: Another target creature you control gains deathtouch until end of turn. -- Whenever you cast a noncreature spell, The Destined Black Mage deals 1 damage to each opponent. If you have a full party, it deals 3 damage to each opponent instead.
+mana={2}{B}
+type=Legendary Creature
+subtype=Human Wizard
+power=3
+toughness=2
+[/card]
+[card]
+name=Rinoa, Angel Wing
+auto=@each my combatbegins:all(creature[flying]|mybattlefield) transforms((,newability[1/1],vigilance)) ueot
+auto=@movedto(graveyard) from(creature[attacking]|mybattlefield) turnlimited:may name(Return it tapped) all(trigger[to]) moveto(ownerbattlefield) and!( transforms((,newability[tap(noevent)],newability[counter(0/0.1.Flying)],newability[this(counter{0/0.1.Flying}>=1) flying])) forever )!
+text=At the beginning of combat on your turn, creatures you control with flying get +1/+1 and gain vigilance until end of turn. -- Whenever one or more attacking creatures you control die, you may return one of them to the battlefield tapped under its owner's control with a flying counter on it. Do this only once each turn.
+mana={2}{W}
+type=Legendary Creature
+subtype=Human Rebel Warlock
+power=2
+toughness=4
+[/card]
+[card]
+name=Fated Clash
+abilities=altflash
+other={3}{W}{W} name(Cast in combat)
+otherrestriction=type(creature[blocking]|battlefield)~morethan~0
+auto=name(Your creature) target(creature|mybattlefield) transforms((,newability[indestructible ueot],newability[name(Their creature) target(creature|opponentbattlefield) transforms((,newability[indestructible ueot],newability[destroy all(creature)])) oneshot])) oneshot
+text=You may cast this spell as though it had flash if a creature is attacking and a creature is blocking. -- Target creature you control and target creature an opponent controls each gain indestructible until end of turn. Then destroy all creatures.
+mana={3}{W}{W}
+type=Sorcery
+[/card]
+[card]
+name=Mega Flare
+kicker={3}{R}{R}
+auto=kicker token(Dragon,Creature Dragon,6/6,red,flying)
+auto=if type(creature|opponentbattlefield)~morethan~0 then may name(Damage a creature) target(creature|opponentbattlefield) damage:power:highest:creature:mybattlefield
+text=Kicker {3}{R}{R} -- If this spell was kicked, create a 6/6 red Dragon creature token with flying. -- For each opponent, choose up to one target creature that player controls. Mega Flare deals damage equal to the greatest power among creatures you control to each of the chosen creatures.
+mana={2}{R}
+type=Sorcery
+[/card]
+[card]
+name=Vivi's Persistence
+auto=token(Wizard,creature wizard,0/1,black) and!( transforms((,newability[@movedTo(*[-creature]|mystack):damage:1 all(opponent)])) forever )!
+autograveyard=@movedTo(creature[iscommander]|mybattlefield):pay({2}) moveto(hand)
+autograveyard=@combat(attacking) source(creature[iscommander]|mybattlefield):pay({2}) moveto(hand)
+text=Create a 0/1 black Wizard creature token with "Whenever you cast a noncreature spell, this token deals 1 damage to each opponent." -- Whenever your commander enters or attacks, you may pay {2}. If you do, return this card from your graveyard to your hand.
+mana={1}{R}
+type=Instant
+[/card]
+[card]
+name=Search for Dagger
+auto=@movedTo(creature[iscommander]|mybattlefield):name(Look at six) reveal:6 optionone name(Take a legendary creature) target(<upto:1>creature[legendary]|reveal) moveto(hand) optiononeend optiontwo name(Put on bottom) all(*|reveal) bottomoflibrary optiontwoend revealend
+auto=@combat(attacking) source(creature[iscommander]|mybattlefield):name(Look at six) reveal:6 optionone name(Take a legendary creature) target(<upto:1>creature[legendary]|reveal) moveto(hand) optiononeend optiontwo name(Put on bottom) all(*|reveal) bottomoflibrary optiontwoend revealend
+text=Whenever your commander enters or attacks, look at the top six cards of your library. You may reveal a legendary creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.
+mana={1}{W}
+type=Enchantment
+[/card]
+[card]
+name=Chocobo Camp
+auto=if type(creature[legendary]|mybattlefield)~equalto~0 then tap(noevent)
+auto={T}:add{G}
+auto=@tappedformana(this):transforms((,newability[@movedTo(creature[bird]|mybattlefield) from(mystack) turnlimited:all(trigger[to]) counter(1/1)])) ueot
+auto={2}{G}{G}{T}:token(Bird,Creature Bird,2/2,green) and!( transforms((,newability[_LANDFALL_1/0 ueot])) forever )!
+text=This land enters tapped unless you control a legendary creature. -- {T}: Add {G}. When you next cast a Bird creature spell this turn, it enters with an additional +1/+1 counter on it. -- {2}{G}{G}, {T}: Create a 2/2 green Bird creature token with "Whenever a land you control enters, this token gets +1/+0 until end of turn."
+type=Land
+[/card]
+[card]
+name=Warrior's Resolve
+auto=lord(creature|mybattlefield) transforms((,training,newability[_TRAINING_]))
+auto=@combat(attacking) source(creature|mybattlefield):all(trigger[to]) becomes(ResolveAttacked) ueot
+auto=@each my end:if type(creature[ResolveAttacked][counter{1/1}]|mybattlefield)~morethan~0 then draw:1 controller
+text=Creatures you control have training. (Whenever a creature you control attacks with another creature with greater power, put a +1/+1 counter on the creature with lesser power.) -- At the beginning of your end step, if you control a creature with a +1/+1 counter on it that attacked this turn, draw a card.
+mana={2}{W}
+type=Enchantment
+[/card]
+[card]
+name=Y'shtola, Night's Blessed
+abilities=vigilance
+auto=@each end restriction{compare(lifelost)~morethan~3}:draw:1 controller
+auto=@each end restriction{compare(lifelost)~lessthan~4,compare(oplifelost)~morethan~3}:draw:1 controller
+auto=@movedTo(*[-creature;manacost>=3]|mystack):damage:2 opponent && life:2 controller
+text=Vigilance -- At the beginning of each end step, if a player lost 4 or more life this turn, you draw a card. -- Whenever you cast a noncreature spell with mana value 3 or greater, Y'shtola deals 2 damage to each opponent and you gain 2 life.
+mana={1}{W}{U}{B}
+type=Legendary Creature
+subtype=Cat Warlock
+power=2
+toughness=4
+[/card]
+[card]
+name=Cloud, Ex-SOLDIER
+abilities=haste
+auto=if type(equipment|mybattlefield)~morethan~0 then may name(Attach an Equipment) target(equipment|mybattlefield) newhook
+auto=_ATTACKING_draw:type:creature[geared&attacking]:mybattlefield controller && if compare(power)~morethan~6 then _TREASURE_*2
+text=Haste -- When Cloud enters, attach up to one target Equipment you control to it. -- Whenever Cloud attacks, draw a card for each equipped attacking creature you control. Then if Cloud has power 7 or greater, create two Treasure tokens.
+mana={2}{R}{G}{W}
+type=Legendary Creature
+subtype=Human Soldier Mercenary
+power=4
+toughness=4
+[/card]
+[card]
+name=Terra, Herald of Hope
+auto=@each my combatbegins:deplete:2 controller && transforms((,flying)) ueot
+auto=@combatdamaged(player) from(this):pay({2}) name(Return a creature tapped) name(Return a creature tapped) target(creature[power<=3]|mygraveyard) moveto(mybattlefield) and!( tap(noevent) )!
+text=Trance - At the beginning of combat on your turn, mill two cards. Terra gains flying until end of turn. -- Whenever Terra deals combat damage to a player, you may pay {2}. When you do, return target creature card with power 3 or less from your graveyard to the battlefield tapped.
+mana={R}{W}{B}
+type=Legendary Creature
+subtype=Human Wizard Warrior
+power=3
+toughness=3
+[/card]
+[card]
+name=Tifa, Martial Artist
+auto=_ATTACKING_1/1 ueot
+auto=@combatdamaged(player) from(creature[power>=7]|mybattlefield) turnlimited:untap all(creature|mybattlefield) && nextphasealter(add,combatphases,controller,after<combatends>)
+text=Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.) -- Whenever one or more creatures you control with power 7 or greater deal combat damage to a player, untap all creatures you control. If it's the first combat phase of your turn, there is an additional combat phase after this phase.
+mana={1}{R}{G}{W}
+type=Legendary Creature
+subtype=Human Monk
+power=4
+toughness=4
+[/card]
+[card]
+name=Snort
+auto=may name(Discard hand and draw five) reject all(*|myhand) && draw:5 controller
+auto=ability$!may name(Discard hand and draw five) reject all(*|myhand) && draw:5 controller && damage:5 controller!$ opponent
+flashback={5}{R}
+text=Each player may discard their hand and draw five cards. Then Snort deals 5 damage to each opponent who discarded their hand this way. -- Flashback {5}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
+mana={3}{R}
+type=Sorcery
+[/card]
+[card]
+name=Lulu, Stern Guardian
+auto=@each opponent blockers restriction{type(creature[attacking]|opponentbattlefield)~morethan~0}:name(Stun an attacker) target(creature[attacking]|opponentbattlefield) counter(0/0,1,Stun)
+auto={3}{U}:_PROLIFERATE_
+text=Whenever an opponent attacks you, choose target creature attacking you. Put a stun counter on that creature. -- {3}{U}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)
+mana={2}{U}
+type=Legendary Creature
+subtype=Human Wizard
+power=2
+toughness=3
+[/card]
+[card]
+name=Rejoin the Fight
+auto=deplete:3 controller
+auto=ability$!name(Choose a creature card) notaTarget(creature|opponentgraveyard) moveto(opponentbattlefield)!$ opponent
+text=Mill three cards. Then starting with the next opponent in turn order, each opponent chooses a creature card in your graveyard that hasn't been chosen. Return each card chosen this way to the battlefield under your control.
+mana={5}{B}
+type=Sorcery
+[/card]
+[card]
+name=Brilliant Wings
+abilities=flash
+target=creature|mybattlefield
+auto=teach(creature) flying
+auto=teach(creature) hexproof
+auto=@movedTo(creature|mybattlefield):pay({1}) name(Attach to it) name(Attach to it) target(creature[fresh]|mybattlefield) rehook
+text=Flash -- Enchant creature you control -- Enchanted creature has flying and hexproof. -- Whenever a creature you control enters, you may pay {1}. If you do, attach this Aura to that creature.
+mana={1}{W}
+type=Enchantment
+subtype=Aura
 [/card]

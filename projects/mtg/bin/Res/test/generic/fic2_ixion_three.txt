@@ -1,0 +1,37 @@
+#Chapter III: again two counters and 2 life, then it is sacrificed and Hill Giant returns.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713907
+inplay:Grizzly Bears
+life:20
+library:Island,Forest
+manapool:{2}{W}
+[PLAYER2]
+inplay:Hill Giant
+library:Swamp,Plains
+[DO]
+713907
+Hill Giant
+eot
+eot
+goto firstmain
+713907
+Grizzly Bears
+eot
+eot
+goto firstmain
+713907
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:713907
+pt:Grizzly Bears=4/4
+life:24
+hand:*,*
+[PLAYER2]
+inplay:Hill Giant
+hand:*,*
+[END]

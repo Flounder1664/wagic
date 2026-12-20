@@ -1,0 +1,20 @@
+#Dovescape (older card, broken by the single & split): the spell is countered and makes one Bird per mana.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Dovescape
+hand:Shock
+manapool:{R}
+[PLAYER2]
+life:20
+[DO]
+Shock
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Dovescape,*
+graveyard:Shock
+[PLAYER2]
+life:20
+[END]

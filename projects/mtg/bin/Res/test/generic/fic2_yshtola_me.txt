@@ -1,0 +1,26 @@
+#I lost 4 (damaged myself): a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713877
+hand:Lightning Bolt,Shock
+library:Island
+manapool:{R}{R}
+life:20
+[PLAYER2]
+[DO]
+Lightning Bolt
+p1
+Shock
+p1
+goto end
+next
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:713877
+graveyard:Lightning Bolt,Shock
+hand:Island
+life:15
+[PLAYER2]
+[END]

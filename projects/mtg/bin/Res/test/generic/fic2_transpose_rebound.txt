@@ -1,0 +1,31 @@
+#The rebound cast makes no second Wizard, but the first one deals 1.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713889,Forest
+library:Plains,Swamp,Island
+life:20
+manapool:{2}{B}
+[PLAYER2]
+life:20
+library:Mountain
+[DO]
+713889
+Forest
+eot
+eot
+goto upkeep
+choice 0
+Swamp
+[ASSERT]
+UPKEEP
+[PLAYER1]
+hand:Island
+graveyard:Forest,713889,Swamp
+inplay:*
+library:Plains
+life:18
+[PLAYER2]
+life:19
+hand:Mountain
+[END]

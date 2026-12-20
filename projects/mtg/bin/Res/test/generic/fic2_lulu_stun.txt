@@ -1,0 +1,24 @@
+#The opponent attacks: the attacker gets a stun counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713940
+[PLAYER2]
+inplay:Hill Giant
+library:Island,Mountain
+[DO]
+eot
+goto attackers
+Hill Giant
+goto blockers
+Hill Giant
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:713940
+[PLAYER2]
+inplay:Hill Giant
+counter:Hill Giant=Stun:1
+hand:Mountain
+library:Island
+[END]

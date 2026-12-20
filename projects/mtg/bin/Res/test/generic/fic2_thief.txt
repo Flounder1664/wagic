@@ -1,0 +1,28 @@
+#Connects past Hill Giant: draw one, discard one.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713896
+hand:Forest
+library:Island
+[PLAYER2]
+life:20
+inplay:Hill Giant
+[DO]
+goto attackers
+713896
+goto blockers
+Hill Giant
+next
+next
+Forest
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:713896
+hand:Island
+graveyard:Forest
+[PLAYER2]
+life:18
+inplay:Hill Giant
+[END]

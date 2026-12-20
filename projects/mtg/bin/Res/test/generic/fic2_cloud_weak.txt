@@ -1,0 +1,24 @@
+#6/6: the card, no Treasure.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713979
+inplay:Vulshok Morningstar
+library:Island
+manapool:{2}{R}{G}{W}
+[PLAYER2]
+[DO]
+713979
+choice 0
+Vulshok Morningstar
+goto attackers
+713979
+goto blockers
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:713979,Vulshok Morningstar
+pt:713979=6/6
+hand:Island
+[PLAYER2]
+[END]

@@ -1,0 +1,20 @@
+#A Wizard that deals 1 when I cast a noncreature spell.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713881,Mox Ruby
+manapool:{1}{R}
+[PLAYER2]
+life:20
+[DO]
+713881
+Mox Ruby
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Mox Ruby,*
+pt:Wizard=0/1
+graveyard:713881
+[PLAYER2]
+life:19
+[END]

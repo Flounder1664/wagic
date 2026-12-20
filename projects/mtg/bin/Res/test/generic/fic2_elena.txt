@@ -1,0 +1,23 @@
+#Returns a historic card, not Grizzly Bears; casting an artifact adds a counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713970,Ornithopter
+graveyard:Grizzly Bears,Mox Ruby
+manapool:{2}{W}
+[PLAYER2]
+[DO]
+713970
+Grizzly Bears
+Mox Ruby
+Ornithopter
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713970,Ornithopter
+hand:Mox Ruby
+graveyard:Grizzly Bears
+pt:713970=2/5
+manapool:{0}
+[PLAYER2]
+[END]

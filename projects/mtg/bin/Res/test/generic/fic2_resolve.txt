@@ -1,0 +1,24 @@
+#Grizzly Bears train with Hill Giant; a card at the end step.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713879,Grizzly Bears,Hill Giant
+library:Island
+[PLAYER2]
+life:20
+[DO]
+goto attackers
+Grizzly Bears
+Hill Giant
+goto end
+next
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:713879,Grizzly Bears,Hill Giant
+pt:Grizzly Bears=3/3
+pt:Hill Giant=3/3
+hand:Island
+[PLAYER2]
+life:14
+[END]

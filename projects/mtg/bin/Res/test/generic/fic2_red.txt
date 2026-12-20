@@ -1,0 +1,27 @@
+#Returns an Equipment; the creature with a counter has vigilance and trample.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713927,Battlegrowth
+inplay:Grizzly Bears,Hill Giant
+graveyard:Vulshok Morningstar,Shock
+manapool:{1}{R}{G}{G}
+[PLAYER2]
+[DO]
+713927
+Shock
+Vulshok Morningstar
+Battlegrowth
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713927,Grizzly Bears,Hill Giant
+hand:Vulshok Morningstar
+graveyard:Shock,Battlegrowth
+type:Grizzly Bears=vigilance
+type:Grizzly Bears=trample
+type:Hill Giant=-trample
+type:Hill Giant=-vigilance
+[PLAYER2]
+[END]

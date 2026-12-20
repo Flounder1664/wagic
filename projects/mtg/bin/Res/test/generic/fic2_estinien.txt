@@ -1,0 +1,26 @@
+#A noncreature spell: 4/4; after it connects, a card and 1 life.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713966
+hand:Mox Ruby
+library:Island
+life:20
+[PLAYER2]
+life:20
+[DO]
+Mox Ruby
+goto attackers
+713966
+goto secondmain
+next
+[ASSERT]
+ENDOFTURN
+[PLAYER1]
+inplay:713966,Mox Ruby
+hand:Island
+life:19
+pt:713966=4/4
+[PLAYER2]
+life:16
+[END]

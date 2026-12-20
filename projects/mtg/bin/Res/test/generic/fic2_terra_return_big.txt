@@ -1,0 +1,26 @@
+#Twin: a power 6 creature cannot be returned.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713899,Swamp,Mountain
+graveyard:Craw Wurm
+library:Forest,Plains
+[PLAYER2]
+life:20
+[DO]
+goto attackers
+713899
+next
+next
+Swamp
+Mountain
+choice 0
+Craw Wurm
+[ASSERT]
+COMBATDAMAGE
+[PLAYER1]
+inplay:713899,Swamp,Mountain
+graveyard:Craw Wurm,Forest,Plains
+[PLAYER2]
+life:17
+[END]

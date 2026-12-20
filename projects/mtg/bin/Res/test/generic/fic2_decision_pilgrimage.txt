@@ -1,0 +1,24 @@
+#Sacrifice, draw, then a creature and a land from hand.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:713875,Craw Wurm
+inplay:Grizzly Bears
+library:Island
+manapool:{3}{G}
+[PLAYER2]
+[DO]
+713875
+choice 0
+Grizzly Bears
+choice 0
+Craw Wurm
+choice 0
+Island
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:713875,Grizzly Bears
+inplay:Craw Wurm,Island
+[PLAYER2]
+[END]

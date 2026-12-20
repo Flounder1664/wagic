@@ -1,0 +1,23 @@
+#Moved to Hill Giant: 4/3, and Grizzly Bears are 2/2 again.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Knife,Grizzly Bears,Hill Giant
+manapool:{4}
+[PLAYER2]
+[DO]
+Knife
+choice 1
+Grizzly Bears
+Knife
+choice 1
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Knife,Grizzly Bears,Hill Giant
+pt:Grizzly Bears=2/2
+pt:Hill Giant=4/3
+type:Grizzly Bears=-first strike
+[PLAYER2]
+[END]

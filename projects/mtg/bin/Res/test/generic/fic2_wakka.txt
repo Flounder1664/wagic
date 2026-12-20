@@ -1,0 +1,28 @@
+#Connects: a counter, the artifact is destroyed, and at the end step Grizzly Bears get one.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:713880,Grizzly Bears
+[PLAYER2]
+life:20
+inplay:Mox Ruby
+[DO]
+goto attackers
+713880
+next
+next
+next
+choice 0
+Mox Ruby
+goto end
+next
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:713880,Grizzly Bears
+pt:713880=5/5
+pt:Grizzly Bears=3/3
+[PLAYER2]
+life:16
+graveyard:Mox Ruby
+[END]
