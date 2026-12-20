@@ -165030,7 +165030,7 @@ toughness=2
 [/card]
 [card]
 name=Goblin Negotiation
-#VERIFIED IN GAME 2026-12-13 (John, scenario queue): X prompt, target list and excess-damage Goblin; token picture failed and was fixed, retest queued.
+#VERIFIED IN GAME 2026-12-13 (John, scenario queue): X prompt, target list and excess-damage Goblin; token picture confirmed 2026-12-20.
 autostack=emblem transforms((,newability[@damaged(creature|battlefield) from(sorcery[Goblin Negotiation]|*) once:name(Create Goblins) create(Goblin:Creature Goblin:1/1:red:tnum.=679165)*excessdamage])) ueot
 auto=damage:X target(creature)
 text=Goblin Negotiation deals X damage to target creature. Create a number of 1/1 red Goblin creature tokens equal to the amount of excess damage dealt to that creature this way.
@@ -165103,6 +165103,7 @@ type=Sorcery
 [/card]
 [card]
 name=Plunge into Winter
+#VERIFIED IN GAME 2026-12-20 (John, scenario queue): tap target, scry 1 keeping a card on top, draw; also cast with no targets.
 target=<upto:1>creature
 auto=tap
 auto=name(Scry 1 and draw) scry:1 scrycore delayed dontshow draw:1 controller scrycoreend scryend
@@ -165201,6 +165202,7 @@ toughness=4
 [/card]
 [card]
 name=Rosecot Knight
+#VERIFIED IN GAME 2026-12-20 (John, scenario queue): declining the reveal gives the +1/+1 counter.
 abilities=vigilance
 auto=name(Look top 6 cards) reveal:6 optionone name(Reveal an artifact or enchantment) target(<upto:1>*[artifact;enchantment]|reveal) bottomoflibrary and!( becomes(tobecast) ueot )! optiononeend optiontwo name(Put the rest on the bottom) all(*|reveal) bottomoflibrary optiontwoend afterrevealed if type(tobecast|mylibrary)~equalto~0 then counter(1/1) else all(tobecast|mylibrary) moveto(hand) afterrevealedend revealend
 text=Vigilance -- When this creature enters, look at the top six cards of your library. You may reveal an artifact or enchantment card from among them and put it into your hand. Put the rest on the bottom of your library in a random order. If you didn't put a card into your hand this way, put a +1/+1 counter on this creature.
@@ -165222,6 +165224,7 @@ type=Instant
 [/card]
 [card]
 name=Malevolent Witchkite
+#VERIFIED IN GAME 2026-12-20 (John, scenario queue): sacrificing only tokens, draws that many.
 abilities=flying
 auto=may name(Sacrifice artifacts, enchantments, tokens) notaTarget(<anyamount>*[artifact;enchantment],*[token]|mybattlefield) sacrifice && draw:1 controller
 text=Flying -- When this creature enters, sacrifice any number of artifacts, enchantments, and/or tokens, then draw that many cards.
