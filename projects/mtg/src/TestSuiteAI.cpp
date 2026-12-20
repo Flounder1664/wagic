@@ -1900,15 +1900,23 @@ void TestSuiteGame::initGame()
     //this turn (Kinbinding, Thoughtweft Charge), and nothing it moved left or descended.
     for (int i = 0; i < 2; i++)
         for (size_t c = 0; c < initState.players[i]->commanders.size(); c++)
-            for (size_t k = 0; k < observer->players[i]->game->inPlay->cards.size(); k++)
-            {
-                MTGCardInstance * card = observer->players[i]->game->inPlay->cards[k];
-                if (specMatches(card, initState.players[i]->commanders[c]))
+        {
+            //The battlefield first, then the zones it can be cast from ("whenever your commander
+            //enters": Search for Dagger).
+            MTGPlayerCards * zones = observer->players[i]->game;
+            MTGGameZone * places[] = { zones->inPlay, zones->commandzone, zones->hand };
+            bool flagged = false;
+            for (int z = 0; z < 3 && !flagged; z++)
+                for (size_t k = 0; k < places[z]->cards.size() && !flagged; k++)
                 {
-                    card->isCommander = 1;
-                    break;
+                    MTGCardInstance * card = places[z]->cards[k];
+                    if (specMatches(card, initState.players[i]->commanders[c]))
+                    {
+                        card->isCommander = 1;
+                        flagged = true;
+                    }
                 }
-            }
+        }
     for (int i = 0; i < 2; i++)
         observer->players[i]->resetTurnHistory();
     //"opening": the hands above are the opening hands; the test's [DO] answers the menus

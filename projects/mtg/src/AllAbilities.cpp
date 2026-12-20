@@ -12494,6 +12494,20 @@ int AEquip::unequip()
     return 1;
 }
 
+//"this(...) teach(creature) 1/1", "thisforeach(...) teach(...)", "aslongas(...) teach(...)": a teach
+//line under a condition or a count. Like a bare teach line, the copy made when the equipment entered
+//the battlefield already follows it from creature to creature.
+static bool isConditionalTeach(MTGAbility * a)
+{
+    if (!a) return false;
+    if (dynamic_cast<ATeach *> (a)) return true;
+    if (AThis * t = dynamic_cast<AThis *> (a)) return isConditionalTeach(t->ability);
+    if (AThisForEach * t = dynamic_cast<AThisForEach *> (a)) return isConditionalTeach(t->ability);
+    if (AForeach * t = dynamic_cast<AForeach *> (a)) return isConditionalTeach(t->ability);
+    if (AAsLongAs * t = dynamic_cast<AAsLongAs *> (a)) return isConditionalTeach(t->ability);
+    return false;
+}
+
 int AEquip::equip(MTGCardInstance * equipped)
 {
     if(isReconfiguration && source->hasType(Subtypes::TYPE_CREATURE))
@@ -12509,6 +12523,8 @@ int AEquip::equip(MTGCardInstance * equipped)
         MTGAbility * a = currentAbilities[i];
         if (dynamic_cast<AEquip *> (a)) continue;
         if (dynamic_cast<ATeach *> (a)) continue;
+        //Adding it again gave the bonus twice (Knife: +2/+0 for its +1/+0).
+        if (isConditionalTeach(a)) continue;
         //The equipment's own activated abilities were added when it entered the battlefield. Adding
         //them again here put a second "Craft with artifact" in Dire Flail's menu once it was equipped
         //(John, 2026-09-15).

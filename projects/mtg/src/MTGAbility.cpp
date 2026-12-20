@@ -3433,28 +3433,28 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
     {
         SAFE_DELETE(tc);
         vector<string> multiEffects;
-        if (s.find("winability ") == string::npos && s.find("loseability ") == string::npos)
-            multiEffects = split(s,'&');
-        else
+        //Split only on "&&", never on a single "&": that one joins two conditions in a filter, and
+        //cutting there left "draw:type:creature[geared" and an unreadable "attacking]..." as two
+        //abilities (Cloud, Ex-SOLDIER). A "&&" inside a flip/roll branch does not split either
+        //(Winter Sky's won flip is "damage:1 all(creature) && damage:1 all(player)", one branch).
+        size_t start = 0;
+        while (found != string::npos)
         {
-            //Split only on the && outside a flip/roll branch (Winter Sky's won flip is
-            //"damage:1 all(creature) && damage:1 all(player)", one branch, not two abilities).
-            size_t start = 0;
-            while (found != string::npos)
-            {
-                multiEffects.push_back(s.substr(start, found - start));
-                start = found + 2;
-                found = findOutsideFlipBranch(s, "&&", start);
-            }
-            multiEffects.push_back(s.substr(start));
+            multiEffects.push_back(s.substr(start, found - start));
+            start = found + 2;
+            found = findOutsideFlipBranch(s, "&&", start);
         }
+        multiEffects.push_back(s.substr(start));
         MultiAbility * multi = NEW MultiAbility(observer, id, card, target, NULL);
         for(unsigned int i = 0;i < multiEffects.size();i++)
         {
             if(!multiEffects[i].empty())
             {
                 MTGAbility * addAbility = parseMagicLine(multiEffects[i], id, spell, card, activated);
-                multi->Add(addAbility);
+                //An unreadable part is left out: a NULL in the list crashed the first trigger that
+                //passed its target on to the parts.
+                if (addAbility)
+                    multi->Add(addAbility);
             }
         }
         multi->oneShot = 1;
@@ -7370,6 +7370,14 @@ int AbilityFactory::getAbilities(vector<MTGAbility *> * v, Spell * spell, MTGCar
             line = magicText;
             magicText = "";
         }
+        //Each line starts clean. A part lifted out of one line and not used up there (the inside of
+        //"emblem transforms((...)) uynt") stayed here, so the next line's own part was not lifted out
+        //and the parser read what was nested in it as the whole effect: chapter III of Summon:
+        //Yojimbo did nothing while chapter II, the same text, worked.
+        storedPayString.clear();
+        storedString.clear();
+        storedAbilityString.clear();
+        storedAndAbility.clear();
         MTGAbility * a = parseMagicLine(line, result, spell, card, false, false, dest);
         if (a)
         {

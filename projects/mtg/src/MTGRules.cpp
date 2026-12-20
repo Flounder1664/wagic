@@ -2788,6 +2788,29 @@ int MTGCombatTriggersRule::receiveEvent(WEvent *e)
                     card->notblocked = 0;
                 }
             }
+            //Combat is over: nothing is attacking or blocking any more (CR 511.3). The marks used to
+            //stay until the turn ended, so in an additional combat phase a creature that had attacked
+            //was still an attacker, and clicking it took it out of combat (Tifa, Martial Artist).
+            //didattacked is kept: "attacked this turn" needs it until the turn ends.
+            for (int i = 0; i < 2; i++)
+            {
+                MTGGameZone * field = game->players[i]->game->inPlay;
+                for (int j = field->nb_cards - 1; j >= 0; j--)
+                {
+                    MTGCardInstance * card = field->cards[j];
+                    if (!card)
+                        continue;
+                    if (card->isAttacker() || card->defenser || card->blockers.size())
+                    {
+                        int attackedThisTurn = card->didattacked;
+                        card->initAttackersDefensers();
+                        card->didattacked = attackedThisTurn;
+                    }
+                    card->isAttacking = NULL;
+                    card->willattackplayer = 0;
+                    card->willattackpw = 0;
+                }
+            }
         }
         //---------------
     }
