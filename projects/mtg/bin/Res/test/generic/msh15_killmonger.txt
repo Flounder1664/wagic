@@ -1,0 +1,25 @@
+#Sacrifice: destroys.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712127
+inplay:Grizzly Bears,Llanowar Elves
+manapool:{2}{B}{G}
+[PLAYER2]
+inplay:Forest,Sol Ring
+[DO]
+712127
+choice 0
+Grizzly Bears
+Forest
+Sol Ring
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712127,Llanowar Elves
+graveyard:Grizzly Bears
+pt:712127=3/3
+[PLAYER2]
+inplay:Forest
+graveyard:Sol Ring
+[END]

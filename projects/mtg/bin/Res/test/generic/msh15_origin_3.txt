@@ -1,0 +1,36 @@
+#III: counters.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712162
+inplay:Grizzly Bears
+library:Forest,Plains,Swamp,Island
+manapool:{1}{W}
+[PLAYER2]
+library:Plains,Forest
+inplay:Hill Giant
+[DO]
+712162
+choice 1
+Island
+Swamp
+eot
+eot
+goto firstmain
+choice 1
+eot
+eot
+goto firstmain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:712162
+pt:Grizzly Bears=3/3
+hand:*,*,*
+library:*
+[PLAYER2]
+hand:*,*
+inplay:Hill Giant
+pt:Hill Giant=3/3
+[END]

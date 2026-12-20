@@ -1,0 +1,33 @@
+#Paid {1}: cannot be blocked except by haste.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+inplay:Mountain,712200,Grizzly Bears
+manapool:{R}
+[PLAYER2]
+inplay:Wall of Wood,Elite Vanguard
+life:20
+[DO]
+Shock
+Elite Vanguard
+choice 0
+Mountain
+712200
+goto attackers
+712200
+goto blockers
+Wall of Wood
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712200,Grizzly Bears,Mountain
+graveyard:Shock
+tappedinplay:2
+[PLAYER2]
+inplay:Wall of Wood
+graveyard:Elite Vanguard
+life:18
+[END]

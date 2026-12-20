@@ -1,0 +1,27 @@
+#A land: its controller fetches a tapped basic.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712024
+inplay:Grizzly Bears
+manapool:{1}{R}{R}
+[PLAYER2]
+inplay:Hill Giant,Swamp
+library:Elite Vanguard,Island
+[DO]
+712024
+choice 1
+Swamp
+choice 0
+Island
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:712024
+inplay:Grizzly Bears
+[PLAYER2]
+inplay:Hill Giant,Island
+graveyard:Swamp
+library:Elite Vanguard
+tappedinplay:1
+[END]

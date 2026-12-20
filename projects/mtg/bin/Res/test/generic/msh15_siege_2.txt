@@ -1,0 +1,29 @@
+#Chapter II: 2 damage to each non-Villain creature and the opponent.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712027
+inplay:Grizzly Bears,712132
+manapool:{2}{B}{R}
+library:Island
+[PLAYER2]
+inplay:Elite Vanguard,Hill Giant
+life:20
+library:Swamp
+[DO]
+712027
+eot
+eot
+goto firstmain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712027,712132,*,*
+graveyard:Grizzly Bears
+hand:*
+[PLAYER2]
+inplay:Hill Giant
+graveyard:Elite Vanguard
+life:18
+hand:*
+[END]

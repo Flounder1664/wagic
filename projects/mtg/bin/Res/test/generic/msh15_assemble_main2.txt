@@ -1,0 +1,37 @@
+#Attacked first, then the enchantment came: a card as well.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712023
+inplay:712007,Sol Ring,Mox Pearl,Mox Ruby,Plains
+library:Forest,Swamp,Island
+[PLAYER2]
+life:20
+library:Mountain
+[DO]
+eot
+eot
+goto firstmain
+goto attackers
+712007
+next
+next
+next
+goto secondmain
+Sol Ring
+Mox Pearl
+Mox Ruby
+Plains
+712023
+goto cleanup
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:712023,712007,Sol Ring,Mox Pearl,Mox Ruby,Plains
+hand:Island,Swamp
+library:Forest
+tappedinplay:5
+[PLAYER2]
+life:18
+hand:*
+[END]

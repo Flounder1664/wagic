@@ -1,0 +1,24 @@
+#Two Doombots; indestructible; a card and 1 life at my end step.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712067,Murder
+library:Swamp,Island
+manapool:{4}{B}{B}{1}{B}{B}
+life:20
+[PLAYER2]
+[DO]
+712067
+Murder
+712067
+goto cleanup
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:712067,*,*
+graveyard:Murder
+hand:Island
+library:Swamp
+life:19
+[PLAYER2]
+[END]

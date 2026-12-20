@@ -1,0 +1,34 @@
+#Ward {1}: the opponent cannot pay.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712074
+inplay:Grizzly Bears
+library:Island
+manapool:{1}{U}
+[PLAYER2]
+hand:Lightning Bolt
+inplay:Mountain
+library:Swamp
+[DO]
+712074
+Grizzly Bears
+eot
+goto firstmain
+Mountain
+Lightning Bolt
+Grizzly Bears
+choice 0
+Lightning Bolt
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears,712074
+library:Island
+[PLAYER2]
+inplay:Mountain
+tappedinplay:1
+graveyard:Lightning Bolt
+hand:*
+[END]

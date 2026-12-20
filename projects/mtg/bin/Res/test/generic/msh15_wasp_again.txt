@@ -1,0 +1,26 @@
+#Back to hand and cast again on another creature: the first one has its abilities.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712240,Unsummon
+manapool:{1}{U}{U}{1}{U}
+[PLAYER2]
+inplay:Serra Angel,Wind Drake
+[DO]
+712240
+Serra Angel
+Unsummon
+712240
+712240
+Wind Drake
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712240
+graveyard:Unsummon
+[PLAYER2]
+inplay:Serra Angel,Wind Drake
+type:Serra Angel=flying
+type:Wind Drake=-flying
+tappedinplay:2
+[END]

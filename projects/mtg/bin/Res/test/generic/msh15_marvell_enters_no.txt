@@ -1,0 +1,19 @@
+#Enters with no spell cast by the opponent: no.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712047,Grizzly Bears
+inplay:Forest,Mox Emerald
+manapool:{4}{W}
+[PLAYER2]
+[DO]
+712047
+goto attackers
+Grizzly Bears
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:712047,Forest,Mox Emerald
+hand:Grizzly Bears
+[PLAYER2]
+[END]

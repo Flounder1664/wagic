@@ -1,0 +1,27 @@
+#II: or a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712162,712007
+library:Plains,Serra Angel,Craw Wurm
+manapool:{1}{W}
+[PLAYER2]
+library:Forest
+[DO]
+712162
+choice 1
+Craw Wurm
+next
+eot
+eot
+goto firstmain
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712162
+hand:712007,Craw Wurm,Plains
+library:Serra Angel
+[PLAYER2]
+hand:*
+[END]

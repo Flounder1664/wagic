@@ -1,0 +1,29 @@
+#Fliers cannot attack you.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712208
+life:20
+library:Island
+[PLAYER2]
+inplay:Serra Angel,Grizzly Bears
+library:Swamp
+[DO]
+eot
+goto attackers
+Serra Angel
+Grizzly Bears
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712208
+life:18
+library:Island
+[PLAYER2]
+inplay:Serra Angel,Grizzly Bears
+hand:*
+tappedinplay:1
+[END]

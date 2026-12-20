@@ -1,0 +1,28 @@
+#Power-up X=4 for {3}{U}{U} on its first turn: 5/5, can be blocked.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712206
+manapool:{3}{U}{U}
+[PLAYER2]
+inplay:Wall of Wood
+life:20
+[DO]
+712206
+goto attackers
+712206
+goto blockers
+Wall of Wood
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712206
+tappedinplay:1
+manapool:{0}
+pt:712206=5/5
+[PLAYER2]
+graveyard:Wall of Wood
+life:20
+[END]

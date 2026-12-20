@@ -1,0 +1,25 @@
+#Until end of turn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712181
+manapool:{3}
+library:Island
+[PLAYER2]
+library:Swamp
+[DO]
+712181
+choice 0
+eot
+goto firstmain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712181
+pt:712181=1/2
+type:712181=-dinosaur
+type:712181=human
+library:Island
+[PLAYER2]
+hand:*
+[END]

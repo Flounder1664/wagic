@@ -1,0 +1,30 @@
+#Still in your next turn.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712055
+inplay:Mountain
+library:Swamp,Shock
+manapool:{3}{R}
+[PLAYER2]
+life:20
+library:Island
+[DO]
+712055
+eot
+eot
+goto firstmain
+Mountain
+Shock
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712055,Mountain
+hand:Swamp
+graveyard:Shock
+tappedinplay:1
+[PLAYER2]
+life:18
+hand:*
+[END]

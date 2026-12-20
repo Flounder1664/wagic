@@ -1,0 +1,29 @@
+#I: scry 2. II: a Hero from hand.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712162,712007,712237
+library:Plains,Swamp,Island
+manapool:{1}{W}
+[PLAYER2]
+library:Forest
+[DO]
+712162
+choice 1
+Island
+Swamp
+eot
+eot
+goto firstmain
+choice 0
+712237
+712007
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712162,712007
+hand:712237,*
+library:*,*
+[PLAYER2]
+hand:*
+[END]

@@ -1,0 +1,29 @@
+#Attacks alone: untapped, and scry 1.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712192,Grizzly Bears
+library:Island
+manapool:{1}
+[PLAYER2]
+life:20
+[DO]
+712192
+Grizzly Bears
+goto attackers
+Grizzly Bears
+choice 1
+Island
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712192,Grizzly Bears
+library:Island
+pt:Grizzly Bears=3/3
+tappedinplay:0
+[PLAYER2]
+life:17
+[END]

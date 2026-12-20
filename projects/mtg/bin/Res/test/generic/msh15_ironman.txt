@@ -1,0 +1,28 @@
+#+1/+0 for each other artifact; a new artifact: a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Ornithopter
+inplay:712116,Sol Ring
+library:Swamp,Island
+[PLAYER2]
+life:20
+[DO]
+Ornithopter
+goto attackers
+712116
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712116,Sol Ring,Ornithopter
+hand:Island
+library:Swamp
+pt:712116=3/4
+tappedinplay:0
+type:712116=flying
+[PLAYER2]
+life:17
+[END]

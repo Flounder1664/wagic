@@ -1,0 +1,31 @@
+#Not paid: it is blocked.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock
+inplay:Mountain,712200,Grizzly Bears
+manapool:{R}
+[PLAYER2]
+inplay:Wall of Wood,Elite Vanguard
+life:20
+[DO]
+Shock
+Elite Vanguard
+choice 1
+goto attackers
+712200
+goto blockers
+Wall of Wood
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712200,Grizzly Bears,Mountain
+graveyard:Shock
+tappedinplay:1
+[PLAYER2]
+inplay:Wall of Wood
+graveyard:Elite Vanguard
+life:20
+[END]

@@ -1,0 +1,32 @@
+#Vigilance, unblockable, a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712172
+inplay:Grizzly Bears
+library:Island
+manapool:{U}
+[PLAYER2]
+inplay:Wall of Wood
+life:20
+[DO]
+712172
+Grizzly Bears
+goto attackers
+Grizzly Bears
+goto blockers
+Wall of Wood
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:Grizzly Bears
+hand:Island
+graveyard:712172
+tappedinplay:0
+type:Grizzly Bears=vigilance
+[PLAYER2]
+inplay:Wall of Wood
+life:18
+[END]

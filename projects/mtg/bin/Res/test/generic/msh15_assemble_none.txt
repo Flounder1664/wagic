@@ -1,0 +1,27 @@
+#No Hero entered or attacked in the second turn: no card then.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Elite Vanguard
+inplay:712023,712007,Plains
+library:Forest,Swamp,Island
+[PLAYER2]
+life:20
+library:Forest
+[DO]
+eot
+eot
+goto firstmain
+Plains
+Elite Vanguard
+goto cleanup
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:712023,712007,Plains,Elite Vanguard
+library:Forest
+hand:Island,Swamp
+[PLAYER2]
+life:20
+hand:*
+[END]

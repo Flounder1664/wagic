@@ -1,0 +1,30 @@
+#Attacked with a Hero in a later turn: a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712023,712007
+library:Plains,Forest,Swamp,Island
+[PLAYER2]
+life:20
+library:Mountain
+[DO]
+eot
+eot
+goto firstmain
+goto attackers
+712007
+next
+next
+next
+goto cleanup
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:712023,712007
+hand:Island,Swamp,Forest
+library:Plains
+tappedinplay:1
+[PLAYER2]
+life:16
+hand:*
+[END]

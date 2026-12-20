@@ -1,0 +1,22 @@
+#Another effect does it as well; a land does not.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Boomerang,Unsummon
+inplay:712121,Grizzly Bears,Forest
+manapool:{U}{U}{U}
+[PLAYER2]
+[DO]
+Unsummon
+Grizzly Bears
+Boomerang
+Forest
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712121
+hand:Grizzly Bears,Forest
+graveyard:Boomerang,Unsummon
+pt:712121=3/3
+[PLAYER2]
+[END]

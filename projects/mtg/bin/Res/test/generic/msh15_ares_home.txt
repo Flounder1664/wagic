@@ -1,0 +1,22 @@
+#A creature that is not attacking goes to the graveyard.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712016,Grizzly Bears,Llanowar Elves
+hand:Lightning Bolt
+manapool:{R}
+[PLAYER2]
+life:20
+[DO]
+goto attackers
+Grizzly Bears
+Lightning Bolt
+Llanowar Elves
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:712016,Grizzly Bears
+graveyard:Lightning Bolt,Llanowar Elves
+[PLAYER2]
+life:20
+[END]

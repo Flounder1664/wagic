@@ -1,0 +1,36 @@
+#With the shield counter: the other Hero and you cannot be targeted; Cap and the Bears can.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712007,Grizzly Bears
+hand:712045
+life:20
+library:Island
+manapool:{1}{W}{W}
+[PLAYER2]
+hand:Shock
+inplay:Mountain
+library:Swamp
+[DO]
+712045
+eot
+goto firstmain
+Mountain
+Shock
+p1
+712007
+712045
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712045,712007,Grizzly Bears
+life:20
+library:Island
+counter:712045=Shield:0
+type:712045=first strike
+[PLAYER2]
+graveyard:Shock
+inplay:Mountain
+tappedinplay:1
+hand:*
+[END]

@@ -1,0 +1,23 @@
+#Both: a doubled Hill Giant beats a Craw Wurm.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712072
+inplay:Hill Giant
+manapool:{2}{G}
+[PLAYER2]
+inplay:Craw Wurm,Elite Vanguard
+[DO]
+712072
+choice 2
+Hill Giant
+Hill Giant
+Craw Wurm
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:712072,Hill Giant
+[PLAYER2]
+inplay:Elite Vanguard
+graveyard:Craw Wurm
+[END]

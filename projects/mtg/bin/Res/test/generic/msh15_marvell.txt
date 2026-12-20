@@ -1,0 +1,33 @@
+#The opponent casts a spell in their turn: I may cast a creature then.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712047,Forest,Mox Emerald
+hand:Grizzly Bears
+library:Island
+[PLAYER2]
+hand:Elite Vanguard
+inplay:Plains
+library:Swamp
+[DO]
+eot
+goto firstmain
+Plains
+Elite Vanguard
+no
+yes
+Forest
+Mox Emerald
+Grizzly Bears
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712047,Forest,Mox Emerald,Grizzly Bears
+library:Island
+tappedinplay:2
+[PLAYER2]
+inplay:Plains,Elite Vanguard
+hand:*
+tappedinplay:1
+[END]

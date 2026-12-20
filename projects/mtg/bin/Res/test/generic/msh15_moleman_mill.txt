@@ -1,0 +1,33 @@
+#The Moloid attacks: mill a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712149
+hand:Forest
+library:Plains,Swamp,Island
+[PLAYER2]
+life:20
+library:Mountain
+[DO]
+Forest
+eot
+eot
+goto firstmain
+goto attackers
+Moloid
+next
+choice 0
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712149,Forest,Moloid
+hand:Island
+graveyard:Swamp
+library:Plains
+tappedinplay:1
+[PLAYER2]
+life:19
+hand:*
+[END]

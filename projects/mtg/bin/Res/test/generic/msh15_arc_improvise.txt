@@ -1,0 +1,20 @@
+#One artifact tapped pays for one.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712015
+inplay:Ornithopter
+manapool:{4}
+[PLAYER2]
+[DO]
+712015
+choice 1
+Ornithopter
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712015,Ornithopter
+tappedinplay:2
+manapool:{0}
+[PLAYER2]
+[END]

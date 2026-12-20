@@ -1,0 +1,27 @@
+#Dealt damage: a counter, then 1 damage; the next time 2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Shock,Lightning Bolt
+inplay:712179
+manapool:{R}{R}
+[PLAYER2]
+life:20
+[DO]
+Shock
+712179
+p2
+Lightning Bolt
+712179
+p2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712179
+graveyard:Shock,Lightning Bolt
+pt:712179=8/9
+type:712179=reach
+type:712179=trample
+[PLAYER2]
+life:17
+[END]

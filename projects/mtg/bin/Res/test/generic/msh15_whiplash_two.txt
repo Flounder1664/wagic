@@ -1,0 +1,37 @@
+#Two Equipment: drain 2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712270,Bonesplitter,712258,Sol Ring,Mox Ruby,Mox Pearl
+library:Island
+life:20
+[PLAYER2]
+life:20
+library:Swamp
+[DO]
+eot
+eot
+goto firstmain
+Mox Ruby
+Bonesplitter
+712270
+Sol Ring
+Mox Pearl
+712258
+712270
+goto attackers
+712270
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:712270,Bonesplitter,712258,Sol Ring,Mox Ruby,Mox Pearl
+life:22
+hand:*
+tappedinplay:4
+[PLAYER2]
+life:12
+hand:*
+[END]

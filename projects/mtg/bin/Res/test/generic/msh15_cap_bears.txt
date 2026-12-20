@@ -1,0 +1,34 @@
+#The Bears can be targeted.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712007,Grizzly Bears
+hand:712045
+life:20
+library:Island
+manapool:{1}{W}{W}
+[PLAYER2]
+hand:Shock
+inplay:Mountain
+library:Swamp
+[DO]
+712045
+eot
+goto firstmain
+Mountain
+Shock
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712045,712007
+graveyard:Grizzly Bears
+life:20
+library:Island
+counter:712045=Shield:1
+[PLAYER2]
+graveyard:Shock
+inplay:Mountain
+tappedinplay:1
+hand:*
+[END]

@@ -1,0 +1,33 @@
+#Enters after the opponent cast a spell this turn: it works at once.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Llanowar Elves,712047,Grizzly Bears
+inplay:Forest,Mox Emerald
+manapool:{G}{4}{W}
+[PLAYER2]
+hand:Shock
+manapool:{R}
+[DO]
+Llanowar Elves
+no
+yes
+Shock
+p1
+endinterruption
+712047
+goto attackers
+Forest
+Mox Emerald
+Grizzly Bears
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:Llanowar Elves,712047,Forest,Mox Emerald,Grizzly Bears
+life:18
+tappedinplay:2
+type:712047=flying
+type:712047=vigilance
+[PLAYER2]
+graveyard:Shock
+[END]

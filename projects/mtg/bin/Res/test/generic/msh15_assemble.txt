@@ -1,0 +1,22 @@
+#A Hero entered this turn: a card. Heroes get +2/+2, the Bears do not.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712007
+inplay:712023,Grizzly Bears
+library:Swamp,Island
+manapool:{W}
+[PLAYER2]
+[DO]
+712007
+goto cleanup
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:712023,Grizzly Bears,712007
+hand:Island
+library:Swamp
+pt:712007=4/3
+pt:Grizzly Bears=2/2
+[PLAYER2]
+[END]

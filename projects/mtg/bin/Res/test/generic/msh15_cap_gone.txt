@@ -1,0 +1,35 @@
+#Without the counter you can be targeted again.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712007
+hand:712045
+life:20
+library:Island
+manapool:{1}{W}{W}
+[PLAYER2]
+hand:Shock,Lightning Bolt
+inplay:Mountain,Mox Ruby
+library:Swamp
+[DO]
+712045
+eot
+goto firstmain
+Mountain
+Shock
+712045
+Mox Ruby
+Lightning Bolt
+p1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712045,712007
+life:17
+library:Island
+[PLAYER2]
+graveyard:Shock,Lightning Bolt
+inplay:Mountain,Mox Ruby
+tappedinplay:2
+hand:*
+[END]

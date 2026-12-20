@@ -1,0 +1,27 @@
+#Two of three counters removed: two Insects.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712225
+hand:Ancestral Recall
+library:Forest,Swamp,Island
+manapool:{U}{2}{G}
+[PLAYER2]
+[DO]
+Ancestral Recall
+p1
+712225
+choice 0
+choice 0
+choice 1
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712225,*,*
+hand:Island,Swamp,Forest
+graveyard:Ancestral Recall
+pt:712225=2/2
+tappedinplay:1
+pt:Insect=1/1
+[PLAYER2]
+[END]

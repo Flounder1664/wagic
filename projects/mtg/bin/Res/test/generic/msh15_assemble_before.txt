@@ -1,0 +1,22 @@
+#A Hero that entered before the enchantment counts too.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712007,712023
+library:Swamp,Island
+manapool:{W}{4}{W}
+[PLAYER2]
+[DO]
+712007
+712023
+goto cleanup
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:712023,712007
+hand:Island
+library:Swamp
+pt:712007=4/3
+type:712023=flash
+[PLAYER2]
+[END]

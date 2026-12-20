@@ -1,0 +1,36 @@
+#No spell cast, only an ability: I may not.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+life:20
+inplay:712047,Forest,Mox Emerald
+hand:Grizzly Bears
+library:Island
+[PLAYER2]
+inplay:Prodigal Sorcerer
+library:Swamp
+[DO]
+eot
+goto firstmain
+Prodigal Sorcerer
+p1
+no
+yes
+Forest
+Mox Emerald
+Grizzly Bears
+endinterruption
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+life:19
+inplay:712047,Forest,Mox Emerald
+hand:Grizzly Bears
+library:Island
+tappedinplay:2
+manapool:{G}{G}
+[PLAYER2]
+inplay:Prodigal Sorcerer
+hand:*
+tappedinplay:1
+[END]
