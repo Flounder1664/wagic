@@ -9507,7 +9507,10 @@ int MultiAbility::resolve()
         //A fizzle starts with no target of its own (it takes the spell's cast-time target, if any),
         //so "target(*|stack) fizzle && draw:1" - a modal counterspell - never countered anything.
         if (target && target != source && (abilities[i]->target == abilities[i]->source
-            || (!abilities[i]->target && dynamic_cast<AAFizzler *> (abilities[i]))))
+            || (!abilities[i]->target && (dynamic_cast<AAFizzler *> (abilities[i])
+            //Nor has a rehook: "target(creature) untap && rehook" (Super Suit) untapped the creature
+            //and never attached the Equipment to it.
+            || dynamic_cast<AANewTarget *> (abilities[i])))))
         {
             abilities[i]->target = target;
             Phaseactiontarget = target;
@@ -10924,6 +10927,10 @@ int ALoseAbilities::addToGame()
 
     //Build a list of Lords in game, this is a hack mostly for lands, see below
     vector <ALord *> lordsInGame;
+    //The effect inside an instant or "forever" wrapper is the wrapper's to delete, for the same
+    //reason the wrapper itself is skipped below. The Wondrous Wasp's mark on its target was stored
+    //here as one of the target's own abilities, and the game crashed when it ended.
+    set <MTGAbility *> heldByWrapper;
     for (int i = (int)(al->mObjects.size()) - 1; i > 0; i--)      //0 is not a mtgability...hackish
     {
         if (al->mObjects[i])
@@ -10932,6 +10939,11 @@ int ALoseAbilities::addToGame()
             ALord * l = dynamic_cast<ALord*> (currentAction);
             if(l)
                 lordsInGame.push_back(l);
+            if (NestedAbility * wrapper = dynamic_cast<NestedAbility*> (currentAction))
+                if (dynamic_cast<InstantAbility*> (currentAction))
+                    heldByWrapper.insert(wrapper->ability);
+            if (ATransformerInstant * wrapper = dynamic_cast<ATransformerInstant*> (currentAction))
+                heldByWrapper.insert(wrapper->ability);
         }
     }
 
@@ -10950,7 +10962,7 @@ int ALoseAbilities::addToGame()
             //cannot find it in the game: storing it here left a freed pointer that destroy() put
             //back, and it was deleted twice - a segfault in ActionLayer::cleanGarbage when the
             //game ended (all(creature) transforms((,newability[loseabilities])) ueot, 2026-11-22).
-            if (currentAction->oneShot || dynamic_cast<InstantAbility*> (currentAction))
+            if (currentAction->oneShot || dynamic_cast<InstantAbility*> (currentAction) || heldByWrapper.count(currentAction))
                 continue;
             if (currentAction->source == _target)
             {
