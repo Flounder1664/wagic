@@ -168469,6 +168469,7 @@ toughness=3
 [/card]
 [card]
 name=Black Widow, Super Spy
+#VERIFIED IN GAME 2026-12-22 (John, scenario queue): after combat damage the exiled nonland card can be cast from exile that turn.
 abilities=menace
 auto=becomes(SelfWidow)
 auto=@combatdamaged(player) from(this):reveal:1 revealzone(opponentlibrary) revealuntil(*[-land]|opponentlibrary) optionone name(Exile the nonland card) target(*[-land]|reveal) moveto(myexile) and!( transforms((,newability[choice name(Put a +1/+1 counter on Black Widow) all(creature[SelfWidow]|battlefield) counter(1/1)],newability[choice name(You may cast it this turn) transforms((,newability[canplayfromexile],newability[anytypeofmana])) ueot])) oneshot )! optiononeend optiontwo name(Exile the other cards) all(*|reveal) moveto(ownerExile) oneshot optiontwoend revealend
@@ -168532,6 +168533,7 @@ subtype=Plan
 [/card]
 [card]
 name=Cloak and Dagger, Entwined
+#VERIFIED IN GAME 2026-12-22 (John, scenario queue): the opponent's hand is shown, lands cannot be chosen, and the chosen card is exiled.
 abilities=deathtouch,lifelink
 auto=choice name(Exile a nonland card from their hand) hand(blink)forsrc target(*[-land]|opponenthand)
 auto=choice name(Exile a creature) (blink)forsrc target(creature|opponentbattlefield)
@@ -168777,6 +168779,7 @@ toughness=4
 [/card]
 [card]
 name=Nick Fury, Agent of S.H.I.E.L.D.
+#VERIFIED IN GAME 2026-12-22 (John, scenario queue): the power-up window shows the top seven, a Hero enters, the rest leave and he grows to 4/3.
 auto={W}{U}{B}{R}{G}:counter(1/1,2) && reveal:7 optionone name(Put a card onto the battlefield) target(<upto:1>*[hero;equipment;vehicle]|reveal) moveto(mybattlefield) and!( if cantargetcard(*[hasbackside]|*) then may name(Transform it) flip(backside) )! optiononeend optiontwo name(Put the rest on the bottom) all(*|reveal) bottomoflibrary optiontwoend revealend powerup
 text=Power-up - {W}{U}{B}{R}{G}: Put two +1/+1 counters on Nick Fury, then look at the top seven cards of your library. You may put a Hero, Equipment, or Vehicle card from among them onto the battlefield. If it's a double-faced card, you may transform it. Put the rest on the bottom of your library in a random order. (Activate each power-up ability only once. Reduce the cost by his mana cost if he entered this turn.)
 mana={W}
@@ -168935,6 +168938,7 @@ subtype=Infinity Stone
 [/card]
 [card]
 name=The Ruinous Wrecking Crew
+#VERIFIED IN GAME 2026-12-22 (John, scenario queue): at X = 4 every menu line is named and reachable; the four-mode entry loots, drains 2, destroys a token and makes each player sacrifice.
 auto=counter(1/1,X)
 auto=choice name(No mode) donothing
 auto=this(X>=1) choice name(Loot) name(Loot) transforms((,newability[_DISCARD&DRAW_])) oneshot
@@ -169029,6 +169033,7 @@ toughness=4
 [/card]
 [card]
 name=Vision Quest
+#VERIFIED IN GAME 2026-12-22 (John, scenario queue): both the library and the graveyard can be searched; the creature enters with X counters.
 auto=target(creature[artifact;manacost<=X]|mylibrary,mygraveyard) moveto(mybattlefield) and!( counter(1/1,X) && if compare(X)~morethan~3 then haste ueot )!
 auto=shuffle
 text=Search your library and/or graveyard for an artifact creature card with mana value X or less and put it onto the battlefield with X additional +1/+1 counters on it. If X is 4 or greater, it gains haste until end of turn. If you search your library this way, shuffle.
