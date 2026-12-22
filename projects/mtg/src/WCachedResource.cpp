@@ -334,6 +334,7 @@ unsigned long WCachedParticles::size()
 void WCachedParticles::Refresh()
 {
     hgeParticleSystemInfo * old = particles;
+    particles = NULL; //Attempt() deletes what is there: the old one was deleted twice
 
     int error = 0;
     Attempt(mFilename, loadedMode, error);
