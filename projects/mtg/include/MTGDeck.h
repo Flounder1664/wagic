@@ -91,6 +91,7 @@ public:
 protected:
     vector<string> blocks;
     vector<MTGSetInfo*> setinfo;
+    map<string, int> mIndex; //the place of each set in the list above, by its name in small letters
 };
 
 extern MTGSets setlist;
