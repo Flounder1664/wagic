@@ -755,17 +755,6 @@ power=0
 toughness=3
 [/card]
 [card]
-name=Blight Titan
-abilities=deathtouch
-auto=@ or attacksdeplete:2 && incubate x, where x is the number of creature cards in your graveyard
-text=Deathtouch -- Whenever Blight Titan enters the battlefield or attacks, mill two cards, then incubate X, where X is the number of creature cards in your graveyard. (Create an Incubator token with X +1/+1 counters on it and "{2}: Transform this artifact." It transforms into a 0/0 Phyrexian artifact creature.)
-mana={4}{B}{B}
-type=Creature
-subtype=Phyrexian Giant
-power=6
-toughness=6
-[/card]
-[card]
 name=Blim, Comedic Genius
 text=Flying -- Whenever Blim, Comedic Genius deals combat damage to a player, that player gains control of target permanent you control. Then each player loses life and discards cards equal to the number of permanents they control but don't own.
 mana={2}{B}{R}
@@ -930,20 +919,6 @@ name=Break Open
 text=Turn target face-down creature an opponent controls face up.
 mana={1}{R}
 type=Instant
-[/card]
-[card]
-name=Bright-Palm, Soul Awakener
-auto=cantbeblockedby(creature[power<=2])
-auto=choice name(Backup: self) counter(1/1)
-auto=choice name(Backup: other creature) counter(1/1) target(other creature|mybattlefield) transforms((,newability[cantbeblockedby(creature[power<=2])])) ueot
-auto=_ATTACKING_counter(1/1) target(creature|mybattlefield)
-auto=_ATTACKING_target(creature|mybattlefield) transforms((,newability[cantbeblockedby(creature[power<=2])])) ueot
-text=Backup 1 (When this creature enters the battlefield, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.) -- Whenever this creature attacks, double the number of +1/+1 counters on target creature. That creature can't be blocked by creatures with power 2 or less this turn.
-mana={1}{R}{G}{W}
-type=Legendary Creature
-subtype=Fox Shaman
-power=4
-toughness=3
 [/card]
 [card]
 name=Brilliant Ultimatum
@@ -1648,19 +1623,6 @@ mana={2}{U}{U}
 type=Enchantment
 [/card]
 [card]
-name=Conclave Sledge-Captain
-abilities=trample
-auto=choice name(Backup: self) counter(1/1,3)
-auto=choice name(Backup: other creature) counter(1/1,3) target(other creature|mybattlefield) transforms((,trample,newability[@combatdamaged(player) from(this):counter(1/1)])) ueot
-auto=@combatdamaged(player) from(this):counter(1/1)
-text=Backup 1, backup 1, backup 1 (When this creature enters the battlefield, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn. Each backup ability triggers separately.) -- Trample -- Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.
-mana={5}{G}
-type=Creature
-subtype=Elephant Soldier
-power=4
-toughness=4
-[/card]
-[card]
 name=Confusion in the Ranks
 text=Whenever an artifact, creature, or enchantment enters the battlefield, its controller chooses target permanent another player controls that shares a card type with it. Exchange control of those permanents.
 mana={3}{R}{R}
@@ -1878,17 +1840,6 @@ mana={4}{W}
 type=Creature
 subtype=Spirit Cleric
 power=3
-toughness=3
-[/card]
-[card]
-name=Cutthroat Negotiator
-auto=Parley ? _ATTACKING_token(Treasure,Artifact Treasure) and!( transforms((,newability[{T}{S}:Add{W}])(,newability[{T}{S}:Add{R}])(,newability[{T}{S}:Add{G}])(,newability[{T}{S}:Add{U}])(,newability[{T}{S}:Add{B}])) forever )!
-auto=foreach(|myBattlefield)
-text=Parley ? Whenever Cutthroat Negotiator attacks, each player reveals the top card of their library. For each nonland card revealed this way, you create a tapped Treasure token. Then each player draws a card.
-mana={2}{U}{R}
-type=Creature
-subtype=Orc Pirate
-power=4
 toughness=3
 [/card]
 [card]
@@ -2580,18 +2531,6 @@ type=Creature
 subtype=Human Rogue
 power=0
 toughness=1
-[/card]
-[card]
-name=Emergent Woodwurm
-auto=choice name(Backup: self) counter(1/1,3)
-auto=choice name(Backup: other creature) counter(1/1,3) target(other creature|mybattlefield) transforms((,newability[_ATTACKING_reveal:p revealzone(mylibrary) optionone name(put on battlefield) target(*[-instant;-sorcery;manacost<=power]|reveal) moveto(ownerlibrary) and!( becomes(tobecast) ueot )! optiononeend optiontwo name(put on bottom) all(*|reveal) bottomoflibrary optiontwoend revealend])) ueot
-auto=_ATTACKING_reveal:p revealzone(mylibrary) optionone name(put on battlefield) target(*[-instant;-sorcery;manacost<=power]|reveal) moveto(ownerlibrary) and!( becomes(tobecast) ueot )! optiononeend optiontwo name(put on bottom) all(*|reveal) bottomoflibrary optiontwoend revealend
-text=Backup 3 (When this creature enters the battlefield, put three +1/+1 counters on target creature. If that's another creature, it gains the following ability until end of turn.) -- Whenever this creature attacks, look at the top X cards of your library, where X is its power. You may put a permanent card with mana value X or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
-mana={6}{G}
-type=Creature
-subtype=Wurm
-power=4
-toughness=4
 [/card]
 [card]
 name=Emissary of Grudges
@@ -4815,17 +4754,6 @@ type=Creature
 subtype=Minotaur Warrior
 power=3
 toughness=3
-[/card]
-[card]
-name=Kasla, the Broken Halo
-abilities=flying,haste,vigilance
-auto=@movedTo(nother|mystack):auto=_SCRY_(2)
-text=Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.) -- Flying, vigilance, haste -- Whenever you cast another spell that has convoke, scry 2, then draw a card.
-mana={3}{U}{R}{W}
-type=Legendary Creature
-subtype=Angel Ally
-power=5
-toughness=4
 [/card]
 [card]
 name=Kathril, Aspect Warper
@@ -7892,17 +7820,6 @@ mana={2}{G}{U}
 type=Instant
 [/card]
 [card]
-name=Saint Traft and Rem Karolus
-auto=@tapped(this):create(human:creature human:1/1:red)
-auto=@movedTo(|mystack):untap saint traft && rem karolus
-text=Whenever Saint Traft and Rem Karolus becomes tapped, create a 1/1 red Human creature token if this is the first time this ability has resolved this turn. If it's the second time, create a 1/1 blue Spirit creature token with flying. If it's the third time, create a 4/4 white Angel creature token with flying. -- Whenever you cast a spell that has convoke, untap Saint Traft and Rem Karolus.
-mana={U}{R}{W}
-type=Legendary Creature
-subtype=Spirit Human
-power=3
-toughness=4
-[/card]
-[card]
 name=Sakashima the Impostor
 text=You may have Sakashima the Impostor enter the battlefield as a copy of any creature on the battlefield, except its name is still Sakashima the Impostor, it's legendary in addition to its other types, and it gains "{2}{U}{U}: Return Sakashima the Impostor to its owner's hand at the beginning of the next end step."
 mana={2}{U}{U}
@@ -7928,18 +7845,6 @@ name=Sands of Time
 text=Each player skips his or her untap step. -- At the beginning of each player's upkeep, that player simultaneously untaps each tapped artifact, creature, and land he or she controls and taps each untapped artifact, creature, and land he or she controls.
 mana={4}
 type=Artifact
-[/card]
-[card]
-name=Sandsteppe War Riders
-abilities=trample
-auto=lord(creature|myBattlefield)
-auto=@each my combatbegins:ability$!name(Bolster) notaTarget(creature[toughness=toughness:lowest:creature:mybattlefield]|mybattlefield) counter(1/1,2)!$ controller
-text=Trample -- At the beginning of combat on your turn, bolster X, where X is the number of differently named artifact tokens you control. (Choose a creature with the least toughness among creatures you control and put X +1/+1 counters on it.)
-mana={3}{G}
-type=Creature
-subtype=Human Warrior
-power=4
-toughness=4
 [/card]
 [card]
 name=Sap Sucker
@@ -8195,15 +8100,6 @@ type=Creature
 subtype=Shapeshifter
 power=1
 toughness=1
-[/card]
-[card]
-name=Shapeshifter
-text=As Shapeshifter enters the battlefield, choose a number between 0 and 7. -- At the beginning of your upkeep, you may choose a number between 0 and 7. -- Shapeshifter's power is equal to the last chosen number and its toughness is equal to 7 minus that number.
-mana={6}
-type=Artifact Creature
-subtype=Shapeshifter
-power=*
-toughness=7-*
 [/card]
 [card]
 name=Shapeshifter's Marrow
@@ -10153,13 +10049,6 @@ mana={2}{G}
 type=Enchantment
 [/card]
 [card]
-name=Uncivil Unrest
-auto=lord(other creature|myBattlefield) riot
-text=Nontoken creatures you control have riot. (They enter the battlefield with your choice of a +1/+1 counter or haste.) -- If a creature you control with a +1/+1 counter on it would deal damage to a permanent or player, it deals double that damage instead.
-mana={4}{R}
-type=Enchantment
-[/card]
-[card]
 name=Undercity Reaches
 text=Whenever a creature deals combat damage to a player, its controller may draw a card. -- Whenever you roll {C}, you have no maximum hand size for the rest of the game.
 type=Plane
@@ -10769,16 +10658,6 @@ name=Wild Swing
 text=Choose three target nonenchantment permanents. Destroy one of them at random.
 mana={3}{R}
 type=Sorcery
-[/card]
-[card]
-name=Wildfire Awakener
-auto=create(elemental:creature elemental:1/1:red:"whenever this creature becomes tapped, it deals 1 damage to target player)x
-text=Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.) -- When Wildfire Awakener enters the battlefield, create X 1/1 red Elemental creature tokens with "Whenever this creature becomes tapped, it deals 1 damage to target player."
-mana={X}{1}{R}{W}
-type=Creature
-subtype=Human Wizard
-power=3
-toughness=2
 [/card]
 [card]
 name=Wildfire Devils
@@ -16945,15 +16824,6 @@ power=5
 toughness=5
 [/card]
 [card]
-name=Aang, Airbending Master
-text=When Aang enters, airbend another target creature. (Exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.) -- Whenever one or more creatures you control leave the battlefield without dying, you get an experience counter. -- At the beginning of your upkeep, create a 1/1 white Ally creature token for each experience counter you have.
-mana={4}{W}
-type=Legendary Creature
-subtype=Human Avatar Ally
-power=4
-toughness=4
-[/card]
-[card]
 name=Animal Attendant
 text={T}: Add one mana of any color. If that mana is spent to cast a non-Human creature spell, that creature enters with an additional +1/+1 counter on it.
 mana={1}{G}
@@ -16963,132 +16833,10 @@ power=2
 toughness=2
 [/card]
 [card]
-name=Azula, Ruthless Firebender
-text=Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.) -- Whenever Azula attacks, you may discard a card. Then you get an experience counter for each player who discarded a card this turn. -- {2}{B}: Until end of turn, Azula gets +1/+1 for each experience counter you have and gains menace.
-mana={2}{B}
-type=Legendary Creature
-subtype=Human Noble
-power=3
-toughness=3
-[/card]
-[card]
-name=Bison Whistle
-text={1}, {T}: Look at the top card of your library. If it's a Bison card, you may put it onto the battlefield. If it's a creature card, you may reveal it and put it into your hand. Otherwise, you may put it into your graveyard.
-mana={1}{G}
-type=Artifact
-[/card]
-[card]
-name=Chong and Lily, Nomads
-text=Whenever one or more Bards you control attack, choose one — -- • Put a lore counter on each of any number of target Sagas you control. -- • Creatures you control get +1/+0 until end of turn for each lore counter among Sagas you control.
-mana={3}{R}
-type=Legendary Creature
-subtype=Human Bard Ally
-power=3
-toughness=3
-[/card]
-[card]
-name=Desperate Plea
-text=As an additional cost to cast this spell, sacrifice a creature. -- Choose one or both — -- • Return target creature card from your graveyard to the battlefield if its power is less than or equal to the sacrificed creature's power. -- • Destroy target creature.
-mana={1}{B}
-type=Sorcery
-subtype=Lesson
-[/card]
-[card]
-name=Dutiful Knowledge Seeker
-text=Whenever one or more cards are put into a library from anywhere, put a +1/+1 counter on this creature. -- {3}: Put target card from a graveyard on the bottom of its owner's library.
-mana={2}{U}
-type=Creature
-subtype=Fox Spirit
-power=2
-toughness=2
-[/card]
-[card]
-name=Earthshape
-text=Earthbend 3. Then each creature you control with power less than or equal to that land's power gains hexproof and indestructible until end of turn. You gain hexproof until end of turn.
-mana={2}{W}
-type=Instant
-[/card]
-[card]
-name=Fire Lord Ozai
-text=Whenever Fire Lord Ozai attacks, you may sacrifice another creature. If you do, add an amount of {R} equal to the sacrificed creature's power. Until end of combat, you don't lose this mana as steps end. -- {6}: Exile the top card of each opponent's library. Until end of turn, you may play one of those cards without paying its mana cost.
-mana={3}{B}
-type=Legendary Creature
-subtype=Human Noble
-power=4
-toughness=4
-[/card]
-[card]
-name=Fire Nation Salvagers
-text=Menace -- When this creature enters, put a +1/+1 counter on target creature or Vehicle you control. -- Whenever one or more creatures you control with counters on them deal combat damage to a player, put target creature or Vehicle card from that player's graveyard onto the battlefield under your control.
-mana={3}{B}{B}
-type=Creature
-subtype=Human Soldier
-power=3
-toughness=3
-[/card]
-[card]
-name=Hei Bai, Forest Guardian
-text=When Hei Bai enters, reveal cards from the top of your library until you reveal a Shrine card. You may put that card onto the battlefield. Then shuffle. -- {W}{U}{B}{R}{G}, {T}: For each legendary enchantment you control, create a 1/1 colorless Spirit creature token with "This token can't block or be blocked by non-Spirit creatures."
-mana={3}{G}
-type=Legendary Creature
-subtype=Bear Spirit
-power=4
-toughness=4
-[/card]
-[card]
 name=Katara's Reversal
 text=Counter up to four target spells and/or abilities. -- Untap up to four target artifacts and/or creatures.
 mana={2}{U}{U}
 type=Instant
-[/card]
-[card]
-name=Katara, Seeking Revenge
-text=As an additional cost to cast this spell, you may waterbend {2}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.) -- When Katara enters, draw a card, then discard a card unless her additional cost was paid. -- Katara gets +1/+1 for each Lesson card in your graveyard.
-mana={3}{U/B}
-type=Legendary Creature
-subtype=Human Warrior Ally
-power=3
-toughness=3
-[/card]
-[card]
-name=Lo and Li, Royal Advisors
-text=Whenever an opponent discards a card or mills one or more cards, put a +1/+1 counter on each Advisor you control. -- {2}{U/B}: Target player mills four cards. (They put the top four cards of their library into their graveyard.)
-mana={2}{B}{B}
-type=Legendary Creature
-subtype=Human Advisor
-power=3
-toughness=3
-[/card]
-[card]
-name=Lost in Memories
-target=creature
-text=Flash -- Enchant creature you control -- Enchanted creature gets +1/+1 and has "Whenever this creature deals combat damage to a player, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost." (You may cast that card from your graveyard for its flashback cost. Then exile it.)
-mana={1}{R}
-type=Enchantment
-subtype=Aura
-[/card]
-[card]
-name=Nightmares and Daydreams
-text=(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.) -- I, II, III — Until your next turn, whenever you cast an instant or sorcery spell, target player mills cards equal to that spell's mana value. -- IV — Draw a card. If a graveyard has twenty or more cards in it, draw three cards instead.
-mana={2}{U}
-type=Enchantment
-subtype=Saga
-[/card]
-[card]
-name=Overwhelming Victory
-text=Overwhelming Victory deals 5 damage to target creature. Each creature you control gains trample and gets +X/+0 until end of turn, where X is the amount of excess damage dealt this way.
-mana={4}{R}
-type=Instant
-subtype=Lesson
-[/card]
-[card]
-name=Princess Yue
-text=When Princess Yue dies, if she was a nonland creature, return this card to the battlefield tapped under your control. She's a land named Moon. She gains "{T}: Add {C}." (She's still legendary.) -- {T}: Scry 2.
-mana={2}{U}
-type=Legendary Creature
-subtype=Human Noble Ally
-power=3
-toughness=2
 [/card]
 [card]
 name=Storm of Memories
@@ -17097,61 +16845,10 @@ mana={2}{R}{R}{R}
 type=Sorcery
 [/card]
 [card]
-name=Tale of Momo
-text=This spell costs {2} less to cast if a creature left the battlefield under your control this turn. -- Search your library and/or graveyard for an Ally creature card, reveal it, and put it into your hand. If you search your library this way, shuffle.
-mana={2}{W}
-type=Sorcery
-[/card]
-[card]
 name=Tectonic Split
 text=As an additional cost to cast this spell, sacrifice half the lands you control, rounded up. -- Hexproof -- Lands you control have "{T}: Add three mana of any one color."
 mana={4}{G}{G}
 type=Enchantment
-[/card]
-[card]
-name=That's Rough Buddy
-text=Put a +1/+1 counter on target creature. Put two +1/+1 counters on that creature instead if a creature left the battlefield under your control this turn. -- Draw a card.
-mana={1}{W}
-type=Instant
-subtype=Lesson
-[/card]
-[card]
-name=Toph, Greatest Earthbender
-text=When Toph enters, earthbend X, where X is the amount of mana spent to cast her. -- Land creatures you control have double strike.
-mana={2}{R}{G}
-type=Legendary Creature
-subtype=Human Warrior Ally
-power=3
-toughness=3
-[/card]
-[card]
-name=Uncle's Musings
-text=Converge — Return up to X permanent cards from your graveyard to your hand, where X is the number of colors of mana spent to cast this spell. -- Exile Uncle's Musings.
-mana={2}{G}{G}
-type=Sorcery
-[/card]
-[card]
-name=Wan Shi Tong, All-Knowing
-text=Flying -- When Wan Shi Tong enters, target nonland permanent's owner puts it into their library second from the top or on the bottom. -- Whenever one or more cards are put into a library from anywhere, create two 1/1 colorless Spirit creature tokens with "This token can't block or be blocked by non-Spirit creatures."
-mana={3}{U}{U}
-type=Legendary Creature
-subtype=Bird Spirit
-power=4
-toughness=4
-[/card]
-[card]
-name=Water Whip
-text=As an additional cost to cast this spell, waterbend {5}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.) -- Return up to two target creatures to their owners' hands. Draw two cards.
-mana={U}{U}
-type=Sorcery
-subtype=Lesson
-[/card]
-[card]
-name=Waterbender's Restoration
-text=As an additional cost to cast this spell, waterbend {X}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.) -- Exile X target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.
-mana={U}{U}
-type=Instant
-subtype=Lesson
 [/card]
 [card]
 name=Double Trouble

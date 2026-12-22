@@ -139367,7 +139367,7 @@ toughness=4
 [card]
 name=The Boulder, Ready to Rumble
 grade=borderline
-auto=@combat(attacking) source(this):name(Earthbend X) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.type:creature[power>=4]:mybattlefield)],haste,newability[@movedTo(this|graveyard) from(battlefield):moveto(mybattlefield) tapped],newability[@movedTo(this|exile) from(battlefield):moveto(mybattlefield) tapped])) forever
+auto=@combat(attacking) source(this):name(Earthbend X) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.type:creature[power>=4]:mybattlefield)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
 #Earthbend X scales: counter(1/1.<count>). Use the dot: inside transforms((...)) the comma form
 #counter(1/1,<count>) adds the toughness but not the power (tle2_boulder). Written out rather
 #than using _EARTHBEND2_ because the macros hardcode their counter count, and those
@@ -166092,7 +166092,7 @@ toughness=4
 [card]
 name=Bumi's Feast Lecture
 auto=_FOOD_
-auto=ability$!name(Earthbend X) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.type:food:mybattlefield)],newability[counter(1/1.type:food:mybattlefield)],haste,newability[@movedTo(this|graveyard) from(battlefield):moveto(mybattlefield) tapped],newability[@movedTo(this|exile) from(battlefield):moveto(mybattlefield) tapped])) forever!$ controller
+auto=ability$!name(Earthbend X) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.type:food:mybattlefield)],newability[counter(1/1.type:food:mybattlefield)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever!$ controller
 text=Create a Food token. Then earthbend X, where X is twice the number of Foods you control. (A Food token is an artifact with "{2}, {T}, Sacrifice this token: You gain 3 life." To earthbend X, target land you control becomes a 0/0 creature with haste that's still a land. Put X +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
 mana={1}{G}
 type=Sorcery
@@ -166196,7 +166196,7 @@ type=Instant
 [card]
 name=Avatar Kyoshi, Earthbender
 auto=this(variable{controllerturn}>0) hexproof
-auto=@each my combatbegins:name(Earthbend 8) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.8)],newability[untap],haste,newability[@movedTo(this|graveyard) from(battlefield):moveto(mybattlefield) tapped],newability[@movedTo(this|exile) from(battlefield):moveto(mybattlefield) tapped])) forever
+auto=@each my combatbegins:name(Earthbend 8) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.8)],newability[untap],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
 text=During your turn, Avatar Kyoshi has hexproof. -- At the beginning of combat on your turn, earthbend 8, then untap that land. (Target land you control becomes a 0/0 creature with haste that's still a land. Put eight +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
 mana={5}{G}{G}{G}
 type=Legendary Creature
@@ -166273,7 +166273,7 @@ type=Enchantment
 [card]
 name=Toph, Earthbending Master
 auto=@movedTo(land|mybattlefield):alterexperience:1 controller
-auto=@each my blockers restriction{type(creature[attacking]|mybattlefield)~morethan~0}:name(Earthbend X) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.pexperience)],haste,newability[@movedTo(this|graveyard) from(battlefield):moveto(mybattlefield) tapped],newability[@movedTo(this|exile) from(battlefield):moveto(mybattlefield) tapped])) forever
+auto=@each my blockers restriction{type(creature[attacking]|mybattlefield)~morethan~0}:name(Earthbend X) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.pexperience)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
 text=Landfall - Whenever a land you control enters, you get an experience counter. -- Whenever you attack, earthbend X, where X is the number of experience counters you have. (Target land you control becomes a 0/0 creature with haste that's still a land. Put X +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)
 mana={3}{G}
 type=Legendary Creature
@@ -169066,4 +169066,418 @@ text=(As this Saga enters and after your draw step, add a lore counter. Sacrific
 mana={3}{G}{G}
 type=Enchantment
 subtype=Saga
+[/card]
+[card]
+name=Elemental Moc
+#Wildfire Awakener's token (MOC, id -612157): a 1/1 red Elemental that pings a player when it becomes tapped.
+auto=@tapped(this):damage:1 target(player)
+text=Whenever this token becomes tapped, it deals 1 damage to target player.
+type=Creature
+subtype=Elemental
+power=1
+toughness=1
+color=red
+[/card]
+[card]
+name=Aang, Airbending Master
+auto=name(Airbend) _AIRBEND_ target(other creature|battlefield)
+auto=@movedTo(creature|exile,hand,library) from(mybattlefield) oneormore:alterexperience:1 controller
+auto=@each my upkeep:token(Ally,Creature Ally,1/1,white)*pexperience
+text=When Aang enters, airbend another target creature. (Exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.) -- Whenever one or more creatures you control leave the battlefield without dying, you get an experience counter. -- At the beginning of your upkeep, create a 1/1 white Ally creature token for each experience counter you have.
+mana={4}{W}
+type=Legendary Creature
+subtype=Human Avatar Ally
+power=4
+toughness=4
+[/card]
+[card]
+name=Azula, Ruthless Firebender
+auto=_FIREBEND1_
+auto=_ATTACKING_ability$!choice name(Discard a card) name(Discard a card) reject notatarget(*|myhand) and!( alterexperience:1 controller )! _ choice name(Keep your hand) name(Keep your hand) if compare(pdiscardedthisturn)~morethan~0 then alterexperience:1 controller!$ controller
+auto=_ATTACKING_if compare(odiscardedthisturn)~morethan~0 then alterexperience:1 controller
+auto={2}{B}:pexperience/pexperience ueot && transforms((,menace)) ueot
+text=Firebending 1 (Whenever this creature attacks, add {R}. This mana lasts until end of combat.) -- Whenever Azula attacks, you may discard a card. Then you get an experience counter for each player who discarded a card this turn. -- {2}{B}: Until end of turn, Azula gets +1/+1 for each experience counter you have and gains menace.
+mana={2}{B}
+type=Legendary Creature
+subtype=Human Noble
+power=3
+toughness=3
+[/card]
+[card]
+name=Bison Whistle
+auto={1}{T}:name(Look at the top card) transforms((,newability[if type(*[bison;zpos=1]|mylibrary)~morethan~0 then choice name(Bison: onto the battlefield) name(Bison: onto the battlefield) all(*[zpos=1]|mylibrary) moveto(mybattlefield)],newability[if type(creature[zpos=1]|mylibrary)~morethan~0 then choice name(Creature: into your hand) name(Creature: into your hand) all(*[zpos=1]|mylibrary) moveto(myhand)],newability[if type(*[-creature;-bison;zpos=1]|mylibrary)~morethan~0 then choice name(Into your graveyard) name(Into your graveyard) all(*[zpos=1]|mylibrary) moveto(mygraveyard)],newability[choice name(Leave it on top) name(Leave it on top) donothing])) oneshot
+text={1}, {T}: Look at the top card of your library. If it's a Bison card, you may put it onto the battlefield. If it's a creature card, you may reveal it and put it into your hand. Otherwise, you may put it into your graveyard.
+mana={1}{G}
+type=Artifact
+[/card]
+[card]
+name=Chong and Lily, Nomads
+auto=@combat(attacking) source(bard|mybattlefield) oneormore:transforms((,newability[choice name(Lore counters on Sagas) target(<anyamount>saga|mybattlefield) counter(0/0,1,Lore)],newability[choice name(Creatures get +1/+0 per lore counter) all(creature|mybattlefield) totcntenclore/0 ueot])) oneshot
+text=Whenever one or more Bards you control attack, choose one - -- * Put a lore counter on each of any number of target Sagas you control. -- * Creatures you control get +1/+0 until end of turn for each lore counter among Sagas you control.
+mana={3}{R}
+type=Legendary Creature
+subtype=Human Bard Ally
+power=3
+toughness=3
+[/card]
+[card]
+name=Desperate Plea
+mana={1}{B}{S(creature|mybattlefield)}
+auto=choice name(Return a creature) target(creature[power<=storedpower]|mygraveyard) moveto(mybattlefield)
+auto=choice name(Destroy a creature) target(creature) destroy
+auto=choice name(Both) target(creature[power<=storedpower]|mygraveyard) moveto(mybattlefield) && ability$!name(Destroy a creature) target(creature) destroy!$ controller
+text=As an additional cost to cast this spell, sacrifice a creature. -- Choose one or both - -- * Return target creature card from your graveyard to the battlefield if its power is less than or equal to the sacrificed creature's power. -- * Destroy target creature.
+type=Sorcery
+subtype=Lesson
+[/card]
+[card]
+name=Dutiful Knowledge Seeker
+auto=@movedTo(*|library) oneormore:counter(1/1)
+auto={3}:name(Put on the bottom) target(*|graveyard) bottomoflibrary
+text=Whenever one or more cards are put into a library from anywhere, put a +1/+1 counter on this creature. -- {3}: Put target card from a graveyard on the bottom of its owner's library.
+mana={2}{U}
+type=Creature
+subtype=Fox Spirit
+power=2
+toughness=2
+[/card]
+[card]
+name=Earthshape
+target=land|mybattlefield
+auto=transforms((Elemental Creature,newability[counter(1/1.3)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
+auto=transforms((,hexproof,indestructible)) ueot
+auto=all(creature[power<=3]|mybattlefield) transforms((,hexproof,indestructible)) ueot
+auto=emblem transforms((,controllershroud)) ueot
+text=Earthbend 3. Then each creature you control with power less than or equal to that land's power gains hexproof and indestructible until end of turn. You gain hexproof until end of turn.
+mana={2}{W}
+type=Instant
+[/card]
+[card]
+name=Fire Lord Ozai
+auto=_ATTACKING_may name(Sacrifice another creature) target(other creature|mybattlefield) transforms((,newability[thisforeach(variable{power}>0) Add{R} untilendofcombat],newability[sacrifice])) oneshot
+auto={6}:name(Exile the top card) all(*[zpos=1]|opponentlibrary) moveto(exile) and!( transforms((,newability[may name(Play it free) activate name(Play it free) castcard(normal)])) oneshot )!
+text=Whenever Fire Lord Ozai attacks, you may sacrifice another creature. If you do, add an amount of {R} equal to the sacrificed creature's power. Until end of combat, you don't lose this mana as steps end. -- {6}: Exile the top card of each opponent's library. Until end of turn, you may play one of those cards without paying its mana cost.
+mana={3}{B}
+type=Legendary Creature
+subtype=Human Noble
+power=4
+toughness=4
+[/card]
+[card]
+name=Fire Nation Salvagers
+abilities=menace
+auto=target(*[creature;vehicle]|mybattlefield) counter(1/1)
+auto=@combatdamaged(player) from(creature[counter{any}]|mybattlefield) oneormore:name(Take a card) target(*[creature;vehicle]|opponentgraveyard) moveto(mybattlefield)
+text=Menace -- When this creature enters, put a +1/+1 counter on target creature or Vehicle you control. -- Whenever one or more creatures you control with counters on them deal combat damage to a player, put target creature or Vehicle card from that player's graveyard onto the battlefield under your control.
+mana={3}{B}{B}
+type=Creature
+subtype=Human Soldier
+power=3
+toughness=3
+[/card]
+[card]
+name=Hei Bai, Forest Guardian
+auto=reveal:1 revealzone(mylibrary) revealuntil(shrine|mylibrary) optionone name(Put the Shrine onto the battlefield) target(<upto:1>shrine|reveal) moveto(mybattlefield) optiononeend optiontwo name(Shuffle the rest back) all(*|reveal) moveto(mylibrary) and!( shuffle )! optiontwoend revealend
+auto={W}{U}{B}{R}{G}{T}:token(-1510503)*type:enchantment[legendary]:mybattlefield
+text=When Hei Bai enters, reveal cards from the top of your library until you reveal a Shrine card. You may put that card onto the battlefield. Then shuffle. -- {W}{U}{B}{R}{G}, {T}: For each legendary enchantment you control, create a 1/1 colorless Spirit creature token with "This token can't block or be blocked by non-Spirit creatures."
+mana={3}{G}
+type=Legendary Creature
+subtype=Bear Spirit
+power=4
+toughness=4
+[/card]
+[card]
+name=Katara, Seeking Revenge
+kicker={2}
+auto=draw:1 controller
+auto=if compare(kicked)~equalto~0 then ability$!name(Discard a card) reject notatarget(*|myhand)!$ controller
+auto=foreach(*[lesson]|mygraveyard) 1/1
+text=As an additional cost to cast this spell, you may waterbend {2}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.) -- When Katara enters, draw a card, then discard a card unless her additional cost was paid. -- Katara gets +1/+1 for each Lesson card in your graveyard.
+mana={3}{UB}
+type=Legendary Creature
+subtype=Human Warrior Ally
+power=3
+toughness=3
+[/card]
+[card]
+name=Lo and Li, Royal Advisors
+auto=@discarded(*|opponenthand):all(advisor|mybattlefield) counter(1/1)
+auto=@movedTo(*|opponentgraveyard) from(opponentlibrary) oneormore:all(advisor|mybattlefield) counter(1/1)
+auto={2}{UB}:name(Mill four) target(player) deplete:4
+text=Whenever an opponent discards a card or mills one or more cards, put a +1/+1 counter on each Advisor you control. -- {2}{U/B}: Target player mills four cards. (They put the top four cards of their library into their graveyard.)
+mana={2}{B}{B}
+type=Legendary Creature
+subtype=Human Advisor
+power=3
+toughness=3
+[/card]
+[card]
+name=Lost in Memories
+abilities=flash
+target=creature|mybattlefield
+auto=1/1
+auto=teach(creature) transforms((,newability[@combatdamaged(player) from(this):name(Give flashback) target(*[instant;sorcery]|mygraveyard) tempflashback ueot]))
+text=Flash -- Enchant creature you control -- Enchanted creature gets +1/+1 and has "Whenever this creature deals combat damage to a player, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost." (You may cast that card from your graveyard for its flashback cost. Then exile it.)
+mana={1}{R}
+type=Enchantment
+subtype=Aura
+[/card]
+[card]
+name=Nightmares and Daydreams
+auto=counter(0/0,1,Lore)
+auto=@each my firstmain:counter(0/0,1,Lore)
+auto=emblem transforms((,newability[@movedTo(*[instant;sorcery;manacost=1]|mystack):name(Mill 1) target(player) deplete:1],newability[@movedTo(*[instant;sorcery;manacost=2]|mystack):name(Mill 2) target(player) deplete:2],newability[@movedTo(*[instant;sorcery;manacost=3]|mystack):name(Mill 3) target(player) deplete:3],newability[@movedTo(*[instant;sorcery;manacost=4]|mystack):name(Mill 4) target(player) deplete:4],newability[@movedTo(*[instant;sorcery;manacost=5]|mystack):name(Mill 5) target(player) deplete:5],newability[@movedTo(*[instant;sorcery;manacost=6]|mystack):name(Mill 6) target(player) deplete:6],newability[@movedTo(*[instant;sorcery;manacost=7]|mystack):name(Mill 7) target(player) deplete:7],newability[@movedTo(*[instant;sorcery;manacost=8]|mystack):name(Mill 8) target(player) deplete:8],newability[@movedTo(*[instant;sorcery;manacost=9]|mystack):name(Mill 9) target(player) deplete:9],newability[@movedTo(*[instant;sorcery;manacost=10]|mystack):name(Mill 10) target(player) deplete:10],newability[@movedTo(*[instant;sorcery;manacost=11]|mystack):name(Mill 11) target(player) deplete:11],newability[@movedTo(*[instant;sorcery;manacost=12]|mystack):name(Mill 12) target(player) deplete:12])) uynt
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.2.Lore}=2) emblem transforms((,newability[@movedTo(*[instant;sorcery;manacost=1]|mystack):name(Mill 1) target(player) deplete:1],newability[@movedTo(*[instant;sorcery;manacost=2]|mystack):name(Mill 2) target(player) deplete:2],newability[@movedTo(*[instant;sorcery;manacost=3]|mystack):name(Mill 3) target(player) deplete:3],newability[@movedTo(*[instant;sorcery;manacost=4]|mystack):name(Mill 4) target(player) deplete:4],newability[@movedTo(*[instant;sorcery;manacost=5]|mystack):name(Mill 5) target(player) deplete:5],newability[@movedTo(*[instant;sorcery;manacost=6]|mystack):name(Mill 6) target(player) deplete:6],newability[@movedTo(*[instant;sorcery;manacost=7]|mystack):name(Mill 7) target(player) deplete:7],newability[@movedTo(*[instant;sorcery;manacost=8]|mystack):name(Mill 8) target(player) deplete:8],newability[@movedTo(*[instant;sorcery;manacost=9]|mystack):name(Mill 9) target(player) deplete:9],newability[@movedTo(*[instant;sorcery;manacost=10]|mystack):name(Mill 10) target(player) deplete:10],newability[@movedTo(*[instant;sorcery;manacost=11]|mystack):name(Mill 11) target(player) deplete:11],newability[@movedTo(*[instant;sorcery;manacost=12]|mystack):name(Mill 12) target(player) deplete:12])) uynt
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.3.Lore}=3) emblem transforms((,newability[@movedTo(*[instant;sorcery;manacost=1]|mystack):name(Mill 1) target(player) deplete:1],newability[@movedTo(*[instant;sorcery;manacost=2]|mystack):name(Mill 2) target(player) deplete:2],newability[@movedTo(*[instant;sorcery;manacost=3]|mystack):name(Mill 3) target(player) deplete:3],newability[@movedTo(*[instant;sorcery;manacost=4]|mystack):name(Mill 4) target(player) deplete:4],newability[@movedTo(*[instant;sorcery;manacost=5]|mystack):name(Mill 5) target(player) deplete:5],newability[@movedTo(*[instant;sorcery;manacost=6]|mystack):name(Mill 6) target(player) deplete:6],newability[@movedTo(*[instant;sorcery;manacost=7]|mystack):name(Mill 7) target(player) deplete:7],newability[@movedTo(*[instant;sorcery;manacost=8]|mystack):name(Mill 8) target(player) deplete:8],newability[@movedTo(*[instant;sorcery;manacost=9]|mystack):name(Mill 9) target(player) deplete:9],newability[@movedTo(*[instant;sorcery;manacost=10]|mystack):name(Mill 10) target(player) deplete:10],newability[@movedTo(*[instant;sorcery;manacost=11]|mystack):name(Mill 11) target(player) deplete:11],newability[@movedTo(*[instant;sorcery;manacost=12]|mystack):name(Mill 12) target(player) deplete:12])) uynt
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.4.Lore}=4) if type(*|mygraveyard)~morethan~19 then draw:3 controller else if type(*|opponentgraveyard)~morethan~19 then draw:3 controller else draw:1 controller
+auto=@counteradded(0/0,1,Lore) from(this):this(counter{0/0.4.Lore}=4) sacrifice(this)
+text=(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.) -- I, II, III - Until your next turn, whenever you cast an instant or sorcery spell, target player mills cards equal to that spell's mana value. -- IV - Draw a card. If a graveyard has twenty or more cards in it, draw three cards instead.
+mana={2}{U}
+type=Enchantment
+subtype=Saga
+[/card]
+[card]
+name=Overwhelming Victory
+target=creature
+auto=if compare(mytargtoughness)~lessthan~5 then all(creature|mybattlefield) mytarg5minustoughnessminusend/0 ueot
+auto=damage:5
+auto=all(creature|mybattlefield) transforms((,trample)) ueot
+text=Overwhelming Victory deals 5 damage to target creature. Each creature you control gains trample and gets +X/+0 until end of turn, where X is the amount of excess damage dealt this way.
+mana={4}{R}
+type=Instant
+subtype=Lesson
+[/card]
+[card]
+name=Princess Yue
+auto={T}:_SCRY2_
+auto=_DIES_all(trigger[to]) moveto(mybattlefield) and!( transforms((removetypes)) forever && transforms((Legendary Land,newability[{T}:add{C}],newability[tap(noevent)])) forever )!
+text=When Princess Yue dies, if she was a nonland creature, return this card to the battlefield tapped under your control. She's a land named Moon. She gains "{T}: Add {C}." (She's still legendary.) -- {T}: Scry 2.
+mana={2}{U}
+type=Legendary Creature
+subtype=Human Noble Ally
+power=3
+toughness=2
+[/card]
+[card]
+name=Tale of Momo
+other={W} name(Cast for {2} less)
+otherrestriction=compare(pleftbattlefield)~morethan~0
+auto=target(creature[ally]|mylibrary,mygraveyard) moveto(myhand) and!( shuffle )!
+text=This spell costs {2} less to cast if a creature left the battlefield under your control this turn. -- Search your library and/or graveyard for an Ally creature card, reveal it, and put it into your hand. If you search your library this way, shuffle.
+mana={2}{W}
+type=Sorcery
+[/card]
+[card]
+name=That's Rough Buddy
+target=creature
+auto=if compare(pleftbattlefield)~morethan~0 then counter(1/1,2) else counter(1/1)
+auto=draw:1 controller
+text=Put a +1/+1 counter on target creature. Put two +1/+1 counters on that creature instead if a creature left the battlefield under your control this turn. -- Draw a card.
+mana={1}{W}
+type=Instant
+subtype=Lesson
+[/card]
+[card]
+name=Toph, Greatest Earthbender
+auto=if compare(totmanaspent)~equalto~1 then name(Earthbend 1) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.1)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
+auto=if compare(totmanaspent)~equalto~2 then name(Earthbend 2) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.2)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
+auto=if compare(totmanaspent)~equalto~3 then name(Earthbend 3) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.3)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
+auto=if compare(totmanaspent)~equalto~4 then name(Earthbend 4) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.4)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
+auto=if compare(totmanaspent)~equalto~5 then name(Earthbend 5) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.5)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
+auto=if compare(totmanaspent)~equalto~6 then name(Earthbend 6) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.6)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
+auto=if compare(totmanaspent)~equalto~7 then name(Earthbend 7) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.7)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
+auto=if compare(totmanaspent)~equalto~8 then name(Earthbend 8) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.8)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
+auto=if compare(totmanaspent)~equalto~9 then name(Earthbend 9) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.9)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
+auto=if compare(totmanaspent)~equalto~10 then name(Earthbend 10) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.10)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
+auto=if compare(totmanaspent)~equalto~11 then name(Earthbend 11) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.11)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
+auto=if compare(totmanaspent)~equalto~12 then name(Earthbend 12) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.12)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
+auto=lord(creature[land]|mybattlefield) double strike
+text=When Toph enters, earthbend X, where X is the amount of mana spent to cast her. -- Land creatures you control have double strike.
+mana={2}{R}{G}
+type=Legendary Creature
+subtype=Human Warrior Ally
+power=3
+toughness=3
+[/card]
+[card]
+name=Uncle's Musings
+auto=moveTo(exile)
+auto=name(Return permanent cards) target(<upto:converge>*[-instant;-sorcery]|mygraveyard) moveto(myhand)
+text=Converge - Return up to X permanent cards from your graveyard to your hand, where X is the number of colors of mana spent to cast this spell. -- Exile Uncle's Musings.
+mana={2}{G}{G}
+type=Sorcery
+[/card]
+[card]
+name=Wan Shi Tong, All-Knowing
+abilities=flying
+auto=choice name(Second from the top) name(Second from the top) target(*[-land]|battlefield) placefromthetop(2)
+auto=choice name(On the bottom) name(On the bottom) target(*[-land]|battlefield) bottomoflibrary
+auto=@movedTo(*|library) oneormore:token(-1510503)*2
+text=Flying -- When Wan Shi Tong enters, target nonland permanent's owner puts it into their library second from the top or on the bottom. -- Whenever one or more cards are put into a library from anywhere, create two 1/1 colorless Spirit creature tokens with "This token can't block or be blocked by non-Spirit creatures."
+mana={3}{U}{U}
+type=Legendary Creature
+subtype=Bird Spirit
+power=4
+toughness=4
+[/card]
+[card]
+name=Water Whip
+mana={5}{U}{U}
+other={convoke} name(Convoke)
+auto=name(Return creatures) target(<upto:2>creature) moveto(ownerhand)
+auto=draw:2 controller
+text=As an additional cost to cast this spell, waterbend {5}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.) -- Return up to two target creatures to their owners' hands. Draw two cards.
+type=Sorcery
+subtype=Lesson
+[/card]
+[card]
+name=Waterbender's Restoration
+mana={X}{U}{U}
+other={convoke} name(Convoke)
+auto=name(Exile and return) target(<X>creature|mybattlefield) _BLINK_UEOT_
+text=As an additional cost to cast this spell, waterbend {X}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.) -- Exile X target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.
+type=Instant
+subtype=Lesson
+[/card]
+[card]
+name=Blight Titan
+abilities=deathtouch
+auto=name(Mill and incubate) transforms((,newability[deplete:2 controller],newability[token(Incubator) and!( counter(1/1.type:creature:mygraveyard) )!])) oneshot
+auto=_ATTACKING_name(Mill and incubate) transforms((,newability[deplete:2 controller],newability[token(Incubator) and!( counter(1/1.type:creature:mygraveyard) )!])) oneshot
+text=Deathtouch -- Whenever this creature enters or attacks, mill two cards, then incubate X, where X is the number of creature cards in your graveyard. (Create an Incubator token with X +1/+1 counters on it and "{2}: Transform this token." It transforms into a 0/0 Phyrexian artifact creature.)
+mana={4}{B}{B}
+type=Creature
+subtype=Phyrexian Giant
+power=6
+toughness=6
+[/card]
+[card]
+name=Bright-Palm, Soul Awakener
+auto=ability$!name(Backup 1) choice name(Backup: this creature) name(Backup: this creature) all(mysource) counter(1/1,1) _ choice name(Backup: another creature) name(Backup: another creature) target(other creature|mybattlefield) counter(1/1,1) && transforms((BrightPalmBackup)) ueot!$ controller
+auto=_ATTACKING_name(Double the counters) target(creature[counter{1/1}]) transforms((,newability[thisforeach(counter{1/1.1}) counter(1/1) all(this)])) oneshot && transforms((,newability[cantbeblockedby(creature[power<=2])])) ueot
+auto=@combat(attacking) source(creature[brightpalmbackup]|mybattlefield):name(Double the counters) target(creature[counter{1/1}]) transforms((,newability[thisforeach(counter{1/1.1}) counter(1/1) all(this)])) oneshot && transforms((,newability[cantbeblockedby(creature[power<=2])])) ueot
+text=Backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.) -- Whenever this creature attacks, double the number of +1/+1 counters on target creature. That creature can't be blocked by creatures with power 2 or less this turn.
+mana={1}{R}{G}{W}
+type=Legendary Creature
+subtype=Fox Shaman
+power=4
+toughness=3
+[/card]
+[card]
+name=Conclave Sledge-Captain
+abilities=trample
+auto=ability$!name(Backup 1) choice name(Backup: this creature) name(Backup: this creature) all(mysource) counter(1/1,1) _ choice name(Backup: another creature) name(Backup: another creature) target(other creature|mybattlefield) counter(1/1,1) && transforms((,trample,newability[@combatdamaged(player) from(this):counter(1/1,thatmuch)])) ueot!$ controller
+auto=ability$!name(Backup 1) choice name(Backup: this creature) name(Backup: this creature) all(mysource) counter(1/1,1) _ choice name(Backup: another creature) name(Backup: another creature) target(other creature|mybattlefield) counter(1/1,1) && transforms((,trample,newability[@combatdamaged(player) from(this):counter(1/1,thatmuch)])) ueot!$ controller
+auto=ability$!name(Backup 1) choice name(Backup: this creature) name(Backup: this creature) all(mysource) counter(1/1,1) _ choice name(Backup: another creature) name(Backup: another creature) target(other creature|mybattlefield) counter(1/1,1) && transforms((,trample,newability[@combatdamaged(player) from(this):counter(1/1,thatmuch)])) ueot!$ controller
+auto=@combatdamaged(player) from(this):counter(1/1,thatmuch)
+text=Backup 1, backup 1, backup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following abilities until end of turn. Each backup ability triggers separately.) -- Trample -- Whenever this creature deals combat damage to a player, put that many +1/+1 counters on it.
+mana={5}{G}
+type=Creature
+subtype=Elephant Soldier
+power=4
+toughness=4
+[/card]
+[card]
+name=Cutthroat Negotiator
+auto=_ATTACKING_name(Parley) transforms((,newability[if type(*[-land;zpos=1]|opponentlibrary)~morethan~0 then token(Treasure) and!( tap(noevent) )!],newability[if type(*[-land;zpos=1]|mylibrary)~morethan~0 then token(Treasure) and!( tap(noevent) )!],newability[draw:1 controller],newability[draw:1 opponent])) oneshot
+text=Parley - Whenever this creature attacks, each player reveals the top card of their library. For each nonland card revealed this way, you create a tapped Treasure token. Then each player draws a card.
+mana={2}{U}{R}
+type=Creature
+subtype=Orc Pirate
+power=4
+toughness=3
+[/card]
+[card]
+name=Emergent Woodwurm
+auto=ability$!name(Backup 3) choice name(Backup: this creature) name(Backup: this creature) all(mysource) counter(1/1,3) _ choice name(Backup: another creature) name(Backup: another creature) target(other creature|mybattlefield) counter(1/1,3) && transforms((,newability[_ATTACKING_reveal:power optionone target(<upto:1>*[-instant;-sorcery;manacost<=power]|reveal) moveto(mybattlefield) optiononeend optiontwo all(*|reveal) bottomoflibrary optiontwoend revealend])) ueot!$ controller
+auto=_ATTACKING_name(Look at the top cards) reveal:power optionone name(Put a permanent onto the battlefield) target(<upto:1>*[-instant;-sorcery;manacost<=power]|reveal) moveto(mybattlefield) optiononeend optiontwo name(Put the rest on the bottom) all(*|reveal) bottomoflibrary optiontwoend revealend
+text=Backup 3 (When this creature enters, put three +1/+1 counters on target creature. If that's another creature, it gains the following ability until end of turn.) -- Whenever this creature attacks, look at the top X cards of your library, where X is its power. You may put a permanent card with mana value X or less from among them onto the battlefield. Put the rest on the bottom of your library in a random order.
+mana={6}{G}
+type=Creature
+subtype=Wurm
+power=4
+toughness=4
+[/card]
+[card]
+name=Kasla, the Broken Halo
+other={convoke} name(Convoke)
+abilities=flying,vigilance,haste
+auto=@movedTo(other *[hasconvoke]|mystack):scry:2 scrycore delayed dontshow draw:1 controller scrycoreend scryend controller
+text=Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.) -- Flying, vigilance, haste -- Whenever you cast another spell that has convoke, scry 2, then draw a card.
+mana={3}{U}{R}{W}
+type=Legendary Creature
+subtype=Angel Ally
+power=5
+toughness=4
+[/card]
+[card]
+name=Saint Traft and Rem Karolus
+auto=@tapped(this) restriction{compare(hascntsttap)~equalto~0}:token(Human,Creature Human,1/1,red,tnum.1) && counter(0/0,1,STTap)
+auto=@tapped(this) restriction{compare(hascntsttap)~equalto~1}:token(Spirit,Creature Spirit,1/1,blue,flying,tnum.2) && counter(0/0,1,STTap)
+auto=@tapped(this) restriction{compare(hascntsttap)~equalto~2}:token(Angel,Creature Angel,4/4,white,flying,tnum.3) && counter(0/0,1,STTap)
+auto=@tapped(this) restriction{compare(hascntsttap)~morethan~2}:counter(0/0,1,STTap)
+auto=@each end:counter(0/0,-hascntsttap,STTap)
+auto=@movedTo(*[hasconvoke]|mystack):untap
+text=Whenever Saint Traft and Rem Karolus becomes tapped, create a 1/1 red Human creature token if this is the first time this ability has resolved this turn. If it's the second time, create a 1/1 blue Spirit creature token with flying. If it's the third time, create a 4/4 white Angel creature token with flying. -- Whenever you cast a spell that has convoke, untap Saint Traft and Rem Karolus.
+mana={U}{R}{W}
+type=Legendary Creature
+subtype=Spirit Human
+power=3
+toughness=4
+[/card]
+[card]
+name=Sandsteppe War Riders
+abilities=trample
+auto=@each my combatbegins restriction{compare(pdiffnamedartifacttokens)~equalto~1}:ability$!name(Bolster) notaTarget(creature[toughness=toughness:lowest:creature:mybattlefield]|mybattlefield) counter(1/1,1)!$ controller
+auto=@each my combatbegins restriction{compare(pdiffnamedartifacttokens)~equalto~2}:ability$!name(Bolster) notaTarget(creature[toughness=toughness:lowest:creature:mybattlefield]|mybattlefield) counter(1/1,2)!$ controller
+auto=@each my combatbegins restriction{compare(pdiffnamedartifacttokens)~equalto~3}:ability$!name(Bolster) notaTarget(creature[toughness=toughness:lowest:creature:mybattlefield]|mybattlefield) counter(1/1,3)!$ controller
+auto=@each my combatbegins restriction{compare(pdiffnamedartifacttokens)~equalto~4}:ability$!name(Bolster) notaTarget(creature[toughness=toughness:lowest:creature:mybattlefield]|mybattlefield) counter(1/1,4)!$ controller
+auto=@each my combatbegins restriction{compare(pdiffnamedartifacttokens)~equalto~5}:ability$!name(Bolster) notaTarget(creature[toughness=toughness:lowest:creature:mybattlefield]|mybattlefield) counter(1/1,5)!$ controller
+auto=@each my combatbegins restriction{compare(pdiffnamedartifacttokens)~equalto~6}:ability$!name(Bolster) notaTarget(creature[toughness=toughness:lowest:creature:mybattlefield]|mybattlefield) counter(1/1,6)!$ controller
+auto=@each my combatbegins restriction{compare(pdiffnamedartifacttokens)~equalto~7}:ability$!name(Bolster) notaTarget(creature[toughness=toughness:lowest:creature:mybattlefield]|mybattlefield) counter(1/1,7)!$ controller
+auto=@each my combatbegins restriction{compare(pdiffnamedartifacttokens)~equalto~8}:ability$!name(Bolster) notaTarget(creature[toughness=toughness:lowest:creature:mybattlefield]|mybattlefield) counter(1/1,8)!$ controller
+text=Trample -- At the beginning of combat on your turn, bolster X, where X is the number of differently named artifact tokens you control. (Choose a creature with the least toughness among creatures you control and put X +1/+1 counters on it.)
+mana={3}{G}
+type=Creature
+subtype=Human Warrior
+power=4
+toughness=4
+[/card]
+[card]
+name=Shapeshifter
+anyzone=hascntshape/7minushascntshapeminusend cdaactive
+auto=choice name(Choose 0) name(Choose 0) counter(0/0,0minushascntshapeminusend,Shape)
+auto=choice name(Choose 1) name(Choose 1) counter(0/0,1minushascntshapeminusend,Shape)
+auto=choice name(Choose 2) name(Choose 2) counter(0/0,2minushascntshapeminusend,Shape)
+auto=choice name(Choose 3) name(Choose 3) counter(0/0,3minushascntshapeminusend,Shape)
+auto=choice name(Choose 4) name(Choose 4) counter(0/0,4minushascntshapeminusend,Shape)
+auto=choice name(Choose 5) name(Choose 5) counter(0/0,5minushascntshapeminusend,Shape)
+auto=choice name(Choose 6) name(Choose 6) counter(0/0,6minushascntshapeminusend,Shape)
+auto=choice name(Choose 7) name(Choose 7) counter(0/0,7minushascntshapeminusend,Shape)
+auto=@each my upkeep:may name(Choose a new number) ability$!choice name(Choose 0) name(Choose 0) all(mysource) removeallcounters(0/0,1,Shape) && all(mysource) counter(0/0,0,Shape) _ choice name(Choose 1) name(Choose 1) all(mysource) removeallcounters(0/0,1,Shape) && all(mysource) counter(0/0,1,Shape) _ choice name(Choose 2) name(Choose 2) all(mysource) removeallcounters(0/0,1,Shape) && all(mysource) counter(0/0,2,Shape) _ choice name(Choose 3) name(Choose 3) all(mysource) removeallcounters(0/0,1,Shape) && all(mysource) counter(0/0,3,Shape) _ choice name(Choose 4) name(Choose 4) all(mysource) removeallcounters(0/0,1,Shape) && all(mysource) counter(0/0,4,Shape) _ choice name(Choose 5) name(Choose 5) all(mysource) removeallcounters(0/0,1,Shape) && all(mysource) counter(0/0,5,Shape) _ choice name(Choose 6) name(Choose 6) all(mysource) removeallcounters(0/0,1,Shape) && all(mysource) counter(0/0,6,Shape) _ choice name(Choose 7) name(Choose 7) all(mysource) removeallcounters(0/0,1,Shape) && all(mysource) counter(0/0,7,Shape)!$ controller
+text=As this creature enters, choose a number between 0 and 7. -- At the beginning of your upkeep, you may choose a number between 0 and 7. -- Shapeshifter's power is equal to the last chosen number and its toughness is equal to 7 minus that number.
+mana={6}
+type=Artifact Creature
+subtype=Shapeshifter
+power=0
+toughness=7-0
+[/card]
+[card]
+name=Uncivil Unrest
+auto=@movedTo(creature[-token]|mybattlefield):all(trigger[to]) transforms((,newability[choice name(Riot: a +1/+1 counter) counter(1/1)],newability[choice name(Riot: haste) transforms((,haste)) forever])) oneshot
+auto=lord(creature[counter{1/1}]|mybattlefield) amplifydealt
+text=Nontoken creatures you control have riot. (They enter with your choice of a +1/+1 counter or haste.) -- If a creature you control with a +1/+1 counter on it would deal damage to a permanent or player, it deals double that damage instead.
+mana={4}{R}
+type=Enchantment
+[/card]
+[card]
+name=Wildfire Awakener
+other={convoke} name(Convoke)
+auto=token(-612157)*X
+text=Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.) -- When this creature enters, create X 1/1 red Elemental creature tokens with "Whenever this token becomes tapped, it deals 1 damage to target player."
+mana={X}{1}{R}{W}
+type=Creature
+subtype=Human Wizard
+power=3
+toughness=2
 [/card]

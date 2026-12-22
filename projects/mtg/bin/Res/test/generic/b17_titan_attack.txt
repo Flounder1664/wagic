@@ -1,0 +1,26 @@
+#Attacking: mill two, then an Incubator.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:612138
+library:Plains,Forest,Hill Giant,Island,Grizzly Bears
+[PLAYER2]
+life:20
+[DO]
+goto attackers
+612138
+next
+endinterruption
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:612138,Incubator,Incubator
+graveyard:Grizzly Bears,Island,Hill Giant,Forest
+library:Plains
+pt:612138=6/6
+tappedinplay:1
+[PLAYER2]
+life:14
+[END]

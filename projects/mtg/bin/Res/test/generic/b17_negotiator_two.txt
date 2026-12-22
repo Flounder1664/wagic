@@ -1,0 +1,28 @@
+#Both spells: two Treasures.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:612153
+library:Island,Shock
+[PLAYER2]
+life:20
+library:Swamp,Grizzly Bears
+[DO]
+goto attackers
+612153
+next
+endinterruption
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:612153,Treasure,Treasure
+hand:Shock
+library:Island
+tappedinplay:3
+[PLAYER2]
+life:16
+hand:Grizzly Bears
+library:Swamp
+[END]

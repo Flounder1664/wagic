@@ -1,0 +1,25 @@
+#Airbending your own creature: an experience counter, so an Ally next upkeep.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:726074
+inplay:Elite Vanguard
+manapool:{4}{W}
+library:Island
+[PLAYER2]
+library:Swamp
+[DO]
+726074
+Elite Vanguard
+eot
+eot
+goto firstmain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:726074,*
+exile:Elite Vanguard
+hand:Island
+[PLAYER2]
+hand:Swamp
+[END]

@@ -1,0 +1,29 @@
+#A creature that dies does not count.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:726074,Shock
+inplay:Elite Vanguard
+manapool:{4}{W}{R}
+library:Island
+[PLAYER2]
+inplay:Grizzly Bears
+library:Swamp
+[DO]
+726074
+Grizzly Bears
+Shock
+Elite Vanguard
+eot
+eot
+goto firstmain
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:726074
+graveyard:Shock,Elite Vanguard
+hand:Island
+[PLAYER2]
+exile:Grizzly Bears
+hand:Swamp
+[END]

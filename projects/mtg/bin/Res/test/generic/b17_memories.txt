@@ -1,0 +1,33 @@
+#Combat damage: Shock gains flashback; cast from the graveyard.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:726121
+inplay:Elite Vanguard,Mountain
+graveyard:Shock
+manapool:{1}{R}
+[PLAYER2]
+life:20
+[DO]
+726121
+Elite Vanguard
+goto attackers
+Elite Vanguard
+next
+next
+next
+Shock
+goto secondmain
+Mountain
+Shock
+p2
+[ASSERT]
+SECONDMAIN
+[PLAYER1]
+inplay:Elite Vanguard,726121,Mountain
+exile:Shock
+tappedinplay:2
+pt:Elite Vanguard=3/2
+[PLAYER2]
+life:15
+[END]

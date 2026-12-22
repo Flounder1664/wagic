@@ -1,0 +1,22 @@
+#Two creatures back to hand; draw two.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:726227
+manapool:{5}{U}{U}
+library:Swamp,Island
+[PLAYER2]
+inplay:Grizzly Bears,Hill Giant
+[DO]
+726227
+choice 0
+Grizzly Bears
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+graveyard:726227
+hand:Island,Swamp
+[PLAYER2]
+hand:Grizzly Bears,Hill Giant
+[END]

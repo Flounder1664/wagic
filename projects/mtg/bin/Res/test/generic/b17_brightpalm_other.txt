@@ -1,0 +1,29 @@
+#Backup on Bears: it attacks with the ability.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:612004
+inplay:Grizzly Bears
+manapool:{1}{R}{G}{W}
+[PLAYER2]
+life:20
+[DO]
+612004
+choice 1
+Grizzly Bears
+goto attackers
+Grizzly Bears
+next
+Grizzly Bears
+endinterruption
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:612004,Grizzly Bears
+pt:Grizzly Bears=4/4
+tappedinplay:1
+[PLAYER2]
+life:16
+[END]

@@ -1,0 +1,34 @@
+#Three backups on itself; damage puts that many counters on it.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:612149
+manapool:{5}{G}
+library:Island
+[PLAYER2]
+life:20
+library:Swamp
+[DO]
+612149
+choice 0
+choice 0
+choice 0
+eot
+eot
+goto firstmain
+goto attackers
+612149
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:612149
+pt:612149=14/14
+tappedinplay:1
+hand:Island
+[PLAYER2]
+life:13
+hand:Swamp
+[END]

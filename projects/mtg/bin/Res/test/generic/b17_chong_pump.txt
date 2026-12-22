@@ -1,0 +1,26 @@
+#+1/+0 for each lore counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:726094
+inplay:726113
+manapool:{2}{U}
+[PLAYER2]
+life:20
+[DO]
+726094
+goto attackers
+726113
+next
+menu creatures get +1/+0 per lore counter
+endinterruption
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:726113,726094
+tappedinplay:1
+[PLAYER2]
+life:16
+[END]

@@ -1,0 +1,34 @@
+#X=2: two Elementals; one attacks and pings.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:612157
+manapool:{2}{1}{R}{W}
+library:Island
+[PLAYER2]
+life:20
+library:Swamp
+[DO]
+612157
+choice 0
+choice 2
+eot
+eot
+goto firstmain
+goto attackers
+Elemental Moc
+next
+p2
+endinterruption
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:612157,-612157,-612157
+tappedinplay:1
+hand:Island
+[PLAYER2]
+life:18
+hand:Swamp
+[END]

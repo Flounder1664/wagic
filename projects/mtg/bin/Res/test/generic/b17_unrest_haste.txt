@@ -1,0 +1,26 @@
+#Riot haste: attacks now, normal damage.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Grizzly Bears
+inplay:612148
+manapool:{1}{G}
+[PLAYER2]
+life:20
+[DO]
+Grizzly Bears
+choice 1
+goto attackers
+Grizzly Bears
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:612148,Grizzly Bears
+pt:Grizzly Bears=2/2
+tappedinplay:1
+[PLAYER2]
+life:18
+[END]

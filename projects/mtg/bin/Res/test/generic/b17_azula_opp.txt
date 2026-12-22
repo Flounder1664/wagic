@@ -1,0 +1,38 @@
+#The opponent discarded this turn: one experience without discarding.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:726101,Swamp,Mountain,Plains
+hand:Mind Rot
+manapool:{2}{B}
+[PLAYER2]
+life:20
+hand:Forest,Island
+[DO]
+Mind Rot
+p2
+Forest
+Island
+goto attackers
+726101
+next
+menu! keep your hand
+endinterruption
+next
+next
+next
+Swamp
+Mountain
+Plains
+726101
+[ASSERT]
+SECONDMAIN
+[PLAYER1]
+inplay:726101,Swamp,Mountain,Plains
+graveyard:Mind Rot
+pt:726101=4/4
+tappedinplay:4
+[PLAYER2]
+life:17
+graveyard:Forest,Island
+[END]

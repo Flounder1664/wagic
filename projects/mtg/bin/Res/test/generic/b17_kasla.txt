@@ -1,0 +1,25 @@
+#A convoke spell: scry 2 and draw a card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:726227
+inplay:612007
+manapool:{5}{U}{U}
+library:Plains,Forest,Swamp,Island
+[PLAYER2]
+inplay:Grizzly Bears,Hill Giant
+[DO]
+726227
+choice 0
+Grizzly Bears
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:612007
+graveyard:726227
+hand:*,*,*
+library:*
+[PLAYER2]
+hand:Grizzly Bears,Hill Giant
+[END]

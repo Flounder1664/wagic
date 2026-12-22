@@ -1,0 +1,28 @@
+#A lore counter on the Saga: chapter II.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:726094
+inplay:726113
+manapool:{2}{U}
+[PLAYER2]
+life:20
+[DO]
+726094
+goto attackers
+726113
+next
+menu lore counters on sagas
+726094
+726113
+endinterruption
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:726113,726094
+tappedinplay:1
+[PLAYER2]
+life:17
+[END]

@@ -1,0 +1,35 @@
+#A creature with a counter hits: their Wurm comes to me.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:726106
+inplay:Grizzly Bears
+manapool:{3}{B}{B}
+library:Island
+[PLAYER2]
+life:20
+graveyard:Craw Wurm
+library:Swamp
+[DO]
+726106
+Grizzly Bears
+eot
+eot
+goto firstmain
+goto attackers
+Grizzly Bears
+next
+next
+Craw Wurm
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:726106,Grizzly Bears,Craw Wurm
+pt:Grizzly Bears=3/3
+hand:Island
+tappedinplay:1
+[PLAYER2]
+life:17
+hand:Swamp
+[END]

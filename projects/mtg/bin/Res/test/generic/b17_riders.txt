@@ -1,0 +1,22 @@
+#A Treasure and a Clue: bolster 2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:612152,Grizzly Bears
+hand:Strike It Rich,Thraben Inspector
+manapool:{R}{W}
+[PLAYER2]
+[DO]
+Strike It Rich
+Thraben Inspector
+goto combatbegins
+Grizzly Bears
+goto attackers
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:612152,Grizzly Bears,Thraben Inspector,Treasure,Clue
+graveyard:Strike It Rich
+pt:Grizzly Bears=4/4
+[PLAYER2]
+[END]

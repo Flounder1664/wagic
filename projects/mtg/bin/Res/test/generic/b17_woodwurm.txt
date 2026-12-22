@@ -1,0 +1,35 @@
+#Backup 3 on itself; attacking at 7 power it puts a Craw Wurm in.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:612150
+manapool:{6}{G}
+library:Island,Island,Craw Wurm,Forest
+[PLAYER2]
+life:20
+library:Swamp
+[DO]
+612150
+choice 0
+eot
+eot
+goto firstmain
+goto attackers
+612150
+next
+Craw Wurm
+revealdone
+endinterruption
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:612150,Craw Wurm
+library:Island,Island
+hand:Forest
+tappedinplay:1
+[PLAYER2]
+life:13
+hand:Swamp
+[END]

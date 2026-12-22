@@ -1,0 +1,20 @@
+#The land becomes 3/3; Wrath kills only the bigger creature.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:726067,Wrath of God
+inplay:Forest,Hill Giant,Craw Wurm
+manapool:{2}{W}{2}{W}{W}
+[PLAYER2]
+[DO]
+726067
+Forest
+Wrath of God
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Forest,Hill Giant
+graveyard:726067,Wrath of God,Craw Wurm
+pt:Forest=3/3
+[PLAYER2]
+[END]

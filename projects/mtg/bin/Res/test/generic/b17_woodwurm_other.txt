@@ -1,0 +1,31 @@
+#Backup on Bears (5/5): attacking, it looks at 5 and puts Hill Giant in.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:612150
+inplay:Grizzly Bears
+manapool:{6}{G}
+library:Island,Hill Giant,Island
+[PLAYER2]
+life:20
+[DO]
+612150
+choice 1
+Grizzly Bears
+goto attackers
+Grizzly Bears
+next
+Hill Giant
+revealdone
+endinterruption
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:612150,Grizzly Bears,Hill Giant
+library:Island,Island
+tappedinplay:1
+[PLAYER2]
+life:15
+[END]

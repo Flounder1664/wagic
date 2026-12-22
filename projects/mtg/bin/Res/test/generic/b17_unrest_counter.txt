@@ -1,0 +1,33 @@
+#Riot counter; then it deals double damage.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:Grizzly Bears
+inplay:612148
+manapool:{1}{G}
+library:Island
+[PLAYER2]
+life:20
+library:Swamp
+[DO]
+Grizzly Bears
+choice 0
+eot
+eot
+goto firstmain
+goto attackers
+Grizzly Bears
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:612148,Grizzly Bears
+pt:Grizzly Bears=3/3
+tappedinplay:1
+hand:Island
+[PLAYER2]
+life:14
+hand:Swamp
+[END]

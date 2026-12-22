@@ -1,0 +1,22 @@
+#Two Treasures share a name: bolster 1.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:612152,Grizzly Bears
+hand:Strike It Rich,Strike It Rich
+manapool:{R}{R}
+[PLAYER2]
+[DO]
+Strike It Rich
+Strike It Rich
+goto combatbegins
+Grizzly Bears
+goto attackers
+[ASSERT]
+COMBATATTACKERS
+[PLAYER1]
+inplay:612152,Grizzly Bears,Treasure,Treasure
+graveyard:Strike It Rich,Strike It Rich
+pt:Grizzly Bears=3/3
+[PLAYER2]
+[END]
