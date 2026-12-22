@@ -1,0 +1,28 @@
+#The menu entries carry their names.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:712231,Elite Vanguard
+inplay:Grizzly Bears
+manapool:{4}{B}{R}
+library:Island
+[PLAYER2]
+life:20
+inplay:Hill Giant
+[DO]
+712231
+choice 4
+menu! loot + opponent loses 2 life + destroy a token + each player sacrifices
+Elite Vanguard
+Grizzly Bears
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:712231
+hand:Island
+graveyard:Elite Vanguard,Grizzly Bears
+[PLAYER2]
+life:18
+graveyard:Hill Giant
+[END]

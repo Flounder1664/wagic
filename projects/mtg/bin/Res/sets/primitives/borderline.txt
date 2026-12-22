@@ -7785,6 +7785,7 @@ toughness=4
 [/card]
 [card]
 name=Banefire
+#VERIFIED IN GAME 2026-12-22 (John, scenario queue): cancelling the X cast returns it to hand; the second cast pays X once.
 target=anytarget
 auto=this(X>4) nofizzle
 auto=damage:X
@@ -134065,7 +134066,7 @@ toughness=3
 [/card]
 [card]
 name=Boommobile
-#REVIEW-V 2026-10-29: check the enters mana can only be spent on abilities, and the exhaust X menu.
+#VERIFIED IN GAME 2026-12-22 (John, scenario queue): its enters mana pays only for abilities (Goblin Piker could not be cast); the exhaust X menu works and pays from that mana.
 auto=ability$!choice add{W}{W}{W}{W} spendabilities(*) _ choice add{U}{U}{U}{U} spendabilities(*) _ choice add{B}{B}{B}{B} spendabilities(*) _ choice add{R}{R}{R}{R} spendabilities(*) _ choice add{G}{G}{G}{G} spendabilities(*)!$ controller
 #X is offered from 1 to 10.
 auto={10}{2}{R} restriction{compare(hascntexhaust)~equalto~0}:name(x=10) counter(0/0,1,exhaust) && counter(1/1) && ability$! damage:10 target(anytarget) !$ controller
@@ -136829,6 +136830,7 @@ toughness=4
 [/card]
 [card]
 name=Stonesplitter Bolt
+#VERIFIED IN GAME 2026-12-22 (John, scenario queue): bargained, it deals double damage (Grizzly Bears died to X=1).
 grade=supported
 abilities=hasotherkicker
 other={X}{R}{S(*[artifact;enchantment;ortoken]|myBattlefield)} name(Bargain)
@@ -167885,6 +167887,7 @@ toughness=3
 [/card]
 [card]
 name=Elektra, Daughter of the Hand
+#VERIFIED IN GAME 2026-12-22 (John, scenario queue): cast for Sneak during combat she enters tapped and attacking and her target is destroyed.
 autohand={1}{B}{B}{N}:ninjutsu
 auto=target(creature[power<=3]|opponentbattlefield) destroy
 text=Sneak {1}{B}{B} (You may cast this spell for {1}{B}{B} if you also return an unblocked attacker you control to hand during the declare blockers step. She enters tapped and attacking.) -- When Elektra enters, destroy target creature an opponent controls with power 3 or less.
@@ -168026,6 +168029,7 @@ toughness=1
 [/card]
 [card]
 name=Origin of the Avengers
+#VERIFIED IN GAME 2026-12-22 (John, scenario queue): chapter I scry keeps the chosen card on top; chapter II asks and draws.
 auto=counter(0/0,1,Lore)
 auto=@each my firstmain:counter(0/0,1,Lore)
 auto=_SCRY2_
@@ -168061,6 +168065,7 @@ toughness=2
 [/card]
 [card]
 name=Political Triumph
+#VERIFIED IN GAME 2026-12-22 (John, scenario queue): the scry window opens once per creature and each adds a plan counter.
 auto=@movedTo(creature|mybattlefield):scry:1 scrycore delayed dontshow counter(0/0,1,Plan) scrycoreend scryend controller
 auto=@counteradded(0/0,1,Plan) from(this):this(counter{0/0.4.Plan}) draw:1 controller && all(creature|mybattlefield) counter(1/1) && all(this) sacrifice
 text=Whenever a creature you control enters, scry 1 and put a plan counter on this enchantment. -- When the fourth plan counter is put on this enchantment, sacrifice it, draw a card, and put a +1/+1 counter on each creature you control.
@@ -168762,7 +168767,7 @@ type=Sorcery
 name=Namor the Sub-Mariner
 abilities=flying
 anyzone=type:merfolk:mybattlefield/4 cdaactive
-auto=@movedTo(*[-creature]|mystack):all(trigger[to]) transforms((,newability[token(Merfolk^Creature Merfolk^1/1^blue^tnum.=712157)*hasmansymu])) oneshot
+auto=@movedTo(*[-creature]|mystack):all(trigger[to]) transforms((,newability[token(Merfolk^Creature Merfolk^1/1^blue)*hasmansymu])) oneshot
 text=Flying -- Namor's power is equal to the number of Merfolk you control. -- Whenever you cast a noncreature spell with one or more blue mana symbols in its mana cost, create that many 1/1 blue Merfolk creature tokens.
 mana={1}{U}{U}
 type=Legendary Creature
@@ -168932,21 +168937,21 @@ subtype=Infinity Stone
 name=The Ruinous Wrecking Crew
 auto=counter(1/1,X)
 auto=choice name(No mode) donothing
-auto=this(X>=1) choice name(Loot) transforms((,newability[_DISCARD&DRAW_])) oneshot
-auto=this(X>=1) choice name(Opponent loses 2 life) transforms((,newability[life:-2 opponent])) oneshot
-auto=this(X>=1) choice name(Destroy a token) transforms((,newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller])) oneshot
-auto=this(X>=1) choice name(Each player sacrifices) transforms((,newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
-auto=this(X>=2) choice name(Loot + Opponent loses 2 life) transforms((,newability[_DISCARD&DRAW_],newability[life:-2 opponent])) oneshot
-auto=this(X>=2) choice name(Loot + Destroy a token) transforms((,newability[_DISCARD&DRAW_],newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller])) oneshot
-auto=this(X>=2) choice name(Loot + Each player sacrifices) transforms((,newability[_DISCARD&DRAW_],newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
-auto=this(X>=2) choice name(Opponent loses 2 life + Destroy a token) transforms((,newability[life:-2 opponent],newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller])) oneshot
-auto=this(X>=2) choice name(Opponent loses 2 life + Each player sacrifices) transforms((,newability[life:-2 opponent],newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
-auto=this(X>=2) choice name(Destroy a token + Each player sacrifices) transforms((,newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller],newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
-auto=this(X>=3) choice name(Loot + Opponent loses 2 life + Destroy a token) transforms((,newability[_DISCARD&DRAW_],newability[life:-2 opponent],newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller])) oneshot
-auto=this(X>=3) choice name(Loot + Opponent loses 2 life + Each player sacrifices) transforms((,newability[_DISCARD&DRAW_],newability[life:-2 opponent],newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
-auto=this(X>=3) choice name(Loot + Destroy a token + Each player sacrifices) transforms((,newability[_DISCARD&DRAW_],newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller],newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
-auto=this(X>=3) choice name(Opponent loses 2 life + Destroy a token + Each player sacrifices) transforms((,newability[life:-2 opponent],newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller],newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
-auto=this(X>=4) choice name(Loot + Opponent loses 2 life + Destroy a token + Each player sacrifices) transforms((,newability[_DISCARD&DRAW_],newability[life:-2 opponent],newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller],newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
+auto=this(X>=1) choice name(Loot) name(Loot) transforms((,newability[_DISCARD&DRAW_])) oneshot
+auto=this(X>=1) choice name(Opponent loses 2 life) name(Opponent loses 2 life) transforms((,newability[life:-2 opponent])) oneshot
+auto=this(X>=1) choice name(Destroy a token) name(Destroy a token) transforms((,newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller])) oneshot
+auto=this(X>=1) choice name(Each player sacrifices) name(Each player sacrifices) transforms((,newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
+auto=this(X>=2) choice name(Loot + Opponent loses 2 life) name(Loot + Opponent loses 2 life) transforms((,newability[_DISCARD&DRAW_],newability[life:-2 opponent])) oneshot
+auto=this(X>=2) choice name(Loot + Destroy a token) name(Loot + Destroy a token) transforms((,newability[_DISCARD&DRAW_],newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller])) oneshot
+auto=this(X>=2) choice name(Loot + Each player sacrifices) name(Loot + Each player sacrifices) transforms((,newability[_DISCARD&DRAW_],newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
+auto=this(X>=2) choice name(Opponent loses 2 life + Destroy a token) name(Opponent loses 2 life + Destroy a token) transforms((,newability[life:-2 opponent],newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller])) oneshot
+auto=this(X>=2) choice name(Opponent loses 2 life + Each player sacrifices) name(Opponent loses 2 life + Each player sacrifices) transforms((,newability[life:-2 opponent],newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
+auto=this(X>=2) choice name(Destroy a token + Each player sacrifices) name(Destroy a token + Each player sacrifices) transforms((,newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller],newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
+auto=this(X>=3) choice name(Loot + Opponent loses 2 life + Destroy a token) name(Loot + Opponent loses 2 life + Destroy a token) transforms((,newability[_DISCARD&DRAW_],newability[life:-2 opponent],newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller])) oneshot
+auto=this(X>=3) choice name(Loot + Opponent loses 2 life + Each player sacrifices) name(Loot + Opponent loses 2 life + Each player sacrifices) transforms((,newability[_DISCARD&DRAW_],newability[life:-2 opponent],newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
+auto=this(X>=3) choice name(Loot + Destroy a token + Each player sacrifices) name(Loot + Destroy a token + Each player sacrifices) transforms((,newability[_DISCARD&DRAW_],newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller],newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
+auto=this(X>=3) choice name(Opponent loses 2 life + Destroy a token + Each player sacrifices) name(Opponent loses 2 life + Destroy a token + Each player sacrifices) transforms((,newability[life:-2 opponent],newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller],newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
+auto=this(X>=4) choice name(Loot + Opponent loses 2 life + Destroy a token + Each player sacrifices) name(Loot + Opponent loses 2 life + Destroy a token + Each player sacrifices) transforms((,newability[_DISCARD&DRAW_],newability[life:-2 opponent],newability[ability$!name(Destroy a token) target(*[token]|battlefield) destroy!$ controller],newability[ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ controller && ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent])) oneshot
 text=The Ruinous Wrecking Crew enters with X +1/+1 counters on it. -- When The Ruinous Wrecking Crew enters, choose up to X - -- * Discard a card, then draw a card. -- * Target opponent loses 2 life. -- * Destroy target token. -- * Each player sacrifices a creature of their choice.
 mana={X}{B}{R}
 type=Legendary Creature
