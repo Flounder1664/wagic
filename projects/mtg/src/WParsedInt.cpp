@@ -1385,15 +1385,18 @@ void WParsedInt::extendedParse(string s, Spell * spell, MTGCardInstance * card)
     //pdiffnamedlands - "Strange new worlds": the number of differently named lands you control.
     //pfederation     - "Federation": creature types among non-Borg creatures you control.
     //pdiffnamedcreaturetokens - the number of differently named creature tokens you control (Audience with Trostani).
-    if (s == "pdiffnamedlands" || s == "pfederation" || s == "pdiffnamedcreaturetokens")
+    //pdiffnamedartifacttokens - the same for artifact tokens (Sandsteppe War Riders).
+    if (s == "pdiffnamedlands" || s == "pfederation" || s == "pdiffnamedcreaturetokens" || s == "pdiffnamedartifacttokens")
     {
         MTGGameZone * zone = card->controller()->inPlay();
-        if (s == "pdiffnamedlands" || s == "pdiffnamedcreaturetokens")
+        if (s == "pdiffnamedlands" || s == "pdiffnamedcreaturetokens" || s == "pdiffnamedartifacttokens")
         {
             bool tokens = (s == "pdiffnamedcreaturetokens");
+            bool artifacts = (s == "pdiffnamedartifacttokens");
             set<string> names;
             for (int i = 0; i < zone->nb_cards; i++)
-                if (zone->cards[i] && (tokens ? (zone->cards[i]->isToken && zone->cards[i]->isCreature())
+                if (zone->cards[i] && (artifacts ? (zone->cards[i]->isToken && zone->cards[i]->hasType(Subtypes::TYPE_ARTIFACT))
+                                     : tokens ? (zone->cards[i]->isToken && zone->cards[i]->isCreature())
                                               : zone->cards[i]->hasType(Subtypes::TYPE_LAND)))
                     names.insert(zone->cards[i]->getLCName());
             intValue = (int) names.size();
