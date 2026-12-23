@@ -60,6 +60,7 @@ SOURCES += \
         src/AIPlayer.cpp\
         src/AIPlayerBaka.cpp\
         src/AIStats.cpp\
+        src/CardRefs.cpp\
         src/AllAbilities.cpp\
         src/CardDescriptor.cpp\
         src/CardDisplay.cpp\
@@ -213,6 +214,7 @@ HEADERS  += \
         include/MTGDraft.h\
         include/TargetChooser.h\
         include/AIStats.h\
+        include/CardRefs.h\
         include/GameState.h\
         include/MTGDefinitions.h\
         include/TargetsList.h\

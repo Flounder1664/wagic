@@ -232,6 +232,10 @@ public:
     Interruptible * getLatest(int state);
     Player * askIfWishesToInterrupt;
     int garbageCollect();
+    //Two permanents can set each other off for ever (Sanguine Bond and Exquisite Blood, when the opponent can't lose): the duel stood
+    //still and the stack grew until there was no memory. After this many abilities in one phase, no more are triggered in it.
+    enum { MOST_IN_PHASE = 400 };
+    int abilitiesInPhase;
     int addAction(Interruptible * interruptible);
     //A spell or ability just put on the stack: if it targets an opponent, anything an opponent
     //controls, or a card in an opponent's graveyard, its controller commits a crime (WEventCrime).

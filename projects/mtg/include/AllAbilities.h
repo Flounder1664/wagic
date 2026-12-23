@@ -21,9 +21,22 @@
 #include "IconButton.h"
 #include "ExtraCost.h"
 #include "WParsedInt.h"
+#include "CardRefs.h"
 
 #include <map>
 using std::map;
+
+//the entries of a list "card -> ability it was given" whose ability is about to be deleted
+inline void forgetIn(map<Damageable *, MTGAbility *> & given, const std::set<ActionElement *> & gone)
+{
+    for (map<Damageable *, MTGAbility *>::iterator it = given.begin(); it != given.end();)
+    {
+        if (gone.count(it->second))
+            given.erase(it++);
+        else
+            ++it;
+    }
+}
 
 //
 // Misc classes
@@ -2402,6 +2415,14 @@ public:
 class IfThenAbility: public InstantAbility
 {
 public:
+    virtual void reach(CardRefs & refs)
+    {
+        InstantAbility::reach(refs);
+        MTGAbility * parts[] = { delayedAbility, delayedElseAbility };
+        for (int i = 0; i < 2; ++i)
+            if (std::find(deletedpointers.begin(), deletedpointers.end(), parts[i]) == deletedpointers.end())
+                refs.add(parts[i]);
+    }
     MTGAbility * delayedAbility;
     MTGAbility * delayedElseAbility;
     int type;
@@ -2450,6 +2471,12 @@ public:
 class MenuAbility: public MayAbility
 {
 public:
+    virtual void reach(CardRefs & refs)
+    {
+        MayAbility::reach(refs);
+        for (size_t i = 0; i < abilities.size(); ++i)
+            refs.add(abilities[i]);
+    }
     int triggered;
     bool removeMenu;
     bool must;
@@ -2550,6 +2577,12 @@ public:
 class MultiAbility: public ActivatedAbility
 {
 public:
+    virtual void reach(CardRefs & refs)
+    {
+        ActivatedAbility::reach(refs);
+        for (size_t i = 0; i < abilities.size(); ++i)
+            refs.add(abilities[i]);
+    }
     vector<MTGAbility *> abilities;
     //Maintains abilities created by this instance, for cleanup
     vector<MTGAbility *> clones;
@@ -3103,7 +3136,13 @@ public:
 
         int addToGame()
         {
-            MTGCardInstance * _target = (MTGCardInstance *) target;
+            MTGCardInstance * _target = dynamic_cast<MTGCardInstance *>(target);
+            if (!_target)
+            {
+                //Banefire with a player as its target: players have no such abilities, and it wrote where something else was
+                target = NULL;
+                return InstantAbility::addToGame();
+            }
             stateBeforeActivation = _target->basicAbilities.test(ability);
 
             assert(value < 2);
@@ -3195,6 +3234,12 @@ public:
 class ASpellCastLife: public MTGAbility
 {
 public:
+    virtual void reach(CardRefs & refs)
+    {
+        MTGAbility::reach(refs);
+        refs.add(lastUsedOn);
+        refs.add(lastChecked);
+    }
     CardDescriptor trigger;
     ManaCost * cost;
     int life;
@@ -4193,6 +4238,11 @@ public:
     int includeSelf;
     map<Damageable *, MTGAbility *> abilities;
     bool lastsForever; //one-shot all(...) whose continuous effect has no end of turn
+    virtual void forget(const std::set<ActionElement *> & gone)
+    {
+        MTGAbility::forget(gone);
+        forgetIn(abilities, gone);
+    }
 
     ALord(GameObserver* observer, int _id, MTGCardInstance * card, TargetChooser * _tc, int _includeSelf, MTGAbility * a) :
         ListMaintainerAbility(observer, _id, card), NestedAbility(a)
@@ -4367,6 +4417,11 @@ class ATeach: public ListMaintainerAbility, public NestedAbility
 public:
     int includeSelf;
     map<Damageable *, MTGAbility *> skills;
+    virtual void forget(const std::set<ActionElement *> & gone)
+    {
+        MTGAbility::forget(gone);
+        forgetIn(skills, gone);
+    }
 
     ATeach(GameObserver* observer, int _id, MTGCardInstance * card, TargetChooser * _tc, int, MTGAbility * a) :
         ListMaintainerAbility(observer, _id, card), NestedAbility(a)
@@ -5150,6 +5205,11 @@ public:
     int mini;
     int maxi;
     map<Damageable *, MTGAbility *> abilities;
+    virtual void forget(const std::set<ActionElement *> & gone)
+    {
+        MTGAbility::forget(gone);
+        forgetIn(abilities, gone);
+    }
     AForeach(GameObserver* observer, int _id, MTGCardInstance * card, Damageable * _target, TargetChooser * _tc, int _includeSelf, MTGAbility * a,
             int mini = 0, int maxi = 0) :
         ListMaintainerAbility(observer, _id, card, _target), NestedAbility(a), mini(mini), maxi(maxi)
@@ -6050,6 +6110,12 @@ public:
 class AADynamic: public ActivatedAbility
 {
 public:
+    virtual void reach(CardRefs & refs)
+    {
+        ActivatedAbility::reach(refs);
+        refs.add(OriginalSrc);
+        refs.add(storedTarget);
+    }
 enum
 {
 DYNAMIC_SOURCE_AMOUNT = 1,
@@ -6429,6 +6495,7 @@ public:
     bool newtoughnessfound;
 
     map<Damageable *, vector<MTGAbility *> > newAbilities;
+    virtual void forget(const std::set<ActionElement *> & gone);
     vector<string> newAbilitiesList;
     bool newAbilityFound;
     bool aForever;
@@ -6458,6 +6525,7 @@ public:
     bool newtoughnessfound;
     vector<string> newAbilitiesList;
     map<Damageable *, vector<MTGAbility *> > newAbilities;
+    virtual void forget(const std::set<ActionElement *> & gone);
     bool newAbilityFound;
     bool aForever;
     bool UYNT;
@@ -6493,6 +6561,11 @@ public:
 class AExalted: public TriggeredAbility
 {
 public:
+    virtual void reach(CardRefs & refs)
+    {
+        TriggeredAbility::reach(refs);
+        refs.add(luckyWinner);
+    }
     int power, toughness;
     MTGCardInstance * luckyWinner;
     AExalted(GameObserver* observer, int _id, MTGCardInstance * _source, int _power = 1, int _toughness = 1) :
@@ -6802,6 +6875,11 @@ public:
 class ASeize: public MTGAbility
 {
 public:
+    virtual void reach(CardRefs & refs)
+    {
+        MTGAbility::reach(refs);
+        refs.add(Seized);
+    }
     MTGCardInstance * Seized;
     Player * previousController;
     bool resolved;
@@ -6835,6 +6913,11 @@ public:
 class AShackle: public MTGAbility
 {
 public:
+    virtual void reach(CardRefs & refs)
+    {
+        MTGAbility::reach(refs);
+        refs.add(Shackled);
+    }
     MTGCardInstance * Shackled;
     Player * previousController;
     bool resolved;
@@ -6866,6 +6949,11 @@ public:
 class AGrant : public MTGAbility
 {
 public:
+    virtual void reach(CardRefs & refs)
+    {
+        MTGAbility::reach(refs);
+        refs.add(Blessed);
+    }
     MTGCardInstance * Blessed;
     bool resolved;
     MTGAbility * Granted;
@@ -6899,6 +6987,11 @@ public:
 class ABlink: public MTGAbility
 {
 public:
+    virtual void reach(CardRefs & refs)
+    {
+        MTGAbility::reach(refs);
+        refs.add(Blinked);
+    }
     bool blinkueot;
     bool blinkForSource;
     bool blinkhand;
@@ -7625,6 +7718,12 @@ public:
 class AIslandSanctuary: public MTGAbility
 {
 public:
+    virtual void reach(CardRefs & refs)
+    {
+        MTGAbility::reach(refs);
+        for (size_t i = 0; i < effectedCards.size(); ++i)
+            refs.add(effectedCards[i]);
+    }
     int initThisTurn;
     vector<MTGCardInstance*> effectedCards;
     AIslandSanctuary(GameObserver* observer, int _id, MTGCardInstance * _source) :
@@ -8258,6 +8357,11 @@ public:
 class ASpiritLinkAbility: public MTGAbility
 {
 public:
+    virtual void reach(CardRefs & refs)
+    {
+        MTGAbility::reach(refs);
+        refs.add(source);
+    }
     MTGCardInstance * source;
     bool combatonly;
     ASpiritLinkAbility(GameObserver* observer, int _id, MTGCardInstance * _source, bool combatonly = false) :
