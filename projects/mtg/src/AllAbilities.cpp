@@ -4,6 +4,25 @@
 #include "MTGRules.h"
 #include "AbilityParser.h" //AutoLineMacro, for the borrowed-abilities grant below
 
+namespace
+{
+    //The window of revealed cards asks this about its choices. They may have ended, and been deleted, by themselves
+    bool isOver(GameObserver * game, MTGAbility * choice)
+    {
+        return game->mLayers->actionLayer()->getIndexOf(choice) == -1 || choice->testDestroy();
+    }
+
+    void endChoice(GameObserver * game, MTGAbility *& choice)
+    {
+        if (choice && game->mLayers->actionLayer()->getIndexOf(choice) != -1)
+        {
+            game->mLayers->stackLayer()->Remove(choice);
+            game->removeObserver(choice);
+        }
+        choice = NULL;
+    }
+}
+
 //display a text animation, this is not a real ability.
 MTGEventText::MTGEventText(GameObserver* observer, int _id, MTGCardInstance * card, string textToShow, float hold) :
 MTGAbility(observer, _id,card)
@@ -528,8 +547,7 @@ bool MTGRevealingCards::CheckUserInput(JButton key)
             {//we selected nothing for the first ability.
                 tc->source->getObserver()->cardClick(tc->source, 0, false);
                 //remove the first ability to avoid a menu react.
-                source->getObserver()->mLayers->stackLayer()->Remove(abilityFirst);
-                game->removeObserver(abilityFirst);
+                endChoice(game, abilityFirst);
                 
                 if (!this->source->controller()->isAI())
                 game->Update(0);
@@ -557,8 +575,7 @@ bool MTGRevealingCards::CheckUserInput(JButton key)
                           //if statement that becomes very very hard to follow. 
         if (!tc && !abilitySecond)
         {         
-            source->getObserver()->mLayers->stackLayer()->Remove(abilityFirst);
-            game->removeObserver(abilityFirst);
+            endChoice(game, abilityFirst);
             if (!this->source->controller()->isAI())
             game->Update(1);
 
@@ -579,6 +596,14 @@ bool MTGRevealingCards::CheckUserInput(JButton key)
 MTGRevealingCards * MTGRevealingCards::clone() const
 {
     return NEW MTGRevealingCards(*this);
+}
+
+//each view looks for its card, and for what became of it, when it is deleted
+void MTGRevealingCards::reach(CardRefs & refs)
+{
+    MTGAbility::reach(refs);
+    for (size_t i = 0; i < cards.size(); ++i)
+        refs.add(cards[i]->getCard());
 }
 
 MTGRevealingCards::~MTGRevealingCards()
@@ -849,8 +874,7 @@ bool MTGScryCards::CheckUserInput(JButton key)
             {
                 tc->source->getObserver()->cardClick(tc->source, 0, false);
                 //remove the first ability to avoid a menu react.
-                source->getObserver()->mLayers->stackLayer()->Remove(abilityFirst);
-                game->removeObserver(abilityFirst);
+                endChoice(game, abilityFirst);
                 if (!this->source->controller()->isAI())
                     game->Update(0);
                 if (zone->cards.size())
@@ -887,8 +911,7 @@ bool MTGScryCards::CheckUserInput(JButton key)
         if (!tc && !abilitySecond)
         {
             //remove the first ability to avoid a menu react.
-            source->getObserver()->mLayers->stackLayer()->Remove(abilityFirst);
-            game->removeObserver(abilityFirst);
+            endChoice(game, abilityFirst);
             if (!this->source->controller()->isAI())
                 game->Update(1);
 
@@ -910,7 +933,7 @@ bool MTGScryCards::CheckUserInput(JButton key)
                 }
             }
         }
-        if (!tc && abilitySecond && abilitySecond->testDestroy())
+        if (!tc && abilitySecond && isOver(game, abilitySecond))
         {    
             do
             {
@@ -948,6 +971,13 @@ bool MTGScryCards::CheckUserInput(JButton key)
 MTGScryCards * MTGScryCards::clone() const
 {
     return NEW MTGScryCards(*this);
+}
+
+void MTGScryCards::reach(CardRefs & refs)
+{
+    MTGAbility::reach(refs);
+    for (size_t i = 0; i < cards.size(); ++i)
+        refs.add(cards[i]->getCard());
 }
 
 MTGScryCards::~MTGScryCards()
@@ -5104,6 +5134,8 @@ int GenericPaidAbility::resolve()
     }
     AbilityFactory Af(game);
     vector<string> baseAbilityStrSplit = split(baseAbilityStr,'?');
+    if (baseAbilityStrSplit.empty())
+        return 0; //nothing to pay for (Stench of Evil)
     vector<MTGAbility*> selection;
     MTGAbility * nomenuAbility = NULL;
     bool nomenu = false;
@@ -7781,6 +7813,12 @@ ACastRestriction * ACastRestriction::clone() const
     a->value = NEW WParsedInt(*(a->value));
     a->restrictionsScope = restrictionsScope->clone();
     return a;
+}
+
+void ACastRestriction::reach(CardRefs & refs)
+{
+    AbilityTP::reach(refs);
+    refs.add(restrictionsScope);
 }
 
 ACastRestriction::~ACastRestriction()
@@ -11024,6 +11062,7 @@ int ALoseAbilities::addToGame()
     //The oldest first: an ability that gave the card others takes them along when it goes (ATransformer), and makes them anew when
     //it is given back. The other way round they were kept as well, so there was one more each time: Blood Moon, which takes and
     //gives back at each change of a land, filled the memory with Arixmethes, Slumbering Isle and never came to an end
+    al->takers.push_back(this);
     for (size_t i = 1; i < al->mObjects.size(); ++i)      //0 is not a mtgability...hackish
     {
         if (al->mObjects[i])
@@ -11072,6 +11111,7 @@ int ALoseAbilities::addToGame()
             }
         }
     }
+    al->takers.pop_back();
 
     //"Loses all abilities" must take keywords too. Above only removes ability OBJECTS (activated,
     //triggered, statics); printed keywords are bits in basicAbilities and stayed, so a Frogified or
@@ -11098,6 +11138,20 @@ int ALoseAbilities::addToGame()
 
 int ALoseAbilities::destroy()
 {
+    //It goes because another one takes everything from the same card: what it holds goes on to that one. Given back here, it brought
+    //the first one again, which took everything from the other one, and so on without end (Nullhide Ferox, paid for twice)
+    const vector<ALoseAbilities *>& takers = game->mLayers->actionLayer()->takers;
+    for (size_t i = takers.size(); i-- > 0;)
+    {
+        if (takers[i] == this || takers[i]->target != target)
+            continue;
+        takers[i]->storedAbilities.insert(takers[i]->storedAbilities.end(), storedAbilities.begin(), storedAbilities.end());
+        storedAbilities.clear();
+        //the keywords it switched off stay off too: the other one gives them back
+        takers[i]->clearedKeywords.insert(takers[i]->clearedKeywords.end(), clearedKeywords.begin(), clearedKeywords.end());
+        clearedKeywords.clear();
+        return 1;
+    }
     MTGCardInstance * _target = (MTGCardInstance *)target;
     if (_target)
         for (size_t k = 0; k < clearedKeywords.size(); k++)
@@ -12307,6 +12361,11 @@ void ABlink::returnCardIntoPlay(MTGCardInstance* _target) {
             _target,
             _target->currentZone,
             _target->owner->game->hand);
+        return;
+    }
+    if (!Blinker)
+    {
+        this->forceDestroy = 1; //it is not where it was put: nothing comes back
         return;
     }
     Spell * spell = NEW Spell(game, Blinker);

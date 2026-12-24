@@ -97,6 +97,7 @@ public:
     MTGAbility * contructAbility(string abilityToMake = "");
     MTGRevealingCards(GameObserver* observer, int _id, MTGCardInstance * card, string text);
     virtual MTGRevealingCards * clone() const;
+    virtual void reach(CardRefs & refs);
     ~MTGRevealingCards();
     int receiveEvent(WEvent*);
 };
@@ -157,6 +158,7 @@ public:
     MTGAbility * contructAbility(string abilityToMake = "");
     MTGScryCards(GameObserver* observer, int _id, MTGCardInstance * card, string text);
     virtual MTGScryCards * clone() const;
+    virtual void reach(CardRefs & refs);
     ~MTGScryCards();
     int receiveEvent(WEvent*);
 };
@@ -3009,6 +3011,7 @@ public:
     ACastRestriction(GameObserver* observer, int _id, MTGCardInstance * card, Targetable * _target, TargetChooser * _restrictionsScope, WParsedInt * _value, bool _modifyExisting, int _zoneId, int who = TargetChooser::UNSET);
     int addToGame();
     int destroy();
+    virtual void reach(CardRefs & refs);
     const string getMenuText();
     ACastRestriction * clone() const;
     ~ACastRestriction();
@@ -5234,6 +5237,9 @@ public:
         MTGAbility::forget(gone);
         forgetIn(abilities, gone);
     }
+    //what is done once for a card is not done again because the card changed: an animated land changes all the time, and
+    //Infinite Hourglass made its offer to pay again and again without end
+    virtual bool isRenewed() { return !ability->oneShot && !dynamic_cast<InstantAbility *>(ability); }
     AForeach(GameObserver* observer, int _id, MTGCardInstance * card, Damageable * _target, TargetChooser * _tc, int _includeSelf, MTGAbility * a,
             int mini = 0, int maxi = 0) :
         ListMaintainerAbility(observer, _id, card, _target), NestedAbility(a), mini(mini), maxi(maxi)
