@@ -43,6 +43,7 @@ protected:
     vector<string> valuesById;
     vector<unsigned int> subtypesToType; //each subtype's parent type: the one most cards file it under
     vector<vector<int> > parentVotes;     //[subtype][parent type] = how many times it was filed there
+    vector<char> inCreatureList; //by id: its name is already in subtypesCreature
 public:
     vector<string> subtypesCreature;
     Subtypes();
