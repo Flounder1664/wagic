@@ -26,6 +26,13 @@
 #include <map>
 using std::map;
 
+inline void forgetIn(vector<MTGAbility *> & given, const std::set<ActionElement *> & gone)
+{
+    for (size_t i = given.size(); i-- > 0;)
+        if (gone.count(given[i]))
+            given.erase(given.begin() + i);
+}
+
 //the entries of a list "card -> ability it was given" whose ability is about to be deleted
 inline void forgetIn(map<Damageable *, MTGAbility *> & given, const std::set<ActionElement *> & gone)
 {
@@ -572,7 +579,9 @@ public:
 
     TrCombatTrigger * clone() const
     {
-        return NEW TrCombatTrigger(*this);
+        TrCombatTrigger * a = NEW TrCombatTrigger(*this);
+        a->fromTc = fromTc ? fromTc->clone() : NULL;
+        return a;
     }
 };
 
@@ -1949,7 +1958,9 @@ public:
 
     TrDamaged * clone() const
     {
-        return NEW TrDamaged(*this);
+        TrDamaged * a = NEW TrDamaged(*this);
+        a->fromTc = fromTc ? fromTc->clone() : NULL;
+        return a;
     }
 };
 
@@ -2002,7 +2013,9 @@ public:
 
     TrLifeGained * clone() const
     {
-        return NEW TrLifeGained(*this);
+        TrLifeGained * a = NEW TrLifeGained(*this);
+        a->fromTc = fromTc ? fromTc->clone() : NULL;
+        return a;
     }
 };
 
@@ -2044,7 +2057,9 @@ public:
 
     TrVampired * clone() const
     {
-        return NEW TrVampired(*this);
+        TrVampired * a = NEW TrVampired(*this);
+        a->fromTc = fromTc ? fromTc->clone() : NULL;
+        return a;
     }
 };
 
@@ -2090,7 +2105,9 @@ public:
 
     TrTargeted * clone() const
     {
-        return NEW TrTargeted(*this);
+        TrTargeted * a = NEW TrTargeted(*this);
+        a->fromTc = fromTc ? fromTc->clone() : NULL;
+        return a;
     }
 };
 
@@ -2586,6 +2603,11 @@ public:
     vector<MTGAbility *> abilities;
     //Maintains abilities created by this instance, for cleanup
     vector<MTGAbility *> clones;
+    virtual void forget(const std::set<ActionElement *> & gone)
+    {
+        ActivatedAbility::forget(gone);
+        forgetIn(clones, gone);
+    }
 
     MultiAbility(GameObserver* observer, int _id, MTGCardInstance * card, Targetable * _target, ManaCost * _cost);
     int Add(MTGAbility * ability);
@@ -3762,14 +3784,7 @@ public:
         return InstantAbility::addToGame();
     }
 
-    int destroy()
-    {
-        if (game->removeObserver(ability))
-            ability = NULL;
-        else
-            SAFE_DELETE(ability);
-        return InstantAbility::destroy();
-    }
+    int destroy();
 
     GenericInstantAbility * clone() const
     {
@@ -4582,6 +4597,11 @@ private:
 
 public:
     bool isReconfiguration;
+    virtual void forget(const std::set<ActionElement *> & gone)
+    {
+        TargetAbility::forget(gone);
+        forgetIn(currentAbilities, gone); //one that ended by itself, like the "may" of Runed Crown
+    }
     AEquip(GameObserver* observer, int _id, MTGCardInstance * _source, ManaCost * _cost = NULL,
         int restrictions = ActivatedAbility::AS_SORCERY);
     
@@ -5543,6 +5563,11 @@ public:
 class AAuraIncreaseReduce: public AbilityTP
 {
 public:
+    virtual void reach(CardRefs & refs)
+    {
+        AbilityTP::reach(refs);
+        refs.add(manaReducer);
+    }
     MTGCardInstance * manaReducer;
     int amount;
     int color;
@@ -6450,6 +6475,11 @@ public:
 class AAlterCost: public MTGAbility
 {
 public:
+    virtual void reach(CardRefs & refs)
+    {
+        MTGAbility::reach(refs);
+        refs.add(manaReducer);
+    }
 MTGCardInstance * manaReducer;
     int amount;
     int tempAmount;
@@ -6686,6 +6716,8 @@ public:
     vector <MTGAbility *> storedAbilities;
     //Keyword abilities (flying, vigilance...) this effect switched off, put back on destroy.
     vector <int> clearedKeywords;
+    virtual void reach(CardRefs & refs);
+    virtual void forget(const std::set<ActionElement *> & gone);
     ALoseAbilities(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * target);
     int addToGame();
     int destroy();

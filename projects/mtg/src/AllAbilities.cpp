@@ -3470,7 +3470,7 @@ MTGAbility(observer, id, source),csTc(tc),counter(counter),re(NULL)
 int ACounterShroud::addToGame()
 {
     SAFE_DELETE(re);
-    re = NEW RECountersPrevention(this,source,(MTGCardInstance*)target,csTc,counter);
+    re = NEW RECountersPrevention(this,source,(MTGCardInstance*)target,csTc ? csTc->clone() : NULL,counter); //it deletes its chooser
     if (re)
     {
         game->replacementEffects->add(re);
@@ -3490,12 +3490,15 @@ ACounterShroud * ACounterShroud::clone() const
 {
     ACounterShroud * a = NEW ACounterShroud(*this);
     a->re = NULL;
+    a->csTc = csTc ? csTc->clone() : NULL;
+    a->counter = counter ? NEW Counter(*counter) : NULL;
     return a;
 }
 
 ACounterShroud::~ACounterShroud()
 {
     SAFE_DELETE(re);
+    SAFE_DELETE(csTc);
     SAFE_DELETE(counter);
 }
 
@@ -5264,6 +5267,7 @@ ADrawReplacer * ADrawReplacer::clone() const
 {
     ADrawReplacer * a = NEW ADrawReplacer(*this);
     a->re = NULL;
+    a->replacer = replacer ? replacer->clone() : NULL;
     return a;
 }
 
@@ -10928,6 +10932,16 @@ AAExchangeLife * AAExchangeLife::clone() const
     return NEW AAExchangeLife(*this);
 }
 
+//What it gave may be out of the game now, held by an ability that took all abilities away (Infest, then Frogify). It used to
+//be deleted here at once, and was given back later. Now it is deleted with the others, and whoever holds it is told (forget).
+int GenericInstantAbility::destroy()
+{
+    if (ability && !game->removeObserver(ability))
+        game->mLayers->actionLayer()->garbage.push_back(ability);
+    ability = NULL;
+    return InstantAbility::destroy();
+}
+
 //ALoseAbilities
 ALoseAbilities::ALoseAbilities(GameObserver* observer, int id, MTGCardInstance * source, MTGCardInstance * _target) :
     MTGAbility(observer, id, source)
@@ -11069,6 +11083,25 @@ int ALoseAbilities::destroy()
     }
     storedAbilities.clear();
     return 1;
+}
+
+void ALoseAbilities::reach(CardRefs & refs)
+{
+    MTGAbility::reach(refs);
+    for (size_t i = 0; i < storedAbilities.size(); ++i)
+        refs.add(storedAbilities[i]);
+}
+
+void ALoseAbilities::forget(const std::set<ActionElement *> & gone)
+{
+    MTGAbility::forget(gone);
+    for (size_t i = storedAbilities.size(); i-- > 0;)
+    {
+        if (gone.count(storedAbilities[i]))
+            storedAbilities.erase(storedAbilities.begin() + i);
+        else
+            storedAbilities[i]->forget(gone); //it is not in the game: nobody else tells it
+    }
 }
 
 ALoseAbilities * ALoseAbilities::clone() const
@@ -11456,6 +11489,11 @@ ostream& AUpkeep::toString(ostream& out) const
 AUpkeep * AUpkeep::clone() const
 {
     AUpkeep * a = NEW AUpkeep(*this);
+    if (Cumulative)
+    {
+        a->backupMana = NEW ManaCost();
+        a->backupMana->copy(backupMana);
+    }
     a->ability = ability->clone();
     return a;
 }
@@ -11831,7 +11869,7 @@ ASeize::~ASeize()
 }
 
 ASeizeWrapper::ASeizeWrapper(GameObserver* observer, int _id, MTGCardInstance * card, MTGCardInstance * _target) :
-    InstantAbility(observer, _id, source, _target)
+    InstantAbility(observer, _id, card, _target)
 {
     ability = NEW ASeize(observer, _id,card,_target);
     andAbility = NULL;
@@ -11964,7 +12002,7 @@ AShackle::~AShackle()
 }
 
 AShackleWrapper::AShackleWrapper(GameObserver* observer, int _id, MTGCardInstance * card, MTGCardInstance * _target) :
-    InstantAbility(observer, _id, source, _target)
+    InstantAbility(observer, _id, card, _target)
 {
     ability = NEW AShackle(observer, _id,card,_target);
 }
@@ -12070,7 +12108,7 @@ AGrant::~AGrant()
 }
 
 AGrantWrapper::AGrantWrapper(GameObserver* observer, int _id, MTGCardInstance * card, MTGCardInstance * _target, MTGAbility * _Grant) :
-    InstantAbility(observer, _id, source, _target), Granted(_Grant)
+    InstantAbility(observer, _id, card, _target), Granted(_Grant)
 {
     ability = NEW AGrant(observer, _id, card, _target,_Grant);
 }
@@ -12163,7 +12201,7 @@ void ABlink::resolveBlink()
                 _target->owner->game->temp);
             _target->controller()->game->garbage->addCard(cardOne);
             _target->controller()->game->garbage->addCard(cardTwo);
-            MTGAbility * a = NEW ABlinkGeneric(game, game->mLayers->actionLayer()->getMaxId(), source, cardOne, blinkueot, blinkForSource, blinkhand, stored);
+            MTGAbility * a = NEW ABlinkGeneric(game, game->mLayers->actionLayer()->getMaxId(), source, cardOne, blinkueot, blinkForSource, blinkhand, stored ? stored->clone() : NULL);
             a->target = (Targetable*)cardOne;
             a->oneShot = false;
             a->canBeInterrupted = false;
@@ -12171,7 +12209,7 @@ void ABlink::resolveBlink()
             SAFE_DELETE(a);
 
 
-            MTGAbility * a2 = NEW ABlinkGeneric(game, game->mLayers->actionLayer()->getMaxId(), source, cardTwo, blinkueot, blinkForSource, blinkhand, stored);
+            MTGAbility * a2 = NEW ABlinkGeneric(game, game->mLayers->actionLayer()->getMaxId(), source, cardTwo, blinkueot, blinkForSource, blinkhand, stored ? stored->clone() : NULL);
             a2->target = (Targetable*)cardTwo;
             a2->oneShot = false;
             a2->canBeInterrupted = false;
