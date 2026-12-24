@@ -3958,7 +3958,8 @@ public:
         if (!(_target = tc->getNextCardTarget()))
         {
             Spell * starget = tc->getNextSpellTarget();
-            _target = starget->source;
+            if (starget) //neither a card nor a spell: it is gone
+                _target = starget->source;
         }
         if (!_target) return 0;
         REDamagePrevention * re = NEW REDamagePrevention(this, NEW CardTargetChooser(game, _target, NULL), NEW PlayerTargetChooser(game, 0, 1,
@@ -5019,7 +5020,7 @@ public:
     //stays the source here). Read by "!$ owner" and handed to the dummy for the menu's abilities.
     MTGCardInstance * cardTarget;
     ATargetedAbilityCreator(GameObserver* observer, int _id, MTGCardInstance * _source, Targetable * _target, ManaCost * _cost,string _name, string abilityToAdd, int who = 0) :
-    ActivatedAbility(observer, _id, _source, _cost, 0),name(_name),sabilities(abilityToAdd), who(who)
+    ActivatedAbility(observer, _id, _source, _cost, 0),name(_name),sabilities(abilityToAdd), who(who), myDummy(NULL), abilityReciever(NULL)
     {
         cardTarget = dynamic_cast<MTGCardInstance *>(_target);
         if (cardTarget == _source)
@@ -5072,9 +5073,9 @@ public:
             abilityReciever = source->controller()->opponent();
             break;
         case TargetChooser::TARGET_CONTROLLER:
-            if(target)
+            if(MTGCardInstance * card = dynamic_cast<MTGCardInstance*>(target))
             {
-                abilityReciever = ((MTGCardInstance*)target)->controller();
+                abilityReciever = card->controller();
                 break;
             }
         case TargetChooser::TARGETED_PLAYER:
@@ -5092,6 +5093,8 @@ public:
             abilityReciever = source->controller()->opponent();
             break;
         }
+        if (!abilityReciever) //no player was chosen
+            abilityReciever = source->controller()->opponent();
     }
     
     const string getMenuText()
