@@ -128,7 +128,7 @@ bool RevealDisplay::CheckUserInput(JButton key)
 
 //display card selector box of specified zone.
 MTGRevealingCards::MTGRevealingCards(GameObserver* observer, int _id, MTGCardInstance * card, string coreAbility) :
-    MTGAbility(observer, _id, card), CardDisplay(_id, game, x, y, listener, NULL, nb_displayed_items)
+    MTGAbility(observer, _id, card), CardDisplay(_id, observer, 0, 0, NULL, NULL, 7)
 
 {
     abilityToCast = NULL;
@@ -628,7 +628,7 @@ int MTGRevealingCards::receiveEvent(WEvent* e)
 ///delayed changes the order, makes the ability fire after the 2nd reveal is finished.
 ///
 MTGScryCards::MTGScryCards(GameObserver* observer, int _id, MTGCardInstance * card, string coreAbility) :
-    MTGAbility(observer, _id, card), CardDisplay(_id, game, x, y, listener, NULL, nb_displayed_items)
+    MTGAbility(observer, _id, card), CardDisplay(_id, observer, 0, 0, NULL, NULL, 7)
 
 {
     abilityToCast = NULL;
@@ -6262,7 +6262,7 @@ AAAugment * AAAugment::clone() const
 }
 // morph a card
 AAMorph::AAMorph(GameObserver* observer, int id, MTGCardInstance * card, MTGCardInstance * _target, ManaCost * _cost) :
-ActivatedAbility(observer, id, card, _cost, restrictions)
+ActivatedAbility(observer, id, card, _cost)
 {
     target = _target;
     face = false;
@@ -7517,6 +7517,8 @@ int AACloner::resolve()
     MTGCardInstance * _target = dynamic_cast<MTGCardInstance *>(target);
     if (!_target)
         return 0;
+    if (_target == source && source->isSorceryorInstant())
+        return 0; //a spell cast without its target: a copy of itself makes a copy of itself, and so on, until the stack is full
     if(_target->mutation && _target->parentCards.size() > 0) return 0; // Mutated down cards cannot be cloned, they will follow the fate of top-card
 
     MTGCard * clone = NULL;
@@ -9599,6 +9601,7 @@ const string MultiAbility::getMenuText()
 MultiAbility * MultiAbility::clone() const
 {
     MultiAbility * a = NEW MultiAbility(*this);
+    a->clones.clear(); //they belong to this one
     a->abilities.clear();
     for (size_t i = 0; i < abilities.size(); ++i)
     {
@@ -11264,7 +11267,7 @@ APreventDamageTypesUEOT::~APreventDamageTypesUEOT()
 // "At the beginning of your upkeep, if this permanent has a time counter on it, remove a time counter from it," and
 // "When the last time counter is removed from this permanent, sacrifice it."
 AVanishing::AVanishing(GameObserver* observer, int _id, MTGCardInstance * card, ManaCost *, int, int amount, string counterName) :
-MTGAbility(observer, _id, source, target),amount(amount),counterName(counterName)
+MTGAbility(observer, _id, card, card),amount(amount),counterName(counterName)
 {
     target = card;
     source = card;
@@ -11323,7 +11326,7 @@ AVanishing::~AVanishing()
 
 //Produce Mana
 AProduceMana::AProduceMana(GameObserver* observer, int _id, MTGCardInstance * _source, string ManaDescription) :
-MTGAbility(observer, _id, source),ManaDescription(ManaDescription)
+MTGAbility(observer, _id, _source),ManaDescription(ManaDescription)
 {
     source = _source;
     mana[0] = "{g}"; mana[1] = "{u}"; mana[2] = "{r}"; mana[3] = "{b}"; mana[4] = "{w}";
@@ -12158,10 +12161,8 @@ void ABlink::Update(float dt)
 
     if ((blinkueot && currentPhase == MTG_PHASE_ENDOFTURN) || (blinkForSource && !source->isInPlay(game)))
     {
-        if(Blinked->blinked)
+        if (Blinked && Blinked->blinked) //nothing: a token, or a card that is back already
         {
-            if (Blinked == NULL)
-                MTGAbility::Update(dt);
             MTGCardInstance * _target = Blinked;
             returnCardIntoPlay(_target);
         }
@@ -12711,7 +12712,9 @@ int AEquip::destroy()
 
 AEquip * AEquip::clone() const
 {
-    return NEW AEquip(*this);
+    AEquip * a = NEW AEquip(*this);
+    a->currentAbilities.clear(); //they belong to this one
+    return a;
 }
 
 // casting a card for free, or casting a copy of a card.
@@ -12747,7 +12750,8 @@ void AACastCard::Update(float dt)
         }
         theNamedCard = makeCard();
         //if somehow the imprinted card leaves its zone destroy this...
-        if(cardNamed.find("imprintedcard") != string::npos && !theNamedCard)
+        //(and so does any name that is no card: it was looked for again in every frame, among all the cards of all the sets)
+        if(!theNamedCard)
         {
             this->forceDestroy = 1;
             return;

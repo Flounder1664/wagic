@@ -175,6 +175,8 @@ WEventCreatureBlockerRank::WEventCreatureBlockerRank(MTGCardInstance * card, MTG
 WEventEngageManaExtra::WEventEngageManaExtra(int color, MTGCardInstance* card, ManaPool * destination) :
     WEvent(), color(color), card(card), destination(destination)
 {//controller snow
+    if (!card)
+        return; //mana that no card made
     //Cave mana (Bat Colony): counted like snow mana, clamped to the pool in gameStateBasedEffects.
     if(card && card->hasType("cave"))
     {
@@ -228,6 +230,8 @@ WEventEngageManaExtra::WEventEngageManaExtra(int color, MTGCardInstance* card, M
 WEventEngageMana::WEventEngageMana(int color, MTGCardInstance* card, ManaPool * destination) :
     WEvent(), color(color), card(card), destination(destination)
 {//controller snow
+    if (!card)
+        return; //mana that no card made
     //Cave mana (Bat Colony): counted like snow mana, clamped to the pool in gameStateBasedEffects.
     if(card && card->hasType("cave"))
     {

@@ -5127,6 +5127,7 @@ public:
         ability->source = source;
         ability->target = target;
         a = NULL;
+        b = NULL;
     }
 
     //A transforms that ends takes its abilities away through here, but this wrapper stays in the

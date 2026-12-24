@@ -503,6 +503,8 @@ MTGCardInstance * MTGPlayerCards::putInZone(MTGCardInstance * card, MTGGameZone 
         return card; //Error check
     if (from == g->players[0]->game->inPlay || from == g->players[1]->game->inPlay)
         card->ninjutsuTurn = -1; //"sneaked" belongs to that trip onto the battlefield only
+    if (!card->model)
+        return card; //an ability without a card (ability$!...!$): there is nothing to move
 
     int doCopy = 1;
     bool shufflelibrary = false;
