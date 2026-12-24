@@ -4439,6 +4439,8 @@ public:
 };
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 //a different lord for auras and enchantments. http://code.google.com/p/wagic/issues/detail?id=244
+void dontAskAgain(MTGAbility * a); //Blade of Shared Souls asked "become a copy?" after each small change of the creature
+
 class ATeach: public ListMaintainerAbility, public NestedAbility
 {
 public:
@@ -4545,6 +4547,8 @@ public:
             }
             else
             {
+                if (renewing)
+                    dontAskAgain(a);
                 skills[d] = a;
                 a->addToGame();
             }
@@ -6550,6 +6554,7 @@ public:
     virtual void forget(const std::set<ActionElement *> & gone);
     vector<string> newAbilitiesList;
     bool newAbilityFound;
+    bool asked; //its questions ("may ...") were asked before: not again each time the card changes a little
     bool aForever;
     bool UYNT;
     bool UENT;
