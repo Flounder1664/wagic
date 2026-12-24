@@ -110,37 +110,45 @@ int ActionLayer::reactToTargetClick(ActionElement* ability, Targetable * card)
     return result;
 }
 
+//The player does not want to pay an extra cost after all
+void ActionLayer::cancelPayment()
+{
+    if (!observer->mExtraPayment)
+        return;
+    for (size_t i = 0; i < mObjects.size(); i++)
+    {
+        if (mObjects[i] != NULL)
+        {
+            ActionElement * currentAction = (ActionElement *) mObjects[i];
+            currentAction->CheckUserInput(JGE_BTN_SEC);
+            //check first with a mock up to see if any abilities will care about the extra payment
+            //being cancelled. currently only menuability and paidability will care.
+        }
+    }
+    for (size_t i = 0; i < observer->mExtraPayment->costs.size(); i++)
+    {
+        //if we cancel, clear the targets lists so that when you try again you dont already have targets from before.
+        ExtraCost * cost = observer->mExtraPayment->costs[i];
+        if (!cost->tc)
+            continue;
+        vector<Targetable*> targetlist = cost->tc->getTargetsFrom();
+        for (size_t k = 0; k < targetlist.size(); k++)
+        {
+            MTGCardInstance * t = dynamic_cast<MTGCardInstance*>(targetlist[k]);
+            if (t)
+                t->isExtraCostTarget = false;
+        }
+        cost->tc->initTargets();
+        cost->target = NULL;
+    }
+    observer->mExtraPayment = NULL;
+}
+
 bool ActionLayer::CheckUserInput(JButton key)
 {
     if (observer->mExtraPayment && key == JGE_BTN_SEC)
     {
-        for (size_t i = 0; i < mObjects.size(); i++)
-        {
-            if (mObjects[i] != NULL)
-            {
-                ActionElement * currentAction = (ActionElement *) mObjects[i];
-                currentAction->CheckUserInput(key);
-                //check first with a mock up to see if any abilities will care about the extra payment
-                //being cancelled. currently only menuability and paidability will care.
-            }
-        }
-        for (size_t i = 0; i < observer->mExtraPayment->costs.size(); i++)
-        {
-            //if we cancel, clear the targets lists so that when you try again you dont already have targets from before.
-            ExtraCost * cost = observer->mExtraPayment->costs[i];
-            if (!cost->tc)
-                continue;
-            vector<Targetable*> targetlist = cost->tc->getTargetsFrom();
-            for (size_t k = 0; k < targetlist.size(); k++)
-            {
-                MTGCardInstance * t = dynamic_cast<MTGCardInstance*>(targetlist[k]);
-                if (t)
-                    t->isExtraCostTarget = false;
-            }
-            cost->tc->initTargets();
-            cost->target = NULL;
-        }
-        observer->mExtraPayment = NULL;
+        cancelPayment();
         return 1;
     }
     if (menuObject)
@@ -426,6 +434,7 @@ int ActionLayer::isReactingToClick(MTGCardInstance * card)
     if (isWaitingForAnswer())
         return -1;
 
+    mReactions.clear(); //what is left of a click that opened a menu
     for (size_t i = 0; i < mObjects.size(); i++)
     {
         ActionElement * currentAction = (ActionElement *) mObjects[i];
@@ -582,7 +591,7 @@ void ActionLayer::setCustomMenuObject(Targetable * object, bool must,vector<MTGA
 void ActionLayer::doReactTo(int menuIndex)
 {
 
-    if (menuObject)
+    if (menuObject && abilitiesMenu && menuIndex >= 0 && menuIndex < (int) abilitiesMenu->mObjects.size())
     {
         //An out-of-range index (a test script's stray "choice N", an AI
         //picking a stale option) crashed on the unchecked vector access.

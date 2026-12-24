@@ -24,7 +24,7 @@ MTGCardInstance MTGCardInstance::AnyCard = MTGCardInstance();
 MTGCardInstance MTGCardInstance::NoCard = MTGCardInstance();
 
 MTGCardInstance::MTGCardInstance() :
-    CardPrimitive(), MTGCard(), Damageable(0, 0), view(NULL)
+    CardPrimitive(), MTGCard(), Damageable(0, 0)
 {
     initMTGCI();
 }
@@ -42,7 +42,7 @@ namespace
 }
 
 MTGCardInstance::MTGCardInstance(MTGCard * card, MTGPlayerCards * arg_belongs_to) :
-    CardPrimitive(known(card)->data), MTGCard(known(card)), Damageable(0, known(card)->data->getToughness()), view(NULL)
+    CardPrimitive(known(card)->data), MTGCard(known(card)), Damageable(0, known(card)->data->getToughness())
 {
     card = known(card);
     if(arg_belongs_to)
@@ -236,6 +236,8 @@ int MTGCardInstance::init()
 
 void MTGCardInstance::initMTGCI()
 {
+    static unsigned int births = 0;
+    mBirth = ++births;
     X = 0;
     setX = -1;
     setKicks = -1;
