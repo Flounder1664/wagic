@@ -45,6 +45,17 @@ int Subtypes::find(string value, bool forceAdd)
     return id;
 }
 
+bool Subtypes::isNamed(int id, const string& name) const
+{
+    if (id <= 0 || (size_t) id > valuesById.size() || name.empty())
+        return false;
+    const string& type = valuesById[id - 1];
+    if (type.size() != name.size())
+        return false;
+    const char first = (name[0] >= 97 && name[0] <= 122) ? (char) (name[0] - 32) : name[0]; //as in find
+    return type[0] == first && !type.compare(1, string::npos, name, 1, string::npos);
+}
+
 // Adds a subtype to the list, and files it under a parent type.
 //A subtype's parent is the type most cards file it under; a tie keeps the earlier one. It used to
 //be whichever card filed it LAST, so the parent depended on load order and on every card made
