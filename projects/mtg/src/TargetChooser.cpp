@@ -1530,6 +1530,8 @@ TargetChooser * TargetChooserFactory::createTargetChooser(string s, MTGCardInsta
                         //Abilities
                         for (int j = 0; j < Constants::NB_BASIC_ABILITIES; j++)
                         {
+                            if (j == Constants::HYDRA)
+                                continue; //[hydra] is the creature type
                             if (attribute.find(Constants::MTGBasicAbilities[j]) != string::npos)
                             {
                                 attributefound = 1;
