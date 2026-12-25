@@ -1555,6 +1555,7 @@ bool ActionStack::CheckUserInput(JButton inputKey)
                 if(observer->mExtraPayment)
                 {
                     observer->mExtraPayment->action->CheckUserInput(JGE_BTN_SEC);
+                    observer->mExtraPayment->forget();
                     observer->mExtraPayment = NULL;
                 }
                 endOfInterruption();
@@ -1788,6 +1789,7 @@ void ActionStack::Render()
         if(observer->mExtraPayment)
         {
         observer->mExtraPayment->action->CheckUserInput(JGE_BTN_SEC);
+        observer->mExtraPayment->forget();
         observer->mExtraPayment = NULL;
         }
         for (size_t i = 0; i < mObjects.size(); i++)
