@@ -5414,6 +5414,13 @@ public:
         return removeAbilityFromGame();
     }
 
+    int destroy()
+    {
+        removed = true;
+        removeAbilityFromGame();
+        return MTGAbility::destroy();
+    }
+
     int addToGame()
     {
         removed = false;
@@ -5539,6 +5546,13 @@ public:
         return removeAbilityFromGame();
     }
 
+    int destroy()
+    {
+        removed = true;
+        removeAbilityFromGame();
+        return MTGAbility::destroy();
+    }
+
     int addToGame()
     {
         removed = false;
@@ -5575,6 +5589,8 @@ public:
                 addAbilityToGame();
             }
         }
+        else if (abilities.size())
+            removeAbilityFromGame(); //the last counter is gone, too
         return 1;
     }
 
