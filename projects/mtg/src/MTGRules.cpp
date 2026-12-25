@@ -868,21 +868,6 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
         }
         delete withKickerCost;
     }
-    if (card->getManaCost()->getBestow())
-    {  
-        ManaCost * withBestowCost= NEW ManaCost(card->getManaCost());
-        withBestowCost->add(withBestowCost->getBestow());
-        
-        DebugTrace("AltCost BESTOW " << withBestowCost);
-        if (canAffordCast(card, previousManaPool, withBestowCost,card->has(Constants::ANYTYPEOFMANA)))
-        {
-            player->getManaPool()->setSpender(card, true);
-            player->getManaPool()->pay(card->getManaCost()->getBestow());
-            payResult = ManaCost::MANA_PAID_WITH_BESTOW;
-        }
-        delete withBestowCost;
-    }
-
     card->getManaCost()->doPayExtra();
     if (discountTaken > 0)
         card->getManaCost()->add(Constants::MTG_COLOR_ARTIFACT, discountTaken); //the printed cost (and mana value) again
@@ -1085,20 +1070,6 @@ int MTGKickerRule::reactToClick(MTGCardInstance * card)
             card->alternateCostPaid[ManaCost::MANA_PAID_WITH_KICKER] = 1;
         }
         delete withKickerCost;
-    }
-    // Handles bestow,also has to go in isExtraPaymentSet
-    if (card->getManaCost()->getBestow())
-    {  
-        ManaCost * withBestowCost= NEW ManaCost(card->getManaCost());
-        withBestowCost->add(withBestowCost->getBestow());
-        
-        if (canAffordCast(card, previousManaPool, withBestowCost,card->has(Constants::ANYTYPEOFMANA)))
-        {
-            player->getManaPool()->setSpender(card, true);
-            player->getManaPool()->pay(card->getManaCost()->getBestow());
-            payResult = ManaCost::MANA_PAID_WITH_BESTOW;
-        }
-        delete withBestowCost;
     }
     card->getManaCost()->doPayExtra();
     ManaCost * spellCost = previousManaPool->Diff(player->getManaPool());
