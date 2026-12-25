@@ -2921,6 +2921,7 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
             GenericTriggeredAbility * gta = NEW GenericTriggeredAbility(observer, id, card, trigger, a, NULL, target);
             gta->triggerSpec = splitTrigger[1];
             gta->effectLine = splitTrigger[2];
+            gta->ofEquipped = s.find("mytgt") != string::npos;
             return gta;
         }
     }
@@ -9873,6 +9874,7 @@ GenericTriggeredAbility::GenericTriggeredAbility(GameObserver* observer, int id,
     if (!target)
         target = source;
     t = _t;
+    ofEquipped = false;
     destroyCondition = dc;
 
     t->source = source;

@@ -520,6 +520,7 @@ class GenericTriggeredAbility : public TriggeredAbility, public NestedAbility
 public:
     TriggeredAbility * t;
     queue<Targetable *> targets;
+    bool ofEquipped; //of an Equipment: its line speaks of the equipped creature ("mytgt")
     virtual void reach(CardRefs & refs);
     MTGAbility * destroyCondition;
     //The card line this trigger came from: "@<triggerSpec>:<effectLine>". Read only to describe the
