@@ -74,6 +74,7 @@ class CardDescriptor: public MTGCardInstance
   int currentToughnessCriterion();
   int zposComparisonMode;
   int zposition;
+  MTGCardInstance * onlyCard; //"shares a color with it" of a colorless card: nothing but the card itself
   int topCreature; //only the creature card nearest the top of its zone
   int numofColorsComparisonMode;
   int numofColors;
