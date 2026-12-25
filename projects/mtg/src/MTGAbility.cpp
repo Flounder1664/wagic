@@ -415,6 +415,7 @@ int AbilityFactory::parseCastRestrictions(MTGCardInstance * card, Player * playe
                     return 0;
             }
         }
+        //a permanent (Breathless Knight) comes from the stack: the zone that counts is the one its spell came from
         check = restriction[i].find("gravecast");
         if(check != string::npos)
         {
@@ -422,8 +423,6 @@ int AbilityFactory::parseCastRestrictions(MTGCardInstance * card, Player * playe
                 for(unsigned int k = 0; k < player->game->stack->cardsSeenThisTurn.size(); k++)
                 {
                     MTGCardInstance * stackCard = player->game->stack->cardsSeenThisTurn[k];
-                    //A resolved permanent came from the stack, so where it was cast from is the stack
-                    //card's previous zone, not its own (Undead Sprinter: "if you do, it enters with").
                     if(stackCard->next && stackCard->next == card && (stackCard->previousZone == card->controller()->game->graveyard||stackCard->previousZone == card->controller()->opponent()->game->graveyard))
                         count++;
                     if(stackCard == card && (card->previousZone == card->controller()->game->graveyard||card->previousZone == card->controller()->opponent()->game->graveyard))
@@ -439,7 +438,7 @@ int AbilityFactory::parseCastRestrictions(MTGCardInstance * card, Player * playe
                 for(unsigned int k = 0; k < player->game->stack->cardsSeenThisTurn.size(); k++)
                 {
                     MTGCardInstance * stackCard = player->game->stack->cardsSeenThisTurn[k];
-                    if(stackCard->next && stackCard->next == card && (card->previousZone == card->controller()->game->library||card->previousZone == card->controller()->opponent()->game->library))
+                    if(stackCard->next && stackCard->next == card && (stackCard->previousZone == card->controller()->game->library||stackCard->previousZone == card->controller()->opponent()->game->library))
                         count++;
                     if(stackCard == card && (card->previousZone == card->controller()->game->library||card->previousZone == card->controller()->opponent()->game->library))
                         count++;
@@ -454,7 +453,7 @@ int AbilityFactory::parseCastRestrictions(MTGCardInstance * card, Player * playe
                 for(unsigned int k = 0; k < player->game->stack->cardsSeenThisTurn.size(); k++)
                 {
                     MTGCardInstance * stackCard = player->game->stack->cardsSeenThisTurn[k];
-                    if(stackCard->next && stackCard->next == card && (card->previousZone == card->controller()->game->exile||card->previousZone == card->controller()->opponent()->game->exile))
+                    if(stackCard->next && stackCard->next == card && (stackCard->previousZone == card->controller()->game->exile||stackCard->previousZone == card->controller()->opponent()->game->exile))
                         count++;
                     if(stackCard == card && (card->previousZone == card->controller()->game->exile||card->previousZone == card->controller()->opponent()->game->exile))
                         count++;
@@ -469,7 +468,7 @@ int AbilityFactory::parseCastRestrictions(MTGCardInstance * card, Player * playe
                 for(unsigned int k = 0; k < player->game->stack->cardsSeenThisTurn.size(); k++)
                 {
                     MTGCardInstance * stackCard = player->game->stack->cardsSeenThisTurn[k];
-                    if(stackCard->next && stackCard->next == card && (card->previousZone == card->controller()->game->sideboard||card->previousZone == card->controller()->opponent()->game->sideboard))
+                    if(stackCard->next && stackCard->next == card && (stackCard->previousZone == card->controller()->game->sideboard||stackCard->previousZone == card->controller()->opponent()->game->sideboard))
                         count++;
                     if(stackCard == card && (card->previousZone == card->controller()->game->sideboard||card->previousZone == card->controller()->opponent()->game->sideboard))
                         count++;
@@ -484,7 +483,7 @@ int AbilityFactory::parseCastRestrictions(MTGCardInstance * card, Player * playe
                 for(unsigned int k = 0; k < player->game->stack->cardsSeenThisTurn.size(); k++)
                 {
                     MTGCardInstance * stackCard = player->game->stack->cardsSeenThisTurn[k];
-                    if(stackCard->next && stackCard->next == card && (card->previousZone == card->controller()->game->commandzone||card->previousZone == card->controller()->opponent()->game->commandzone))
+                    if(stackCard->next && stackCard->next == card && (stackCard->previousZone == card->controller()->game->commandzone||stackCard->previousZone == card->controller()->opponent()->game->commandzone))
                         count++;
                     if(stackCard == card && (card->previousZone == card->controller()->game->commandzone||card->previousZone == card->controller()->opponent()->game->commandzone))
                         count++;
