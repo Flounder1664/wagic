@@ -180,6 +180,12 @@ struct WEventCardTap : public WEventCardUpdate {
   virtual Targetable * getTarget(int target);
 };
 
+//Event when a card regenerates
+struct WEventCardRegenerated : public WEventCardUpdate {
+  WEventCardRegenerated(MTGCardInstance * card);
+  virtual Targetable * getTarget(int target);
+};
+
 struct WEventCardTappedForMana : public WEventCardUpdate {
   bool before;
   bool after;
