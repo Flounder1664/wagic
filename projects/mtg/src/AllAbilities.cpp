@@ -12058,6 +12058,11 @@ void APhaseAction::Update(float dt)
 
                 AbilityFactory af(game);
                 MTGAbility * ability = af.parseMagicLine(sAbility, abilityId, NULL, _target);
+                if (!ability)
+                {
+                    this->forceDestroy = 1;
+                    return;
+                }
 
                 MTGAbility * a = ability->clone();
                 a->target = _target;
