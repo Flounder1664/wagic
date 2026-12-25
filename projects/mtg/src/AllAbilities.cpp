@@ -3253,7 +3253,7 @@ int AATrain::resolve()
             _target = _target->next;
 
         if(_target->counters)
-            _target->counters->addCounter(1,1);
+            _target->counters->addPlusOnes(1, _target);
 
         WEvent * e = NEW WEventCardTrained(_target);
         game->receiveEvent(e);
@@ -5618,10 +5618,7 @@ int AAFizzler::resolve()
         return 0;
     if (source->alias == 111057 && sTarget)//Draining Whelk
     {
-        for (int j = sTarget->cost->getConvertedCost(); j > 0; j--)
-        {
-            source->counters->addCounter(1,1);
-        }
+        source->counters->addPlusOnes(sTarget->cost->getConvertedCost(), source);
     }
     if (!spellMover) //a real counter: "whenever a spell ... is countered" (Multani's Presence)
     {
