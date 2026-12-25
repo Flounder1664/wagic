@@ -1412,6 +1412,9 @@ int MTGCardInstance::countDuplicateCardTypes()
 int MTGCardInstance::canproduceMana(int color)
 {
     int count = 0;
+    static const char * const basics[] = { "forest", "island", "mountain", "swamp", "plains" };
+    if (isLand() && color >= Constants::MTG_COLOR_GREEN && color <= Constants::MTG_COLOR_WHITE && hasSubtype(basics[color - Constants::MTG_COLOR_GREEN]))
+        return 1;
 
     if(cardsAbilities.size())
     {
