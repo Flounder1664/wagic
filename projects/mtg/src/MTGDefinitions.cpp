@@ -289,7 +289,8 @@ const char* Constants::MTGBasicAbilities[] = {
     "amplifydealt", //All damage it would deal is doubled
     "healsfirst", //Earlier damage on it is removed when new damage is dealt to it
     "amplifynoncombat", //Noncombat damage to an opponent's side is raised by this card's power
-    "activateasready" //It may use {T} abilities as though it had haste
+    "activateasready", //It may use {T} abilities as though it had haste
+    "nosacascost" // Can't be sacrificed as a cost, but by effects (e.g. "Angel of Jubilation").
 };
 
 map<string,int> Constants::MTGBasicAbilitiesMap;

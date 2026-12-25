@@ -386,7 +386,8 @@ class Constants
       HEALSFIRST = 256,     //damage already marked on it is removed as new damage is dealt (Wolverine, Fierce Fighter)
       AMPLIFYNONCOMBAT = 257, //noncombat damage its controller's sources deal to an opponent's side is raised by its power (Hawkeye, Young Avenger)
       ACTIVATEASREADY = 258, //its {T} abilities ignore summoning sickness, but it cannot attack (Shang-Chi)
-      NB_BASIC_ABILITIES = 259,
+      NOSACASCOST = 259,    //can't be sacrificed as a cost, but can by effects (Angel of Jubilation)
+      NB_BASIC_ABILITIES = 260,
 
     RARITY_S = 'S',   //Special Rarity
     RARITY_M = 'M',   //Mythics
