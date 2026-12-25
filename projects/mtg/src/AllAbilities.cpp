@@ -340,6 +340,8 @@ void MTGRevealingCards::Update(float dt)
         if (source->controller()->choosesForItself())
             aiTakeFirstOption();
     }
+    if (!initCD)
+        return; //somebody still chooses a target: the window opens afterwards (Guildpact Paragon beside Pyroconvergence)
 
 
     //card display is ready and loaded, abilities have fired at this point.
