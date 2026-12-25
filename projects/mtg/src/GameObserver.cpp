@@ -2238,6 +2238,8 @@ int GameObserver::targetListIsSet(MTGCardInstance * card)
     }
     if (!targetChooser->maxtargets) //"X target creatures" with X = 0: there is nothing to choose
         return 1;
+    if (targetChooser->canBeNone() && card->controller()->playMode != Player::MODE_AI && !targetChooser->validTargetsExist())
+        return 1; //"up to two target creatures", and there is none
     if(targetChooser && targetChooser->validTargetsExist())
     {
         cardWaitingForTargets = card;
