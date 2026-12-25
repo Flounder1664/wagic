@@ -164,6 +164,7 @@ public:
     MTGGameZone * getCurrentZone();
     MTGGameZone * previousZone;
     MTGCardInstance * tokCard;
+    MTGCardInstance * tokOrig; //what this token was before it became a copy
     MTGCardInstance * previous;
     //Set when a "whenever a player casts a spell, counter it" trigger (Bazaar of Wonders) resolves
     //while the card is moving to the stack and its Spell does not exist yet; ActionStack::addSpell

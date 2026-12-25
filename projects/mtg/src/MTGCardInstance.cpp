@@ -408,6 +408,7 @@ void MTGCardInstance::initMTGCI()
     counters = NEW Counters(this);
     previousZone = NULL;
     tokCard = NULL;
+    tokOrig = NULL;
     previous = NULL;
     counterWhenCast = NULL;
     harmonizeGrantTurn = -1;
