@@ -3874,8 +3874,9 @@ public:
     //as "ifnot paid(flashback) then emblem ..." re-points target at the spell, which put Insult
     //// Injury's triggers on the spell itself (wagic#39).
     bool onRulesCard;
+    bool emblem; //upstream: what it gives belongs to the player (the fork does this through onRulesCard)
     GenericAbilityMod(GameObserver* observer, int _id, MTGCardInstance * _source, Damageable * _target, MTGAbility * ability) :
-      InstantAbility(observer, _id, _source,_target), NestedAbility(ability), isEmblem(false), emblemSource(NULL), emblemSuffix("99"), emblemUntilEOT(false), onRulesCard(false)
+      InstantAbility(observer, _id, _source,_target), NestedAbility(ability), isEmblem(false), emblemSource(NULL), emblemSuffix("99"), emblemUntilEOT(false), onRulesCard(false), emblem(false)
       {
           ability->target = _target;
       }
@@ -3888,6 +3889,8 @@ public:
 
       int resolve()
       {
+          if (emblem) //a trigger puts its card here
+              target = &game->ExtraRules[source->controller() == game->players[1] ? 1 : 0];
           MTGAbility * toAdd = ability->clone();
           toAdd->forceDestroy = -1;
           toAdd->target = onRulesCard ? (Targetable *) source : target;
