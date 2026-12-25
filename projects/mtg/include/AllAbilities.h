@@ -2499,6 +2499,7 @@ public:
     bool modeAvailable();
     Player * previousInterrupter;
     MTGAbility * mClone;
+    const MTGAbility * fromTrigger; //only to compare: "whenever .. you may .." that comes several times at once asks each time
 
     MayAbility(GameObserver* observer, int _id, MTGAbility * _ability, MTGCardInstance * _source, bool must = false, string restriction = "");
 

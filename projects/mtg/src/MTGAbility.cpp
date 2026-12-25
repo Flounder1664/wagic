@@ -10050,6 +10050,8 @@ int GenericTriggeredAbility::resolve()
     if (condition && !condition->keepWatching)
         return condition->resolveOnce();
     MTGAbility * clone = ability->clone();
+    if (MayAbility * may = dynamic_cast<MayAbility *>(clone))
+        may->fromTrigger = this;
     clone->addToGame();
     return 1;
 }

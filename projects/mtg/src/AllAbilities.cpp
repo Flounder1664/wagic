@@ -9232,6 +9232,7 @@ MayAbility::MayAbility(GameObserver* observer, int _id, MTGAbility * _ability, M
     autoResolve = false;
     fromReveal = false;
     modeOnce = 0;
+    fromTrigger = NULL;
 }
 
 //The card a "hasn't been chosen" mode belongs to. An ability$!...!$ menu runs its options on a
@@ -9276,6 +9277,13 @@ void MayAbility::Update(float dt)
         && (game->players[0]->game->reveal->cards.size() || game->players[1]->game->reveal->cards.size());
     if (!triggered && !revealOpen && !game->getCurrentTargetChooser() && (!al->menuObject || (al->menuObject == source && al->menuMust == must)))
     {
+        ActionLayer * layer = game->mLayers->actionLayer();
+        for (size_t i = 0; fromTrigger && layer->menuObject && i < layer->mObjects.size(); ++i)
+        {
+            MayAbility * other = dynamic_cast<MayAbility *>((ActionElement *) layer->mObjects[i]);
+            if (other && other != this && other->triggered && other->fromTrigger == fromTrigger)
+                return; //this one asks when the other one has its answer
+        }
         triggered = 1;
         if(Cond.size())
         {
@@ -9302,7 +9310,7 @@ void MayAbility::Update(float dt)
             reactToTargetClick(source);
             return;
         }
-        game->mLayers->actionLayer()->setMenuObject(source, must);
+        game->mLayers->actionLayer()->setMenuObject(source, must, this);
         previousInterrupter = game->isInterrupting;
         game->mLayers->stackLayer()->setIsInterrupting(source->controller(), false);
     }
