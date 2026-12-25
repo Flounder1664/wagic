@@ -156,6 +156,13 @@ struct WEventCrime : public WEvent {
   WEventCrime(Player * player, MTGCardInstance * source) : WEvent(), player(player), source(source) {}
 };
 
+//a copy of an instant or sorcery spell was made (it is not cast)
+struct WEventSpellCopied : public WEvent {
+  MTGCardInstance * card;
+  WEventSpellCopied(MTGCardInstance * card);
+  virtual Targetable * getTarget(int target);
+};
+
 //Event when a card gains/looses types
 struct WEventCardChangeType : public WEventCardUpdate {
   int type;

@@ -156,6 +156,11 @@ WEventTarget::WEventTarget(MTGCardInstance * card,MTGCardInstance * source, int 
 {
 }
 
+WEventSpellCopied::WEventSpellCopied(MTGCardInstance * card) :
+    WEvent(),card(card)
+{
+}
+
 WEventCardChangeType::WEventCardChangeType(MTGCardInstance * card, int type, bool before, bool after) :
     WEventCardUpdate(card), type(type), before(before), after(after)
 {
@@ -549,6 +554,12 @@ Targetable * WEventTarget::getTarget(int target)
         return source;
     }
     return NULL;
+}
+
+
+Targetable * WEventSpellCopied::getTarget(int target)
+{
+    return target ? card : NULL;
 }
 
 Targetable * WEventZoneChange::getTarget(int target)

@@ -960,6 +960,8 @@ Spell * ActionStack::addSpell(MTGCardInstance * _source, TargetChooser * tc, Man
     }
     Spell * spell = NEW Spell(observer, mObjects.size(), _source, tc, mana, payResult);
     addAction(spell);
+    if (storm > 0 && _source->isSorceryorInstant())
+        observer->receiveEvent(NEW WEventSpellCopied(_source));
     //Countered as it was cast: see MTGCardInstance::counterWhenCast.
     if (_source && _source->counterWhenCast)
     {

@@ -1510,7 +1510,8 @@ TriggeredAbility * AbilityFactory::parseTrigger(string s, string wholeLine, int 
             fromTc = tcf.createTargetChooser(starget, card);
             fromTc->targetter = NULL; //avoid protection from
         }
-        TriggeredAbility * mover = NEW TrCardAddedToZone(observer, id, card, (TargetZoneChooser *) toTc, toTcCard, (TargetZoneChooser *) fromTc, fromTcCard, once, sourceUntapped, isSuspended, limitOnceATurn);
+        TrCardAddedToZone * mover = NEW TrCardAddedToZone(observer, id, card, (TargetZoneChooser *) toTc, toTcCard, (TargetZoneChooser *) fromTc, fromTcCard, once, sourceUntapped, isSuspended, limitOnceATurn);
+        mover->orCopied = s.find(" orcopied") != string::npos;
         if(neverRemove && mover)
         {
             mover->forcedAlive = 1;
@@ -9413,7 +9414,7 @@ int TriggeredAbility::receiveEvent(WEvent * e)
         return 0;
     if (triggerOnEvent(e))
     {
-    if(dynamic_cast<WEventTarget*>(e) || dynamic_cast<WEventPlayerTargeted*>(e))
+    if(dynamic_cast<WEventTarget*>(e) || dynamic_cast<WEventPlayerTargeted*>(e) || dynamic_cast<WEventSpellCopied*>(e))
     {
         //@targetted trigger as per mtg rules is a state based trigger
         //that resolves instantly before the event that targetted it.
