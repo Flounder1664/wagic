@@ -2852,8 +2852,9 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
     if (found != string::npos && s.find("pay[[") != string::npos && s.find("pay[[") < found)
         found = string::npos;
     if (readLater)
-        found = string::npos;
-    if (found != string::npos && storedAbilityString.empty())
+    {
+    }
+    else if (found != string::npos && storedAbilityString.empty())
     {
         size_t real_end = abilityMenuEnd(s, found);
         size_t sIndex = found + 9;
