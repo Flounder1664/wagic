@@ -9319,6 +9319,8 @@ void TargetAbility::Render()
     //TODO ?
 }
 
+bool TargetAbility::sNextTarget = false;
+
 int TargetAbility::resolve()
 {
     Targetable * t = tc->getNextTarget();
@@ -9343,12 +9345,16 @@ int TargetAbility::resolve()
         }
         if (ability->oneShot)
         {
+            const bool outside = sNextTarget;
+            sNextTarget = false;
             while(t)
             {
                 ability->resolve();
                 t = tc->getNextTarget(t);
                 ability->target = t;
+                sNextTarget = true;
             }
+            sNextTarget = outside;
             tc->initTargets();
             return 1;
         }
