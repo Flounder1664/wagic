@@ -47,8 +47,9 @@ class REDamageRedirection: public ReplacementEffect
 {
 protected:
     MTGAbility * source;
+    bool playerOnly;
 public:
-    REDamageRedirection(MTGAbility * source);
+    REDamageRedirection(MTGAbility * source, bool playerOnly = false);
     WEvent * replace(WEvent *e);
 };
 

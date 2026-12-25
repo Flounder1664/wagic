@@ -10494,8 +10494,8 @@ AACounterAbilities * AACounterAbilities::clone() const
 }
 
 //ARedirectDamage
-ARedirectDamage::ARedirectDamage(GameObserver* observer, int id, MTGCardInstance * source) :
-    MTGAbility(observer, id, source), re(NULL)
+ARedirectDamage::ARedirectDamage(GameObserver* observer, int id, MTGCardInstance * source, bool playerOnly) :
+    MTGAbility(observer, id, source), re(NULL), playerOnly(playerOnly)
 {
 }
 
@@ -10503,7 +10503,7 @@ int ARedirectDamage::addToGame()
 {
     if (!re)
     {
-        re = NEW REDamageRedirection(this);
+        re = NEW REDamageRedirection(this, playerOnly);
         game->replacementEffects->add(re);
     }
     return MTGAbility::addToGame();
