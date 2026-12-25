@@ -80,6 +80,7 @@ class GameObserver{
   PhaseRing * phaseRing;
   vector<list<Phase*> >gameTurn;
   int cancelCurrentAction();
+  bool chooseNoTarget(); //the answer "none" to "up to one target"
   ExtraCosts * mExtraPayment;
   int oldGamePhase;
   TargetChooser * targetChooser;

@@ -95,7 +95,7 @@ subtype=Ajani
 name=Ajani, Caller of the Pride
 auto=counter(0/0,4,loyalty)
 auto={C(0/0,1,Loyalty)}:name(+1: Put a loyalty counter) donothing restriction{compare(cantargetcre)~lessthan~1}
-auto={C(0/0,1,Loyalty)}:name(+1: Put a +1/+1 counter) target(creature|battlefield) counter(1/1) restriction{compare(cantargetcre)~morethan~0}
+auto={C(0/0,1,Loyalty)}:name(+1: Put a +1/+1 counter) target(<upto:1>creature|battlefield) counter(1/1)
 auto={C(0/0,-3,Loyalty)}:name(-3: Target creature gains double strike and flying) flying && double strike target(creature|battlefield) ueot
 auto={C(0/0,-8,Loyalty)}:name(-8: Put X 2/2 Cat creatures) token(Cat,Creature Cat,2/2,white)*lifetotal
 text=+1: Put a +1/+1 counter on up to one target creature. -- -3: Target creature gains flying and double strike until end of turn. -- -8: Put X 2/2 white Cat creature tokens onto the battlefield, where X is your life total.
@@ -107,9 +107,9 @@ subtype=Ajani
 name=Ajani, Inspiring Leader
 auto=counter(0/0,5,loyalty)
 auto={C(0/0,2,Loyalty)}:name(+2: Gain 2 life without targeting any creature) life:2 controller
-auto={C(0/0,2,Loyalty)}:name(+2: Gain 2 life and target creature gets two +1/+1 counters) target(creature) counter(1/1,2) && life:2 controller
+auto={C(0/0,2,Loyalty)}:name(+2: Gain 2 life and target creature gets two +1/+1 counters) target(<upto:1>creature) counter(1/1,2) thenonce life:2 controller
 auto={C(0/0,-3,Loyalty)}:name(-3: Exile target creature) moveto(exile) target(creature) && life:2 targetController
-auto={C(0/0,-10,Loyalty)}:name(-10: Creatures gain doubles strike and flying) all(creature|myBattlefield) transforms((,flying,double strike)) ueot
+auto={C(0/0,-10,Loyalty)}:name(-10: Creatures gain double strike and flying) all(creature|myBattlefield) transforms((,flying,double strike)) ueot
 text=+2: You gain 2 life. Put two +1/+1 counters on up to one target creature. -- -3: Exile target creature. Its controller gains 2 life. -- -10: Creatures you control gain flying and double strike until end of turn.
 mana={4}{W}{W}
 type=Legendary Planeswalker
@@ -143,7 +143,7 @@ name=Ajani, Valiant Protector
 auto=counter(0/0,4,loyalty)
 aicode=activate transforms((,newability[all(*[zpos=findfirsttypecreature]|mylibrary) moveto(myhand) and!( all(*[zpos<=findfirsttypecreature]|mylibrary) moveto(myreveal) and!( bottomoflibrary )! )!])) oneshot
 auto={C(0/0,2,Loyalty)}:name(+2: Put a loyalty counter) donothing restriction{compare(cantargetcre)~lessthan~1}
-auto={C(0/0,2,Loyalty)}:name(+2: Put two +1/+1 counters) target(creature|battlefield) counter(1/1,2) restriction{compare(cantargetcre)~morethan~0}
+auto={C(0/0,2,Loyalty)}:name(+2: Put two +1/+1 counters) target(<upto:1>creature|battlefield) counter(1/1,2)
 auto={C(0/0,1,Loyalty)}:name(+1: Reveal until a creature and put it in hand) Reveal:1 revealzone(mylibrary) revealuntil(creature|mylibrary) optionone choice name(Get Card) target(creature|reveal) moveto(myhand) optiononeend optiontwo choice name(put on bottom) all(*|reveal) bottomoflibrary optiontwoend revealend
 auto={C(0/0,-11,Loyalty)}:name(-11: Put X +1/+1 counters and trample) target(creature) counter(1/1,lifetotal) && trample ueot
 text=+2: Put two +1/+1 counters on up to one target creature. -- +1: Reveal cards from the top of your library until you reveal a creature card. Put that card into your hand and the rest on the bottom of your library in a random order. -- -11: Put X +1/+1 counters on target creature, where X is your life total. That creature gains trample until end of turn.
@@ -235,12 +235,12 @@ subtype=Elspeth
 [/card]
 [card]
 name=Arlinn Kord
-auto=counter(0/0,3,loyalty)
+auto=if compare(hascntloyalty)~equalto~0 then counter(0/0,3,loyalty)
 backside=Arlinn, Embraced by the Moon
 restriction=compare(isflipped)~equalto~0
 anyzone={0}:doubleside(backside)
 auto={C(0/0,1,Loyalty)}:name(+1: Put a loyalty counter) donothing
-auto={C(0/0,1,Loyalty)}:name(+1: Target creature gets +2/+2) target(creature) 2/2 ueot
+auto={C(0/0,1,Loyalty)}:name(+1: Target creature gets +2/+2 vigilance and haste) target(<upto:1>creature) 2/2 ueot && vigilance ueot && haste ueot
 auto={C(0/0,0,Loyalty)}:name(0: Create a Wolf and transform) _WOLFTOKEN_ && flip(backside)
 text=+1: Until end of turn, up to one target creature gets +2/+2 and gains vigilance and haste. -- 0: Put a 2/2 green Wolf creature token onto the battlefield. Transform Arlinn Kord.
 mana={2}{R}{G}
@@ -387,7 +387,7 @@ subtype=Basri
 [card]
 name=Basri, Devoted Paladin
 auto=counter(0/0,4,loyalty)
-auto={C(0/0,1,Loyalty)}:name(+1: Creature gets 1/1 counter and vigilance) target(creature|battlefield) transforms((,newability[counter(1/1)],vigilance)) ueot
+auto={C(0/0,1,Loyalty)}:name(+1: Creature gets 1/1 counter and vigilance) target(<upto:1>creature|battlefield) transforms((,newability[counter(1/1)],vigilance)) ueot
 auto={C(0/0,-1,Loyalty)}:name(-1: Whenever a creature attack put 1/1 counter) emblem transforms((,newability[@combat(attacking) source(creature|battlefield):name(Gets 1/1 counter) all(trigger[to]) counter(1/1)])) ueot
 auto={C(0/0,-6,Loyalty)}:name(-6: All creatures gets +2/+2 and flying) all(creature|mybattlefield) transforms((,newability[2/2],flying)) ueot
 text=+1: Put a +1/+1 counter on up to one target creature. It gains vigilance until end of turn. -- -1: Whenever a creature attacks this turn, put a +1/+1 counter on it. -- -6: Creatures you control get +2/+2 and gain flying until end of turn.
@@ -687,8 +687,8 @@ name=Chandra, Pyromaster
 auto=counter(0/0,4,loyalty)
 auto={C(0/0,1,Loyalty)}:name(+1: Deals 1 damage only to opponent) damage:1 opponent
 auto={C(0/0,1,Loyalty)}:name(+1: Deals 1 damage only to controller) damage:1 controller
-auto={C(0/0,1,Loyalty)}:name(+1: Deals 1 damage to opponent and creature) damage:1 opponent && target(creature|opponentbattlefield) damage:1 && transforms((,cantblock)) ueot
-auto={C(0/0,1,Loyalty)}:name(+1: Deals 1 damage to controller and creature) damage:1 controller && target(creature|mybattlefield) damage:1 && transforms((,cantblock)) ueot
+auto={C(0/0,1,Loyalty)}:name(+1: Deals 1 damage to opponent and creature) target(<upto:1>creature|opponentbattlefield) damage:1 && transforms((,cantblock)) ueot thenonce damage:1 opponent
+auto={C(0/0,1,Loyalty)}:name(+1: Deals 1 damage to controller and creature) target(<upto:1>creature|mybattlefield) damage:1 && transforms((,cantblock)) ueot thenonce damage:1 controller
 auto={C(0/0,0,Loyalty)}:name(+0: Exile the top and may play it) all(*[zpos=1]|mylibrary) moveto(myexile) and!(transforms((,newability[canplayfromexile ueot])) ueot )!
 auto={C(0/0,-7,Loyalty)}:name(-7: Exile the top ten and may cast it) all(*[zpos=1]|mylibrary) moveto(myexile) and!( transforms((tobecha,newability[all(*[zpos<=10]|mylibrary) moveto(myexile) and!( becomes(tobecha) ueot )!],newability[name(Choose instant or sorcery) target(*[-permanent&tobecha]|myexile) transforms((,newability[choice name(Cast 3 copies) activate castcard(copied) && activate castcard(copied) && activate castcard(copied)],newability[choice name(Don't cast copies) donothing],newability[all(tobecha|myexile) losesatype(tobecha)])) ueot])) ueot )!
 text=+1: Chandra, Pyromaster deals 1 damage to target player and 1 damage to up to one target creature that player controls. That creature can't block this turn. -- 0: Exile the top card of your library. You may play it this turn. -- -7: Exile the top ten cards of your library. Choose an instant or sorcery card exiled this way and copy it three times. You may cast the copies without paying their mana costs.
@@ -834,10 +834,10 @@ subtype=Davriel
 name=Dihada, Binder of Wills
 abilities=canbecommander
 auto=counter(0/0,5,loyalty)
-auto={C(0/0,+2,Loyalty)}:target(legendary[creature]) transforms((,vigilance,lifelink,indestructible)) uynt
+auto={C(0/0,+2,Loyalty)}:target(<upto:1>legendary[creature]) transforms((,vigilance,lifelink,indestructible)) uynt
 auto={C(0/0,+2,Loyalty)}:name(No target) donothing
 auto={C(0/0,-3,Loyalty)}:name(Reveal the top four) reveal:4 optionone name(Select any number of legendary) target(<anyamount>*[legendary]|reveal) moveto(myhand) optiononeend optiontwo name(Put into your graveyard) all(<4>*|reveal) moveto(mygraveyard) and!(_TREASURE_)! optiontwoend revealend
-auto={C(0/0,-11,Loyalty)}:moveto(myBattlefield) all(*[-land]) && all(*[-land]) transforms((,newability[untap],haste)) ueot
+auto={C(0/0,-11,Loyalty)}:name(-11: Gain control of all nonland permanents) all(*[-land]|opponentbattlefield) transforms((,newability[moveTo(opponentbattlefield)],newability[@next end:moveTo(ownerbattlefield)],newability[untap],haste)) ueot && untap all(*[-land]|myBattlefield) && all(*[-land]|myBattlefield) haste ueot
 text=[+2]: Up to one target legendary creature gains vigilance, lifelink, and indestructible until your next turn. -- [-3]: Reveal the top four cards of your library. Put any number of legendary cards from among them into your hand and the rest into your graveyard. Create a Treasure token for each card put into your graveyard this way. -- [-11]: Gain control of all nonland permanents until end of turn. Untap them. They gain haste until end of turn. -- Dihada, Binder of Wills can be your commander.
 mana={1}{R}{W}{B}
 type=Legendary Planeswalker
@@ -1056,7 +1056,7 @@ subtype=Freyalise
 name=Freyalise, Skyshroud Partisan
 auto=counter(0/0,4,Loyalty)
 auto={C(0/0,1,Loyalty)}:name(+1: Don't untap any elf) moverandom(elf) from(myhand) to(myHand) and!( counter(1/1.1.PerpetualPT) )!
-auto={C(0/0,1,Loyalty)}:name(+1: Untap target elf) target(elf|mybattlefield) transforms((,newability[untap],newability[counter(1/1.1.PerpetualPT)],newability[name(Random elf perpetually gets 1/1) moverandom(elf) from(myhand) to(myHand) and!( counter(1/1.1.PerpetualPT) )!])) forever
+auto={C(0/0,1,Loyalty)}:name(+1: Untap target elf) target(<upto:1>elf|mybattlefield) transforms((,newability[untap],newability[counter(1/1.1.PerpetualPT)],newability[name(Random elf perpetually gets 1/1) moverandom(elf) from(myhand) to(myHand) and!( counter(1/1.1.PerpetualPT) )!])) forever
 auto={C(0/0,-1,Loyalty)}:name(-1: Seek an Elf) moverandom(*[elf]) from(mylibrary) to(myhand)
 auto={C(0/0,-6,Loyalty)}:name(-6: Conjure a Regal Force) conjure cards(Regal Force) zone(mybattlefield)
 text=+1: Choose up to one target Elf. Untap it. It and a random Elf creature card in your hand each perpetually gets +1/+1. -- -1: Seek an Elf card. -- -6: Conjure a Regal Force card onto the battlefield.
@@ -1197,7 +1197,7 @@ name=Geyadrone Dihada
 auto=counter(0/0,4,loyalty)
 auto=protection from(*[-instant;-sorcery;counter{0/0.1.corruption}])
 auto={C(0/0,1,Loyalty)}:name(+1: Gain 2 life) life:2 controller && life:-2 opponent
-auto={C(0/0,1,Loyalty)}:name(+1: Gain 2 life and put counter) target(*[creature;planeswalker]|battlefield) counter(0/0,1,corruption) && life:2 controller && life:-2 opponent
+auto={C(0/0,1,Loyalty)}:name(+1: Gain 2 life and put counter) target(<upto:1>other *[creature;planeswalker]|battlefield) counter(0/0,1,corruption) thenonce life:2 controller && life:-2 opponent
 auto={C(0/0,-3,Loyalty)}:name(-3: Gain control of creature or planeswalker) target(*[creature;planeswalker]|battlefield) moveto(mybattlefield) and!(transforms((,newability[@next end:moveTo(previousbattlefield)],newability[counter(0/0.1.corruption)],newability[untap],haste)) ueot)!
 auto={C(0/0,-7,Loyalty)}:name(-7: Gain control of all corrupted) all(*[counter{0/0.1.corruption}]|battlefield) moveto(mybattlefield)
 text=Protection from permanents with corruption counters on them -- +1: Each opponent loses 2 life and you gain 2 life. Put a corruption counter on up to one other target creature or planeswalker. -- -3: Gain control of target creature or planeswalker until end of turn. Untap it and put a corruption counter on it. It gains haste until end of turn. -- -7: Gain control of each permanent with a corruption counter on it.
@@ -1210,9 +1210,9 @@ name=Gideon Blackblade
 auto=counter(0/0,4,loyalty)
 auto=this(variable{controllerturn}>0) transforms((Human Soldier Creature,setpower=4,settoughness=4,indestructible,newability[preventAllDamage to(this)]))
 auto={C(0/0,1,Loyalty)}:name(+1: Don't target any creature) donothing
-auto={C(0/0,1,Loyalty)}:name(+1: Other creature gains vigilance) target(other creature|myBattlefield) transforms((,vigilance)) ueot
-auto={C(0/0,1,Loyalty)}:name(+1: Other creature gains lifelink) target(other creature|myBattlefield) transforms((,lifelink)) ueot
-auto={C(0/0,1,Loyalty)}:name(+1: Other creature gains indestructible) target(other creature|myBattlefield) transforms((,indestructible)) ueot
+auto={C(0/0,1,Loyalty)}:name(+1: Other creature gains vigilance) target(<upto:1>other creature|myBattlefield) transforms((,vigilance)) ueot
+auto={C(0/0,1,Loyalty)}:name(+1: Other creature gains lifelink) target(<upto:1>other creature|myBattlefield) transforms((,lifelink)) ueot
+auto={C(0/0,1,Loyalty)}:name(+1: Other creature gains indestructible) target(<upto:1>other creature|myBattlefield) transforms((,indestructible)) ueot
 auto={C(0/0,-6,Loyalty)}:name(-6: Exile target nonland permanent) target(*[-land]|battlefield) moveTo(exile)
 text=As long as it's your turn, Gideon Blackblade is a 4/4 Human Soldier creature with indestructible that's still a planeswalker. -- Prevent all damage that would be dealt to Gideon Blackblade during your turn. -- +1: Up to one other target creature you control gains your choice of vigilance, lifelink, or indestructible until end of turn. -- -6: Exile target nonland permanent.
 mana={1}{W}{W}
@@ -1329,7 +1329,7 @@ toughness=1
 name=Huatli, Dinosaur Knight
 auto=counter(0/0,4,loyalty)
 auto={C(0/0,2,Loyalty)}:name(+2: Don't put counters) donothing
-auto={C(0/0,2,Loyalty)}:name(+2: Put two +1/+1 counters on a Dinosaur) target(dinosaur|mybattlefield) counter(1/1,2)
+auto={C(0/0,2,Loyalty)}:name(+2: Put two +1/+1 counters on a Dinosaur) target(<upto:1>dinosaur|mybattlefield) counter(1/1,2)
 auto={C(0/0,-3,Loyalty)}:name(-3: Dinosaur deals damage) target(dinosaur|mybattlefield) transforms((,newability[dynamicability<!powerstrike!> target(creature|opponentbattlefield)])) oneshot
 auto={C(0/0,-7,Loyalty)}:name(-7: Dinosaurs gets +4/+4) all(dinosaur|mybattlefield) 4/4 ueot
 text=+2: Put two +1/+1 counters on up to one target Dinosaur you control. -- -3: Target Dinosaur you control deals damage equal to its power to target creature you don't control. -- -7: Dinosaurs you control get +4/+4 until end of turn.
@@ -1572,7 +1572,7 @@ subtype=Jace
 name=Jace, the Perfected Mind
 auto=alternative counter(0/0,3,loyalty)
 auto=ifnot paid(alternative) then counter(0/0,5,loyalty)
-auto={C(0/0,+1,Loyalty)}:name(+1: Target creature gains -3/-0) target(creature|battlefield) transforms((,newability[-3/-0])) uynt
+auto={C(0/0,+1,Loyalty)}:name(+1: Target creature gains -3/-0) target(<upto:1>creature|battlefield) transforms((,newability[-3/-0])) uynt
 auto={C(0/0,+1,Loyalty)}:name(+1: Don't target any creature) donothing
 auto={C(0/0,-2,Loyalty)}:name(-2: You mill 3 cards) deplete:3 controller && if type(*|mygraveyard)~morethan~19 then draw:3 controller else if type(*|opponentgraveyard)~morethan~19 then draw:3 controller else draw:1 controller
 auto={C(0/0,-2,Loyalty)}:name(-2: Opponent mills 3 cards) deplete:3 opponent && if type(*|mygraveyard)~morethan~19 then draw:3 controller else if type(*|opponentgraveyard)~morethan~19 then draw:3 controller else draw:1 controller
@@ -1762,7 +1762,7 @@ subtype=Kaito
 name=Kaito, Dancing Shadow
 auto=counter(0/0,3,loyalty)
 auto=@combatdamaged(player) from(creature|myBattlefield) turnlimited:may name(Return to hand) target(creature[attacking]|myBattlefield) moveto(hand) && all(this) transforms((,newability[canloyaltytwice])) ueot
-auto={C(0/0,+1,Loyalty)}:name(+1: Creature cannot attack or block) target(creature|battlefield) transforms((,cantpwattack,cantattack,cantblock)) uynt
+auto={C(0/0,+1,Loyalty)}:name(+1: Creature cannot attack or block) target(<upto:1>creature|battlefield) transforms((,cantpwattack,cantattack,cantblock)) uynt
 auto={C(0/0,+1,Loyalty)}:name(+1: Don't target any creature) donothing
 auto={C(0/0,0,Loyalty)}:name(+0: Draw a card) draw:1 controller
 auto={C(0/0,-2,Loyalty)}:name(-2: Create drone) token(Drone)
@@ -1798,7 +1798,7 @@ subtype=Karn
 name=Karn, the Great Creator
 auto=counter(0/0,5,loyalty)
 auto=lord(artifact|opponentBattlefield) noactivatedability
-auto={C(0/0,1,Loyalty)}:name(+1: Transform an artifact) target(artifact[-creature]) transforms((creature,newability[manacost/manacost])) uynt
+auto={C(0/0,1,Loyalty)}:name(+1: Transform an artifact) target(<upto:1>artifact[-creature]) transforms((creature,newability[manacost/manacost])) uynt
 auto={C(0/0,1,Loyalty)}:name(+1: Don't transform any artifact) donothing
 auto={C(0/0,-2,Loyalty)}:name(-2: Move a card from outside game) target(artifact|myexile,mysideboard) moveto(myhand)
 text=Activated abilities of artifacts your opponents control can't be activated. -- +1: Until your next turn, up to one target noncreature artifact becomes an artifact creature with power and toughness each equal to its mana value. -- -2: You may choose an artifact card you own from outside the game or in exile, reveal that card, and put it into your hand.
@@ -1895,7 +1895,7 @@ subtype=Kaya
 name=Kaya, Geist Hunter
 auto=counter(0/0,3,Loyalty)
 auto={C(0/0,1,Loyalty)}:name(+1: Creatures gain deathtouch) all(creature|mybattlefield) deathtouch ueot
-auto={C(0/0,1,Loyalty)}:name(+1: Creatures gain deathtouch and put counter) target(creature[token]|mybattlefield) counter(1/1) && all(creature|mybattlefield) deathtouch ueot
+auto={C(0/0,1,Loyalty)}:name(+1: Creatures gain deathtouch and put counter) target(<upto:1>creature[token]|mybattlefield) counter(1/1) thenonce all(creature|mybattlefield) deathtouch ueot
 auto={C(0/0,-2,Loyalty)}:name(-2: Double the tokens) tokenizer ueot
 auto={C(0/0,-6,Loyalty)}:name(-6: Exile cards) all(*|graveyard) moveto(exile) and!( _SPIRITTOKEN_ )!
 text=+1: Creatures you control gain deathtouch until end of turn. Put a +1/+1 counter on up to one target creature token you control. -- -2: Until end of turn, if one or more tokens would be created under your control, twice that many of those tokens are created instead. -- -6: Exile all cards from all graveyards, then create a 1/1 white Spirit creature token with flying for each card exiled this way.
@@ -2044,7 +2044,8 @@ subtype=Liliana
 [card]
 name=Liliana, Death Mage
 auto=counter(0/0,4,loyalty)
-auto={C(0/0,1,Loyalty)}:name(+1: Return target creature from your graveyard to your hand) target(creature|myGraveyard) moveto(myHand)
+auto={C(0/0,1,Loyalty)}:name(+1: Return target creature from your graveyard to your hand) target(<upto:1>creature|myGraveyard) moveto(myHand)
+auto={C(0/0,1,Loyalty)}:name(+1: Don't return any creature) donothing
 auto={C(0/0,-3,Loyalty)}:name(-3: Destroy target creature and loses 2 life) destroy target(creature) && life:-2 targetController
 auto={C(0/0,-7,Loyalty)}:name(-7: Target opponent loses 2 life for each creature in graveyard) life:-twicetype:creature:opponentGraveyard target(opponent)
 text=+1: Return up to one target creature card from your graveyard to your hand. -- -3: Destroy target creature. Its controller loses 2 life. -- -7: Target opponent loses 2 life for each creature card in their graveyard.
@@ -2055,7 +2056,7 @@ subtype=Liliana
 [card]
 name=Liliana, Death Wielder
 auto=counter(0/0,5,loyalty)
-auto={C(0/0,2,Loyalty)}:name(+2: Put a -1/-1 counter) counter(-1/-1) target(creature)
+auto={C(0/0,2,Loyalty)}:name(+2: Put a -1/-1 counter) counter(-1/-1) target(<upto:1>creature)
 auto={C(0/0,2,Loyalty)}:name(+2: No target) doNothing
 auto={C(0/0,-3,Loyalty)}:name(-3: Destroy target creature with a -1/-1 counter) destroy target(creature[counter{-1/-1}])
 auto={C(0/0,-10,Loyalty)}:name(-10: Return all creature from your graveyard) moveTo(mybattlefield) all(creature|mygraveyard)
@@ -2252,7 +2253,7 @@ auto=counter(0/0,3,loyalty)
 auto=may name(Create Boo) token(Boo,Legendary Creature Hamster,1/1,red,trample,haste)
 auto=@each my upkeep:may name(Create Boo) token(Boo,Legendary Creature Hamster,1/1,red,trample,haste)
 auto={C(0/0,+1,Loyalty)}:name(Don't put counters) donothing
-auto={C(0/0,+1,Loyalty)}:name(Put 1/1 counters) target(creature[trample;haste]) counter(1/1,3)
+auto={C(0/0,+1,Loyalty)}:name(Put 1/1 counters) target(<upto:1>creature[trample;haste]) counter(1/1,3)
 auto={C(0/0,-2,Loyalty)}{S(creature[-hamster]|mybattlefield)}:name(Sacrifice a non hamster creature) target(anytarget) damage:storedpower
 auto={C(0/0,-2,Loyalty)}{S(creature[hamster]|mybattlefield)}:name(Sacrifice a hamster) target(anytarget) damage:storedpower && draw:storedpower controller
 text=When Minsc & Boo, Timeless Heroes enters and at the beginning of your upkeep, you may create Boo, a legendary 1/1 red Hamster creature token with trample and haste. -- [+1]: Put three +1/+1 counters on up to one target creature with trample or haste. -- [-2]: Sacrifice a creature. When you do, Minsc & Boo, Timeless Heroes deals X damage to any target, where X is that creature's power. If the sacrificed creature was a Hamster, draw X cards. -- Minsc & Boo, Timeless Heroes can be your commander.
@@ -2285,8 +2286,9 @@ subtype=Yanling
 [card]
 name=Mu Yanling, Celestial Wind
 auto=counter(0/0,5,loyalty)
-auto={C(0/0,1,Loyalty)}:name(+1: Target creature gets -5/-0) target(creature) transforms((,newability[-5/0])) uynt
-auto={C(0/0,-3,Loyalty)}:name(-3: Return up to two creatures) ability$! may target(<2>creature) moveTo(hand) !$ controller
+auto={C(0/0,1,Loyalty)}:name(+1: Target creature gets -5/-0) target(<upto:1>creature) transforms((,newability[-5/0])) uynt
+auto={C(0/0,1,Loyalty)}:name(+1: Don't target any creature) donothing
+auto={C(0/0,-3,Loyalty)}:name(-3: Return up to two creatures) ability$! may target(<upto:2>creature) moveTo(hand) !$ controller
 auto={C(0/0,-7,Loyalty)}:name(-7: Creatures with flying gets +5/+5) all(creature[flying]|myBattlefield) 5/5 ueot
 text=+1: Until your next turn, up to one target creature gets -5/-0. -- -3: Return up to two target creatures to their owners' hands. -- -7: Creatures you control with flying get +5/+5 until end of turn.
 mana={4}{U}{U}
@@ -2365,9 +2367,10 @@ subtype=Nahiri
 name=Nahiri, the Unforgiving
 auto=ifnot paid(alternative) then counter(0/0,5,loyalty)
 auto=alternative counter(0/0,3,loyalty)
-auto={C(0/0,+1,Loyalty)}:name(+1: Creature must attack) target(creature|battlefield) transforms((,newability[mustattack])) uynt
+auto={C(0/0,+1,Loyalty)}:name(+1: Creature must attack) target(<upto:1>creature|battlefield) transforms((,newability[mustattack])) uynt
 auto={C(0/0,+1,Loyalty)}:name(+1: Don't target any creature) donothing
-auto={C(0/0,+1,Loyalty)}:name(+1: Discard and draw) _DISCARD&DRAW_
+auto=this(variable{phandcount}>0) {C(0/0,+1,Loyalty)}:name(+1: Discard and draw) name(+1: Discard and draw) _DISCARD&DRAW_
+auto=this(variable{phandcount}<1) {C(0/0,+1,Loyalty)}:name(+1: Draw a card) name(+1: Draw a card) draw:1 controller
 auto=this(variable{hascntloyalty}=1) {C(0/0,0,Loyalty)}:name(+0: Exile creature) name(+0: Exile creature) target(creature[manacost=0]|mygraveyard) moveto(myexile) and!( clone with(haste,unearth) )!
 auto=this(variable{hascntloyalty}=1) {C(0/0,0,Loyalty)}:name(+0: Exile equipment) name(+0: Exile equipment) target(equipment[manacost=0]|mygraveyard) moveto(myexile) and!( clone with(haste,unearth) )!
 auto=this(variable{hascntloyalty}=2) {C(0/0,0,Loyalty)}:name(+0: Exile creature) name(+0: Exile creature) target(creature[manacost<=1]|mygraveyard) moveto(myexile) and!( clone with(haste,unearth) )!
@@ -2518,7 +2521,7 @@ name=Niko Aris
 auto=token(Shard)*x
 auto=counter(0/0,3,Loyalty)
 auto={C(0/0,1,Loyalty)}:name(+1: Don't target creature) donothing
-auto={C(0/0,1,Loyalty)}:name(+1: Target creature gains unblockable) target(creature|mybattlefield) transforms((,unblockable,newability[@damaged(player) from(this):moveto(hand)],newability[@damaged(*[creature;planeswalker]|battlefield) from(this):moveto(hand)])) ueot
+auto={C(0/0,1,Loyalty)}:name(+1: Target creature gains unblockable) target(<upto:1>creature|mybattlefield) transforms((,unblockable,newability[@damaged(player) from(this):moveto(hand)],newability[@damaged(*[creature;planeswalker]|battlefield) from(this):moveto(hand)])) ueot
 auto={C(0/0,-1,Loyalty)}:name(-1: Create a shard) token(Shard)
 auto={C(0/0,-1,Loyalty)}:name(-1: Deals 2 damage) target(creature[tapped]) damage:twicepdrewcount
 text=When Niko Aris enters, create X Shard tokens. (They're enchantments with "{2}, Sacrifice this enchantment: Scry 1, then draw a card.") -- +1: Up to one target creature you control can't be blocked this turn. Whenever that creature deals damage this turn, return it to its owner's hand. -- -1: Niko Aris deals 2 damage to target tapped creature for each card you've drawn this turn. -- -1: Create a Shard token.
@@ -2719,8 +2722,9 @@ subtype=Oko
 [card]
 name=Oko, the Trickster
 auto=counter(0/0,4,loyalty)
-auto={C(0/0,1,Loyalty)}:name(+1: Counters) counter(1/1,2) target(creature|myBattlefield)
-auto={C(0/0,0,Loyalty)}:name(0: Copy and Prevent) target(creature|myBattlefield) copy ueot && transforms((,newability[preventAllDamage to(this)])) ueot
+auto={C(0/0,1,Loyalty)}:name(+1: Counters) counter(1/1,2) target(<upto:1>creature|myBattlefield)
+auto={C(0/0,1,Loyalty)}:name(+1: Don't target any creature) donothing
+auto={C(0/0,0,Loyalty)}:name(0: Copy and Prevent) target(creature|myBattlefield) copy and!( all(this) transforms((,newability[preventAllDamage to(this)],newability[phaseaction[end once] flip(Oko^ the Trickster) undocpy])) ueot )!
 auto={C(0/0,-7,Loyalty)}:name(-7: Power and Trample) all(creature|myBattlefield) transforms((,setpower=10,settoughness=10)) ueot && all(creature|myBattlefield) trample ueot
 text=+1: Put two +1/+1 counters on up to one target creature you control. -- 0: Until end of turn, Oko, the Trickster becomes a copy of target creature you control. Prevent all damage that would be dealt to him this turn. -- -7: Until end of turn, each creature you control has base power and toughness 10/10 and gains trample.
 mana={4}{G}{U}
@@ -2818,7 +2822,8 @@ subtype=Ral
 [card]
 name=Rowan, Fearless Sparkmage
 auto=counter(0/0,5,loyalty)
-auto={C(0/0,1,Loyalty)}:name(+1: +3/0 and First Strike) target(creature) 3/0 ueot && first strike ueot
+auto={C(0/0,1,Loyalty)}:name(+1: +3/0 and First Strike) target(<upto:1>creature) 3/0 ueot && first strike ueot
+auto={C(0/0,1,Loyalty)}:name(+1: Don't target any creature) donothing
 auto={C(0/0,-2,Loyalty)}:name(-2: Deals 1 damage and can't block) target(<upto:2>creature) damage:1 && cantblock ueot
 auto={C(0/0,-9,Loyalty)}:name(-9: Gain control of creatures) all(creature|battlefield) moveTo(mybattlefield) && all(creature|battlefield) transforms((,newability[@next end:moveTo(ownerbattlefield)],newability[untap],haste)) ueot oneshot
 text=+1: Up to one target creature gets +3/+0 and gains first strike until end of turn. -- -2: Rowan, Fearless Sparkmage deals 1 damage to each of up to two target creatures. Those creatures can't block this turn. -- -9: Gain control of all creatures until end of turn. Untap them. They gain haste until end of turn.
@@ -2902,7 +2907,7 @@ subtype=Samut
 name=Samut, the Tested
 auto=counter(0/0,4,loyalty)
 auto={C(0/0,1,Loyalty)}:name(+1: Don't target any creature) donothing
-auto={C(0/0,1,Loyalty)}:name(+1: Target creature gains double strike) target(creature) transforms((,double strike)) ueot
+auto={C(0/0,1,Loyalty)}:name(+1: Target creature gains double strike) target(<upto:1>creature) transforms((,double strike)) ueot
 auto={C(0/0,-2,Loyalty)}:name(-2: Divided 2 damage) thisforeach(variable{2}) ability$!name(Deal 1 damage) name(Deal 1 damage) target(anytarget) damage:1!$ controller ueot
 auto={C(0/0,-7,Loyalty)}:name(-7: Search two creature or planeswalker) moveto(mybattlefield) target(<upto:2>*[creature;planeswalker]|mylibrary)
 text=+1: Up to one target creature gains double strike until end of turn. -- -2: Samut, the Tested deals 2 damage divided as you choose among one or two target creatures and/or players. -- -7: Search your library for up to two creature and/or planeswalker cards, put them onto the battlefield, then shuffle.
@@ -3108,7 +3113,8 @@ subtype=Sorin
 [card]
 name=Sorin, Vampire Lord
 auto=counter(0/0,4,loyalty)
-auto={C(0/0,1,Loyalty)}:name(+1: Creature gets +2/+0) target(creature) 2/0 ueot
+auto={C(0/0,1,Loyalty)}:name(+1: Creature gets +2/+0) target(<upto:1>creature) 2/0 ueot
+auto={C(0/0,1,Loyalty)}:name(+1: Don't target any creature) donothing
 auto={C(0/0,-2,Loyalty)}:name(-2: Deals 4 damage and gains 4 life) life:4 controller && damage:4 target(anytarget)
 auto={C(0/0,-8,Loyalty)}:name(-8: Vampires gain: "Gain control of a creature") all(creature[vampire]|mybattlefield) transforms((,newability[{T}:moveTo(mybattlefield) target(creature)])) ueot
 text=+1: Up to one target creature gets +2/+0 until end of turn. -- -2: Sorin, Vampire Lord deals 4 damage to any target. You gain 4 life. -- -8: Until end of turn, each Vampire you control gains " {T}: Gain control of target creature."
@@ -3167,29 +3173,29 @@ subtype=Tamiyo
 name=Tamiyo, Compleated Sage
 auto=ifnot paid(alternative) then counter(0/0,5,loyalty)
 auto=alternative counter(0/0,3,loyalty)
-auto={C(0/0,+1,Loyalty)}:name(+1: Tap artifact or creature) target(*[artifact;creature]|battlefield) freeze
+auto={C(0/0,+1,Loyalty)}:name(+1: Tap artifact or creature) target(<upto:1>*[artifact;creature]|battlefield) freeze
 auto={C(0/0,+1,Loyalty)}:name(+1: Don't tap anything) donothing
-auto={C(0/0,0,Loyalty)}:name(0: Exile and copy with cost 0) target(*[-land&manacost=0]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-1,Loyalty)}:name(-1: Exile and copy with cost 1) target(*[-land&manacost=1]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-2,Loyalty)}:name(-2: Exile and copy with cost 2) target(*[-land&manacost=2]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-3,Loyalty)}:name(-3: Exile and copy with cost 3) target(*[-land&manacost=3]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-4,Loyalty)}:name(-4: Exile and copy with cost 4) target(*[-land&manacost=4]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-5,Loyalty)}:name(-5: Exile and copy with cost 5) target(*[-land&manacost=5]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-6,Loyalty)}:name(-6: Exile and copy with cost 6) target(*[-land&manacost=6]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-7,Loyalty)}:name(-7: Exile and copy with cost 7) target(*[-land&manacost=7]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-8,Loyalty)}:name(-8: Exile and copy with cost 8) target(*[-land&manacost=8]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-9,Loyalty)}:name(-9: Exile and copy with cost 9) target(*[-land&manacost=9]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-10,Loyalty)}:name(-10: Exile and copy with cost 10) target(*[-land&manacost=10]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-11,Loyalty)}:name(-11: Exile and copy with cost 11) target(*[-land&manacost=11]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-12,Loyalty)}:name(-12: Exile and copy with cost 12) target(*[-land&manacost=12]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-13,Loyalty)}:name(-13: Exile and copy with cost 13) target(*[-land&manacost=13]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-14,Loyalty)}:name(-14: Exile and copy with cost 14) target(*[-land&manacost=14]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-15,Loyalty)}:name(-15: Exile and copy with cost 15) target(*[-land&manacost=15]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-16,Loyalty)}:name(-16: Exile and copy with cost 16) target(*[-land&manacost=16]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-17,Loyalty)}:name(-17: Exile and copy with cost 17) target(*[-land&manacost=17]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-18,Loyalty)}:name(-18: Exile and copy with cost 18) target(*[-land&manacost=18]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-19,Loyalty)}:name(-19: Exile and copy with cost 19) target(*[-land&manacost=19]|mygraveyard) moveto(myexile) and!( clone )!
-auto={C(0/0,-20,Loyalty)}:name(-20: Exile and copy with cost 20) target(*[-land&manacost=20]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,0,Loyalty)}:name(0: Exile and copy with cost 0) target(*[-land;-instant;-sorcery;manacost=0]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-1,Loyalty)}:name(-1: Exile and copy with cost 1) target(*[-land;-instant;-sorcery;manacost=1]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-2,Loyalty)}:name(-2: Exile and copy with cost 2) target(*[-land;-instant;-sorcery;manacost=2]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-3,Loyalty)}:name(-3: Exile and copy with cost 3) target(*[-land;-instant;-sorcery;manacost=3]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-4,Loyalty)}:name(-4: Exile and copy with cost 4) target(*[-land;-instant;-sorcery;manacost=4]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-5,Loyalty)}:name(-5: Exile and copy with cost 5) target(*[-land;-instant;-sorcery;manacost=5]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-6,Loyalty)}:name(-6: Exile and copy with cost 6) target(*[-land;-instant;-sorcery;manacost=6]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-7,Loyalty)}:name(-7: Exile and copy with cost 7) target(*[-land;-instant;-sorcery;manacost=7]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-8,Loyalty)}:name(-8: Exile and copy with cost 8) target(*[-land;-instant;-sorcery;manacost=8]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-9,Loyalty)}:name(-9: Exile and copy with cost 9) target(*[-land;-instant;-sorcery;manacost=9]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-10,Loyalty)}:name(-10: Exile and copy with cost 10) target(*[-land;-instant;-sorcery;manacost=10]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-11,Loyalty)}:name(-11: Exile and copy with cost 11) target(*[-land;-instant;-sorcery;manacost=11]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-12,Loyalty)}:name(-12: Exile and copy with cost 12) target(*[-land;-instant;-sorcery;manacost=12]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-13,Loyalty)}:name(-13: Exile and copy with cost 13) target(*[-land;-instant;-sorcery;manacost=13]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-14,Loyalty)}:name(-14: Exile and copy with cost 14) target(*[-land;-instant;-sorcery;manacost=14]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-15,Loyalty)}:name(-15: Exile and copy with cost 15) target(*[-land;-instant;-sorcery;manacost=15]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-16,Loyalty)}:name(-16: Exile and copy with cost 16) target(*[-land;-instant;-sorcery;manacost=16]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-17,Loyalty)}:name(-17: Exile and copy with cost 17) target(*[-land;-instant;-sorcery;manacost=17]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-18,Loyalty)}:name(-18: Exile and copy with cost 18) target(*[-land;-instant;-sorcery;manacost=18]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-19,Loyalty)}:name(-19: Exile and copy with cost 19) target(*[-land;-instant;-sorcery;manacost=19]|mygraveyard) moveto(myexile) and!( clone )!
+auto={C(0/0,-20,Loyalty)}:name(-20: Exile and copy with cost 20) target(*[-land;-instant;-sorcery;manacost=20]|mygraveyard) moveto(myexile) and!( clone )!
 auto={C(0/0,-7,Loyalty)}:name(-7: Create tamiyo's notebook) token(Tamiyo's Notebook)
 text=Compleated ({G/U/P} can be paid with {G}, {U}, or 2 life. If life was paid, this planeswalker enters with two fewer loyalty counters.) -- [+1]: Tap up to one target artifact or creature. It doesn't untap during its controller's next untap step. -- [-X]: Exile target nonland permanent card with mana value X from your graveyard. Create a token that's a copy of that card. -- [-7]: Create Tamiyo's Notebook, a legendary colorless artifact token with "Spells you cast cost {2} less to cast" and "{T}: Draw a card."
 mana={2}{G}{GU}{U}
@@ -3327,7 +3333,8 @@ name=Teferi, Time Raveler
 auto=counter(0/0,4,loyalty)
 auto=this(variable{controllerturn}>0) maxCast(*)0 opponent
 auto={C(0/0,1,Loyalty)}:name(+1: Cast sorceries as flash) emblem transforms((,newability[lord(sorcery|mycastingzone) asflash])) uynt
-auto={C(0/0,-3,Loyalty)}:name(-3: Return artifact, creature or enchantment) target(*[artifact;creature;enchantment]) moveTo(hand) && draw:1 controller
+auto={C(0/0,-3,Loyalty)}:name(-3: Return artifact, creature or enchantment) target(<upto:1>*[artifact;creature;enchantment]) moveTo(hand) thenonce draw:1 controller
+auto={C(0/0,-3,Loyalty)}:name(-3: Only draw a card) draw:1 controller
 text=Each opponent can cast spells only any time they could cast a sorcery. -- +1: Until your next turn, you may cast sorcery spells as though they had flash. -- -3: Return up to one target artifact, creature, or enchantment to its owner's hand. Draw a card.
 mana={1}{W}{U}
 type=Legendary Planeswalker
@@ -3336,7 +3343,7 @@ subtype=Teferi
 [card]
 name=Teferi, Timebender
 auto=counter(0/0,5,loyalty)
-auto={C(0/0,2,Loyalty)}:name(+2: Untap target creature or artifact) untap target(artifact,creature)
+auto={C(0/0,2,Loyalty)}:name(+2: Untap target creature or artifact) untap target(<upto:1>artifact,creature)
 auto={C(0/0,2,Loyalty)}:name(+2: Loyalty counter) donothing restriction{compare(cantargetcre)~lessthan~1}
 auto={C(0/0,-3,Loyalty)}:name(-3: Gain 2 life and draw 2) life:2 controller && draw:2 controller
 auto={C(0/0,-9,Loyalty)}:name(-9: Take an extra turn) turns:+1 controller
@@ -3537,7 +3544,7 @@ subtype=Tezzeret
 name=The Eternal Wanderer
 #MISSING: No more than one creature can attack The Eternal Wanderer each combat
 auto=counter(0/0,5,loyalty)
-auto={C(0/0,+1,Loyalty)}:name(+1: Exile creature or artifact) target(*[artifact;creature]|battlefield) moveto(ownerexile) and!( transforms((,newability[phaseaction[my end once sourceinplay] moveto(ownerbattlefield)])) forever )!
+auto={C(0/0,+1,Loyalty)}:name(+1: Exile creature or artifact) target(<upto:1>*[artifact;creature]|battlefield) moveto(ownerexile) and!( transforms((,newability[phaseaction[my end once sourceinplay] moveto(ownerbattlefield)])) forever )!
 auto={C(0/0,+1,Loyalty)}:name(+1: Don't exile creature or artifact) donothing
 auto={C(0/0,0,Loyalty)}:name(+0: Create a samurai) token(Samurai,Creature Samurai,2/2,white,double strike)
 auto=this(variable{type:creature:mybattlefield}>0) {C(0/0,-4,Loyalty)}:name(-4: Sacrifice creatures) name(-4: Sacrifice creatures) target(creature|mybattlefield) transforms((,newability[all(other creature|mybattlefield) sacrifice],newability[name(Choose opponent creature) name(Choose opponent creature) target(creature|opponentbattlefield) transforms((,newability[all(other creature|mybattlefield) sacrifice])) ueot])) ueot
@@ -3573,7 +3580,7 @@ abilities=flash
 auto=transforms((,canloyaltyasinst)) ueot
 auto=counter(0/0,3,loyalty)
 auto={C(0/0,+1,Loyalty)}:name(+1: Don't put any counter) donothing
-auto={C(0/0,+1,Loyalty)}:name(+1: Put +1/+1 counter) target(creature|battlefield) transforms((,newability[counter(1/1)],first strike)) ueot
+auto={C(0/0,+1,Loyalty)}:name(+1: Put +1/+1 counter) target(<upto:1>creature|battlefield) transforms((,newability[counter(1/1)],first strike)) ueot
 auto={C(0/0,-1,Loyalty)}:name(-1: Create Samurai) token(Samurai,Creature Samurai,2/2,white,vigilance)
 auto={C(0/0,-2,Loyalty)}:name(-2: Exile creature) target(creature[tapped]|battlefield) moveto(exile) and!( life:2 controller )!
 text=Flash -- As long as The Wandering Emperor entered the battlefield this turn, you may activate her loyalty abilities any time you could cast an instant. -- [+1]: Put a +1/+1 counter on up to one target creature. It gains first strike until end of turn. -- [-1]: Create a 2/2 white Samurai creature token with vigilance. -- [-2]: Exile target tapped creature. You gain 2 life.
@@ -3675,7 +3682,7 @@ subtype=Tyvar
 name=Tyvar, Jubilant Brawler
 auto=counter(0/0,3,loyalty)
 auto=lord(creature|myBattlefield) haste
-auto={C(0/0,+1,Loyalty)}:name(+1: Untap creature) untap target(creature|battlefield)
+auto={C(0/0,+1,Loyalty)}:name(+1: Untap creature) untap target(<upto:1>creature|battlefield)
 auto={C(0/0,+1,Loyalty)}:name(+1: Don't untap creature) donothing
 auto={C(0/0,-2,Loyalty)}:name(-2: Mill 3 cards and return creature) deplete:3 controller && ability$!may name(Return creature) target(creature[manacost<=2]|mygraveyard) moveto(myBattlefield)!$ controller
 text=You may activate abilities of creatures you control as though those creatures had haste. -- [+1]: Untap up to one target creature. -- [-2]: Mill three cards, then you may return a creature card with mana value 2 or less from your graveyard to the battlefield.
@@ -3776,9 +3783,10 @@ subtype=Vivien
 [card]
 name=Vivien of the Arkbow
 auto=counter(0/0,5,loyalty)
-auto={C(0/0,+2,Loyalty)}:name(+2: Put two counters) target(creature) counter(1/1.2)
-auto={C(0/0,-3,Loyalty)}:name(-3: Target creature deals) target(creature|myBattlefield) transforms((,newability[dynamicability<!powerstrike!> target(creature|opponentBattlefield)])) forever
-auto={C(0/0,-9,Loyalty)}:name(-9: Creatures my control get...) all(creature|myBattlefield) 4/4 && trample
+auto={C(0/0,+2,Loyalty)}:name(+2: Put two counters) target(<upto:1>creature) counter(1/1.2)
+auto={C(0/0,2,Loyalty)}:name(+2: Don't target any creature) donothing
+auto={C(0/0,-3,Loyalty)}:name(-3: Target creature deals damage equal to its power) target(creature|myBattlefield) transforms((,newability[dynamicability<!powerstrike!> target(creature|opponentBattlefield)])) forever
+auto={C(0/0,-9,Loyalty)}:name(-9: Creatures you control get +4/+4 and trample) all(creature|myBattlefield) 4/4 ueot && all(creature|myBattlefield) trample ueot
 text=+2: Put two +1/+1 counters on up to one target creature. -- -3: Target creature you control deals damage equal to its power to target creature you don't control. -- -9: Creatures you control get +4/+4 and gain trample until end of turn.
 mana={4}{G}{G}
 type=Legendary Planeswalker
@@ -3800,8 +3808,9 @@ subtype=Vivien
 name=Vivien, Champion of the Wilds
 auto=counter(0/0,4,loyalty)
 auto=lord(creature|myHand) asflash
-auto={C(0/0,1,Loyalty)}:name(+1: Creature gains vigilance and reach) target(creature) vigilance uynt && reach uynt
-auto={C(0/0,-2,Loyalty)}:name(-2: Reveal three and may cast it) reveal:3 optionone name(Get a card) target(<1>creature|reveal) moveTo(exile) and!( transforms((,newability[canplayfromexile forever])) forever )! optiononeend optiontwo name(put on bottom) target(<3>*|reveal) bottomoflibrary optiontwoend revealend
+auto={C(0/0,1,Loyalty)}:name(+1: Creature gains vigilance and reach) target(<upto:1>creature) transforms((,vigilance,reach)) uynt
+auto={C(0/0,1,Loyalty)}:name(+1: Don't target any creature) donothing
+auto={C(0/0,-2,Loyalty)}:name(-2: Reveal three and may cast it) reveal:3 optionone name(Get a card) target(<1>*|reveal) moveTo(exile) and!( if cantargetcard(creature|*) then transforms((,newability[canplayfromexile forever])) forever )! optiononeend optiontwo name(put on bottom) target(<3>*|reveal) bottomoflibrary optiontwoend revealend
 text=You may cast creature spells as though they had flash. -- +1: Until your next turn, up to one target creature gains vigilance and reach. -- -2: Look at the top three cards of your library. Exile one face down and put the rest on the bottom of your library in any order. For as long as it remains exiled, you may look at that card and you may cast it if it's a creature card.
 mana={2}{G}
 type=Legendary Planeswalker
@@ -3823,7 +3832,8 @@ subtype=Vivien
 name=Vivien, Nature's Avenger
 auto=counter(0/0,3,loyalty)
 aicode=activate transforms((,newability[all(*[zpos=findfirsttypecreature]|mylibrary) moveto(myhand) and!( all(*[zpos<=findfirsttypecreature]|mylibrary) moveto(myreveal) and!( bottomoflibrary )! )!])) oneshot
-auto={C(0/0,1,Loyalty)}:name(+1: Put three +1/+1 counters on target creature) target(creature) counter(1/1,3)
+auto={C(0/0,1,Loyalty)}:name(+1: Put three +1/+1 counters on target creature) target(<upto:1>creature) counter(1/1,3)
+auto={C(0/0,1,Loyalty)}:name(+1: Don't target any creature) donothing
 auto={C(0/0,-1,Loyalty)}:name(-1: Reveal a creature from top and put into your hand) reveal:1 revealzone(mylibrary) revealuntil(creature|mylibrary) optionone choice name(Get Card) target(creature|reveal) moveto(myhand) optiononeend optiontwo choice name(put on bottom) all(*|reveal) bottomoflibrary optiontwoend revealend
 auto={C(0/0,-6,Loyalty)}:name(-6: Target creature gets +10/+10 and trample) target(creature) 10/10 && trample ueot
 text=+1: Put three +1/+1 counters on up to one target creature. -- -1: Reveal cards from the top of your library until you reveal a creature card. Put that card into your hand and the rest on the bottom of your library in a random order. -- -6: Target creature gets +10/+10 and gains trample until end of turn.
@@ -3870,7 +3880,8 @@ subtype=Vraska
 [card]
 name=Vraska, Regal Gorgon
 auto=counter(0/0,5,loyalty)
-auto={C(0/0,2,Loyalty)}:name(+2: Put a +1/+1 counter and menace) counter(1/1) target(creature) && menace ueot
+auto={C(0/0,2,Loyalty)}:name(+2: Put a +1/+1 counter and menace) counter(1/1) target(<upto:1>creature) && menace ueot
+auto={C(0/0,2,Loyalty)}:name(+2: Don't target any creature) donothing
 auto={C(0/0,-3,Loyalty)}:name(-3: Destroy target creature) destroy target(creature)
 auto={C(0/0,-10,Loyalty)}:name(-10: Put a +1/+1 counter for each creature) foreach(creature|mygraveyard) counter(1/1) all(creature|myBattlefield)
 text=+2: Put a +1/+1 counter on up to one target creature. That creature gains menace until end of turn. -- -3: Destroy target creature. -- -10: For each creature card in your graveyard, put a +1/+1 counter on each creature you control.
@@ -3913,9 +3924,9 @@ subtype=Vraska
 [card]
 name=Vronos, Masked Inquisitor
 auto=counter(0/0,5,loyalty)
-auto={C(0/0,+1,Loyalty)}:name(+1: Phase out) target(<upto:2>other planeswalker|myBattlefield) transforms((,newability[@next end:phaseout])) forever
+auto={C(0/0,+1,Loyalty)}:name(+1: Phase out) target(<upto:2>other planeswalker|myBattlefield) transforms((,newability[@each end:phaseout])) ueot
 auto={C(0/0,+1,Loyalty)}:name(+1: Don't phase out) donothing
-auto={C(0/0,-2,Loyalty)}:name(-2: Return nonland permanent) target(*[-land]|opponentbattlefield) moveto(hand)
+auto={C(0/0,-2,Loyalty)}:name(-2: Return nonland permanent) target(<upto:1>*[-land]|opponentbattlefield) moveto(hand)
 auto={C(0/0,-7,Loyalty)}:name(-7: Artifact becomes construct) target(artifact|myBattlefield) transforms((Creature Artifact Construct,setpower=9,settoughness=9,vigilance,indestructible,unblockable)) forever
 text=[+1]: Up to two other target planeswalkers you control phase out at the beginning of the next end step. (Treat them and anything attached to them as though they don't exist until your next turn.) -- [-2]: For each opponent, return up to one target nonland permanent that player controls to its owner's hand. -- [-7]: Target artifact you control becomes a 9/9 Construct artifact creature and gains vigilance, indestructible, and "This creature can't be blocked."
 mana={3}{U}{U}
