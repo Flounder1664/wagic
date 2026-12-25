@@ -10971,7 +10971,10 @@ int ATransformer::addToGame()
     }
     //remove manacost
     if(removemc)
+    {
         _target->getManaCost()->resetCosts();
+        _target->myconvertedcost = 0;
+    }
     asked = true;
 
     return MTGAbility::addToGame();
