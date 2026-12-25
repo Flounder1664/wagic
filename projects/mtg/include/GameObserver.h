@@ -74,6 +74,7 @@ class GameObserver{
   int dealing; //counts the times damage is dealt together (combat), negative in between
   int turn;
   int resolveCount; //bumped once per Update (frame) - lets "@discarded ... oneormore" group the cards one effect discards
+  int shieldsDown; //the turn in which damage can't be prevented (Skullcrack), -1: none
   int forceShuffleLibraries();
   int targetListIsSet(MTGCardInstance * card);
   PhaseRing * phaseRing;

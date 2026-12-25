@@ -290,7 +290,11 @@ const char* Constants::MTGBasicAbilities[] = {
     "healsfirst", //Earlier damage on it is removed when new damage is dealt to it
     "amplifynoncombat", //Noncombat damage to an opponent's side is raised by this card's power
     "activateasready", //It may use {T} abilities as though it had haste
-    "nosacascost" // Can't be sacrificed as a cost, but by effects (e.g. "Angel of Jubilation").
+    "nosacascost", // Can't be sacrificed as a cost, but by effects (e.g. "Angel of Jubilation").
+    "surehit", // The damage it deals can't be prevented (e.g. "Excruciator")
+    "surecombat", // The combat damage it deals can't be prevented (e.g. "Questing Beast")
+    "unshielded", // Damage that is dealt to it can't be prevented (e.g. "Whippoorwill")
+    "noshields" // As long as it is on the battlefield no damage can be prevented (e.g. "Leyline of Punishment"). "This turn": the ability shieldsdown
 };
 
 map<string,int> Constants::MTGBasicAbilitiesMap;

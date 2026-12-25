@@ -387,7 +387,11 @@ class Constants
       AMPLIFYNONCOMBAT = 257, //noncombat damage its controller's sources deal to an opponent's side is raised by its power (Hawkeye, Young Avenger)
       ACTIVATEASREADY = 258, //its {T} abilities ignore summoning sickness, but it cannot attack (Shang-Chi)
       NOSACASCOST = 259,    //can't be sacrificed as a cost, but can by effects (Angel of Jubilation)
-      NB_BASIC_ABILITIES = 260,
+      SUREHIT = 260,        //the damage it deals can't be prevented (Excruciator)
+      SURECOMBAT = 261,     //the combat damage it deals can't be prevented (Questing Beast)
+      UNSHIELDED = 262,     //damage dealt to it can't be prevented (Whippoorwill)
+      NOSHIELDS = 263,      //while it is on the battlefield no damage can be prevented (upstream's Leyline of Punishment)
+      NB_BASIC_ABILITIES = 264,
 
     RARITY_S = 'S',   //Special Rarity
     RARITY_M = 'M',   //Mythics

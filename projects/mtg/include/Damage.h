@@ -67,6 +67,7 @@ class Damage: public Interruptible
   int resolve();
   int amplified(); //damage after "that much plus X" and "double that" effects
   virtual ostream& toString(ostream& out) const;
+  bool canBePrevented();
  protected:
   void init(MTGCardInstance * source, Damageable * target, int damage, DamageType typeOfDamage);
 };

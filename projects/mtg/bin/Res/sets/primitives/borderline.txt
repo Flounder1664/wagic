@@ -5390,6 +5390,7 @@ toughness=1
 name=Arrow Storm
 target=anytarget
 auto=ifnot raid then damage:4
+auto=if raid then all(this|mystack) surehit
 auto=if raid then damage:5
 text=Arrow Storm deals 4 damage to target creature or player. -- Raid - If you attacked with a creature this turn, instead Arrow Storm deals 5 damage to that creature or player and the damage can't be prevented.
 mana={3}{R}{R}
@@ -28113,8 +28114,8 @@ type=Instant
 [card]
 name=Demonfire
 target=anytarget
-auto=aslongas(*|myhand) shadow <1
 auto=exiledeath
+auto=if type(*|myhand)~equalto~0 then all(this|mystack) surehit
 auto=damage:X
 text=Demonfire deals X damage to target creature or player. If a creature dealt damage this way would die this turn, exile it instead. -- Hellbent - If you have no cards in hand, Demonfire can't be countered and the damage can't be prevented.
 mana={X}{R}
@@ -67393,6 +67394,7 @@ name=Lightning Surge
 target=anytarget
 flashback={5}{R}{R}
 auto=if type(*|mygraveyard)~lessthan~7 then damage:4
+auto=_THRESHOLD_ all(this|mystack) surehit
 auto=_THRESHOLD_ damage:6
 text=Lightning Surge deals 4 damage to target creature or player. -- Threshold - If seven or more cards are in your graveyard, instead Lightning Surge deals 6 damage to that creature or player and the damage can't be prevented. -- Flashback {5}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)
 mana={3}{R}{R}
@@ -88552,6 +88554,7 @@ type=Instant
 [card]
 name=Pyrewood Gearhulk
 abilities=menace,vigilance
+auto=shieldsdown
 auto=all(other creature|myBattlefield) 2/2
 auto=all(other creature|myBattlefield) vigilance
 auto=all(other creature|myBattlefield) menace 
@@ -112903,7 +112906,7 @@ toughness=2
 [/card]
 [card]
 name=Sunspine Lynx
-abilities=nolifegain,nolifegainopponent
+abilities=nolifegain,nolifegainopponent,noshields
 auto=damage:type:land[-basic]:mybattlefield controller
 auto=damage:type:land[-basic]:opponentbattlefield opponent
 text=Players can't gain life. -- Damage can't be prevented. -- When Sunspine Lynx enters, it deals damage to each player equal to the number of nonbasic lands that player controls.

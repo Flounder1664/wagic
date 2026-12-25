@@ -527,6 +527,7 @@ void GameObserver::startGame(GameType gtype, Rules * rules)
     mGameType = gtype;
     turn = 0;
     resolveCount = 0;
+    shieldsDown = -1;
     mRules = rules;
     if (rules) 
         rules->initPlayers(this);
@@ -2421,6 +2422,7 @@ bool GameObserver::load(const string& ss, bool undo, int controlledPlayerIndex
             if (s.compare("[end]") == 0)
             {
                 turn = 0;
+                shieldsDown = -1;
                 mLayers = NEW DuelLayers(this, controlledPlayerIndex);
                 currentPlayer = players[currentPlayerId];
                 phaseRing = NEW PhaseRing(this);
