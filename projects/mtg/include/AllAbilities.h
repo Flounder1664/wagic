@@ -192,7 +192,6 @@ public:
     bool sourceUntapped;
     bool isSuspended;
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardAddedToZone(GameObserver* observer, int id, MTGCardInstance * source, TargetZoneChooser * toTcZone, TargetChooser * toTcCard,
             TargetZoneChooser * fromTcZone = NULL, TargetChooser * fromTcCard = NULL, bool once = false, bool sourceUntapped = false, bool isSuspended = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once), toTcZone(toTcZone), fromTcZone(fromTcZone), toTcCard(toTcCard), fromTcCard(fromTcCard), sourceUntapped(sourceUntapped), isSuspended(isSuspended), limitOnceATurn(limitOnceATurn)
@@ -270,7 +269,6 @@ class TrCardTapped: public Trigger
 public:
     bool tap;
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardTapped(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool tap = true, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), tap(tap), limitOnceATurn(limitOnceATurn)
     {
@@ -303,7 +301,6 @@ class TrCardTappedformana: public Trigger
 public:
     bool tap;
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardTappedformana(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool tap = true, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), tap(tap), limitOnceATurn(limitOnceATurn)
     {
@@ -333,7 +330,6 @@ class TrCardManaproduced: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardManaproduced(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -361,7 +357,6 @@ class TrCardPhasesIn: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardPhasesIn(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -389,7 +384,6 @@ class TrCardFaceUp: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardFaceUp(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -417,7 +411,6 @@ class TrCardTransformed: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardTransformed(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -445,7 +438,6 @@ class TrCardExerted: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardExerted(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -474,7 +466,6 @@ class TrCombatTrigger: public Trigger
 public:
     TargetChooser * fromTc;//from(card)
     bool limitOnceATurn;//can activate one time per turn
-    int triggeredTurn;//the turn it last activated
     bool sourceUntapped;
     bool opponentPoisoned;
     //trigger types
@@ -906,7 +897,6 @@ class TrcardDrawn: public Trigger
 public:
     bool thiscontroller, thisopponent;
     bool limitOnceATurn;
-    int triggeredTurn;
     TrcardDrawn(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool thiscontroller = false, bool thisopponent = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), thiscontroller(thiscontroller), thisopponent(thisopponent), limitOnceATurn(limitOnceATurn)
     {
@@ -961,7 +951,6 @@ class TrCardMutated: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardMutated(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -1012,7 +1001,6 @@ class TrCardExplored: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     int landMode; //0 = any explore, 1 = a land was revealed, 2 = a nonland was (Nicanzil, Current Conductor)
     TrCardExplored(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false, int landMode = 0) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn), landMode(landMode)
@@ -1043,7 +1031,6 @@ class TrCardBearerChosen: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     bool checkBearerChanged;
     TrCardBearerChosen(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false, bool checkBearerChanged = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn), checkBearerChanged(checkBearerChanged)
@@ -1083,7 +1070,6 @@ public:
     enum { NONMANA = 0, ANY = 1, LOYALTY = 2, NOTAP = 3, POWERUP = 4 };
     int mode;
     bool limitOnceATurn;
-    int triggeredTurn;
     MTGCardInstance * preCard; //the card as it was just before its costs were paid
     TrCardActivated(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, int mode, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), mode(mode), limitOnceATurn(limitOnceATurn)
@@ -1124,7 +1110,6 @@ class TrCardBoasted: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardBoasted(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -1152,7 +1137,6 @@ class TrCardDefeated: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardDefeated(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -1180,7 +1164,6 @@ class TrCardSurveiled: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardSurveiled(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -1210,7 +1193,6 @@ class TrCardForetold: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardForetold(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -1238,7 +1220,6 @@ class TrCardTrained: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardTrained(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -1266,7 +1247,6 @@ class TrCardScryed: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardScryed(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -1296,7 +1276,6 @@ class TrCardNinja: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardNinja(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -1325,7 +1304,6 @@ class TrCardCountered: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardCountered(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -1353,7 +1331,6 @@ class TrCardDungeonCompleted: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     int totaldng;
     string playerName;
     TrCardDungeonCompleted(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false, int totaldng = 0, string playerName = "") :
@@ -1387,7 +1364,6 @@ class TrCardRoomFullyUnlocked: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     string playerName;
     TrCardRoomFullyUnlocked(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false, string playerName = "") :
     Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn), playerName(playerName)
@@ -1418,7 +1394,6 @@ class TrCardRolledDie: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     int rollresult;
     string playerName;
     TrCardRolledDie(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false, int rollresult = 0, string playerName = "") :
@@ -1454,7 +1429,6 @@ class TrCardFlippedCoin: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     int flipresult;
     string playerName;
     TrCardFlippedCoin(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false, int flipresult = -1, string playerName = "") :
@@ -1493,7 +1467,6 @@ class TrTokenCreated: public Trigger
 public:
     bool thiscontroller, thisopponent;
     bool limitOnceATurn;
-    int triggeredTurn;
     bool oneOrMore; //"if one or more tokens would be created": once per resolving effect (Donatello, the Brains)
     int lastBatch;
     int lastBatchTurn;
@@ -1533,7 +1506,6 @@ class TrCardSacrificed: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardSacrificed(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -1570,7 +1542,6 @@ class TrCardExploited: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCardExploited(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, bool once = false, bool limitOnceATurn = false) :
         Trigger(observer, id, source, once, tc), limitOnceATurn(limitOnceATurn)
     {
@@ -1643,7 +1614,6 @@ public:
     int whose;
     bool oneOrMore;
     bool limitOnceATurn;
-    int triggeredTurn;
     int lastBatch;
     int lastBatchTurn;
     TrCardLeftGraveyard(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, int whose, bool oneOrMore, bool once = false, bool limitOnceATurn = false) :
@@ -1861,7 +1831,6 @@ class TrCardDiscarded: public Trigger
 {
 public:
     bool limitOnceATurn;
-    int triggeredTurn;
     bool cycledTrigger;
     //"Whenever a player discards one or more cards" (Tinybones): one trigger per player per resolving effect,
     //not one per card. Discards made in the same game update share observer->resolveCount.
@@ -1922,7 +1891,6 @@ public:
     int type;//this allows damagenoncombat and combatdamage to share this trigger
     bool sourceUntapped;
     bool limitOnceATurn;
-    int triggeredTurn;
     bool thiscontroller;
     bool thisopponent;
     bool together; //"whenever this is dealt damage": once for all that is dealt at the same time
@@ -2002,7 +1970,6 @@ public:
     int type;//this allows damagenoncombat and combatdamage to share this trigger
     bool sourceUntapped, thiscontroller, thisopponent;
     bool limitOnceATurn;
-    int triggeredTurn;
     TargetChooser * gainException; //added exception to avid a gainlife loop
     TrLifeGained(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, TargetChooser * fromTc = NULL, int type = 0, bool sourceUntapped = false, bool once = false, bool thiscontroller = false, bool thisopponent = false, bool limitOnceATurn = false, TargetChooser * gainException = NULL) :
         Trigger(observer, id, source, once , tc),  fromTc(fromTc), type(type), sourceUntapped(sourceUntapped), thiscontroller(thiscontroller), thisopponent(thisopponent), limitOnceATurn(limitOnceATurn), gainException(gainException)
@@ -2056,7 +2023,6 @@ class TrVampired: public Trigger
 public:
     TargetChooser * fromTc;
     bool limitOnceATurn;
-    int triggeredTurn;
     TrVampired(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, TargetChooser * fromTc = NULL, bool once = false, bool limitOnceATurn = false) :
     Trigger(observer, id, source, once, tc), fromTc(fromTc), limitOnceATurn(limitOnceATurn)
     {
@@ -2102,7 +2068,6 @@ public:
     int type;
     bool beforeCost; //"this spell costs {2} less if it targets", ward
     bool limitOnceATurn;
-    int triggeredTurn;
     TrTargeted(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, TargetChooser * fromTc = NULL, int type = 0, bool once = false, bool limitOnceATurn = false) :
     Trigger(observer, id, source, once, tc), fromTc(fromTc), type(type), limitOnceATurn(limitOnceATurn)
     {
@@ -2157,7 +2122,6 @@ public:
     enum { YOU, OPPONENT, ANY };
     int who;
     bool limitOnceATurn;
-    int triggeredTurn;
     TrCommittedCrime(GameObserver* observer, int id, MTGCardInstance * source, bool once = false, bool limitOnceATurn = false, int who = YOU) :
     Trigger(observer, id, source, once), who(who), limitOnceATurn(limitOnceATurn)
     {
@@ -2190,7 +2154,6 @@ public:
     int type;
     bool duplicate;
     bool limitOnceATurn;
-    int triggeredTurn;
     TargetChooser * counterException; //added exception to avid a counter loop (eg. Doubling Season)
     TrCounter(GameObserver* observer, int id, MTGCardInstance * source, Counter * counter, TargetChooser * tc, int type = 0, bool once = false, bool duplicate = false, bool limitOnceATurn = false, TargetChooser * counterException = NULL) :
     Trigger(observer, id, source, once, tc), counter(counter), type(type), duplicate(duplicate), limitOnceATurn(limitOnceATurn), counterException(counterException)
@@ -2244,7 +2207,6 @@ public:
     bool nocost; //added to avoid trigger on counter cost payment (eg. Doubling Season)
     bool onlycost; //the reverse: only counters moved as a cost, ie activating a loyalty ability (Way of the Paradox)
     bool limitOnceATurn;
-    int triggeredTurn;
     TargetChooser * counterException; //added exception to avid a counter loop.
     TrTotalCounter(GameObserver* observer, int id, MTGCardInstance * source, Counter * counter, TargetChooser * tc, int type = 0, bool once = false, bool duplicate = false, bool half = false, int plus = 0, bool nocost = false, bool limitOnceATurn = false, TargetChooser * counterException = NULL) :
     Trigger(observer, id, source, once, tc), counter(counter), type(type), duplicate(duplicate), half(half), plus(plus), nocost(nocost), limitOnceATurn(limitOnceATurn), counterException(counterException)
