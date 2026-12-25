@@ -1089,6 +1089,8 @@ int GenericScryAbility::resolve()
         std::transform(abi.begin(), abi.end(), abi.begin(), ::tolower);//fix crash
         AbilityFactory af(game);
         MTGAbility * a3 = af.parseMagicLine(abi, this->GetId(), NULL, source);
+        if (!a3)
+            return 0;
         a3->oneShot = 1;
         a3->canBeInterrupted = false;
         a3->resolve();
@@ -10884,7 +10886,8 @@ int ATransformer::addToGame()
 
             if(removeCreatureSubtypes)
             {
-                _target->removeType(*it);
+                if (_target->hasType(*it)) //there are hundreds, and each one is told to the whole game (Conspiracy: every card of the library)
+                    _target->removeType(*it);
             }
             else if(_target->hasSubtype(*it))
             {
