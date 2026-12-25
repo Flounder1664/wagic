@@ -10,13 +10,24 @@
 #include "WEvent.h"
 #include "AllAbilities.h"
 
-//hasattacked / hasblocked (upstream): attacked or blocked this turn. A helper, not another else-if: MSVC's C1061 nesting limit.
-static bool setHasAttacked(CardDescriptor * cd, const string& attribute)
+//Upstream's filters hasattacked, hasblocked, blockingthis, blockedbythis, oncreature, youown. A helper, not another else-if: MSVC's C1061 nesting limit.
+static bool setHasAttacked(CardDescriptor * cd, const string& attribute, MTGCardInstance * card, bool minus)
 {
     if (attribute.find("hasattacked") != string::npos)
         cd->hasAttacked = true;
     else if (attribute.find("hasblocked") != string::npos) //blocked this turn (Vizier of Deferment)
         cd->hasBlocked = true;
+    else if (attribute.find("blockingthis") != string::npos)
+        cd->blocksThis = card;
+    else if (attribute.find("blockedbythis") != string::npos)
+        cd->blockedByThis = card;
+    else if (attribute.find("oncreature") != string::npos)
+        cd->onCreature = true;
+    else if (attribute.find("youown") != string::npos) //owned by the card's controller, whoever controls it
+    {
+        cd->ownedBy = card ? card->controller() : NULL;
+        cd->notOwned = minus;
+    }
     else
         return false;
     return true;
@@ -800,7 +811,7 @@ TargetChooser * TargetChooserFactory::createTargetChooser(string s, MTGCardInsta
                 }
                 //Odd or even mana value / power: cmcodd, cmceven, powerodd, powereven.
                 //Before "power" and "manacost" below, which would swallow powerodd.
-                else if (setParityAttribute(cd, attribute) || setHasAttacked(cd, attribute))
+                else if (setParityAttribute(cd, attribute) || setHasAttacked(cd, attribute, card, minus))
                 {
                 }
                 else if (attribute.find("attacking") != string::npos)

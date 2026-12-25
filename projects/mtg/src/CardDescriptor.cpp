@@ -143,6 +143,11 @@ CardDescriptor::CardDescriptor()
     CDblocked = 0;
     hasAttacked = false;
     hasBlocked = false;
+    blocksThis = NULL;
+    blockedByThis = NULL;
+    onCreature = false;
+    ownedBy = NULL;
+    notOwned = false;
     CDcanProduceC = 0;
     CDcanProduceG = 0;
     CDcanProduceU = 0;
@@ -159,6 +164,11 @@ int CardDescriptor::init()
     didattacked = 0;
     hasAttacked = false;
     hasBlocked = false;
+    blocksThis = NULL;
+    blockedByThis = NULL;
+    onCreature = false;
+    ownedBy = NULL;
+    notOwned = false;
     defenser = NULL;
     banding = NULL;
     anyCounter = 0;
@@ -828,6 +838,20 @@ MTGCardInstance * CardDescriptor::matchOne(MTGCardInstance * card)
         match = card;
     }
     //both together: "if it attacked or blocked this turn"
+    if (blocksThis || blockedByThis) //both: one or the other
+    {
+        const bool blocks = blocksThis && card->defenser && (card->defenser == blocksThis || (card->defenser->banding && card->defenser->banding == blocksThis->banding));
+        const bool blocked = blockedByThis && blockedByThis->defenser && (blockedByThis->defenser == card || (card->banding && blockedByThis->defenser->banding == card->banding));
+        if (!blocks && !blocked)
+            match = NULL;
+    }
+
+    if (onCreature && !(card->target && card->target->isCreature()))
+        match = NULL;
+
+    if (ownedBy && (card->owner == ownedBy) == notOwned)
+        match = NULL;
+
     if ((hasAttacked || hasBlocked) && !(hasAttacked && card->attackedOnTurn == card->getObserver()->turn)
         && !(hasBlocked && card->blockedOnTurn == card->getObserver()->turn))
         match = NULL;
