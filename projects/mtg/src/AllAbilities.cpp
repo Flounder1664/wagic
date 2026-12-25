@@ -4100,6 +4100,8 @@ int GenericChooseTypeColorName::resolve()
 {
     if (!target)
         return 0;
+    if (!dynamic_cast<MTGCardInstance *>(target))
+        target = source; //of a spell that has a player as target: the card keeps what is chosen
     vector<MTGAbility*>selection;
     if(chooseColor)
     {
@@ -4266,6 +4268,8 @@ int AASetTypeChosen::resolve()
     {
         AbilityFactory af(game);
         abilityAltered = af.parseMagicLine(abilityToAlter, 0, NULL, _target);
+        if(!abilityAltered)
+            return 0;
         if(abilityAltered->oneShot)
         {
             abilityAltered->resolve();
@@ -4568,6 +4572,8 @@ int AASetNameChosen::resolve()
     {
         AbilityFactory af(game);
         abilityAltered = af.parseMagicLine(abilityToAlter, 0, NULL, _target);
+        if(!abilityAltered)
+            return 0;
         if(abilityAltered->oneShot)
         {
             abilityAltered->resolve();
