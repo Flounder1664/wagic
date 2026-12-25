@@ -2842,12 +2842,16 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
     }
 
     found = s.find("ability$!");
+    const size_t rolled = s.find("winability ") != string::npos ? s.find("winability ") : s.find("loseability ");
+    const bool readLater = (rolled != string::npos && found != string::npos && rolled < found); //what a die or a coin does is read when it has fallen
     if (found != string::npos && insideClash(s, found))
         found = string::npos;   //belongs to a clash branch, parsed when the clash resolves
     //An ability$! in a pay[[...]] branch ("pay[[{2}]] name(Pay) donothing?ability$!...!$ opponent")
     //belongs to that branch: GenericPaidAbility parses its branches when it resolves. Lifted out
     //here it was parked in this factory and the branch kept an empty "ability$!!$" (Rhystic Tutor).
     if (found != string::npos && s.find("pay[[") != string::npos && s.find("pay[[") < found)
+        found = string::npos;
+    if (readLater)
         found = string::npos;
     if (found != string::npos && storedAbilityString.empty())
     {
@@ -3019,11 +3023,16 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         isTarget = false;
     else if (!insideAbilityMenu(s, s.find("target(")))
         splitTarget = parseBetween(s, "target(", ")");
+    if (readLater && splitTarget.size() && splitTarget[0].rfind("ability$!") != string::npos
+        && splitTarget[0].find("!$", splitTarget[0].rfind("ability$!")) == string::npos)
+        splitTarget.clear(); //so is its target
 
     if (splitTarget.size())
     {
         TargetChooserFactory tcf(observer);
         tc = tcf.createTargetChooser(splitTarget[1], card);
+        if (!tc)
+            return NULL; //"creature[red],creature[blue]": a list takes only one [..]
         tcString = splitTarget[1];
 
         //createTargetChooser returns NULL for a selector it cannot parse (e.g. a
