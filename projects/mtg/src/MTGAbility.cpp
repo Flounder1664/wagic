@@ -2621,7 +2621,7 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
     }
     //this handles the legend rule
     found = s.find("legendrule");
-    if(found != string::npos)
+    if(found != string::npos && s.find("legendruleremove") == string::npos) //that one is a keyword of cards
     {
         //observer->addObserver(NEW MTGLegendRule(observer, -1));
         observer->addObserver(NEW MTGNewLegend(observer, -1));
