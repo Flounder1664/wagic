@@ -1860,6 +1860,16 @@ int GameObserver::cardClick(MTGCardInstance * card, Targetable * object, bool lo
         //Upstream f5e979bf3 sent the click to the action layer's target prompt here whenever one was open while a card waited
         //for its targets (legend rule + returning Aura). Left out of the fork: it took the target clicks of a replicated modal
         //spell's copies away from the spell (tmc14_combo_replicate), and none of upstream's own tests needs it.
+        TargetChooser * asked = mLayers->actionLayer()->getCurrentTargetChooser();
+        //also while something is paid, that is another ability (annihilator, when a land was about to go back for Soratami Rainshaper;
+        //the cards of a window): the click went to the payment, that did not want it, and the question stayed for ever
+        const bool besidePayment = asked && mExtraPayment && mLayers->actionLayer()->isWaitingForAnswer() != mExtraPayment->action
+            && asked->targetsReadyCheck() != TARGET_OK_FULL;
+        if (besidePayment)
+        {
+            toReturn = card ? mLayers->actionLayer()->reactToClick(card) : mLayers->actionLayer()->reactToTargetClick(object);
+            break;
+        }
         //the targets are chosen and a cost is asked for: this click pays. (It went to the targets again, and nothing could be paid)
         const bool pays = targetChooser && mExtraPayment && card && card != cardWaitingForTargets && targetChooser->targetsReadyCheck() == TARGET_OK_FULL;
         if (targetChooser && !pays)
