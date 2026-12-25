@@ -94,7 +94,6 @@ subtype=Ajani
 [card]
 name=Ajani, Caller of the Pride
 auto=counter(0/0,4,loyalty)
-auto={C(0/0,1,Loyalty)}:name(+1: Put a loyalty counter) donothing restriction{compare(cantargetcre)~lessthan~1}
 auto={C(0/0,1,Loyalty)}:name(+1: Put a +1/+1 counter) target(<upto:1>creature|battlefield) counter(1/1)
 auto={C(0/0,-3,Loyalty)}:name(-3: Target creature gains double strike and flying) flying && double strike target(creature|battlefield) ueot
 auto={C(0/0,-8,Loyalty)}:name(-8: Put X 2/2 Cat creatures) token(Cat,Creature Cat,2/2,white)*lifetotal
@@ -834,7 +833,7 @@ subtype=Davriel
 name=Dihada, Binder of Wills
 abilities=canbecommander
 auto=counter(0/0,5,loyalty)
-auto={C(0/0,+2,Loyalty)}:target(<upto:1>legendary[creature]) transforms((,vigilance,lifelink,indestructible)) uynt
+auto={C(0/0,+2,Loyalty)}:name(+2: Legendary creature gains vigilance, lifelink, indestructible) target(<upto:1>legendary[creature]) transforms((,vigilance,lifelink,indestructible)) uynt
 auto={C(0/0,+2,Loyalty)}:name(No target) donothing
 auto={C(0/0,-3,Loyalty)}:name(Reveal the top four) reveal:4 optionone name(Select any number of legendary) target(<anyamount>*[legendary]|reveal) moveto(myhand) optiononeend optiontwo name(Put into your graveyard) all(<4>*|reveal) moveto(mygraveyard) and!(_TREASURE_)! optiontwoend revealend
 auto={C(0/0,-11,Loyalty)}:name(-11: Gain control of all nonland permanents) all(*[-land]|opponentbattlefield) transforms((,newability[moveTo(opponentbattlefield)],newability[@next end:moveTo(ownerbattlefield)],newability[untap],haste)) ueot && untap all(*[-land]|myBattlefield) && all(*[-land]|myBattlefield) haste ueot
