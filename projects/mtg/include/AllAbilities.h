@@ -4304,6 +4304,8 @@ public:
     }
 };
 
+void untilTurnOf(MTGAbility * a, Player * p);
+
 //Lords (Merfolk lord...) give power and toughness to OTHER creatures of their type, they can give them special abilities, regeneration
 class ALord: public ListMaintainerAbility, public NestedAbility
 {
@@ -4376,6 +4378,7 @@ public:
         {
             if (d->type_as_damageable == Damageable::DAMAGEABLE_MTGCARDINSTANCE)
             {
+                untilTurnOf(a, source->controller()); //"until your next turn" (Kardur) is not that of the changed card's controller
                 //Repoint the whole ability tree, not just the wrapper: the
                 //nested effect's source is what damage/deathtouch/lifelink
                 //rules inspect (upstream issue #1142).
@@ -4581,6 +4584,7 @@ public:
         {
             if (d->type_as_damageable == Damageable::DAMAGEABLE_MTGCARDINSTANCE)
             {
+                untilTurnOf(a, source->controller()); //"until your next turn" (Kardur) is not that of the changed card's controller
                 //Repoint the whole ability tree, not just the wrapper: the
                 //nested effect's source is what damage/deathtouch/lifelink
                 //rules inspect (upstream issue #1142).
