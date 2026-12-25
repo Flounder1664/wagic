@@ -30351,7 +30351,7 @@ type=Enchantment
 [/card]
 [card]
 name=Dense Foliage
-auto=lord(creature) cantbetargetof(instant,sorcery)
+auto=lord(creature) cantbetargetof(*|mycastingzone,opponentcastingzone)
 text=Creatures can't be the targets of spells.
 mana={2}{G}
 type=Enchantment
@@ -65740,7 +65740,7 @@ toughness=3
 [/card]
 [card]
 name=Karplusan Strider
-auto=cantbetargetof(*[blue;black])
+auto=cantbetargetof(*[blue;black]|mycastingzone,opponentcastingzone)
 text=Karplusan Strider can't be the target of blue or black spells.
 mana={3}{G}
 type=Creature
@@ -117308,7 +117308,7 @@ toughness=2
 name=Spectral Shield
 target=creature
 auto=0/2
-auto=teach(creature) cantbetargetof(instant,sorcery)
+auto=teach(creature) cantbetargetof(*|mycastingzone,opponentcastingzone)
 text=Enchant creature -- Enchanted creature gets +0/+2 and can't be the target of spells.
 mana={1}{W}{U}
 type=Enchantment
