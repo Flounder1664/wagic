@@ -2945,6 +2945,8 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         if (trigger && splitTrigger[1].find("oneormore") != string::npos
             && (dynamic_cast<TrCardTapped *>(trigger) || dynamic_cast<TrCardAddedToZone *>(trigger)))
             ((Trigger *) trigger)->batchOnce = true;
+        if (Trigger * all = dynamic_cast<Trigger *>(trigger))
+            all->oneOrMore = splitTrigger[1].find("oneormore") != string::npos;
         //parseTrigger returns NULL for a trigger name it does not recognise. The
         //`if (trigger)` test below shows that was already known -- but these two
         //restriction assignments run BEFORE it and dereferenced the null, so ANY card
@@ -9547,7 +9549,7 @@ ostream& TriggeredAbility::toString(ostream& out) const
 
 // Trigger
 Trigger::Trigger(GameObserver* observer, int id, MTGCardInstance * source, bool once, TargetChooser * _tc)
-    : TriggeredAbility(observer, id, source), mOnce(once), mActiveTrigger(true), batchOnce(false), batchSeen(-1), triggeredTurn(-1), multiplies(1)
+    : TriggeredAbility(observer, id, source), mOnce(once), mActiveTrigger(true), batchOnce(false), batchSeen(-1), triggeredTurn(-1), multiplies(1), oneOrMore(false)
 {
     tc = _tc;
 }
@@ -10005,6 +10007,17 @@ int GenericTriggeredAbility::trigger()
 
 int GenericTriggeredAbility::triggerOnEvent(WEvent * e)
 {
+    Trigger * one = dynamic_cast<Trigger *>(t);
+    if (one && one->oneOrMore)
+    {
+        ActionStack * stack = game->mLayers->stackLayer();
+        for (size_t i = 0; i < stack->mObjects.size(); ++i)
+        {
+            StackAbility * waits = dynamic_cast<StackAbility *>(stack->mObjects[i]);
+            if (waits && waits->ability == this && waits->state == NOT_RESOLVED)
+                return 0; //the cards of one mill, one discard, one Wrath go one by one, before the first of these resolves
+        }
+    }
     if (t->triggerOnEvent(e))
     {
         targets.push(getTriggerTarget(e, ability));
