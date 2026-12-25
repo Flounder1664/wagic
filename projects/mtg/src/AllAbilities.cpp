@@ -9121,7 +9121,7 @@ int AAWinGame::resolve()
 
 const string AAWinGame::getMenuText()
 {
-    return "Win Game";
+    return named.size() ? named : "Win Game";
 }
 
 AAWinGame * AAWinGame::clone() const
