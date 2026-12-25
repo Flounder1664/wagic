@@ -723,6 +723,7 @@ MTGScryCards::MTGScryCards(GameObserver* observer, int _id, MTGCardInstance * ca
     dontRevealAfter = coreAbility.find("dontshow") != string::npos;
     if(dontRevealAfter)
         revealTopAmount = 0;
+    delayedDone = false;
     vector<string>second = parseBetween(coreAbility, "scrycore ", " scrycoreend");
     if (second.size())
     {
@@ -928,9 +929,10 @@ bool MTGScryCards::CheckUserInput(JButton key)
                     initDisplay(revealTopAmount);
                     abilitySecond = contructAbility(abilityTwo);
                     game->addObserver(abilitySecond);
-                    if (revealTopAmount == 0 && dontRevealAfter && delayed) // Execute delayed action even if dontshow option is active.
+                    if (revealTopAmount == 0 && dontRevealAfter && delayed && !delayedDone) // Execute delayed action even if dontshow option is active.
                     {
                         MTGAbility * delayedA = contructAbility(delayedAbilityString);
+                        delayedDone = true; //initDisplay() updates the game: the computer's button came here a second time
                         if (delayedA->oneShot)
                         {
                             delayedA->resolve();
@@ -966,9 +968,10 @@ bool MTGScryCards::CheckUserInput(JButton key)
                 initDisplay(revealTopAmount);
                 abilitySecond = contructAbility(abilityTwo);
                 game->addObserver(abilitySecond);
-                if(revealTopAmount == 0 && dontRevealAfter && delayed)
+                if(revealTopAmount == 0 && dontRevealAfter && delayed && !delayedDone)
                 {
                     MTGAbility * delayedA = contructAbility(delayedAbilityString);
+                    delayedDone = true;
                     if (delayedA->oneShot)
                     {
                         delayedA->resolve();
@@ -996,9 +999,10 @@ bool MTGScryCards::CheckUserInput(JButton key)
                 }
             } while (RevealZone->cards.size());
 
-            if (delayed)
+            if (delayed && !delayedDone)
             {
                 MTGAbility * delayedA = contructAbility(delayedAbilityString);
+                delayedDone = true;
                 if (delayedA->oneShot)
                 {
                     delayedA->resolve();

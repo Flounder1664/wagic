@@ -140,6 +140,7 @@ public:
     bool delayed;
     bool dontRevealAfter;
     bool ignoreInput;
+    bool delayedDone;
     int revealTopAmount;
     string delayedAbilityString;
     string abilityString;
