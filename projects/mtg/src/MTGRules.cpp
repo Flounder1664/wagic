@@ -921,6 +921,8 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
             player->artifactMana -= card->artifactManaSpent;
         }
         presetCastX(card, spellCost);
+        if (card->setX > -1) //"whenever you cast" already asks for its mana value
+            card->X = card->castX = card->setX;
         MTGCardInstance * copy = player->game->putInZone(card, card->currentZone, player->game->stack);
         if (game->targetChooser)
         {
@@ -1134,6 +1136,8 @@ int MTGKickerRule::reactToClick(MTGCardInstance * card)
             player->artifactMana -= card->artifactManaSpent;
         }
         presetCastX(card, spellCost);
+        if (card->setX > -1) //"whenever you cast" already asks for its mana value
+            card->X = card->castX = card->setX;
         MTGCardInstance * copy = player->game->putInZone(card, card->currentZone, player->game->stack);
         if (game->targetChooser)
         {
@@ -1503,6 +1507,8 @@ int MTGAlternativeCostRule::reactToClick(MTGCardInstance * card, ManaCost *alter
             card->getManaCost()->getManaUsedToCast()->copy(spellCost);
         }
         presetCastX(card, spellCost);
+        if (card->setX > -1) //"whenever you cast" already asks for its mana value
+            card->X = card->castX = card->setX;
         MTGCardInstance * copy = player->game->putInZone(card, card->currentZone, player->game->stack);
         game->mLayers->stackLayer()->addSpell(copy, game->targetChooser, spellCost, alternateCostType, 0);
         game->targetChooser = NULL;
