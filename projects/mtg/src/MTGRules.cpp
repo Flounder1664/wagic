@@ -621,7 +621,7 @@ int MTGPutInPlayRule::isReactingToClick(MTGCardInstance * card, ManaCost *)
             return 0;
         ManaCost * playerMana = player->getManaPool();
         ManaCost * cost = card->getManaCost();
-        if (cost->extraCosts && !cost->extraCosts->canPayLife(card))
+        if (cost->extraCosts && !cost->extraCosts->canPayUnchosen(card))
             return 0;
 
 #ifdef WIN32
@@ -794,7 +794,9 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
     if (OptionKicker::KICKER_ALWAYS == options[Options::KICKERPAYMENT].number && askKickCount(game, this, card, player))
         return 0;
     //this handles extra cost payments at the moment a card is played.
-    if (cost->isExtraPaymentSet())
+    if (!cost->isExtraPaymentSet())
+        cost->setExtraCostsAction(this, card);
+    if (cost->isExtraPaymentSet()) //life or a discard at random (Fumarole, Sonic Burst): nothing to choose
     {
         if (!game->targetListIsSet(card))
         {
@@ -803,7 +805,6 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
     }
     else
     {
-        cost->setExtraCostsAction(this, card);
         game->mExtraPayment = cost->extraCosts;
         return 0;
     }
@@ -989,9 +990,9 @@ int MTGKickerRule::isReactingToClick(MTGCardInstance * card, ManaCost *)
 
         if (card->controller()->game->playRestrictions->canPutIntoZone(card, card->controller()->game->stack) == PlayRestriction::CANT_PLAY)
             return 0;
-        if (card->getManaCost()->extraCosts && !card->getManaCost()->extraCosts->canPayLife(card))
+        if (card->getManaCost()->extraCosts && !card->getManaCost()->extraCosts->canPayUnchosen(card))
             return 0;
-        if (card->getManaCost()->getKicker()->extraCosts && !card->getManaCost()->getKicker()->extraCosts->canPayLife(card))
+        if (card->getManaCost()->getKicker()->extraCosts && !card->getManaCost()->getKicker()->extraCosts->canPayUnchosen(card))
             return 0;
         ManaCost * playerMana = player->getManaPool();
         ManaCost * withKickerCost= NEW ManaCost(card->getManaCost());
@@ -1020,6 +1021,8 @@ int MTGKickerRule::reactToClick(MTGCardInstance * card)
 
     //this handles extra cost payments at the moment a card is played.
 
+    if (!cost->isExtraPaymentSet())
+        cost->setExtraCostsAction(this, card);
     if (cost->isExtraPaymentSet())
     {
         if (!game->targetListIsSet(card))
@@ -1030,7 +1033,6 @@ int MTGKickerRule::reactToClick(MTGCardInstance * card)
     }
     else
     {
-        cost->setExtraCostsAction(this, card);
         game->mExtraPayment = cost->extraCosts;
         return 0;
     }
@@ -1273,7 +1275,7 @@ int MTGAlternativeCostRule::isReactingToClick(MTGCardInstance * card, ManaCost *
             }
         }
 
-        if (alternateManaCost->extraCosts && !alternateManaCost->extraCosts->canPayLife(card))
+        if (alternateManaCost->extraCosts && !alternateManaCost->extraCosts->canPayUnchosen(card))
             return 0; //flashback, buyback, retrace and others with {L:3}: nobody can pay life they do not have
         //convoke without a creature to tap pays for nothing (the computer waited for that creature for ever)
         if (Convoke * convoke = dynamic_cast<Convoke*>(alternateManaCost->getExtraCost(0)))
@@ -1995,7 +1997,7 @@ int MTGMorphCostRule::isReactingToClick(MTGCardInstance * card, ManaCost *)
             {
                 morph->extraCosts->costs[i]->setSource(card);
             }
-        if (morph->extraCosts && !morph->extraCosts->canPayLife(card))
+        if (morph->extraCosts && !morph->extraCosts->canPayUnchosen(card))
             return 0;
 
 #ifdef WIN32
