@@ -310,6 +310,7 @@ void Player::takeMulligan()
         currentPlayerZones->library);
 
     currentPlayerZones->library->shuffle(); //Shuffle
+    lastShuffleTurn = -1; //still before the duel
 
     //London mulligan: redraw a FULL opening hand (the old Paris rule drew
     //one fewer each time). Under London the hand is always full at mulligan
@@ -338,6 +339,7 @@ void Player::serumMulligan()
         currentPlayerZones->exile);
 
     currentPlayerZones->library->shuffle(); //Shuffle
+    lastShuffleTurn = -1;
     
     for (int i = 0; i < (cardsinhand); i++)
         game->drawFromLibrary();
