@@ -2063,6 +2063,7 @@ int MTGMorphCostRule::reactToClick(MTGCardInstance * card)
     delete previousManaPool;
     card->morphed = true;
     card->isMorphed = true;
+    card->alternateCostPaid[ManaCost::MANA_PAID_WITH_MORPH] = 1;
     if (spellCost && !card->getManaCost()->getManaUsedToCast()){
         card->getManaCost()->setManaUsedToCast(NEW ManaCost());
         card->getManaCost()->getManaUsedToCast()->copy(spellCost);
