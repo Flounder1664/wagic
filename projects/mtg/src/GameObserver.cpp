@@ -64,6 +64,7 @@ void GameObserver::cleanup()
     replacementEffects = NEW ReplacementEffects();
     combatStep = BLOCKERS;
     dealing = 0;
+    shieldsDown = -1;
     connectRule = false;
     LPWeffect = false;
     actionsList.clear();
@@ -140,6 +141,7 @@ GameObserver::GameObserver(WResourceManager *output, JGE* input)
     replacementEffects = NEW ReplacementEffects();
     combatStep = BLOCKERS;
     dealing = 0;
+    shieldsDown = -1;
     mRules = NULL;
     connectRule = false;
     LPWeffect = false;

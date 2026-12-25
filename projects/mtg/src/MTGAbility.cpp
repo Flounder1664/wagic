@@ -1,4 +1,5 @@
 #include "PrecompiledHeader.h"
+#include <string.h>
 
 #include "MTGAbility.h"
 #include "CardRefs.h"
@@ -7552,7 +7553,6 @@ int AbilityFactory::getAbilities(vector<MTGAbility *> * v, Spell * spell, MTGCar
     int result = id;
 
     magicText = AutoLineMacro::Process(magicText);
-
 
     while (magicText.size())
     {
