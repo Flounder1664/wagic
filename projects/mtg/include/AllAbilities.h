@@ -5084,6 +5084,8 @@ public:
         cardTarget = dynamic_cast<MTGCardInstance *>(_target);
         if (cardTarget == _source)
             cardTarget = NULL;
+        if (_target && who == TargetChooser::TARGET_CONTROLLER)
+            target = _target; //Torment of Venom: it is not the spell's own controller that chooses
     }
 
     int resolve()
