@@ -827,9 +827,9 @@ MTGCardInstance * CardDescriptor::matchOne(MTGCardInstance * card)
     {
         match = card;
     }
-    if (hasAttacked && card->attackedOnTurn != card->getObserver()->turn)
-        match = NULL;
-    if (hasBlocked && card->blockedOnTurn != card->getObserver()->turn)
+    //both together: "if it attacked or blocked this turn"
+    if ((hasAttacked || hasBlocked) && !(hasAttacked && card->attackedOnTurn == card->getObserver()->turn)
+        && !(hasBlocked && card->blockedOnTurn == card->getObserver()->turn))
         match = NULL;
 
     if (attacker == 1)
