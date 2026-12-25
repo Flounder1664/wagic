@@ -1696,9 +1696,15 @@ void WParsedInt::extendedParse(string s, Spell * spell, MTGCardInstance * card)
     {
         intValue = (s == "pexperience")?card->controller()->experienceCount:card->controller()->opponent()->experienceCount;
     }
-    else if (s == "pspeed" || s == "ospeed")
+    else if (s == "pspeed" || s == "ospeed" || s == "plandsplayed" || s == "olandsplayed") //one branch: MSVC C1061
     {
-        intValue = (s == "pspeed")?card->controller()->speedCount:card->controller()->opponent()->speedCount;
+        if (s[1] == 'l') //only lands that were played, not those a spell put onto the battlefield (Mercadian Atlas)
+        {
+            Player * who = (s == "plandsplayed") ? card->controller() : card->controller()->opponent();
+            intValue = who->game->inPlay->seenThisTurn("land", Constants::CAST_ALL);
+        }
+        else
+            intValue = (s == "pspeed")?card->controller()->speedCount:card->controller()->opponent()->speedCount;
     }
     else if (s == "plastshlturn" || s == "olastshlturn")
     {
