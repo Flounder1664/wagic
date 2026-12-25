@@ -10,7 +10,6 @@
 #include "WEvent.h"
 #include "AllAbilities.h"
 
-//cmcodd / cmceven / powerodd / powereven. Returns false for any other attribute.
 //hasattacked (upstream): attacked this turn. A helper, not another else-if: MSVC's C1061 nesting limit.
 static bool setHasAttacked(CardDescriptor * cd, const string& attribute)
 {
@@ -20,6 +19,7 @@ static bool setHasAttacked(CardDescriptor * cd, const string& attribute)
     return true;
 }
 
+//cmcodd / cmceven / powerodd / powereven. Returns false for any other attribute.
 static bool setParityAttribute(CardDescriptor * cd, const string& attribute)
 {
     int parity = 0;
@@ -36,6 +36,16 @@ static bool setParityAttribute(CardDescriptor * cd, const string& attribute)
     else
         return false;
     return true;
+}
+
+//"red" is not a word of "kindred"
+static bool hasWord(const string& text, const string& word)
+{
+    for (size_t found = text.find(word); found != string::npos; found = text.find(word, found + 1))
+        if ((!found || !isalpha((unsigned char) text[found - 1]))
+            && (found + word.size() >= text.size() || !isalpha((unsigned char) text[found + word.size()])))
+            return true;
+    return false;
 }
 
 TargetChooser * TargetChooserFactory::createTargetChooser(string s, MTGCardInstance * card, MTGAbility * ability)
@@ -1414,7 +1424,7 @@ TargetChooser * TargetChooserFactory::createTargetChooser(string s, MTGCardInsta
                     const bool isProtection = attribute.find("protection from ") != string::npos; //[protection from red] is not a red card
                     for (int cid = 1; cid < Constants::NB_Colors - 1 && !isProtection; cid++)
                     { 
-                        if (attribute.find(Constants::MTGColorStrings[cid]) != string::npos)
+                        if (hasWord(attribute, Constants::MTGColorStrings[cid]))
                         {
                             attributefound = 1;
                             if (minus)
