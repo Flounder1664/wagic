@@ -6522,6 +6522,20 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         return NULL;
     }
     
+    //affinity based on targetchooser (before the next one: "counter{1/1}" in it is no bonus)
+    vector<string> splitNewAffinity = parseBetween(s, "affinity(", ")");
+    if (splitNewAffinity.size())
+    {
+        string tcString = splitNewAffinity[1];
+        string manaString = "";
+        vector<string> splitNewAffinityMana = parseBetween(splitNewAffinity[2], "reduce(", ")");
+        if(splitNewAffinityMana.size())
+            manaString = splitNewAffinityMana[1];
+        if(!manaString.size())
+            return NULL;
+        return NEW ANewAffinity(observer, id, card, tcString, manaString);
+    }
+
     //Change Power/Toughness
     WParsedPT * wppt = NEW WParsedPT(s, spell, card);
     bool nonstatic = false;
@@ -6561,20 +6575,6 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
     {
         delete wppt;
     }   
-
-    //affinity based on targetchooser
-    vector<string> splitNewAffinity = parseBetween(s, "affinity(", ")");
-    if (splitNewAffinity.size())
-    {
-        string tcString = splitNewAffinity[1];
-        string manaString = "";
-        vector<string> splitNewAffinityMana = parseBetween(splitNewAffinity[2], "reduce(", ")");
-        if(splitNewAffinityMana.size())
-            manaString = splitNewAffinityMana[1];
-        if(!manaString.size())
-            return NULL;
-        return NEW ANewAffinity(observer, id, card, tcString, manaString);
-    }
 
     //proliferate, rule changes in War of the Spark set
     found = s.find("proliferate");
