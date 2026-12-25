@@ -7597,8 +7597,13 @@ public:
 
         //Put the card in play again, with all its abilities !
         //AbilityFactory af;
-        MTGCardInstance * copy = source->controller()->game->putInZone(card, _target->controller()->game->graveyard,
-                source->controller()->game->temp);
+        MTGCardInstance * copy = card && card->currentZone == card->controller()->game->graveyard ?
+            source->controller()->game->putInZone(card, card->controller()->game->graveyard, source->controller()->game->temp) : NULL;
+        if (!copy) //put on a creature that is already in play (Boonweaver Giant): it can't enchant that
+        {
+            target = NULL;
+            return;
+        }
         Spell * spell = NEW Spell(game, copy);
         spell->resolve();
         target = spell->source;
@@ -7611,6 +7616,8 @@ public:
     int destroy()
     {
         MTGCardInstance * card = (MTGCardInstance *) target;
+        if (!card)
+            return 1;
         card->power++;
         card->controller()->game->putInZone(card, card->controller()->game->inPlay, card->owner->game->graveyard);
         return 1;
