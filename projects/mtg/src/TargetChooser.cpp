@@ -10,12 +10,15 @@
 #include "WEvent.h"
 #include "AllAbilities.h"
 
-//hasattacked (upstream): attacked this turn. A helper, not another else-if: MSVC's C1061 nesting limit.
+//hasattacked / hasblocked (upstream): attacked or blocked this turn. A helper, not another else-if: MSVC's C1061 nesting limit.
 static bool setHasAttacked(CardDescriptor * cd, const string& attribute)
 {
-    if (attribute.find("hasattacked") == string::npos)
+    if (attribute.find("hasattacked") != string::npos)
+        cd->hasAttacked = true;
+    else if (attribute.find("hasblocked") != string::npos) //blocked this turn (Vizier of Deferment)
+        cd->hasBlocked = true;
+    else
         return false;
-    cd->hasAttacked = true;
     return true;
 }
 

@@ -307,6 +307,7 @@ void MTGCardInstance::initMTGCI()
     didattacked = 0;
     castX = 0;
     attackedOnTurn = -1;
+    blockedOnTurn = -1;
     struckFirst = 0;
     cameInEndStepOf = -1;
     hurtTogether = 0;
@@ -896,6 +897,7 @@ void MTGCardInstance::eventattackedblocked(MTGCardInstance * opponent)
 void MTGCardInstance::eventblocked(MTGCardInstance * opponent)
 {
     didblocked = 1;
+    blockedOnTurn = observer->turn;
     WEvent * e = NEW WEventCardBlocked(this,opponent);
     observer->receiveEvent(e);
 }

@@ -142,6 +142,7 @@ CardDescriptor::CardDescriptor()
     CDattached = 0;
     CDblocked = 0;
     hasAttacked = false;
+    hasBlocked = false;
     CDcanProduceC = 0;
     CDcanProduceG = 0;
     CDcanProduceU = 0;
@@ -157,6 +158,7 @@ int CardDescriptor::init()
     attacker = 0;
     didattacked = 0;
     hasAttacked = false;
+    hasBlocked = false;
     defenser = NULL;
     banding = NULL;
     anyCounter = 0;
@@ -826,6 +828,8 @@ MTGCardInstance * CardDescriptor::matchOne(MTGCardInstance * card)
         match = card;
     }
     if (hasAttacked && card->attackedOnTurn != card->getObserver()->turn)
+        match = NULL;
+    if (hasBlocked && card->blockedOnTurn != card->getObserver()->turn)
         match = NULL;
 
     if (attacker == 1)
