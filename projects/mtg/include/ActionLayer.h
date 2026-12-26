@@ -28,6 +28,10 @@ public:
     bool menuMust; //the open menu is a must group ("choice" modes), not a "may"
     SimpleMenu * abilitiesMenu;
     SimpleMenu * abilitiesTriggered;
+    //What the lines of the menu stand for. The number of a line is the place its ability had in mObjects as the menu opened:
+    //when others leave while the menu is open, that place belongs to another one or to nobody
+    vector<ActionElement *> menuAbilities;
+    ActionElement * menuAbility(size_t line) const { return line < menuAbilities.size() ? menuAbilities[line] : NULL; }; //NULL: "Cancel", or gone
     MTGCardInstance * currentActionCard;
     //One per entry of a custom choice menu: the card drawn beside the menu for that entry.
     std::vector<MTGCardInstance *> menuPreviewCards;
