@@ -480,8 +480,10 @@ MTGCardInstance * CardDescriptor::matchOne(MTGCardInstance * card)
         else
             match = NULL;
     }
-    if (!match)
-        return NULL; //most cards already fail on their type or colour, and nothing below makes a match of them again
+    //most cards already fail on their type or colour, and nothing below makes a match of them again - except the fork's
+    //"ortoken" (bargain: artifact, enchantment OR token), which is checked further down
+    if (!match && !(orToken == 1 && card->isToken))
+        return NULL;
 
     //Abilities
     BasicAbilitiesSet set = basicAbilities & card->basicAbilities;
