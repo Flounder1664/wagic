@@ -1,0 +1,19 @@
+#With one counter it cannot attack.
+[INIT]
+UNTAP
+[PLAYER1]
+inplay:690658
+library:Island,Island,Island
+[PLAYER2]
+[DO]
+goto attackers
+690658
+goto secondmain
+[ASSERT]
+SECONDMAIN
+[PLAYER1]
+inplay:690658
+hand:*,*,*
+[PLAYER2]
+life:20
+[END]

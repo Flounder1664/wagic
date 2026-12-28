@@ -1,0 +1,23 @@
+#A Pirate hits: the top card of their library goes to my exile.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:597914,Mountain
+[PLAYER2]
+library:Swamp,Shock
+[DO]
+goto attackers
+597914
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:597914,Mountain,*,*
+life:18
+exile:*
+[PLAYER2]
+life:16
+library:Swamp
+[END]

@@ -1,0 +1,30 @@
+#Devour one (drain 1), then attacks next turn: drain 1 again.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:636357
+inplay:Grizzly Bears
+manapool:{2}{B}{B}
+[PLAYER2]
+[DO]
+636357
+choice 0
+Grizzly Bears
+636357
+p2
+eot
+eot
+goto firstmain
+goto attackers
+636357
+p2
+next
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:636357
+graveyard:Grizzly Bears
+life:22
+[PLAYER2]
+life:18
+[END]

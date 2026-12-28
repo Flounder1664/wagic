@@ -1,0 +1,22 @@
+#Attacks with power 5: exiles the top five.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:636355
+library:Swamp,Island,Island,Island,Island,Island
+[PLAYER2]
+[DO]
+goto attackers
+636355
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:636355
+exile:Island,Island,Island,Island,Island
+library:Swamp
+[PLAYER2]
+life:15
+[END]

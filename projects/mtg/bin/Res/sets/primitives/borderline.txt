@@ -169890,3 +169890,222 @@ subtype=Human Wizard
 power=3
 toughness=2
 [/card]
+[card]
+name=Ramirez DePietro, Pillager
+auto=life:-2 controller && token(Treasure)*2
+auto=@combatdamaged(opponent) from(pirate|mybattlefield) oneormore:name(Exile top card) all(*[zpos=1]|opponentlibrary) moveto(myexile) and!( transforms((,newability[canplayfromexile forever])) forever )!
+text=When Ramirez DePietro enters, you lose 2 life and create two Treasure tokens. -- Whenever one or more Pirates you control deal combat damage to a player, exile the top card of that player's library. You may cast that card for as long as it remains exiled.
+mana={2}{U}{B}
+type=Legendary Creature
+subtype=Human Pirate
+power=4
+toughness=3
+[/card]
+[card]
+name=Kain, Traitorous Dragoon
+auto=this(variable{controllerturn}>0) flying
+auto=@combatdamaged(opponent) from(this):transforms((,newability[draw:thatmuch controller],newability[token(Treasure)*thatmuch and!( tap(noevent) )!],newability[life:-thatmuch controller],newability[moveto(opponentbattlefield) all(this)])) oneshot
+text=Jump - During your turn, Kain has flying. -- Whenever Kain deals combat damage to a player, that player gains control of Kain. If they do, you draw that many cards, create that many tapped Treasure tokens, then lose that much life.
+mana={2}{B}
+type=Legendary Creature
+subtype=Human Knight
+power=2
+toughness=4
+[/card]
+[card]
+name=Carmen, Cruel Skymarcher
+abilities=flying
+auto=@sacrificed(*|battlefield):counter(1/1) all(this) && life:1 controller
+auto=_ATTACKING_name(Return a permanent card) target(<upto:1>*[-instant;-sorcery;manacost<=power]|mygraveyard) moveto(mybattlefield)
+text=Flying -- Whenever a player sacrifices a permanent, put a +1/+1 counter on Carmen and you gain 1 life. -- Whenever Carmen attacks, return up to one target permanent card with mana value less than or equal to Carmen's power from your graveyard to the battlefield.
+mana={3}{W}{B}
+type=Legendary Creature
+subtype=Vampire Soldier
+power=2
+toughness=2
+[/card]
+[card]
+name=Fell Beast of Mordor
+abilities=flying
+auto=may notaTarget(<anyamount>other creature|mybattlefield) sacrifice && counter(1/1) all(this) && life:-1 opponent && life:1 controller
+auto=_ATTACKING_name(Drain) thisforeach(variable{hascnt11}) life:-1 opponent && life:1 controller
+text=Flying -- Devour 1 (As this creature enters, you may sacrifice any number of creatures. It enters with that many +1/+1 counters on it.) -- Whenever this creature enters or attacks, target opponent loses X life and you gain X life, where X is the number of +1/+1 counters on it.
+mana={2}{B}{B}
+type=Creature
+subtype=Drake Beast
+power=3
+toughness=3
+[/card]
+[card]
+name=Bess, Soul Nourisher
+auto=@movedTo(other creature[power=1;toughness=1]|mybattlefield) oneormore:counter(1/1) all(this)
+auto=_ATTACKING_all(other creature[power=1;toughness=1]|mybattlefield) srchascnt11/srchascnt11 ueot
+text=Whenever one or more other creatures you control with base power and toughness 1/1 enter, put a +1/+1 counter on Bess. -- Whenever Bess attacks, each other creature you control with base power and toughness 1/1 gets +X/+X until end of turn, where X is the number of +1/+1 counters on Bess.
+mana={1}{G}{W}
+type=Legendary Creature
+subtype=Human Citizen
+power=1
+toughness=1
+[/card]
+[card]
+name=Fangs of Kalonia
+other={4}{G}{G} name(Overload)
+auto=if paid(alternative) then all(creature|mybattlefield) transforms((,newability[thisforeach(variable{hascnt11plus2plusend}) counter(1/1)])) oneshot
+auto=ifnot paid(alternative) then target(creature|mybattlefield) transforms((,newability[thisforeach(variable{hascnt11plus2plusend}) counter(1/1)])) oneshot
+text=Put a +1/+1 counter on target creature you control, then double the number of +1/+1 counters on each creature that had a +1/+1 counter put on it this way. -- Overload {4}{G}{G} (You may cast this spell for its overload cost. If you do, change "target" in its text to "each.")
+mana={1}{G}
+type=Sorcery
+[/card]
+[card]
+name=Misfortune Teller
+abilities=deathtouch
+auto=choice name(Exile a creature card) target(creature|graveyard) moveto(exile) && token(Rogue,Creature Rogue,2/2,black) controller
+auto=choice name(Exile a land card) target(land|graveyard) moveto(exile) && token(Treasure) controller
+auto=choice name(Exile another card) target(*[-creature;-land]|graveyard) moveto(exile) && life:3 controller
+auto=@combatdamaged(player) from(this):choice name(Exile a creature card) target(creature|graveyard) moveto(exile) && token(Rogue,Creature Rogue,2/2,black) controller
+auto=@combatdamaged(player) from(this):choice name(Exile a land card) target(land|graveyard) moveto(exile) && token(Treasure) controller
+auto=@combatdamaged(player) from(this):choice name(Exile another card) target(*[-creature;-land]|graveyard) moveto(exile) && life:3 controller
+text=Deathtouch -- Whenever this creature enters or deals combat damage to a player, exile target card from a graveyard. If it was a creature card, create a 2/2 black Rogue creature token. If it was a land card, create a Treasure token. Otherwise, you gain 3 life.
+mana={3}{B}
+type=Creature
+subtype=Human Warlock
+power=3
+toughness=1
+[/card]
+[card]
+name=Not Dead After All
+target=creature|mybattlefield
+auto=transforms((,newability[inplaytapdeath],newability[_DIES_token(Wicked) and!( transforms((^newability[name(Attach Role) retargetfromplay target(creature|mybattlefield)])) oneshot )!])) ueot
+text=Until end of turn, target creature you control gains "When this creature dies, return it to the battlefield tapped under its owner's control, then create a Wicked Role token attached to it." (Enchanted creature gets +1/+1. When this token is put into a graveyard, each opponent loses 1 life.)
+mana={B}
+type=Instant
+[/card]
+[card]
+name=Sab-Sunen, Luxa Embodied
+abilities=reach,trample,indestructible
+auto=this(variable{parityhascntanycnt}>0) cantattack
+auto=this(variable{parityhascntanycnt}>0) cantblock
+auto=@each my firstmain:counter(1/1) all(this) && if compare(parityhascntanycnt)~equalto~1 then draw:2 controller
+text=Reach, trample, indestructible -- Sab-Sunen can't attack or block unless it has an even number of counters on it. (Zero is even.) -- At the beginning of your first main phase, put a +1/+1 counter on Sab-Sunen. Then if it has an odd number of counters on it, draw two cards.
+mana={3}{G}{U}
+type=Legendary Creature
+subtype=God
+power=6
+toughness=6
+[/card]
+[card]
+name=Kianne, Corrupted Memory
+auto=this(variable{paritypower}=0) lord(*[-creature;-land]|mycastingzone) asflash
+auto=this(variable{paritypower}>0) lord(creature|mycastingzone) asflash
+auto=@drawn(controller):counter(1/1) all(this)
+text=As long as Kianne's power is even, you may cast noncreature spells as though they had flash. -- As long as Kianne's power is odd, you may cast creature spells as though they had flash. -- Whenever you draw a card, put a +1/+1 counter on Kianne.
+mana={2}{G}{U}
+type=Legendary Creature
+subtype=Illusion
+power=2
+toughness=2
+[/card]
+[card]
+name=Overclocked Electromancer
+auto=@each my combatbegins restriction{compare(penergy)~morethan~2}:may name(Pay three energy) alterenergy:-3 controller && counter(1/1) all(this)
+auto=_ATTACKING_power/0 ueot
+auto=@combatdamaged(creature) from(this):alterenergy:excessdamage controller
+text=At the beginning of combat on your turn, you may pay {E}{E}{E}. If you do, put a +1/+1 counter on this creature. -- Whenever this creature attacks, double its power until end of turn. -- Whenever this creature deals combat damage to a creature, if that creature was dealt excess damage this turn, you get X {E}, where X is that excess damage.
+mana={2}{R}
+type=Creature
+subtype=Lizard Wizard
+power=2
+toughness=2
+[/card]
+[card]
+name=Neriv, Crackling Vanguard
+abilities=flying,deathtouch
+auto=token(Goblin,Creature Goblin,1/1,red)*2
+auto=_ATTACKING_name(Exile cards) transforms((,newability[all(*[zpos<=pdiffnamedtokens]|mylibrary) moveto(exile)])) oneshot
+text=Flying, deathtouch -- When Neriv enters, create two 1/1 red Goblin creature tokens. -- Whenever Neriv attacks, exile a number of cards from the top of your library equal to the number of differently named tokens you control. During any turn you attacked with a commander, you may play those cards.
+mana={2}{R}{W}{B}
+type=Legendary Creature
+subtype=Spirit Dragon
+power=4
+toughness=4
+[/card]
+[card]
+name=Tegwyll's Scouring
+auto=destroy all(creature)
+auto=token(Faerie Rogue,Creature Faerie Rogue,1/1,black,flying)*3
+text=You may cast this spell as though it had flash by tapping three untapped creatures you control with flying in addition to paying its other costs. -- Destroy all creatures. Create three 1/1 black Faerie Rogue creature tokens with flying.
+mana={4}{B}{B}
+type=Sorcery
+[/card]
+[card]
+name=Dyadrine, Synthesis Amalgam
+abilities=trample
+auto=counter(1/1,totmanaspent)
+auto=@combat(attacking) source(creature|mybattlefield) oneormore:may name(Remove counters) target(<2>creature[counter{1/1.1}]|mybattlefield) counter(1/1,-1) && draw:1 controller && token(Robot,Artifact Creature Robot,2/2) controller
+text=Trample -- Dyadrine enters with a number of +1/+1 counters on it equal to the amount of mana spent to cast it. -- Whenever you attack, you may remove a +1/+1 counter from each of two creatures you control. If you do, draw a card and create a 2/2 colorless Robot artifact creature token.
+mana={X}{G}{W}
+type=Legendary Artifact Creature
+subtype=Construct
+power=0
+toughness=1
+[/card]
+[card]
+name=Witch-king, Sky Scourge
+abilities=flying,undying
+auto=@combat(attacking) source(wraith|mybattlefield) oneormore:name(Exile and play) transforms((,newability[all(*[zpos<=pattackpowerofwraith]|mylibrary) moveto(exile) and!( transforms((^newability[canplayfromexile])) ueot )!])) oneshot
+text=Flying -- Whenever you attack with one or more Wraiths, exile the top X cards of your library, where X is their total power. You may play those cards this turn. -- Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)
+mana={5}{B}{R}
+type=Legendary Creature
+subtype=Wraith Noble
+power=5
+toughness=5
+[/card]
+[card]
+name=Unwilling Vessel
+abilities=vigilance
+auto=@movedTo(enchantment|mybattlefield):counter(0/0,1,Possession) all(this)
+auto=_EERIE_counter(0/0,1,Possession) all(this)
+auto=_DIES_token(Spirit,Creature Spirit,hascntanycnt/hascntanycnt,blue,flying)
+text=Vigilance -- Eerie - Whenever an enchantment you control enters and whenever you fully unlock a Room, put a possession counter on this creature. -- When this creature dies, create an X/X blue Spirit creature token with flying, where X is the number of counters on this creature.
+mana={2}{U}
+type=Creature
+subtype=Human Wizard
+power=3
+toughness=2
+[/card]
+[card]
+name=Corpseberry Cultivator
+auto=@each my combatbegins:transforms((,newability[if type(*|mygraveyard)~morethan~2 then choice name(Forage: exile three cards) ability$! name(exile three cards) moveto(myexile) notaTarget(<3>*|mygraveyard) !$ controller && counter(1/1) all(this)],newability[if type(food|mybattlefield)~morethan~0 then choice name(Forage: sacrifice a Food) sacrifice notaTarget(*[Food]|mybattlefield) && counter(1/1) all(this)],newability[choice name(Do not forage) donothing])) oneshot
+text=At the beginning of combat on your turn, you may forage. (Exile three cards from your graveyard or sacrifice a Food.) -- Whenever you forage, put a +1/+1 counter on this creature.
+mana={1}{BG}{BG}
+type=Creature
+subtype=Squirrel Warlock
+power=2
+toughness=3
+[/card]
+[card]
+name=Aragorn, Hornburg Hero
+auto=lord(creature[attacking]|mybattlefield) first strike
+auto=@combatdamaged(player) from(creature[attacking;-renown]|mybattlefield):all(trigger[from]) counter(1/1) && becomes(renown) forever
+auto=@combatdamaged(player) from(creature[renown]|mybattlefield):all(trigger[from]) counter(1/1,hascnt11)
+text=Attacking creatures you control have first strike and renown 1. (When a creature with renown 1 deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.) -- Whenever a renowned creature you control deals combat damage to a player, double the number of +1/+1 counters on it.
+mana={1}{R}{G}{W}
+type=Legendary Creature
+subtype=Human Soldier
+power=4
+toughness=4
+[/card]
+[card]
+name=Change of Plans
+auto=target(<X>creature|mybattlefield) transforms((,newability[draw:1 controller],newability[if type(*[-land]|myhand)~morethan~0 then choice name(Discard a nonland) name(Discard a nonland) target(*[-land]|myhand) reject && counter(1/1) all(this)],newability[if type(land|myhand)~morethan~0 then choice name(Discard a land) name(Discard a land) target(land|myhand) reject])) oneshot
+text=Each of X target creatures you control connive. You may have any number of them phase out. (To have a creature connive, draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature. Treat phased-out permanents and anything attached to them as though they don't exist until their controller's next turn.)
+mana={X}{1}{U}
+type=Instant
+[/card]
+[card]
+name=Obscura Confluence
+auto=thisforeach(variable{3}) ability$! choice name(Loses abilities, 1/1) target(creature) loseabilities && transforms((,setpower=1,settoughness=1)) ueot _ choice name(Connives) target(creature) transforms((,newability[draw:1 controller],newability[if type(*[-land]|myhand)~morethan~0 then choice name(Discard a nonland) name(Discard a nonland) target(*[-land]|myhand) reject && counter(1/1) all(this)],newability[if type(land|myhand)~morethan~0 then choice name(Discard a land) name(Discard a land) target(land|myhand) reject])) oneshot _ choice name(Return a creature card) target(creature|graveyard) moveto(ownerhand) !$ controller
+text=Choose three. You may choose the same mode more than once. -- * Until end of turn, target creature loses all abilities and has base power and toughness 1/1. -- * Target creature connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.) -- * Target player returns a creature card from their graveyard to their hand.
+mana={1}{W}{U}{B}
+type=Instant
+[/card]

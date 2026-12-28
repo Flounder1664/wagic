@@ -1,0 +1,22 @@
+#Attacking with 1 counter: other 1/1s get +1/+1.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:562478,Elite Vanguard,Grizzly Bears
+hand:Raise the Alarm
+manapool:{1}{W}
+[PLAYER2]
+[DO]
+Raise the Alarm
+goto attackers
+562478
+next
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:562478,Elite Vanguard,Grizzly Bears,Soldier,Soldier
+graveyard:Raise the Alarm
+pt:Soldier=2/2
+pt:Grizzly Bears=2/2
+[PLAYER2]
+[END]

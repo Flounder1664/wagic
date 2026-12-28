@@ -1,0 +1,24 @@
+#X=1: the creature connives (discard Shock): counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:562436,Shock
+inplay:Grizzly Bears
+manapool:{1}{1}{U}
+library:Island
+[PLAYER2]
+[DO]
+562436
+choice 1
+Grizzly Bears
+choice 0
+Shock
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+pt:Grizzly Bears=3/3
+graveyard:Shock,562436
+hand:Island
+[PLAYER2]
+[END]

@@ -1,0 +1,22 @@
+#Attacks with one token name (Goblin): exiles the top card.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:695725
+library:Swamp,Island
+[PLAYER2]
+[DO]
+goto attackers
+695725
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:695725,Goblin,Goblin
+exile:Island
+library:Swamp
+[PLAYER2]
+life:16
+[END]

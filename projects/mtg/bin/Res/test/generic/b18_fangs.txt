@@ -1,0 +1,23 @@
+#Twice on the same creature: 0 -> 1 -> 2, then 2 -> 3 -> 6 counters (8/8).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:662305,662305
+inplay:Grizzly Bears
+manapool:{1}{G}{1}{G}
+[PLAYER2]
+[DO]
+662305
+choice 0
+Grizzly Bears
+662305
+choice 0
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Grizzly Bears
+graveyard:662305,662305
+pt:Grizzly Bears=8/8
+[PLAYER2]
+[END]

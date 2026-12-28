@@ -1,0 +1,25 @@
+#Combat damage: they take Kain; I draw 2, two tapped Treasures, lose 2.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:702105
+library:Island,Island,Island
+[PLAYER2]
+[DO]
+goto attackers
+702105
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:*,*
+tappedinplay:2
+hand:*,*
+library:Island
+life:18
+[PLAYER2]
+inplay:702105
+life:18
+[END]

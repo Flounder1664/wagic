@@ -1,0 +1,19 @@
+#Attacks: returns a permanent card with mana value <= its power (2); Hill Giant (4) cannot be chosen.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:642143
+graveyard:Hill Giant,Grizzly Bears
+[PLAYER2]
+[DO]
+goto attackers
+642143
+next
+Grizzly Bears
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:642143,Grizzly Bears
+graveyard:Hill Giant
+[PLAYER2]
+[END]
