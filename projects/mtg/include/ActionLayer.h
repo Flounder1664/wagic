@@ -46,6 +46,7 @@ public:
     ActionElement * isWaitingForAnswer();
     int isReactingToTargetClick(Targetable * card);
     int receiveEventPlus(WEvent * event);
+    int multiplier(WEvent * event); //of the damage or life that is about to be dealt or gained
     int reactToTargetClick(Targetable * card);
     int isReactingToClick(MTGCardInstance * card);
     bool getMenuIdFromCardAbility(MTGCardInstance *card, MTGAbility *ability, int& menuId);
@@ -70,6 +71,8 @@ public:
     bool moveToGarbage(ActionElement * e);
     
     void cleanGarbage(bool all = false); //all: also what still waits on the stack
+    bool costsChanged; //some ability costs more or less than its card says
+    void refreshAbilityCosts();
     vector<ALoseAbilities *> takers; //these are taking all abilities away from their card right now
 
 protected:

@@ -1292,6 +1292,10 @@ int MTGAlternativeCostRule::isReactingToClick(MTGCardInstance * card, ManaCost *
             }
         }
 
+        //convoke without a creature to tap pays for nothing (the computer waited for that creature for ever)
+        if (Convoke * convoke = dynamic_cast<Convoke*>(alternateManaCost->getExtraCost(0)))
+            if (convoke->tc && convoke->tc->source && !convoke->tc->countValidTargets())
+                return 0;
         if (canAffordCast(card, playerMana, alternateManaCost,card->has(Constants::ANYTYPEOFMANA)))
         {
             return 1;
@@ -2778,6 +2782,9 @@ int MTGCombatTriggersRule::receiveEvent(WEvent *e)
                 MTGCardInstance * card = z->cards[i];
                 if (card && card->isAttacker())
                 {
+                    MTGCardInstance * attacked = card->isAttacking ? dynamic_cast<MTGCardInstance *>(card->isAttacking) : NULL;
+                    if (attacked && attacked->hasType(Subtypes::TYPE_BATTLE))
+                        card->attackedBattleTurn = game->turn;
                     card->eventattacked();
                     card->controller()->raidcount += 1;
                 }
@@ -2996,7 +3003,10 @@ int MTGBlockRule::receiveEvent(WEvent *e)
                     {
                         MTGCardInstance * provoker = card->Provoker;
                             if(provoker && card->canBlock(provoker) && card->blockCost < 1)
+                            {
                                 card->setDefenser(provoker);
+                                card->didblocked = 1;
+                            }
                     }
                 }
             }
@@ -3006,16 +3016,21 @@ int MTGBlockRule::receiveEvent(WEvent *e)
     {
 
         Player * p = game->currentPlayer;
-        MTGCardInstance * lurer = p->game->inPlay->findALurer();
-        if(lurer)
+        if(p->game->inPlay->findALurer())
         {
+            const vector<MTGCardInstance *> attackers = p->game->inPlay->cards;
             MTGGameZone * z = p->opponent()->game->inPlay;
             for (int i = 0; i < z->nb_cards; i++)
             {
                 MTGCardInstance * card = z->cards[i];
                 if ((card->defenser && !card->defenser->has(Constants::LURE))||!card->defenser)
-                    if(card->canBlock(lurer) && card->blockCost < 1)
-                        card->setDefenser(lurer);
+                    for (size_t l = 0; l < attackers.size(); ++l)
+                        if (attackers[l]->isAttacker() && attackers[l]->has(Constants::LURE) && card->canBlock(attackers[l]) && card->blockCost < 1)
+                        {
+                            card->setDefenser(attackers[l]);
+                            card->didblocked = 1; //"whenever it blocks"
+                            break;
+                        }
                 //force a block on a lurer, the player has a chance to set his own choice on multiple lures
                 //but this action can not be ignored.
             }
@@ -3836,7 +3851,7 @@ int MTGPersistRule::receiveEvent(WEvent * event)
     {
         WEventZoneChange * e = (WEventZoneChange *) event;
         MTGCardInstance * card = e->card->previous;
-        if (!card) return 0;
+        if (!card || card->isToken) return 0; //a token does not come back
         int ok = 0;
         if((card->basicAbilities[(int)Constants::PERSIST] && !card->counters->hasCounter(-1, -1))||(card->basicAbilities[(int)Constants::UNDYING] && !card->counters->hasCounter(1, 1)))
         {
@@ -4060,6 +4075,8 @@ int MTGUnearthRule::receiveEvent(WEvent * event)
                 for (int j = z->nb_cards - 1; j >= 0; j--)
                 {
                     MTGCardInstance * c = z->cards[j];
+                    if(c && c->cameInEndStepOf == game->turn)
+                        continue; //"at the beginning of the next end step"
                     if(c && c->has(Constants::UNEARTH) && !c->isPhased)
                     {
                         found = true;
@@ -4151,6 +4168,15 @@ int MTGNewLegend::receiveEvent(WEvent * e)
             return 0;
     if (WEventZoneChange* ev1 = dynamic_cast<WEventZoneChange*>(e))
     {
+        //what allowed several of them has left (Mirror Gallery)
+        if (ev1->card && ev1->card->has(Constants::NOLEGENDRULE) && (ev1->from == game->players[0]->game->inPlay || ev1->from == game->players[1]->game->inPlay))
+            for (int i = 0; i < 2; ++i)
+            {
+                MTGGameZone * zone = game->players[i]->game->inPlay;
+                for (int j = 0; j < zone->nb_cards; ++j)
+                    if (zone->cards[j]->hasType(Subtypes::TYPE_LEGENDARY) && CheckLegend(zone->cards[j]))
+                        return 1;
+            }
         if (ev1->to == game->players[0]->game->inPlay || ev1->to == game->players[1]->game->inPlay)
         {
             MTGCardInstance * card = ev1->card;
@@ -4661,8 +4687,9 @@ int MTGDeathtouchRule::receiveEvent(WEvent * event)
         {
             if(_target->isCreature())
             {
-				_target->destroy();
-				return 1;
+                _target->deathtouched = true;
+                _target->doDamageTest = 1;
+                return 1;
             }
         }
     }

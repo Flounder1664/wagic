@@ -8,8 +8,41 @@
 REDamagePrevention::REDamagePrevention(MTGAbility * source, TargetChooser *tcSource, TargetChooser *tcTarget, int damage,
                 bool oneShot, Damage::DamageType typeOfDamage) :
     source(source), tcSource(tcSource), tcTarget(tcTarget), damage(damage), oneShot(oneShot), typeOfDamage(typeOfDamage),
-    millPrevented(0)
+    millPrevented(0), whenPrevented(NULL)
 {
+}
+
+void REDamagePrevention::prevented(int amount)
+{
+    if (!whenPrevented || amount <= 0)
+        return;
+    source->source->thatmuch = amount;
+    MTGAbility * then = whenPrevented->clone();
+    if (then->oneShot)
+    {
+        then->resolve();
+        SAFE_DELETE(then);
+    }
+    else
+        then->addToGame();
+}
+
+REDamageRedirection::REDamageRedirection(MTGAbility * source) :
+    source(source)
+{
+}
+
+WEvent * REDamageRedirection::replace(WEvent *event)
+{
+    WEventDamage * e = dynamic_cast<WEventDamage*> (event);
+    if (!e) return event;
+    MTGCardInstance * shield = source->source;
+    Damageable * hurt = e->damage->target;
+    if (hurt == shield || shield->isPhased || !shield->isInPlay(shield->getObserver())) return event;
+    MTGCardInstance * card = dynamic_cast<MTGCardInstance *>(hurt);
+    if (hurt == shield->controller() || (card && card->controller() == shield->controller() && card->isInPlay(card->getObserver())))
+        e->damage->target = shield;
+    return event;
 }
 
 WEvent * REDamagePrevention::replace(WEvent *event)
@@ -43,6 +76,17 @@ WEvent * REDamagePrevention::replace(WEvent *event)
     }
     if ((!tcSource || tcSource->canTarget(d->source)) && (!tcTarget || tcTarget->canTarget(d->target)))
     {
+        if (ofEach.size())
+        {
+            WParsedInt each(ofEach, NULL, source->source);
+            const int less = min(each.getValue(), d->damage);
+            if (less <= 0) return event;
+            d->damage -= less;
+            prevented(less);
+            if (d->damage) return event;
+            delete event;
+            return NULL;
+        }
         if (damage == -1)
         {
             if (millPrevented > 0 && d->damage > 0 && d->target && d->target->type_as_damageable == Damageable::DAMAGEABLE_PLAYER)
@@ -52,9 +96,11 @@ WEvent * REDamagePrevention::replace(WEvent *event)
                 for (int i = 0; i < d->damage * millPrevented && library->nb_cards; ++i)
                     p->game->putInZone(library->cards[library->nb_cards - 1], library, p->game->graveyard);
             }
+            const int all = d->damage;
             d->damage = 0;
             delete event;
             if (oneShot) damage = 0;
+            prevented(all);
             return NULL;
         }
         if (damage >= d->damage)

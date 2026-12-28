@@ -74,6 +74,7 @@ class CardDescriptor: public MTGCardInstance
   int currentToughnessCriterion();
   int zposComparisonMode;
   int zposition;
+  int topCreature; //only the creature card nearest the top of its zone
   int numofColorsComparisonMode;
   int numofColors;
   int hasKickerCost;
@@ -140,6 +141,7 @@ class CardDescriptor: public MTGCardInstance
   int CDpowerParity; //powerodd / powereven: 1 odd, 2 even power
   int CDattached;
   int CDblocked;
+  bool hasAttacked; //this turn, also when the combat is over
   int CDcanProduceC;
   int CDcanProduceG;
   int CDcanProduceU;

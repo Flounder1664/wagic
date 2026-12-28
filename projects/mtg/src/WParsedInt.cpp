@@ -819,6 +819,19 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
     {
         intValue = (s == "lastflipresult")?target->lastFlipResult:target->coinSide;
     }
+    else if (s == "attackingbattle")//it is attacking a battle now
+    {
+        MTGCardInstance * attacked = target->isAttacking ? dynamic_cast<MTGCardInstance *>(target->isAttacking) : NULL;
+        intValue = (attacked && attacked->hasType(Subtypes::TYPE_BATTLE))?1:0;
+    }
+    else if (s == "attackedbattle")//it attacked a battle this turn
+    {
+        intValue = (target->attackedBattleTurn == target->getObserver()->turn)?1:0;
+    }
+    else if (s == "chosencreatures")//how many creature cards the last ability with targets had
+    {
+        intValue = target->chosenCreatures;
+    }
     else if (s == "pdrewcount" || s == "odrewcount")
     {
         intValue = (s == "pdrewcount")?target->controller()->drawCounter:target->controller()->opponent()->drawCounter;
@@ -874,7 +887,7 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
     }
     else if (s == "manacost") //Return the converted manacost
     {
-        intValue = (target->currentZone == target->controller()->game->stack)?(target->myconvertedcost + target->castX):target->myconvertedcost;//X is 0 except if it's on the stack
+        intValue = target->manaValue();//X is 0 except if it's on the stack
     }
     else if(s == "snowdiffmana") //Return 1 if the difference between snowpool and converted manacost is more than 0
     {

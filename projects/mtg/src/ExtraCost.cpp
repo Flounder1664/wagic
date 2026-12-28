@@ -743,6 +743,13 @@ TapCost::TapCost()
 
 int TapCost::isPaymentSet()
 {
+    if (source && source->currentZone)
+    { //Hinterland Chef makes a Food of a creature wherever it is: only one on the table can be tapped
+        MTGPlayerCards * cards = source->owner ? source->owner->game : NULL;
+        MTGGameZone * zone = source->currentZone;
+        if (cards && (zone == cards->graveyard || zone == cards->hand || zone == cards->library || zone == cards->exile))
+            return 0;
+    }
     if (source && (source->isTapped() || source->tooSickToActivate()))
     {
         return 0;
@@ -1219,46 +1226,40 @@ int Convoke::isPaymentSet()
     return 0;
 }
 
-//One convoking creature pays one mana of a colour it has that the spell still needs, else {1}.
-//It used to give up after looking at green only, so a white creature could never pay {W}
-//(Isamaru under We Ride at Dawn, 2026-12-05).
-static void convokeOne(ManaCost * toReduce, MTGCardInstance * targetCard)
-{
-    if (!targetCard)
-        return;
-    for (int i = Constants::MTG_COLOR_GREEN; i <= Constants::MTG_COLOR_WHITE; ++i)
-    {
-        if ((targetCard->getManaCost()->hasColor(i) || targetCard->hasColor(i)) && toReduce->hasColor(i))
-        {
-            toReduce->remove(i, 1);
-            return;
-        }
-    }
-    toReduce->remove(Constants::MTG_COLOR_ARTIFACT, 1);
-}
-
 ManaCost * Convoke::getReduction()
 {
     ManaCost * toReduce = NEW ManaCost(source->getManaCost());
     tc->maxtargets = source->getManaCost()->getConvertedCost();
-    if (tc->getNbTargets())
+    //each creature pays for one mana of its colour, the one with the fewest colours to choose from first, or else for {1}
+    vector<Targetable*> left = tc->getTargetsFrom();
+    while (left.size())
     {
-        vector<Targetable*>targetlist = tc->getTargetsFrom();
-        for (vector<Targetable*>::iterator it = targetlist.begin(); it != targetlist.end(); it++)
+        size_t next = left.size();
+        int fewest = 0, pays = 0;
+        for (size_t c = 0; c < left.size(); ++c)
         {
-            convokeOne(toReduce, dynamic_cast<MTGCardInstance*>(*it));
-        }
-        //if we didnt find it payable one way, lets try again backwards.
-        if (!source->controller()->getManaPool()->canAfford(toReduce,source->has(Constants::ANYTYPEOFMANAABILITY)))
-        {
-            SAFE_DELETE(toReduce);
-            toReduce = NEW ManaCost(source->getManaCost());
-            for (vector<Targetable*>::reverse_iterator it = targetlist.rbegin(); it != targetlist.rend(); it++)
+            MTGCardInstance * creature = dynamic_cast<MTGCardInstance*>(left[c]);
+            int choices = 0, color = 0;
+            for (int i = Constants::MTG_COLOR_GREEN; creature && i <= Constants::MTG_COLOR_WHITE; ++i)
+                if ((creature->getManaCost()->hasColor(i) || creature->hasColor(i)) && toReduce->getCost(i) > 0)
+                {
+                    ++choices;
+                    color = i;
+                }
+            if (choices && (next == left.size() || choices < fewest))
             {
-                convokeOne(toReduce, dynamic_cast<MTGCardInstance*>(*it));
+                next = c;
+                fewest = choices;
+                pays = color;
             }
         }
+        if (next == left.size())
+            break;
+        toReduce->remove(pays, 1);
+        left.erase(left.begin() + next);
     }
+    if (left.size())
+        toReduce->remove(Constants::MTG_COLOR_ARTIFACT, left.size());
     return toReduce;
 }
 

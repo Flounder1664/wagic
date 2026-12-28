@@ -52,6 +52,10 @@ public:
     bool validTargetsExist(int maxTarget = 1);
     int attemptsToFill;
     string belongsToAbility;
+    virtual bool isOnlyAChoice() const { return !targetter; } //"notatarget", or a place where the rules know no targets
+    string totalLimit; //the chosen cards together may have at most this mana value, or this power
+    bool totalIsPower;
+    bool fitsTotal(Targetable * target);
     int countValidTargets(bool withoutProtections = false);
     virtual int setAllZones()
     {
@@ -75,9 +79,10 @@ public:
     //Two targetchoosers are equivalent if they target exactly the same cards
     virtual bool equals(TargetChooser * tc);
 
+    bool moreToChoose(); //"discard two cards": one is not enough as long as there is another
     virtual int full()
     {
-        if ( (maxtargets != UNLITMITED_TARGETS && (int(targets.size())) >= maxtargets) || done)
+        if ( (maxtargets != UNLITMITED_TARGETS && (int(targets.size())) >= maxtargets) || (done && !moreToChoose()))
         {
             return 1;
         }
@@ -119,6 +124,7 @@ public:
     bool targetsZone(MTGGameZone * z);
     bool targetsZone(MTGGameZone * z,MTGCardInstance * mSource);
     bool withoutProtections;
+    virtual bool isOnlyAChoice() const;
     TargetZoneChooser(GameObserver *observer, MTGCardInstance * card = NULL, int _maxtargets = 1, bool other = false, bool targetMin = false);
     TargetZoneChooser(GameObserver *observer, int * _zones, int _nbzones, MTGCardInstance * card = NULL, int _maxtargets = 1, bool other = false, bool targetMin = false);
     virtual bool canTarget(Targetable * _card,bool withoutProtections = false);
