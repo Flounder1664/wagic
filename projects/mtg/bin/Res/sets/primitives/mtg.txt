@@ -143510,7 +143510,7 @@ type=Sorcery
 [/card]
 [card]
 name=Winter Sky
-auto=all(*[zpos=1]|mylibrary) transforms((,newability[@coinflipped(this|mylibrary) once:if compare(lastflipresult)~equalto~compare(lastflipchoice) then all(creature) damage:1 else all(player) draw:1],newability[@coinflipped(this|mylibrary) once:if compare(lastflipresult)~equalto~compare(lastflipchoice) then all(player) damage:1],newability[name(Flip a coin) flipacoin winability donothing winabilityend loseability donothing loseabilityend flipend])) oneshot
+auto=flipacoin winability damage:1 all(creature) && damage:1 all(player) winabilityend loseability all(player) draw:1 loseabilityend flipend
 text=Flip a coin. If you win the flip, Winter Sky deals 1 damage to each creature and each player. If you lose the flip, each player draws a card.
 mana={R}
 type=Sorcery
