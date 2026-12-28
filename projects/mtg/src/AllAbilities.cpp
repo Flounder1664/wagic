@@ -9942,6 +9942,7 @@ int AARedirectStack::resolve()
         itemTc->addTarget(source);
         for (size_t i = 1; i < kept.size(); i++)
             itemTc->addTarget(kept[i]);
+        ActionStack::keepTargets(item);
         return 1;
     }
     //The player picks the new target from what the item itself may target.
@@ -10274,6 +10275,7 @@ int AASetStackTarget::resolve()
         return 0;
     itemTc->initTargets();
     itemTc->addTarget(target);
+    ActionStack::keepTargets(item);
     return 1;
 }
 

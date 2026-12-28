@@ -2093,8 +2093,22 @@ TargetChooser * ActionStack::targetsOf(Interruptible * item)
     if (Spell * spell = dynamic_cast<Spell *>(item))
         return spell->tc;
     if (StackAbility * sa = dynamic_cast<StackAbility *>(item))
-        return sa->ability ? sa->ability->getActionTc() : NULL;
+    {
+        //the ability knows only the targets of its last use; this use's are in the stack item
+        TargetChooser * tc = sa->ability ? sa->ability->getActionTc() : NULL;
+        if (tc && sa->targets.size())
+            tc->setTargetsTo(sa->targets);
+        return tc;
+    }
     return NULL;
+}
+
+void ActionStack::keepTargets(Interruptible * item)
+{
+    StackAbility * sa = dynamic_cast<StackAbility *>(item);
+    TargetChooser * tc = sa && sa->ability ? sa->ability->getActionTc() : NULL;
+    if (tc && sa->targets.size()) //StackAbility::resolve puts these back on the chooser
+        sa->targets = tc->getTargetsFrom();
 }
 
 bool ActionStack::isUnresolved(Interruptible * item)

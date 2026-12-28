@@ -266,6 +266,8 @@ public:
     Interruptible * findRetargetable(int kind, Targetable * newTarget, bool singleTarget);
     //The TargetChooser holding a spell's or a stack ability's chosen targets.
     static TargetChooser * targetsOf(Interruptible * item);
+    //after a change of the targets that targetsOf gave: an ability on the stack keeps its own list (StackAbility::targets)
+    static void keepTargets(Interruptible * item);
     bool isUnresolved(Interruptible * item);
     bool copyingAbility;             //a copy is being put on the stack: it is not cast or activated, so no crime
     Spell * addSpell(MTGCardInstance* card, TargetChooser * tc, ManaCost * mana, int payResult, int storm, bool forcedinterrupt = false);
