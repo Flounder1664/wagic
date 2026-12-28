@@ -59,7 +59,6 @@ public:
     virtual bool isOnlyAChoice() const { return !targetter; } //"notatarget", or a place where the rules know no targets
     string totalLimit; //the chosen cards together may have at most this mana value, or this power
     bool totalIsPower;
-    bool differentNames; //"any number of cards with different names"
     bool fitsTotal(Targetable * target); //can this one still come to those that are chosen
     int countValidTargets(bool withoutProtections = false);
     virtual int setAllZones()
