@@ -151747,7 +151747,7 @@ name=Benevolent River Spirit
 #REVIEW-V 2026-10-29: cast it tapping creatures to help (convoke stands in for waterbend) and check the scry 2.
 abilities=flying
 #2026-11-15: convoke was listed in abilities=, where it is not a keyword and did nothing; it is the other= cost below. Test lint_benevolent_river_spirit_convoke.
-other={convoke} name(Convoke)
+other={waterbend} name(Waterbend)
 #Waterbend {5} as an additional cost is folded into the mana cost, and convoke stands in for
 #tapping artifacts and creatures to help (creatures only). Its mana value reads 7, not 2.
 auto=_WARD2_
@@ -169581,6 +169581,7 @@ toughness=3
 [/card]
 [card]
 name=Hei Bai, Forest Guardian
+#VERIFIED IN GAME 2026-12-28 (John, scenario queue): reveal window offers the cards and the Shrine/Honden can be taken.
 auto=reveal:1 revealzone(mylibrary) revealuntil(shrine|mylibrary) optionone name(Put the Shrine onto the battlefield) target(<upto:1>shrine|reveal) moveto(mybattlefield) optiononeend optiontwo name(Shuffle the rest back) all(*|reveal) moveto(mylibrary) and!( shuffle )! optiontwoend revealend
 auto={W}{U}{B}{R}{G}{T}:token(-1510503)*type:enchantment[legendary]:mybattlefield
 text=When Hei Bai enters, reveal cards from the top of your library until you reveal a Shrine card. You may put that card onto the battlefield. Then shuffle. -- {W}{U}{B}{R}{G}, {T}: For each legendary enchantment you control, create a 1/1 colorless Spirit creature token with "This token can't block or be blocked by non-Spirit creatures."
@@ -169653,6 +169654,7 @@ subtype=Lesson
 [/card]
 [card]
 name=Princess Yue
+#VERIFIED IN GAME 2026-12-28 (John, scenario queue): dies and returns tapped as a land, taps for {C}.
 auto={T}:_SCRY2_
 auto=_DIES_all(trigger[to]) moveto(mybattlefield) and!( transforms((removetypes)) forever && transforms((Legendary Land,newability[{T}:add{C}],newability[tap(noevent)])) forever )!
 text=When Princess Yue dies, if she was a nonland creature, return this card to the battlefield tapped under your control. She's a land named Moon. She gains "{T}: Add {C}." (She's still legendary.) -- {T}: Scry 2.
@@ -169683,6 +169685,7 @@ subtype=Lesson
 [/card]
 [card]
 name=Toph, Greatest Earthbender
+#VERIFIED IN GAME 2026-12-28 (John, scenario queue): earthbent Forest dies and comes back tapped as a land.
 auto=if compare(totmanaspent)~equalto~1 then name(Earthbend 1) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.1)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
 auto=if compare(totmanaspent)~equalto~2 then name(Earthbend 2) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.2)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
 auto=if compare(totmanaspent)~equalto~3 then name(Earthbend 3) target(land|mybattlefield) transforms((Elemental Creature,newability[counter(1/1.3)],haste,newability[@movedTo(this|graveyard) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!],newability[@movedTo(this|exile) from(battlefield):all(trigger[to]) moveto(mybattlefield) and!( tap(noevent) )!])) forever
@@ -169727,7 +169730,7 @@ toughness=4
 [card]
 name=Water Whip
 mana={5}{U}{U}
-other={convoke} name(Convoke)
+other={waterbend} name(Waterbend)
 auto=name(Return creatures) target(<upto:2>creature) moveto(ownerhand)
 auto=draw:2 controller
 text=As an additional cost to cast this spell, waterbend {5}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.) -- Return up to two target creatures to their owners' hands. Draw two cards.
@@ -169737,7 +169740,7 @@ subtype=Lesson
 [card]
 name=Waterbender's Restoration
 mana={X}{U}{U}
-other={convoke} name(Convoke)
+other={waterbend} name(Waterbend)
 auto=name(Exile and return) target(<X>creature|mybattlefield) _BLINK_UEOT_
 text=As an additional cost to cast this spell, waterbend {X}. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.) -- Exile X target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.
 type=Instant
@@ -169745,6 +169748,7 @@ subtype=Lesson
 [/card]
 [card]
 name=Blight Titan
+#VERIFIED IN GAME 2026-12-28 (John, scenario queue): mills two and the Incubator gets the +1/+1 counters, transforms for {2}.
 abilities=deathtouch
 auto=name(Mill and incubate) transforms((,newability[deplete:2 controller],newability[token(Incubator) and!( counter(1/1.type:creature:mygraveyard) )!])) oneshot
 auto=_ATTACKING_name(Mill and incubate) transforms((,newability[deplete:2 controller],newability[token(Incubator) and!( counter(1/1.type:creature:mygraveyard) )!])) oneshot
@@ -169816,6 +169820,7 @@ toughness=4
 [/card]
 [card]
 name=Saint Traft and Rem Karolus
+#VERIFIED IN GAME 2026-12-28 (John, scenario queue): attack makes the Human token with its picture; untaps when a spell is cast.
 auto=@tapped(this) restriction{compare(hascntsttap)~equalto~0}:token(Human,Creature Human,1/1,red,tnum.1) && counter(0/0,1,STTap)
 auto=@tapped(this) restriction{compare(hascntsttap)~equalto~1}:token(Spirit,Creature Spirit,1/1,blue,flying,tnum.2) && counter(0/0,1,STTap)
 auto=@tapped(this) restriction{compare(hascntsttap)~equalto~2}:token(Angel,Creature Angel,4/4,white,flying,tnum.3) && counter(0/0,1,STTap)

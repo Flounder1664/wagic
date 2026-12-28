@@ -431,6 +431,15 @@ ManaCost * ManaCost::parseManaCost(string s, ManaCost * _manaCost, MTGCardInstan
                         }
                         //{gypair(*|graveyard)}: two cards from a single graveyard to the library bottom.
                         //Here, not in a case 'g': that would take the {g/u} hybrid symbols.
+                        //{waterbend}: tap untapped artifacts and creatures, each pays {1} of the generic part.
+                        //Improvise with a wider choice; it is no convoke (Kasla, the Broken Halo does not see it).
+                        if (value == "waterbend")
+                        {
+                            SAFE_DELETE(tc);
+                            tc = tcf.createTargetChooser("artifact[-tapped],creature[-tapped]|mybattlefield", c);
+                            manaCost->addExtraCost(NEW Improvise(tc));
+                            break;
+                        }
                         if (value.substr(0,7) == "gypair(")
                         {
                             manaCost->addExtraCost(NEW GraveyardPairBottomCost(tc));
