@@ -8974,7 +8974,10 @@ void ActivatedAbility::activateSideEffect()
 ActivatedAbility::ActivatedAbility(const ActivatedAbility& a) :
     MTGAbility(a), abilityCost(a.abilityCost ? NEW ManaCost(a.abilityCost) : NULL), restrictions(a.restrictions), limitPerTurn(a.limitPerTurn),
     counters(a.counters), needsTapping(a.needsTapping), limit(a.limit), sideEffect(a.sideEffect ? a.sideEffect->clone() : NULL), sa(NULL),
-    usesBeforeSideEffects(a.usesBeforeSideEffects), uses(a.uses), castRestriction(a.castRestriction)
+    usesBeforeSideEffects(a.usesBeforeSideEffects), uses(a.uses), castRestriction(a.castRestriction),
+    //the fork's own members: left out, a copy got whatever was in its memory, and tests failed only when others ran beside them
+    powerUp(a.powerUp), resolvingPrompt(a.resolvingPrompt), anyPlayer(a.anyPlayer), costZonesFlipped(a.costZonesFlipped),
+    powerUpUses(a.powerUpUses), powerUpBase(a.powerUpBase)
 {
 }
 
