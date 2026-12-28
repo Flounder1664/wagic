@@ -3,6 +3,7 @@
 
 #include "MTGAbility.h"
 #include "CardRefs.h"
+#include "AutoMana.h"
 #include "ManaCost.h"
 #include "MTGGameZones.h"
 #include "AllAbilities.h"
@@ -8953,21 +8954,23 @@ int ActivatedAbility::isReactingToClick(MTGCardInstance * card, ManaCost * mana)
                 }
             }
         }
+        const int anyType = card->has(Constants::ANYTYPEOFMANAABILITY);
+        const bool isFromPool = !mana;
         if (!mana)
             mana = player->getManaPool();
         ManaCost * lessCost = reducedActivationCost(cost);
         ManaCost * manaCost = lessCost ? lessCost : cost;
+        bool affordable;
         //Tagged mana the sources ability may not spend doesnt count (Lilypad Villages creature-only {U}).
         if (mana == player->getManaPool() && player->getManaPool()->tags.size())
         {
             ManaCost * spendable = player->getManaPool()->spendableFor(mana, source, false);
-            bool ok = spendable->canAfford(manaCost,card->has(Constants::ANYTYPEOFMANAABILITY));
+            affordable = spendable->canAfford(manaCost, anyType);
             delete spendable;
-            SAFE_DELETE(lessCost);
-            if (!ok)
-                return 0;
         }
-        else if (!mana->canAfford(manaCost,card->has(Constants::ANYTYPEOFMANAABILITY)))
+        else
+            affordable = mana->canAfford(manaCost, anyType);
+        if (!affordable && (!isFromPool || !AutoMana::isEnabled(player) || AutoMana::isBusyFighting(card) || !AutoMana::canPay(player, manaCost, card, anyType)))
         {
             SAFE_DELETE(lessCost);
             return 0;
@@ -9054,6 +9057,11 @@ int ActivatedAbility::reactToClick(MTGCardInstance * card)
             }
         }
         game->receiveEvent(NEW WEventCardActivating(source)); //for @activated triggers, before a cost can move the card
+        {
+            ManaCost * lessForLands = reducedActivationCost(cost);
+            AutoMana::prepare(player, lessForLands ? lessForLands : cost, source, source->has(Constants::ANYTYPEOFMANAABILITY));
+            SAFE_DELETE(lessForLands);
+        }
         cost->doPayExtra(); // Bring here brefore the normal payment to solve Snow Mana payment bug.
         ManaCost * previousManaPool = NEW ManaCost(player->getManaPool()); //what the other costs took is no part of X (Hex Parasite)
         game->currentlyActing()->getManaPool()->setSpender(source, false);
@@ -9096,6 +9104,11 @@ int ActivatedAbility::reactToTargetClick(Targetable * object)
             }
         }
         game->receiveEvent(NEW WEventCardActivating(source)); //for @activated triggers, before a cost can move the card
+        {
+            ManaCost * lessForLands = reducedActivationCost(cost);
+            AutoMana::prepare(player, lessForLands ? lessForLands : cost, source, source->has(Constants::ANYTYPEOFMANAABILITY));
+            SAFE_DELETE(lessForLands);
+        }
         cost->doPayExtra(); // Bring here brefore the normal payment to solve Snow Mana payment bug.
         ManaCost * previousManaPool = NEW ManaCost(player->getManaPool()); //what the other costs took is no part of X (Hex Parasite)
         game->currentlyActing()->getManaPool()->setSpender(source, false);

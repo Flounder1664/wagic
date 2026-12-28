@@ -67,6 +67,7 @@ SOURCES += \
         src/CardGui.cpp\
         src/CardPrimitive.cpp\
         src/CardSelector.cpp\
+        src/AutoMana.cpp\
         src/CarouselDeckView.cpp\
         src/Closest.cpp\
         src/Counters.cpp\
@@ -168,6 +169,7 @@ SOURCES += \
         src/TestSuiteAI.cpp
 
 HEADERS  += \
+        include/AutoMana.h\
         include/CarouselDeckView.h\
         include/DeckView.h\
         include/Easing.h\

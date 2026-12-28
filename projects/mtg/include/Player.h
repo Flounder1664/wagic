@@ -122,6 +122,7 @@ public:
     int raidcount;
     int cycledCount;
     int handmodifier;
+    bool testAutoMana; // the test suite pays by hand, unless a test asks for it
     int snowManaG;
     int snowManaR;
     int snowManaB;

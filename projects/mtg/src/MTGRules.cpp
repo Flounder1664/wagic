@@ -1,5 +1,6 @@
 #include "PrecompiledHeader.h"
 
+#include "AutoMana.h"
 #include "CardSelector.h"
 #include "MTGRules.h"
 #include "Translate.h"
@@ -33,16 +34,24 @@ static void presetCastX(MTGCardInstance * card, ManaCost * spellCost)
 
 //Spell-cast affordability ignores tagged mana this spell may not spend (ManaPool::spendableFor). Attack and
 //block costs are not spells and keep plain canAfford.
-static bool canAffordCast(MTGCardInstance * card, ManaCost * pool, ManaCost * cost, bool anyType)
+//Automatic mana payment: when the pool falls short, the lands the player could tap count too
+//(AutoMana::canPay). allowX: the X of the cost is asked later.
+static bool canAffordCast(MTGCardInstance * card, ManaCost * pool, ManaCost * cost, bool anyType, bool allowX = false, bool autoMana = true)
 {
     if (!card || !pool || !cost)
         return pool && pool->canAfford(cost, anyType);
     ManaPool * real = card->controller()->getManaPool();
+    bool ok;
     if (!real->tags.size())
-        return pool->canAfford(cost, anyType);
-    ManaCost * spendable = real->spendableFor(pool, card, true);
-    bool ok = spendable->canAfford(cost, anyType);
-    delete spendable;
+        ok = pool->canAfford(cost, anyType);
+    else
+    {
+        ManaCost * spendable = real->spendableFor(pool, card, true);
+        ok = spendable->canAfford(cost, anyType);
+        delete spendable;
+    }
+    if (!ok && autoMana && pool == real)
+        ok = AutoMana::canPay(card->controller(), cost, card, anyType, allowX);
     return ok;
 }
 
@@ -549,6 +558,39 @@ static bool castsAsFlashByX(MTGCardInstance * card)
     return card->asFlashMaxX >= 0 && (card->setX == -1 || card->setX <= card->asFlashMaxX);
 }
 
+//Gets the mana for the spell. The kicker is paid too if possible, as many times as possible if it can be repeated.
+static void tapLandsFor(Player * player, MTGCardInstance * card, bool withKicker)
+{
+    const int anyType = card->has(Constants::ANYTYPEOFMANA);
+    ManaCost * cost = card->getManaCost();
+    ManaCost * kicker = withKicker ? cost->getKicker() : NULL;
+    bool isPaid = false;
+    if (kicker && AutoMana::isEnabled(player))
+    {
+        int times = 0;
+        ManaCost * total = NEW ManaCost(cost);
+        total->add(kicker);
+        while (AutoMana::canPay(player, total, card, anyType))
+        {
+            ++times;
+            if (!kicker->isMulti || !kicker->getConvertedCost())
+                break;
+            total->add(kicker);
+        }
+        SAFE_DELETE(total);
+        if (times)
+        {
+            total = NEW ManaCost(cost);
+            for (int i = 0; i < times; ++i)
+                total->add(kicker);
+            isPaid = AutoMana::prepare(player, total, card, anyType);
+            SAFE_DELETE(total);
+        }
+    }
+    if (!isPaid)
+        AutoMana::prepare(player, cost, card, anyType);
+}
+
 int MTGPutInPlayRule::isReactingToClick(MTGCardInstance * card, ManaCost *)
 {
     //Emblem / ongoing-effect cards sit in the command zone only to be visible
@@ -627,7 +669,7 @@ int MTGPutInPlayRule::isReactingToClick(MTGCardInstance * card, ManaCost *)
 #ifdef WIN32
         cost->Dump();
 #endif
-        if (canAffordCast(card, playerMana, cost,card->has(Constants::ANYTYPEOFMANA))
+        if (canAffordCast(card, playerMana, cost,card->has(Constants::ANYTYPEOFMANA), true, !card->has(Constants::SUNBURST)) //the player has to choose the colors of sunburst
             || targetDiscountPossible(card, playerMana, cost, card->has(Constants::ANYTYPEOFMANA)))
         {
             //-------
@@ -702,7 +744,7 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
             colorlessx = 0;
         else
             colorlessx -= costcx;
-        int options = cost->hasSpecificX() ? amountx + 1 +colorlessx : (playerMana->getConvertedCost() - cost->getConvertedCost()) + 1;
+        int options = cost->hasSpecificX() ? amountx + 1 +colorlessx : (AutoMana::getAvailable(player, card) - cost->getConvertedCost()) + 1;
         int discountx = 0; //Try to calculate the correct cost reduction for X.
         if(card->getReducedManaCost()->getManaSymbols(Constants::MTG_COLOR_ARTIFACT) > 0){
             MTGCard * tmpcard = MTGCollection()->getCardByName(card->name);
@@ -829,6 +871,7 @@ int MTGPutInPlayRule::reactToClick(MTGCardInstance * card)
         }
     }
 
+    tapLandsFor(player, card, card->kicked || OptionKicker::KICKER_ALWAYS == options[Options::KICKERPAYMENT].number || (card->controller()->isAI() && card->controller()->playMode != Player::MODE_HUMAN));
     ManaCost * previousManaPool = NEW ManaCost(player->getManaPool());
     int caveManaBefore = player->caveMana;
     int treasureManaBefore = player->treasureMana;
@@ -1037,6 +1080,7 @@ int MTGKickerRule::reactToClick(MTGCardInstance * card)
         return 0;
     }
 
+    tapLandsFor(player, card, true);
     ManaCost * previousManaPool = NEW ManaCost(player->getManaPool());
     int caveManaBefore = player->caveMana;
     int treasureManaBefore = player->treasureMana;
@@ -1281,7 +1325,7 @@ int MTGAlternativeCostRule::isReactingToClick(MTGCardInstance * card, ManaCost *
         if (Convoke * convoke = dynamic_cast<Convoke*>(alternateManaCost->getExtraCost(0)))
             if (convoke->tc && convoke->tc->source && !convoke->tc->countValidTargets())
                 return 0;
-        if (canAffordCast(card, playerMana, alternateManaCost,card->has(Constants::ANYTYPEOFMANA)))
+        if (canAffordCast(card, playerMana, alternateManaCost,card->has(Constants::ANYTYPEOFMANA), alternateManaCost != card->getManaCost()->getSuspend())) //X is asked later, except by suspend, that uses all the mana of the player)
         {
             return 1;
         }
@@ -1332,7 +1376,7 @@ int MTGAlternativeCostRule::reactToClick(MTGCardInstance * card, ManaCost *alter
     if ((sharesX || alternateCost->hasX() || alternateCost->hasSpecificX()) && card->setX == -1)
     {
         vector<MTGAbility*>selection;
-        int options = alternateCost->hasSpecificX()? 20 : (playerMana->getConvertedCost() - alternateCost->getConvertedCost()) + 1;
+        int options = alternateCost->hasSpecificX()? 20 : (AutoMana::getAvailable(player, card) - alternateCost->getConvertedCost()) + 1;
         int first = 0;
         if (sharesX)
         {
@@ -1461,7 +1505,6 @@ int MTGAlternativeCostRule::reactToClick(MTGCardInstance * card, ManaCost *alter
         return 0;
     }
     //------------------------------------------------------------------------
-    ManaCost * previousManaPool = NEW ManaCost(playerMana);
     bool hasOffering = card->basicAbilities[Constants::OFFERING]; //Fix a hang when try to pay emerge cost.
     if(alternateCost->extraCosts){
         for(unsigned int i = 0; i < alternateCost->extraCosts->costs.size(); i++){
@@ -1469,14 +1512,23 @@ int MTGAlternativeCostRule::reactToClick(MTGCardInstance * card, ManaCost *alter
                 hasOffering = true;
         }
     }
-    if(!hasOffering)
-        player->getManaPool()->setSpender(card, true);
     //harmonize: the chosen creature's power comes off the generic part before the mana is paid
     Harmonize * harmonize = Harmonize::find(alternateCost);
+    MTGCardInstance * harmonizeTapped = NULL;
+    if (harmonize && harmonize->tc && harmonize->tc->getNbTargets())
+        harmonizeTapped = dynamic_cast<MTGCardInstance*>(harmonize->tc->getTargetsFrom()[0]);
+    if(!hasOffering)
+    {
+        ManaCost * toTap = harmonize && harmonize->tc && harmonize->tc->getNbTargets() ? Harmonize::reduced(alternateCost, harmonizeTapped ? harmonizeTapped->power : 0) : NULL;
+        AutoMana::prepare(player, toTap ? toTap : alternateCost, card, card->has(Constants::ANYTYPEOFMANA));
+        SAFE_DELETE(toTap);
+    }
+    ManaCost * previousManaPool = NEW ManaCost(playerMana);
+    if(!hasOffering)
+        player->getManaPool()->setSpender(card, true);
     if (harmonize && harmonize->tc && harmonize->tc->getNbTargets())
     {
-        MTGCardInstance * tapped = dynamic_cast<MTGCardInstance*>(harmonize->tc->getTargetsFrom()[0]);
-        ManaCost * cheaper = Harmonize::reduced(alternateCost, tapped ? tapped->power : 0);
+        ManaCost * cheaper = Harmonize::reduced(alternateCost, harmonizeTapped ? harmonizeTapped->power : 0);
         playerMana->pay(cheaper);
         SAFE_DELETE(cheaper);
     }
@@ -1938,6 +1990,7 @@ int MTGSuspendRule::reactToClick(MTGCardInstance * card)
             card->paymenttype = MTGAbility::SUSPEND_COST;
     }
     //------------------------------------------------------------------------
+    AutoMana::prepare(player, card->getManaCost()->getSuspend(), card, card->has(Constants::ANYTYPEOFMANA));
     if(card->getManaCost()->getSuspend()->hasX())
     {
         ManaCost * pMana = NEW ManaCost(player->getManaPool());
@@ -2064,6 +2117,7 @@ int MTGMorphCostRule::reactToClick(MTGCardInstance * card)
         }
     }
     //------------------------------------------------------------------------
+    AutoMana::prepare(player, morph, card, card->has(Constants::ANYTYPEOFMANA));
     ManaCost * previousManaPool = NEW ManaCost(player->getManaPool());
     player->getManaPool()->setSpender(card, true);
     player->getManaPool()->pay(morph);
@@ -2352,7 +2406,6 @@ int MTGAttackCostRule::isReactingToClick(MTGCardInstance * card, ManaCost * aiCh
             scost = _("Pay " + parsedNum.getStringValue() + " to attack").c_str();
         }
 
-        ManaCost * playerMana = card->controller()->getManaPool();
         ManaCost * attackcost = NEW ManaCost(ManaCost::parseManaCost("{0}",NULL,NULL));
         attackcost->add(0,card->attackCostBackup);
         if(attackcost->extraCosts)
@@ -2360,7 +2413,7 @@ int MTGAttackCostRule::isReactingToClick(MTGCardInstance * card, ManaCost * aiCh
             {
                 attackcost->extraCosts->costs[i]->setSource(card);
             }
-        if ((aiCheck && aiCheck->canAfford(attackcost,card->has(Constants::ANYTYPEOFMANAABILITY))) || playerMana->canAfford(attackcost,card->has(Constants::ANYTYPEOFMANAABILITY)))
+        if ((aiCheck && aiCheck->canAfford(attackcost,card->has(Constants::ANYTYPEOFMANAABILITY))) || AutoMana::canPay(card->controller(), attackcost, card, card->has(Constants::ANYTYPEOFMANAABILITY)))
         {
             SAFE_DELETE(attackcost);
             return 1;
@@ -2377,6 +2430,7 @@ int MTGAttackCostRule::reactToClick(MTGCardInstance * card)
     Player * player = game->currentlyActing();
     ManaCost * attackcost = NEW ManaCost(ManaCost::parseManaCost("{0}",NULL,NULL));
     attackcost->add(0,card->attackCostBackup);
+    AutoMana::prepare(player, attackcost, card, card->has(Constants::ANYTYPEOFMANAABILITY));
     player->getManaPool()->pay(attackcost);//I think you can't pay partial cost to attack cost so you pay full (508.1i)
     card->attackCost = 0;
     card->attackPlaneswalkerCost = 0; 
@@ -2433,7 +2487,6 @@ int MTGBlockCostRule::isReactingToClick(MTGCardInstance * card, ManaCost * aiChe
             scost = _("Pay " + parsedNum.getStringValue() + " to block").c_str();
         }
 
-        ManaCost * playerMana = card->controller()->getManaPool();
         ManaCost * blockcost = NEW ManaCost(ManaCost::parseManaCost("{0}",NULL,NULL));
         blockcost->add(0,card->blockCostBackup);
         if(blockcost->extraCosts)
@@ -2441,7 +2494,7 @@ int MTGBlockCostRule::isReactingToClick(MTGCardInstance * card, ManaCost * aiChe
             {
                 blockcost->extraCosts->costs[i]->setSource(card);
             }
-        if ((aiCheck && aiCheck->canAfford(blockcost,card->has(Constants::ANYTYPEOFMANAABILITY))) || playerMana->canAfford(blockcost,card->has(Constants::ANYTYPEOFMANAABILITY)))
+        if ((aiCheck && aiCheck->canAfford(blockcost,card->has(Constants::ANYTYPEOFMANAABILITY))) || AutoMana::canPay(card->controller(), blockcost, card, card->has(Constants::ANYTYPEOFMANAABILITY)))
         {
             SAFE_DELETE(blockcost);
             return 1;
@@ -2458,6 +2511,7 @@ int MTGBlockCostRule::reactToClick(MTGCardInstance * card)
     Player * player = game->currentlyActing();
     ManaCost * blockcost = NEW ManaCost(ManaCost::parseManaCost("{0}",NULL,NULL));
     blockcost->add(0,card->blockCostBackup);
+    AutoMana::prepare(player, blockcost, card, card->has(Constants::ANYTYPEOFMANAABILITY));
     player->getManaPool()->pay(blockcost);//I think you can't pay partial cost to block cost so you pay full (509.1f)
     card->blockCost = 0;
     SAFE_DELETE(blockcost);

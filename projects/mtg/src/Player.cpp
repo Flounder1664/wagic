@@ -68,6 +68,7 @@ Player::Player(GameObserver *observer, string file, string fileSmall, MTGDeck * 
     raidcount = 0;
     cycledCount = 0;
     handmodifier = 0;
+    testAutoMana = false;
     snowManaG = 0;
     caveMana = 0;
     treasureMana = 0;
