@@ -24,7 +24,7 @@ kept where the fork had rewritten a card, upstream's taken where it had not), CR
 | #1185 | [[Krosan Verge]]: close the Plains search ability | 1 of 1 | |
 | #1184 | Faster card loading at startup | 1 of 2 | `e51804187` (PSP clock to 333MHz) left out: PSP only. |
 | #1183 | Startup: avoid unneeded file opens | 1 of 1 | |
-| #1182 | Offer a rematch when a game is over | 1 of 1 | Hand-played scenario queued. |
+| #1182 | Offer a rematch when a game is over | 1 of 1 | Verified in a real duel by John 2026-12-28 (scenarios cannot show it: they skip the end-of-game menu). |
 | #1192 | PSP display (cross-platform parts only) | 3 of 8 | `e6653ad79` picture loader polls every 20 ms, `c6e3dbf14` text cards stop showing their debug id, `e389bdd55` desktop waits for the picture thread at exit. The rest is PSP-only or below. |
 
 ### Where the fork's own version was kept
