@@ -53,8 +53,15 @@ bool Subtypes::isNamed(int id, const string& name) const
     const string& type = valuesById[id - 1];
     if (type.size() != name.size())
         return false;
-    const char first = (name[0] >= 97 && name[0] <= 122) ? (char) (name[0] - 32) : name[0]; //as in find
-    return type[0] == first && !type.compare(1, string::npos, name, 1, string::npos);
+    for (size_t i = 0; i < name.size(); i++) //the same capitals as find gives: the first letter and each one after a '-' (Ant-Man)
+    {
+        char c = name[i];
+        if ((!i || name[i - 1] == '-') && c >= 97 && c <= 122)
+            c = (char) (c - 32);
+        if (type[i] != c)
+            return false;
+    }
+    return true;
 }
 
 // Adds a subtype to the list, and files it under a parent type.
