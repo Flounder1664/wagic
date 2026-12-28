@@ -2128,6 +2128,8 @@ TriggeredAbility * AbilityFactory::parseTrigger(string s, string wholeLine, int 
         TargetChooser *fromTc = parseSimpleTC(from, "from", card);
         TrTargeted * targeted = NEW TrTargeted(observer, id, card, tc, fromTc, 0, once, limitOnceATurn);
         targeted->beforeCost = beforeCost;
+        const size_t fromAt = s.find("from(");
+        targeted->castOnly = !beforeCost && fromAt != string::npos && s.find("castingzone", fromAt) != string::npos;
         return targeted;
     }
 

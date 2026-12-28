@@ -64,8 +64,11 @@ static bool hasWord(const string& text, const string& word)
 
 TargetChooser * TargetChooserFactory::createTargetChooser(string s, MTGCardInstance * card, MTGAbility * ability)
 {
-    //<totalmana:n> and <totalpower:n>: any number of cards that together have at most n
-    const size_t total = s.find("<total");
+    //<totalmana:n> and <totalpower:n>: any number of cards that together have at most n. Only those two
+    //words: the fork's <totalmv:n> (below) is a cap on an <upto:n> choice, not an <anyamount> one.
+    size_t total = s.find("<totalmana:");
+    if (total == string::npos)
+        total = s.find("<totalpower:");
     const size_t colon = s.find(":", total), close = s.find(">", total);
     if (total != string::npos && colon != string::npos && close != string::npos && colon < close)
     {

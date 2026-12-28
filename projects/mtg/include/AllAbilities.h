@@ -2116,12 +2116,23 @@ public:
     TargetChooser * fromTc;
     int type;
     bool beforeCost; //"this spell costs {2} less if it targets", ward
+    bool castOnly; //from(...castingzone): "whenever you CAST a spell that targets" - a copy is not cast
     bool limitOnceATurn;
     TrTargeted(GameObserver* observer, int id, MTGCardInstance * source, TargetChooser * tc, TargetChooser * fromTc = NULL, int type = 0, bool once = false, bool limitOnceATurn = false) :
     Trigger(observer, id, source, once, tc), fromTc(fromTc), type(type), limitOnceATurn(limitOnceATurn)
     {
         triggeredTurn = -1;
         beforeCost = false;
+        castOnly = false;
+    }
+
+    //a copy put on the stack is taken out of the stack's cards cast this turn (AACastCard's notCast)
+    static bool wasCast(MTGCardInstance * spell)
+    {
+        if (!spell || !spell->currentZone)
+            return true;
+        const vector<MTGCardInstance *> & seen = spell->currentZone->cardsSeenThisTurn;
+        return std::find(seen.begin(), seen.end(), spell) != seen.end();
     }
 
     int triggerOnEventImpl(WEvent * event)
@@ -2142,6 +2153,7 @@ public:
             return 0;
         if (!tc->canTarget(e->card)) return 0;
         if (fromTc && !fromTc->canTarget(e->source)) return 0;
+        if (castOnly && e->stage == WEventTarget::CAST && !wasCast(e->source)) return 0;
         triggeredTurn = game->turn;
         return 1;
     }

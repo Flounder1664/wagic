@@ -75236,10 +75236,9 @@ auto=@movedto(*|mystack):counter(0/0,1,MonkEffect)
 #cancel it with a matching increase once the count passes 2. Same pair as Highspire
 #Bell-Ringer and Uthros Psionicist, which copied this card's construction.
 auto=this(variable{hascntmonkeffect}=1) lord(*|mycastingzone) altercost(colorless,-1)
-#The +1 that ends the discount is a ONE-SHOT as the second spell is cast, not a lord: a lord
-#reaches cards as they enter the hand, so one drawn later got the +1 without the -1 and cost
-#{1} more (generic/monk_drawn_card_cost.txt). all() is the engine's one-shot lord.
-auto=@movedto(*|mystack) restriction{thisturn(*|mystack)~equalto~1}:name(Second spell cast - end the discount) all(*|mycastingzone) altercost(colorless,+1)
+#No cancelling increase any more: since the 2026-12 upstream merge an altercost is withdrawn when
+#its lord ends, so the discount stops after the second spell by itself
+#(generic/second_spell_discount_third.txt, generic/monk_drawn_card_cost.txt).
 auto=@each end restriction{compare(hascntmonkeffect)~morethan~0}:removeallcounters(0/0,1,MonkEffect)
 auto=this(variable{hascntlevel}=1) {W}{U}:name(Level 2) counter(0/0,1,Level) asSorcery
 auto=@counteradded(0/0.1.Level) from(this) restriction{compare(hascntlevel)~equalto~2}:may name(Return non-land permanent) target(*[-land]|battlefield) moveto(hand)
@@ -140001,10 +140000,9 @@ grade=borderline
 auto=if thisturn(*|mystack)~equalto~1 then counter(0/0,1,bellrung)
 auto=@movedto(*|mystack):counter(0/0,1,bellrung)
 auto=this(variable{hascntbellrung}=1) lord(*|mycastingzone) altercost(colorless,-1)
-#The +1 that ends the discount is a ONE-SHOT as the second spell is cast, not a lord: a lord
-#reaches cards as they enter the hand, so one drawn later got the +1 without the -1 and cost
-#{1} more (generic/monk_drawn_card_cost.txt). all() is the engine's one-shot lord.
-auto=@movedto(*|mystack) restriction{thisturn(*|mystack)~equalto~1}:name(Second spell cast - end the discount) all(*|mycastingzone) altercost(colorless,+1)
+#No cancelling increase any more: since the 2026-12 upstream merge an altercost is withdrawn when
+#its lord ends, so the discount stops after the second spell by itself
+#(generic/second_spell_discount_third.txt, generic/monk_drawn_card_cost.txt).
 auto=@each end restriction{compare(hascntbellrung)~morethan~0}:removeallcounters(0/0,1,bellrung)
 #every spell.
 text=Flying -- The second spell you cast each turn costs {1} less to cast.
@@ -140028,10 +140026,9 @@ grade=borderline
 auto=if thisturn(*|mystack)~equalto~1 then counter(0/0,1,uthrosdiscount)
 auto=@movedto(*|mystack):counter(0/0,1,uthrosdiscount)
 auto=this(variable{hascntuthrosdiscount}=1) lord(*|mycastingzone) altercost(colorless,-2)
-#The +2 that ends the discount is a ONE-SHOT as the second spell is cast, not a lord: a lord
-#reaches cards as they enter the hand, so one drawn later got the +2 without the -2 and cost
-#{2} more (generic/monk_drawn_card_cost.txt). all() is the engine's one-shot lord.
-auto=@movedto(*|mystack) restriction{thisturn(*|mystack)~equalto~1}:name(Second spell cast - end the discount) all(*|mycastingzone) altercost(colorless,+2)
+#No cancelling increase any more: since the 2026-12 upstream merge an altercost is withdrawn when
+#its lord ends, so the discount stops after the second spell by itself
+#(generic/second_spell_discount_third.txt, generic/monk_drawn_card_cost.txt).
 auto=@each end restriction{compare(hascntuthrosdiscount)~morethan~0}:removeallcounters(0/0,1,uthrosdiscount)
 #every spell.
 text=The second spell you cast each turn costs {2} less to cast.
@@ -146183,10 +146180,9 @@ abilities=first strike
 auto=if thisturn(*|mystack)~equalto~1 then counter(0/0,1,DualcastEffect)
 auto=@movedto(*|mystack):counter(0/0,1,DualcastEffect)
 auto=this(variable{hascntdualcasteffect}=1) lord(*|mycastingzone) altercost(colorless,-2)
-#The +2 that ends the discount is a ONE-SHOT as the second spell is cast, not a lord: a lord
-#reaches cards as they enter the hand, so one drawn later got the +2 without the -2 and cost
-#{2} more (generic/monk_drawn_card_cost.txt). all() is the engine's one-shot lord.
-auto=@movedto(*|mystack) restriction{thisturn(*|mystack)~equalto~1}:name(Second spell cast - end the discount) all(*|mycastingzone) altercost(colorless,+2)
+#No cancelling increase any more: since the 2026-12 upstream merge an altercost is withdrawn when
+#its lord ends, so the discount stops after the second spell by itself
+#(generic/second_spell_discount_third.txt, generic/monk_drawn_card_cost.txt).
 auto=@each end restriction{compare(hascntdualcasteffect)~morethan~0}:removeallcounters(0/0,1,DualcastEffect)
 auto=may name(Search for Alphinaud Leveilleur) target(Alphinaud Leveilleur|mylibrary) moveto(myhand) and!( shuffle )!
 text=Partner with Alphinaud Leveilleur -- First strike -- Dualcast - The second spell you cast each turn costs {2} less to cast.
@@ -146218,10 +146214,9 @@ name=Raging Battle Mouse
 auto=if thisturn(*|mystack)~equalto~1 then counter(0/0,1,MouseEffect)
 auto=@movedto(*|mystack):counter(0/0,1,MouseEffect)
 auto=this(variable{hascntmouseeffect}=1) lord(*|mycastingzone) altercost(colorless,-1)
-#The +1 that ends the discount is a ONE-SHOT as the second spell is cast, not a lord: a lord
-#reaches cards as they enter the hand, so one drawn later got the +1 without the -1 and cost
-#{1} more (generic/monk_drawn_card_cost.txt). all() is the engine's one-shot lord.
-auto=@movedto(*|mystack) restriction{thisturn(*|mystack)~equalto~1}:name(Second spell cast - end the discount) all(*|mycastingzone) altercost(colorless,+1)
+#No cancelling increase any more: since the 2026-12 upstream merge an altercost is withdrawn when
+#its lord ends, so the discount stops after the second spell by itself
+#(generic/second_spell_discount_third.txt, generic/monk_drawn_card_cost.txt).
 auto=@each end restriction{compare(hascntmouseeffect)~morethan~0}:removeallcounters(0/0,1,MouseEffect)
 auto=@each my combatbegins restriction{type(*[-land&fresh]|mybattlefield)~morethan~1}:name(Celebration) target(creature|mybattlefield) 1/1 ueot
 text=The second spell you cast each turn costs {1} less to cast. -- Celebration - At the beginning of combat on your turn, if two or more nonland permanents entered the battlefield under your control this turn, target creature you control gets +1/+1 until end of turn.
@@ -150379,8 +150374,8 @@ toughness=4
 [card]
 name=Danitha, Spear of Agony
 #VERIFIED IN GAME 2026-10-15 (John, scenario queue): Solve for Disappointment casts and gives exactly one counter.
-auto=@targeted(creature|opponentbattlefield) from(*|myhand):counter(1/1) all(this)
-auto=@targeted(opponent) from(*|myhand):counter(1/1) all(this)
+auto=@targeted(creature|opponentbattlefield) from(*|mycastingzone):counter(1/1) all(this)
+auto=@targeted(opponent) from(*|mycastingzone):counter(1/1) all(this)
 missing=a spell that targets both an opponent and a creature they control gives two counters rather than one
 abilities=first strike
 text=First strike -- Whenever you cast a spell that targets an opponent or a creature an opponent controls, put a +1/+1 counter on Danitha.
@@ -150778,7 +150773,7 @@ toughness=2
 [card]
 name=Danitha, Sword of Hope
 auto=@movedTo(equipment|mystack):all(this) counter(0/0,1,DanithaDraw)
-auto=@targeted(creature|mybattlefield) from(*|myhand):all(this) counter(0/0,1,DanithaDraw)
+auto=@targeted(creature|mybattlefield) from(*|mycastingzone):all(this) counter(0/0,1,DanithaDraw)
 auto=@counteradded(0/0,1,DanithaDraw) from(this) turnlimited:draw:1 controller
 auto=@each end:all(this) removeallcounters(0/0.1.DanithaDraw)
 abilities=first strike
