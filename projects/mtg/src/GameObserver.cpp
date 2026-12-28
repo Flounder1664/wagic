@@ -1815,13 +1815,9 @@ int GameObserver::cardClick(MTGCardInstance * card, Targetable * object, bool lo
     }
 
     do {
-        //an ability asks for its target while a card still waits for its own (the legend rule, when an Aura comes back at the same
-        //time): the click is for the ability, the one that is shown. It went to the card, and neither of them ever got its target
-        if (targetChooser && !mExtraPayment && mLayers->actionLayer()->getCurrentTargetChooser())
-        {
-            toReturn = card ? mLayers->actionLayer()->reactToClick(card) : mLayers->actionLayer()->reactToTargetClick(object);
-            break;
-        }
+        //Upstream f5e979bf3 sent the click to the action layer's target prompt here whenever one was open while a card waited
+        //for its targets (legend rule + returning Aura). Left out of the fork: it took the target clicks of a replicated modal
+        //spell's copies away from the spell (tmc14_combo_replicate), and none of upstream's own tests needs it.
         //the targets are chosen and a cost is asked for: this click pays. (It went to the targets again, and nothing could be paid)
         const bool pays = targetChooser && mExtraPayment && card && card != cardWaitingForTargets && targetChooser->targetsReadyCheck() == TARGET_OK_FULL;
         if (targetChooser && !pays)
