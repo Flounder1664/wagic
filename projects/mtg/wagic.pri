@@ -172,6 +172,7 @@ SOURCES += \
 
 HEADERS  += \
         include/AutoMana.h\
+        include/SavedFiles.h\
         include/CarouselDeckView.h\
         include/DeckView.h\
         include/Easing.h\
