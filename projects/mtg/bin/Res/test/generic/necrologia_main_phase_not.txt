@@ -1,0 +1,20 @@
+#Necrologia: "cast this spell only during your end step" - a click in the main phase casts nothing.
+[INIT]
+firstmain
+[PLAYER1]
+manapool:{3}{B}{B}
+hand:necrologia
+library:millstone,juggernaut,gold myr,silver myr
+[PLAYER2]
+[DO]
+necrologia
+choice 2
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+manapool:{3}{B}{B}
+hand:necrologia
+library:millstone,juggernaut,gold myr,silver myr
+life:20
+[PLAYER2]
+[END]
