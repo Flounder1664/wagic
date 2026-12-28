@@ -50625,7 +50625,8 @@ toughness=3
 [card]
 name=Grond, the Gatebreaker
 abilities=trample
-auto=aslongas(army|mybattlefield) becomes(Artifact Creature)
+#"As long as it's your turn and you control an Army" - upstream's two conditions (the turn was missing).
+auto=this(variable{controllerturn}>0) this(variable{type:army:mybattlefield}>0) becomes(Artifact Creature)
 auto={crew3(other creature|myBattlefield)}:name(Crew 3) becomes(Artifact Creature) ueot restriction{compare(crewtotalpower)~morethan~2}
 text=Trample -- As long as it's your turn and you control an Army, Grond, the Gatebreaker is an artifact creature. -- Crew 3 (Tap any number of creatures you control with total power 3 or more: This Vehicle becomes an artifact creature until end of turn.)
 mana={3}{B}
