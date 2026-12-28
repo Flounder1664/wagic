@@ -2,6 +2,7 @@ class WParsedInt
 {
 private:
     void init(string s, Spell * spell, MTGCardInstance * card);
+    void middleParse(string s, Spell * spell, MTGCardInstance * card, MTGCardInstance * target);
     void extendedParse(string type, Spell * spell, MTGCardInstance * card);
 
 public:

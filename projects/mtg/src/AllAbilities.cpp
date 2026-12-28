@@ -4,6 +4,13 @@
 #include "MTGRules.h"
 #include "AbilityParser.h" //AutoLineMacro, for the borrowed-abilities grant below
 
+//A counter name in lower case: strcasecmp is not in MSVC
+static string lowerCounterName(string name)
+{
+    toLower(name);
+    return name;
+}
+
 namespace
 {
     //The window of revealed cards asks this about its choices. They may have ended, and been deleted, by themselves
@@ -10437,7 +10444,7 @@ int AAbilityCost::changeFor(ActivatedAbility * ability)
         else if (kind == "loyalty")
         {
             CounterCost * counters = dynamic_cast<CounterCost *>(extra->costs[i]);
-            right = counters && counters->counter && !strcasecmp(counters->counter->name.c_str(), "loyalty");
+            right = counters && counters->counter && lowerCounterName(counters->counter->name) == "loyalty";
         }
     }
     if (!right)

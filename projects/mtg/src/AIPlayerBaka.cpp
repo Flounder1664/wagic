@@ -2583,7 +2583,7 @@ void AIPlayerBaka::keepWithinTotal(TargetChooser * tc, vector<Targetable*>& targ
         for (size_t i = 0; i < targets.size(); ++i)
         {
             MTGCardInstance * card = dynamic_cast<MTGCardInstance *>(targets[i]);
-            const int worth = !card ? 0 : 4 * card->getManaCost()->getConvertedCost() + std::max(0, card->power) + std::max(0, card->toughness);
+            const int worth = !card ? 0 : 4 * card->getManaCost()->getConvertedCost() + (std::max)(0, card->power) + (std::max)(0, card->toughness);
             if (worth > bestWorth)
             {
                 bestWorth = worth;
