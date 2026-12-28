@@ -1,4 +1,5 @@
 #Grip of Phyresis (#1085): gain control of target Equipment, create a 0/0 Germ, attach the
+#(Upstream's form since the 2026-12 merge: livingweapontoken makes the Germ and attaches the Equipment at once; the old token-then-rehook chain let the 0/0 Germ die first.)
 #stolen Equipment to it. Accorder's Shield (+0/+3) keeps the germ alive at 0/3.
 [INIT]
 firstmain
@@ -10,20 +11,13 @@ inplay:accorder's shield
 [DO]
 grip of phyresis
 accorder's shield
-goto firstmain
-goto firstmain
 choice 0
-accorder's shield
-goto firstmain
-goto firstmain
-choice 0
-phyrexian germ
-goto firstmain
 goto firstmain
 [ASSERT]
 FIRSTMAIN
 [PLAYER1]
 inplay:accorder's shield,*
+pt:Phyrexian Germ=0/3
 graveyard:grip of phyresis
 [PLAYER2]
 [END]
