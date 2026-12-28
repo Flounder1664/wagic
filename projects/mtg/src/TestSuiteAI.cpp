@@ -243,6 +243,10 @@ bool TestSuiteAI::openForcedTriggerMenu(Targetable * clicked)
 {
     if (!clicked || observer->getCurrentTargetChooser())
         return false;
+    //nor while a cost is being paid: the click is its payment (a craft's exile, beside a seeded card's open
+    //enters menu - lci_jadeheart_attendant_life)
+    if (observer->mExtraPayment)
+        return false;
     ActionLayer * al = observer->mLayers->actionLayer();
     if (!al->menuObject || !al->abilitiesMenu || al->abilitiesMenu->isMultipleChoice || !al->checkCantCancel())
         return false;
