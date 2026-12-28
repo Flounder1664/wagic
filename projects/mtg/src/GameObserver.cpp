@@ -2259,7 +2259,7 @@ Player * GameObserver::currentlyActing()
 //TODO CORRECT THIS MESS
 bool GameObserver::mayHaveNoTargets(MTGCardInstance * card)
 {
-    return card && (card->spellTargetType.find("<upto:") != string::npos //"one or two target" is <1upto:2>
+    return card && (card->spellTargetType.find("<upto:") != string::npos //"one or two target" is <oneto:2>
         || card->spellTargetType.find("<anyamount>") != string::npos);
 }
 
