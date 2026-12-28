@@ -89256,9 +89256,10 @@ type=Enchantment
 [/card]
 [card]
 name=Questing Beast
-abilities=vigilance,deathtouch,haste,noprevention
+abilities=vigilance,deathtouch,haste
 auto=cantbeblockedby(creature[power<=2])
 auto=@combatdamagefoeof(player) from(this):damage:thatmuch target(planeswalker|opponentbattlefield)
+auto=lord(creature|myBattlefield) surecombat
 text=Vigilance, deathtouch, haste -- Questing Beast can't be blocked by creatures with power 2 or less. -- Combat damage that would be dealt by creatures you control can't be prevented. -- Whenever Questing Beast deals combat damage to an opponent, it deals that much damage to target planeswalker that player controls.
 mana={2}{G}{G}
 type=Legendary Creature
