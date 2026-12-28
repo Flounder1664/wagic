@@ -108,6 +108,7 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
     }
     bool halfup = false;
     bool halfdown = false;
+    bool parity = false; //"parity" anywhere in the name: the value mod 2 (odd 1, even 0; Sab-Sunen, Kianne)
     bool thirdup = false;
     bool thirddown = false;
     bool twice = false;
@@ -117,6 +118,14 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
     bool other = false;//othertype:[subtype]
 
     if (!target) target = card;
+    //"src" in front of any variable reads it off the source card instead of its target: a pump
+    //given to other creatures would otherwise count each creature's own counters (Bess, Soul
+    //Nourisher: srchascnt11). srclastroll* keep their own meaning below.
+    if (s.size() > 3 && s.compare(0, 3, "src") == 0 && s.compare(0, 7, "srclast") != 0)
+    {
+        s = s.substr(3);
+        target = card;
+    }
     //How far power is above base power, 0 if not (Sovereign Okinec Ahau). Early return: see above.
     if (s == "powerabovebase")
     {
@@ -167,6 +176,11 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
         halfup = true;
         size_t hU = s.find("halfup");
         s.erase(hU,hU + 6);
+    }
+    if(s.find("parity") != string::npos)
+    {
+        parity = true;
+        s.erase(s.find("parity"), 6);
     }
     if(s.find("halfdown") != string::npos)
     {
@@ -1020,6 +1034,8 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
         if (thirddown)
             intValue = intValue / 3;
     }
+    if (parity)
+        intValue = (intValue < 0 ? -intValue : intValue) % 2;
     if (twice)
         intValue = intValue * 2;
     if (thrice)
@@ -1414,16 +1430,29 @@ void WParsedInt::extendedParse(string s, Spell * spell, MTGCardInstance * card)
     //pfederation     - "Federation": creature types among non-Borg creatures you control.
     //pdiffnamedcreaturetokens - the number of differently named creature tokens you control (Audience with Trostani).
     //pdiffnamedartifacttokens - the same for artifact tokens (Sandsteppe War Riders).
-    if (s == "pdiffnamedlands" || s == "pfederation" || s == "pdiffnamedcreaturetokens" || s == "pdiffnamedartifacttokens")
+    //pdiffnamedtokens - the same for tokens of any type (Neriv, Crackling Vanguard).
+    //pattackpowerof<subtype> - total power of attacking creatures of that subtype you control (Witch-king, Sky Scourge: Wraith).
+    if (s.compare(0, 14, "pattackpowerof") == 0 && s.size() > 14)
+    {
+        int st = MTGAllCards::findType(s.substr(14), false);
+        MTGGameZone * zone = card->controller()->inPlay();
+        intValue = 0;
+        for (int i = 0; i < zone->nb_cards; i++)
+            if (zone->cards[i] && zone->cards[i]->isAttacker() && zone->cards[i]->hasSubtype(st))
+                intValue += zone->cards[i]->getCurrentPower();
+        return;
+    }
+    if (s == "pdiffnamedlands" || s == "pfederation" || s == "pdiffnamedcreaturetokens" || s == "pdiffnamedartifacttokens" || s == "pdiffnamedtokens")
     {
         MTGGameZone * zone = card->controller()->inPlay();
-        if (s == "pdiffnamedlands" || s == "pdiffnamedcreaturetokens" || s == "pdiffnamedartifacttokens")
+        if (s == "pdiffnamedlands" || s == "pdiffnamedcreaturetokens" || s == "pdiffnamedartifacttokens" || s == "pdiffnamedtokens")
         {
             bool tokens = (s == "pdiffnamedcreaturetokens");
             bool artifacts = (s == "pdiffnamedartifacttokens");
+            bool anyTokens = (s == "pdiffnamedtokens");
             set<string> names;
             for (int i = 0; i < zone->nb_cards; i++)
-                if (zone->cards[i] && (artifacts ? (zone->cards[i]->isToken && zone->cards[i]->hasType(Subtypes::TYPE_ARTIFACT))
+                if (zone->cards[i] && (anyTokens ? zone->cards[i]->isToken : artifacts ? (zone->cards[i]->isToken && zone->cards[i]->hasType(Subtypes::TYPE_ARTIFACT))
                                      : tokens ? (zone->cards[i]->isToken && zone->cards[i]->isCreature())
                                               : zone->cards[i]->hasType(Subtypes::TYPE_LAND)))
                     names.insert(zone->cards[i]->getLCName());
