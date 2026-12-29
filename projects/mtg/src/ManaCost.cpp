@@ -437,7 +437,9 @@ ManaCost * ManaCost::parseManaCost(string s, ManaCost * _manaCost, MTGCardInstan
                         {
                             SAFE_DELETE(tc);
                             tc = tcf.createTargetChooser("artifact[-tapped],creature[-tapped]|mybattlefield", c);
-                            manaCost->addExtraCost(NEW Improvise(tc));
+                            Improvise * wb = NEW Improvise(tc);
+                            wb->mCostRenderString = "Waterbend: tap artifacts/creatures";
+                            manaCost->addExtraCost(wb);
                             break;
                         }
                         if (value.substr(0,7) == "gypair(")

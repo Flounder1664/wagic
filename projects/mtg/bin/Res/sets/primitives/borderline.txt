@@ -169729,6 +169729,7 @@ toughness=4
 [/card]
 [card]
 name=Water Whip
+#VERIFIED IN GAME 2026-12-29 (John, scenario queue): waterbend cost lets you tap an artifact (Ornithopter) and a creature; returns two creatures and draws two; does not trigger Kasla.
 mana={5}{U}{U}
 other={waterbend} name(Waterbend)
 auto=name(Return creatures) target(<upto:2>creature) moveto(ownerhand)
@@ -169808,6 +169809,7 @@ toughness=4
 [/card]
 [card]
 name=Kasla, the Broken Halo
+#VERIFIED IN GAME 2026-12-29 (John, scenario queue): triggers on a real convoke spell (Stoke the Flames): scry 2 window then draw.
 other={convoke} name(Convoke)
 abilities=flying,vigilance,haste
 auto=@movedTo(other *[hasconvoke]|mystack):scry:2 scrycore delayed dontshow draw:1 controller scrycoreend scryend controller
@@ -169975,7 +169977,7 @@ toughness=1
 [card]
 name=Not Dead After All
 target=creature|mybattlefield
-auto=transforms((,newability[inplaytapdeath],newability[_DIES_token(Wicked) and!( transforms((^newability[name(Attach Role) retargetfromplay target(creature|mybattlefield)])) oneshot )!])) ueot
+auto=transforms((,newability[inplaytapdeath],newability[_DIES_token(Wicked) and!( transforms((,newability[name(Attach Role) retargetfromplay target(creature|mybattlefield)])) oneshot )!])) ueot
 text=Until end of turn, target creature you control gains "When this creature dies, return it to the battlefield tapped under its owner's control, then create a Wicked Role token attached to it." (Enchanted creature gets +1/+1. When this token is put into a graveyard, each opponent loses 1 life.)
 mana={B}
 type=Instant
@@ -170075,6 +170077,7 @@ toughness=2
 [/card]
 [card]
 name=Corpseberry Cultivator
+#VERIFIED IN GAME 2026-12-29 (John, scenario queue): forage menu offers sacrificing a Food; Food sacrificed and +1/+1 counter added.
 auto=@each my combatbegins:transforms((,newability[if type(*|mygraveyard)~morethan~2 then choice name(Forage: exile three cards) ability$! name(exile three cards) moveto(myexile) notaTarget(<3>*|mygraveyard) !$ controller && counter(1/1) all(this)],newability[if type(food|mybattlefield)~morethan~0 then choice name(Forage: sacrifice a Food) sacrifice notaTarget(*[Food]|mybattlefield) && counter(1/1) all(this)],newability[choice name(Do not forage) donothing])) oneshot
 text=At the beginning of combat on your turn, you may forage. (Exile three cards from your graveyard or sacrifice a Food.) -- Whenever you forage, put a +1/+1 counter on this creature.
 mana={1}{BG}{BG}
@@ -170157,6 +170160,7 @@ toughness=2
 [/card]
 [card]
 name=Enkira, Hostile Scavenger
+#VERIFIED IN GAME 2026-12-29 (John, scenario queue): equipped Enkira attacking alone must be blocked (Grizzly Bears blocked it).
 auto=token(Walker,Creature Zombie,2/2,black)*2
 auto=_ATTACKING_if cantargetcard(*[equipped]|*) then ability$! notatarget(creature[-tapped]|myBattlefield) transforms((,newability[mustblock])) ueot!$ opponent
 auto=_ATTACKING_if type(zombie[attacking]|mybattlefield)~morethan~1 then indestructible ueot
