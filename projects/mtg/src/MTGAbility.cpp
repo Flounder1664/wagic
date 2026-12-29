@@ -64,6 +64,31 @@ static bool insideClash(const string& s, size_t pos)
     return false;
 }
 
+//True when pos lies inside a "newability[@ ... ]" (a granted trigger; brackets counted). That text is the ability a
+//transforms grants, parsed again when it is granted, so the line-wide and!( lift must leave it
+//alone: it took "token(...) and!( tap(noevent) )!" out of Clavileno's granted dies trigger and
+//handed the tap to the transforms instead, so the Demon token entered untapped (2026-12-29).
+static bool insideNewability(const string& s, size_t pos)
+{
+    size_t start = s.find("newability[");
+    while (start != string::npos && start < pos)
+    {
+        int depth = 0;
+        size_t i = start + 10;
+        for (; i < s.size(); ++i)
+        {
+            if (s[i] == '[') ++depth;
+            else if (s[i] == ']' && --depth == 0) break;
+        }
+        //only a granted TRIGGER ("newability[@..."): a one-shot granted chain such as Gifts Given's
+        //"moveto(myhand) and!( transforms((,newability[...])) )!" is built on the lift and keeps it
+        if (pos > start && pos < i && start + 11 < s.size() && s[start + 11] == '@')
+            return true;
+        start = s.find("newability[", i);
+    }
+    return false;
+}
+
 //First occurrence of key at or after from that is not inside a flip/roll branch.
 static size_t findOutsideFlipBranch(const string& s, const string& key, size_t from = 0)
 {
@@ -2934,6 +2959,8 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
     }
 
     found = findOutsideFlipBranch(s, "and!(");
+    while (found != string::npos && insideNewability(s, found))
+        found = findOutsideFlipBranch(s, "and!(", found + 1);
     if (found != string::npos && found + 6 != ')' && storedAndAbility.empty())
     {
         vector<string> splitAnd = parseBetween(s.substr(found), "and!(", ")!",false);
@@ -4880,6 +4907,7 @@ MTGAbility * AbilityFactory::parseMagicLine(string s, int id, Spell * spell, MTG
         bool withenchant = s.find("withenchant") != string::npos;
         MTGAbility * a = NEW AManifest(observer, id, card, target);
         ((AManifest*)a)->cloak = cloak;
+        ((AManifest*)a)->forSourceController = (s.find("manifestmine") != string::npos);
         a->oneShot = 1;
         if(storedAndAbility.size())
         {

@@ -8914,6 +8914,7 @@ class AManifest: public InstantAbility
 public:
     bool withenchant;
     bool cloak;
+    bool forSourceController;//"manifestmine": onto the ability controller's battlefield (Orochi Soul-Reaver manifests an opponent's card)
     MTGAbility * andAbility;
     AManifest(GameObserver* observer, int _id, MTGCardInstance * _source, MTGCardInstance * _target) :
         InstantAbility(observer, _id, _source)
@@ -8922,6 +8923,7 @@ public:
         andAbility = NULL;
         withenchant = false;
         cloak = false;
+        forSourceController = false;
     }
 
     int resolve()
@@ -8933,7 +8935,8 @@ public:
             string mt = card->magicTexts["facedown"];
             card->morphed = true;
             card->isMorphed = true;
-            MTGCardInstance * copy = card->controller()->game->putInZone(card, card->currentZone, card->controller()->game->battlefield);
+            Player * dest = (forSourceController && source) ? source->controller() : card->controller();
+            MTGCardInstance * copy = card->controller()->game->putInZone(card, card->currentZone, dest->game->battlefield);
             copy->getManaCost()->resetCosts();
             copy->setColor(0,1);
             copy->types.clear();
