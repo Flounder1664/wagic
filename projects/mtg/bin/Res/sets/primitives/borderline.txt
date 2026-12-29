@@ -170181,7 +170181,7 @@ subtype=Equipment
 [/card]
 [card]
 name=Clavileño, First of the Blessed
-auto=@combat(attacking) source(creature|mybattlefield) oneormore:name(Make a Demon) target(creature[vampire;attacking;-demon]|mybattlefield) transforms((Demon,newability[_DIES_token(Vampire Demon^Creature Vampire Demon^4/3^white black^flying) and!( tap(noevent) )! && draw:1 controller])) forever
+auto=@combat(attacking) source(creature|mybattlefield) oneormore:name(Make a Demon) target(creature[vampire;attacking;-demon]|mybattlefield) transforms((Demon,newability[_DIES_token(-642441) and!( tap(noevent) )! && draw:1 controller])) forever
 text=Whenever you attack, target attacking Vampire that isn't a Demon becomes a Demon in addition to its other types. It gains "When this creature dies, draw a card and create a tapped 4/3 white and black Vampire Demon creature token with flying."
 mana={1}{W}{B}
 type=Legendary Creature
@@ -170249,4 +170249,14 @@ type=Creature
 subtype=Plant
 power=2
 toughness=4
+[/card]
+[card]
+name=Vampire Demon
+#LCC 4/3 white and black flying Vampire Demon token (TLCI #15), made when a creature Clavileno, First of the Blessed turned into a Demon dies. Registered at -642441 (the creator id mirrored, LCC has no token block); art 642441t.jpg in LCC.zip.
+abilities=flying
+color=white,black
+type=Creature
+subtype=Vampire Demon
+power=4
+toughness=3
 [/card]
