@@ -1,0 +1,26 @@
+#A 4-mana noncreature spell (Concentrate): tap and stun their creature.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:702083
+hand:Concentrate
+manapool:{2}{U}{U}
+library:Island,Island,Island,Island
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Concentrate
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:702083
+pt:702083=2/1
+hand:*,*,*
+library:Island
+graveyard:Concentrate
+[PLAYER2]
+inplay:Grizzly Bears
+tappedinplay:1
+counter:Grizzly Bears=stun:1
+[END]

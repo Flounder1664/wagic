@@ -1,0 +1,19 @@
+#Attacks with two Zombies: indestructible.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:497508,Walking Corpse,Walking Corpse
+[PLAYER2]
+[DO]
+goto attackers
+497508
+Walking Corpse
+Walking Corpse
+next
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:497508,Walking Corpse,Walking Corpse,*,*
+abilities:497508=indestructible
+[PLAYER2]
+[END]

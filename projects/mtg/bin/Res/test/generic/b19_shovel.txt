@@ -1,0 +1,26 @@
+#Equipped attacker: +2/+0 menace; they sacrifice a creature and I get a Walker.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:497516,Grizzly Bears
+manapool:{4}
+[PLAYER2]
+inplay:Llanowar Elves
+[DO]
+497516
+Grizzly Bears
+goto attackers
+Grizzly Bears
+next
+Llanowar Elves
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:497516,Grizzly Bears,*
+pt:Grizzly Bears=4/2
+[PLAYER2]
+graveyard:Llanowar Elves
+life:16
+[END]

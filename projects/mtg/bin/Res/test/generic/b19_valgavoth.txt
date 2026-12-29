@@ -1,0 +1,24 @@
+#X=1: manifest dread once (manifest Island, Swamp to graveyard), one counter: 3/3.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:673609
+manapool:{1}{1}{G}
+library:Swamp,Swamp,Island
+[PLAYER2]
+[DO]
+673609
+choice 2
+choice 0
+Island
+revealdone
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Island
+pt:Island=3/3
+graveyard:673609,*
+library:Swamp
+[PLAYER2]
+[END]

@@ -1,0 +1,24 @@
+#Attacks, exiles their Bears: back to them at end step, no counter.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:662192
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+goto attackers
+662192
+next
+choice 1
+Grizzly Bears
+goto end
+next
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:662192
+pt:662192=2/2
+[PLAYER2]
+inplay:Grizzly Bears
+life:18
+[END]

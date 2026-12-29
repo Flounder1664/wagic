@@ -1,0 +1,22 @@
+#A 3-mana spell does nothing.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:702083
+hand:Divination
+manapool:{2}{U}
+library:Island,Island,Island,Island
+[PLAYER2]
+inplay:Grizzly Bears
+[DO]
+Divination
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:702083
+hand:*,*
+library:Island,Island
+graveyard:Divination
+[PLAYER2]
+inplay:Grizzly Bears
+[END]

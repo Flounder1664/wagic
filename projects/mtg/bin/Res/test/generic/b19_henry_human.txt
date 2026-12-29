@@ -1,0 +1,24 @@
+#Henry enters (decline his exploit), then a Human enters and exploits Elves: draw, no Treasure.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:642684,Elite Vanguard
+inplay:Llanowar Elves
+manapool:{B}{G}{U}{W}
+library:Island,Island,Island,Island
+[PLAYER2]
+[DO]
+642684
+choice 1
+Elite Vanguard
+choice 0
+Llanowar Elves
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:642684,Elite Vanguard
+graveyard:Llanowar Elves
+hand:*
+library:Island,Island,Island
+[PLAYER2]
+[END]

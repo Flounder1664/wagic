@@ -1,0 +1,21 @@
+#Combat damage: a Treasure and I manifest their top card (Shock).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:658342
+[PLAYER2]
+library:Swamp,Shock
+[DO]
+goto attackers
+658342
+next
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:658342,Treasure,*
+[PLAYER2]
+life:15
+library:Swamp
+[END]

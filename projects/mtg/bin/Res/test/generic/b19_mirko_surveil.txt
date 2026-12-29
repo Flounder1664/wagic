@@ -1,0 +1,25 @@
+#Surveil (Il Mheg Pixie attacks): a counter on Mirko.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:649908,Il Mheg Pixie
+library:Grizzly Bears,Hill Giant
+[PLAYER2]
+[DO]
+goto attackers
+Il Mheg Pixie
+next
+choice 0
+Hill Giant
+next
+next
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:649908,Il Mheg Pixie
+pt:649908=2/4
+graveyard:Hill Giant
+library:Grizzly Bears
+[PLAYER2]
+life:18
+[END]

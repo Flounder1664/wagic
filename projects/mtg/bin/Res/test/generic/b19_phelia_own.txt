@@ -1,0 +1,22 @@
+#Attacks, exiles my Bears: Bears back at end step, Phelia gets a counter then.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:662192,Grizzly Bears
+[PLAYER2]
+[DO]
+goto attackers
+662192
+next
+choice 0
+Grizzly Bears
+goto end
+next
+[ASSERT]
+CLEANUP
+[PLAYER1]
+inplay:662192,Grizzly Bears
+pt:662192=3/3
+[PLAYER2]
+life:18
+[END]

@@ -1,0 +1,27 @@
+#My next upkeep: remove a counter, draw a card (asserted in the upkeep, before the draw step).
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:629557
+manapool:{2}{U}
+library:Island,Island,Island,Island
+[PLAYER2]
+library:Swamp,Swamp,Swamp
+[DO]
+629557
+choice 2
+eot
+eot
+goto firstmain
+choice 0
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:629557
+pt:629557=1/2
+hand:*
+library:Island,Island,Island
+[PLAYER2]
+hand:*
+library:Swamp,Swamp
+[END]

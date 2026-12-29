@@ -170109,3 +170109,144 @@ text=Choose three. You may choose the same mode more than once. -- * Until end o
 mana={1}{W}{U}{B}
 type=Instant
 [/card]
+[card]
+name=Ingenious Prodigy
+abilities=skulk
+auto=counter(1/1,X)
+auto=@each my upkeep restriction{compare(hascnt11)~morethan~0}:may name(Remove a counter to draw) counter(1/1,-1) all(this) && draw:1 controller
+text=Skulk (This creature can't be blocked by creatures with greater power.) -- This creature enters with X +1/+1 counters on it. -- At the beginning of your upkeep, if this creature has one or more +1/+1 counters on it, you may remove a +1/+1 counter from it. If you do, draw a card.
+mana={X}{U}
+type=Creature
+subtype=Human Wizard
+power=0
+toughness=1
+[/card]
+[card]
+name=Ultros, Obnoxious Octopus
+auto=@movedTo(*[-creature]|mystack) restriction{compare(lastcastmanaspent)~morethan~3}:name(Tap and stun) target(creature|opponentbattlefield) tap(noevent) and!( counter(0/0,1,stun) )!
+auto=@movedTo(*[-creature]|mystack) restriction{compare(lastcastmanaspent)~morethan~7}:counter(1/1,8) all(this)
+text=Whenever you cast a noncreature spell, if at least four mana was spent to cast it, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.) -- Whenever you cast a noncreature spell, if at least eight mana was spent to cast it, put eight +1/+1 counters on Ultros.
+mana={1}{U}
+type=Legendary Creature
+subtype=Octopus
+power=2
+toughness=1
+[/card]
+[card]
+name=Mirko, Obsessive Theorist
+abilities=flying,vigilance
+auto=@surveiled(*|mybattlefield,mystack):all(this) counter(1/1)
+auto=@each my end:transforms((,newability[name(Return a creature card) target(<upto:1>creature[power<=powerminus1minusend]|mygraveyard) moveto(mybattlefield) _FINALITY_COUNTER_])) oneshot
+text=Flying, vigilance -- Whenever you surveil, put a +1/+1 counter on Mirko. -- At the beginning of your end step, you may return target creature card with power less than Mirko's from your graveyard to the battlefield with a finality counter on it. (If it would die, exile it instead.)
+mana={1}{U}{B}
+type=Legendary Creature
+subtype=Vampire Detective
+power=1
+toughness=3
+[/card]
+[card]
+name=Phelia, Exuberant Shepherd
+abilities=flash
+auto=_ATTACKING_transforms((,newability[choice name(Exile your nonland permanent) (blink)ueot target(other *[-land]|mybattlefield) && all(this) phaseaction[end once] counter(1/1)],newability[choice name(Exile an opponent nonland permanent) (blink)ueot target(*[-land]|opponentbattlefield)],newability[choice name(Exile nothing) donothing])) oneshot
+text=Flash -- Whenever Phelia attacks, exile up to one other target nonland permanent. At the beginning of the next end step, return that card to the battlefield under its owner's control. If it entered under your control, put a +1/+1 counter on Phelia.
+mana={1}{W}
+type=Legendary Creature
+subtype=Dog
+power=2
+toughness=2
+[/card]
+[card]
+name=Enkira, Hostile Scavenger
+auto=token(Walker,Creature Zombie,2/2,black)*2
+auto=_ATTACKING_if cantargetcard(*[equipped]|*) then ability$! notatarget(creature[-tapped]|myBattlefield) transforms((,newability[mustblock])) ueot!$ opponent
+auto=_ATTACKING_if type(zombie[attacking]|mybattlefield)~morethan~1 then indestructible ueot
+text=When Enkira, Hostile Scavenger enters, create two Walker tokens. (They're 2/2 black Zombie creatures.) -- As long as Enkira is equipped, it must be blocked if able. -- Whenever Enkira and at least two Zombies attack, Enkira gains indestructible until end of turn.
+mana={3}{B}{G}
+type=Legendary Creature
+subtype=Human Warrior
+power=3
+toughness=3
+[/card]
+[card]
+name=Gisa's Favorite Shovel
+auto=teach(creature) 2/0
+auto=teach(creature) menace
+auto=@combat(attacking) source(mytgt):ability$!name(Sacrifice a creature) notaTarget(creature|mybattlefield) sacrifice!$ opponent
+auto=@combat(attacking) source(mytgt):if type(creature|opponentbattlefield)~morethan~0 then token(Walker,Creature Zombie,2/2,black)
+auto={4}:equip
+text=Equipped creature gets +2/+0 and has menace. -- Whenever equipped creature attacks, defending player sacrifices a creature of their choice. If they do, you create a Walker token. -- Equip {4}
+mana={1}{B}
+type=Legendary Artifact
+subtype=Equipment
+[/card]
+[card]
+name=Clavileño, First of the Blessed
+auto=@combat(attacking) source(creature|mybattlefield) oneormore:name(Make a Demon) target(creature[vampire;attacking;-demon]|mybattlefield) transforms((Demon,newability[_DIES_token(Vampire Demon^Creature Vampire Demon^4/3^white black^flying) and!( tap(noevent) )! && draw:1 controller])) forever
+text=Whenever you attack, target attacking Vampire that isn't a Demon becomes a Demon in addition to its other types. It gains "When this creature dies, draw a card and create a tapped 4/3 white and black Vampire Demon creature token with flying."
+mana={1}{W}{B}
+type=Legendary Creature
+subtype=Vampire Cleric
+power=2
+toughness=2
+[/card]
+[card]
+name=Henry Wu, InGen Geneticist
+auto=may name(Exploit) exploits notaTarget(creature|mybattlefield)
+auto=@movedTo(other creature[human]|mybattlefield):all(trigger[to]) transforms((,newability[may name(Exploit) exploits notaTarget(creature|mybattlefield)])) oneshot
+auto=@exploited(creature[-human]|mybattlefield):draw:1 controller
+auto=@exploited(creature[-human;power>=3]|mybattlefield):token(Treasure) controller
+text=Henry Wu and other Human creatures you control have exploit. (When a creature with exploit enters, you may sacrifice a creature.) -- Whenever a creature you control exploits a non-Human creature, draw a card. If the exploited creature had power 3 or greater, create a Treasure token.
+mana={B}{G}{U}
+type=Legendary Creature
+subtype=Human Scientist
+power=1
+toughness=4
+[/card]
+[card]
+name=Rally the Galadhrim
+target=creature|mybattlefield
+auto=clone
+auto=alternative clone target(creature|mybattlefield)
+other={2}{G}{U}{T(creature[green;blue]|mybattlefield)}{T(creature[green;blue]|mybattlefield)} name(Cast with Conspire)
+text=Create a token that's a copy of target creature you control. -- Conspire (As you cast this spell, you may tap two untapped creatures you control that share a color with it. When you do, copy it and you may choose a new target for the copy.)
+mana={2}{G}{U}
+type=Sorcery
+[/card]
+[card]
+name=Devastating Onslaught
+target=artifact,creature|mybattlefield
+auto=thisforeach(variable{XX}) clone with(haste) and!( transforms((,newability[phaseaction[end once] sacrifice all(this)])) forever )!
+text=Create X tokens that are copies of target artifact or creature you control. Those tokens gain haste until end of turn. Sacrifice them at the beginning of the next end step.
+mana={X}{X}{R}
+type=Sorcery
+[/card]
+[card]
+name=Orochi Soul-Reaver
+autohand={3}{B}{N}:ninjutsu
+auto=@combatdamaged(opponent) from(creature|mybattlefield) oneormore:token(Treasure) controller && manifestmine all(*[zpos=1]|opponentlibrary)
+text=Ninjutsu {3}{B} ({3}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.) -- Whenever one or more creatures you control deal combat damage to a player, create a Treasure token and manifest the top card of that player's library. (Put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)
+mana={5}{B}
+type=Creature
+subtype=Snake Ninja Rogue
+power=5
+toughness=4
+[/card]
+[card]
+name=Valgavoth's Onslaught
+auto=thisforeach(variable{XX}) name(Manifest dread) reveal:2 optionone name(Manifest) target(*|reveal) manifest and!( counter(1/1,XX) )! optiononeend optiontwo all(*|reveal) moveto(mygraveyard) optiontwoend revealend
+text=Manifest dread X times, then put X +1/+1 counters on each of those creatures. (To manifest dread, look at the top two cards of your library, then put one onto the battlefield face down as a 2/2 creature and the other into your graveyard. Turn it face up any time for its mana cost if it's a creature card.)
+mana={X}{X}{G}
+type=Sorcery
+[/card]
+[card]
+name=Omnivorous Flytrap
+auto=if compare(mygravecardtypes)~morethan~3 then choice name(Two counters on one creature) target(creature) counter(1/1,2) && if compare(srcmygravecardtypes)~morethan~5 then transforms((,newability[thisforeach(variable{hascnt11}) counter(1/1)])) oneshot
+auto=if compare(mygravecardtypes)~morethan~3 then choice name(One counter on each of two creatures) target(<2>creature) counter(1/1) && if compare(srcmygravecardtypes)~morethan~5 then transforms((,newability[thisforeach(variable{hascnt11}) counter(1/1)])) oneshot
+auto=@combat(attacking) source(this) restriction{compare(mygravecardtypes)~morethan~3}:ability$!choice name(Two counters on one creature) target(creature) counter(1/1,2) && if compare(srcmygravecardtypes)~morethan~5 then transforms((,newability[thisforeach(variable{hascnt11}) counter(1/1)])) oneshot _ choice name(One counter on each of two creatures) target(<2>creature) counter(1/1) && if compare(srcmygravecardtypes)~morethan~5 then transforms((,newability[thisforeach(variable{hascnt11}) counter(1/1)])) oneshot!$ controller
+text=Delirium - Whenever this creature enters or attacks, if there are four or more card types among cards in your graveyard, distribute two +1/+1 counters among one or two target creatures. Then if there are six or more card types among cards in your graveyard, double the number of +1/+1 counters on those creatures.
+mana={2}{G}
+type=Creature
+subtype=Plant
+power=2
+toughness=4
+[/card]

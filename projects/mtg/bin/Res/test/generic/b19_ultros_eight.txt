@@ -1,0 +1,29 @@
+#An 8-mana noncreature spell: eight counters too.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:702083
+hand:Prosperity
+manapool:{7}{U}
+library:Island,Island,Island,Island,Island,Island,Island,Island
+[PLAYER2]
+inplay:Grizzly Bears
+library:Swamp,Swamp,Swamp,Swamp,Swamp,Swamp,Swamp,Swamp
+[DO]
+Prosperity
+choice 7
+Grizzly Bears
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:702083
+pt:702083=10/9
+hand:*,*,*,*,*,*,*
+library:Island
+graveyard:Prosperity
+[PLAYER2]
+inplay:Grizzly Bears
+tappedinplay:1
+hand:*,*,*,*,*,*,*
+library:Swamp
+[END]

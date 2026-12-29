@@ -1,0 +1,20 @@
+#During combat the exiled card is gone and Phelia has no counter yet.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:662192,Grizzly Bears
+[PLAYER2]
+[DO]
+goto attackers
+662192
+next
+choice 0
+Grizzly Bears
+[ASSERT]
+COMBATBLOCKERS
+[PLAYER1]
+inplay:662192
+pt:662192=2/2
+exile:Grizzly Bears
+[PLAYER2]
+[END]

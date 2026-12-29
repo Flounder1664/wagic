@@ -1,0 +1,23 @@
+#Conspire (tap two green creatures): two copies.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+hand:636343
+inplay:Hill Giant,Llanowar Elves,Elvish Mystic
+manapool:{2}{G}{U}
+[PLAYER2]
+[DO]
+636343
+choice 1
+Llanowar Elves
+Elvish Mystic
+Hill Giant
+Hill Giant
+[ASSERT]
+FIRSTMAIN
+[PLAYER1]
+inplay:Hill Giant,Hill Giant,Hill Giant,Llanowar Elves,Elvish Mystic
+tappedinplay:2
+graveyard:636343
+[PLAYER2]
+[END]

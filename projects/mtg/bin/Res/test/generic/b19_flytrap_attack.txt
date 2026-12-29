@@ -1,0 +1,23 @@
+#Attacks with delirium: one counter each on itself and Hill Giant.
+[INIT]
+FIRSTMAIN
+[PLAYER1]
+inplay:673597,Hill Giant
+graveyard:Grizzly Bears,Swamp,Shock,Divination
+[PLAYER2]
+[DO]
+goto attackers
+673597
+next
+choice 1
+673597
+Hill Giant
+[ASSERT]
+COMBATEND
+[PLAYER1]
+inplay:673597,Hill Giant
+pt:Hill Giant=4/4
+pt:673597=3/5
+graveyard:Grizzly Bears,Swamp,Shock,Divination
+[PLAYER2]
+[END]
