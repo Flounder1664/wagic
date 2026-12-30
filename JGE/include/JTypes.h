@@ -124,6 +124,12 @@ typedef uint32_t u32;
 #define PIXEL_TYPE DWORD
 #define ARGB(a, r, g, b)		((PIXEL_TYPE)((a) << 24) | ((r) << 16) | ((g) << 8) | (b))
 #define RGBA(r, g, b, a)		((PIXEL_TYPE)((a) << 24) | ((b) << 16) | ((g) << 8) | (r))
+//ARGB has red and blue swapped on PSP, this one always gives the color that is asked for (upstream #1192)
+#if defined (PSP)
+#define SCREEN_COLOR(a, r, g, b)	RGBA(r, g, b, a)
+#else
+#define SCREEN_COLOR(a, r, g, b)	ARGB(a, r, g, b)
+#endif
 #ifndef PSP
 #define TEXTURE_FORMAT			0
 #endif  //PSP
@@ -316,7 +322,11 @@ enum
 	TEX_TYPE_USE_VRAM,
 	TEX_TYPE_MIPMAP,
 	TEX_TYPE_NORMAL,
-	TEX_TYPE_SKYBOX
+	TEX_TYPE_SKYBOX,
+	TEX_TYPE_MASK = 0xff,
+	//Added to one of the types above: the picture is a playing card scanned with its round corners
+	//painted in. Make what is outside of the corners transparent (pictures without transparency only).
+	TEX_FLAG_ROUND_CORNERS = 0x100
 };
 
 

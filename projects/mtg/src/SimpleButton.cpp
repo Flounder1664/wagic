@@ -13,6 +13,14 @@
 #include "WFont.h"
 #include "WResourceManager.h"
 
+//Short texts in the small font are enlarged
+//(the fork) compact: the menu has a long label too, so none of its short ones is enlarged
+static float getTextScale(const string& text, int fontId, bool focused, bool compact = false)
+{
+    float scale = (fontId == Fonts::MAIN_FONT && text.size() < 20 && !compact) ? 1.35f : SCALE_NORMAL;
+    return focused ? scale * 1.1f : scale;
+}
+
 SimpleButton::SimpleButton(int id): JGuiObject(id)
 {
     mIsValidSelection = false;
@@ -31,17 +39,9 @@ JGuiObject(id), mX(x), mY(y), parent(_parent), mFontId(fontId)
     mHasFocus = hasFocus;
     mCompact = false;
     
-    mScale = (isLarge()) ? SCALE_LARGE_NORMAL : SCALE_NORMAL;
+    mScale = getTextScale(mText, mFontId, false, mCompact);
+    mTargetScale = getTextScale(mText, mFontId, mHasFocus, mCompact);
 
-    if (mHasFocus) {
-        mTargetScale = (isLarge()) ? SCALE_SELECTED_LARGE : SCALE_SELECTED;
-    }
-    else
-    {
-         mTargetScale = (isLarge()) ? SCALE_LARGE_NORMAL : SCALE_NORMAL;
-    }
-
-    
     mXOffset = mX;
     
     if (hasFocus)
@@ -167,28 +167,14 @@ void SimpleButton::setCompact(bool compact)
     if (mCompact == compact)
         return;
     mCompact = compact;
-    mScale = isLarge() ? SCALE_LARGE_NORMAL : SCALE_NORMAL;
+    mScale = getTextScale(mText, mFontId, false, mCompact);
     setFocus(mHasFocus);
 }
 
 void SimpleButton::setFocus(bool value)
 {
     mHasFocus = value;
-
-    if (mHasFocus) {
-        if(isLarge())
-            mTargetScale = (SCALE_SELECTED_LARGE);
-        else
-            mTargetScale = (SCALE_SELECTED);
-    }
-    else
-    {
-        if(isLarge())
-            mTargetScale = (SCALE_LARGE_NORMAL);
-        else
-            mTargetScale = (SCALE_NORMAL);
-    }
-
+    mTargetScale = getTextScale(mText, mFontId, mHasFocus, mCompact);
 }
 
 bool SimpleButton::hasFocus() const
@@ -221,9 +207,7 @@ float SimpleButton::GetEnlargedWidth()
 {
     WFont * mFont = WResourceManager::Instance()->GetWFont(mFontId);
     float backup = mFont->GetScale();
-    mFont->SetScale(SCALE_SELECTED);
-    if(isLarge())
-        mFont->SetScale(SCALE_SELECTED_LARGE);
+    mFont->SetScale(getTextScale(mText, mFontId, true, mCompact));
     float result = mFont->GetStringWidth(mText.c_str());
     mFont->SetScale(backup);
     return result;

@@ -73,8 +73,11 @@ void GameObserver::cleanup()
     AffinityNeedsUpdate = false;
 }
 
+int GameObserver::sAlive = 0;
+
 GameObserver::~GameObserver()
 {
+    --sAlive;
     LOG("==Destroying GameObserver==");
 
     for (size_t i = 0; i < players.size(); ++i)
@@ -104,6 +107,7 @@ GameObserver::GameObserver(WResourceManager *output, JGE* input)
     : mSeed((unsigned int)time(0)), randomGenerator(mSeed, true), mResourceManager(output), mJGE(input)
 
 {
+    ++sAlive;
     ExtraRules = new MTGCardInstance[2]();
     openingActive = false;
     hadOpening = false;

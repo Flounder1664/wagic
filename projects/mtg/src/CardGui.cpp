@@ -1589,6 +1589,16 @@ void CardGui::RenderBig(MTGCard* card, const Pos& pos, bool thumb, bool noborder
         MTGCard * fcard = MTGCollection()->getCardByName(kcard->name);
         quad = WResourceManager::Instance()->RetrieveCard(fcard);
     }
+#if defined (PSP)
+    //While the picture is loaded there is the back of a card. The small picture is better, if it is in memory
+    const JQuadPtr back = WResourceManager::Instance()->GetQuad(kGenericCardID);
+    if (!thumb && quad.get() && back.get() && quad->mTex == back->mTex && (!kcard || kcard->name == kcard->model->data->name))
+    {
+        JQuadPtr small = WResourceManager::Instance()->RetrieveCard(card, RETRIEVE_EXISTING, TEXTURE_SUB_THUMB);
+        if (small.get())
+            quad = small;
+    }
+#endif
     if (kcard && kcard->hasCopiedToken && !quad.get())
     {
         MTGCard * tcard = MTGCollection()->getCardById(abs(kcard->copiedID));

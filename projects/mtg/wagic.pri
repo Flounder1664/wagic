@@ -118,6 +118,7 @@ SOURCES += \
         src/ManaCost.cpp\
         src/ManaCostHybrid.cpp\
         src/MenuItem.cpp\
+        src/MenuSound.cpp\
         src/ModRules.cpp\
         src/MTGAbility.cpp\
         src/MTGCard.cpp\
@@ -171,6 +172,7 @@ SOURCES += \
         src/TestSuiteAI.cpp
 
 HEADERS  += \
+        include/PanelLook.h\
         include/AutoMana.h\
         include/SavedFiles.h\
         include/CarouselDeckView.h\
@@ -202,6 +204,7 @@ HEADERS  += \
         include/ActionElement.h\
         include/GameObserver.h\
         include/MenuItem.h\
+        include/MenuSound.h\
         include/StoryFlow.h\
         include/ActionLayer.h\
         include/GameOptions.h\
