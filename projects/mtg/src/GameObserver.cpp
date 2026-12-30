@@ -2540,7 +2540,7 @@ bool GameObserver::processAction(const string& s)
         // Calling nextGamePhase() directly replicates the sender's outcome unconditionally.
         nextGamePhase();
     } else if (s.find("combatok") != string::npos) {
-        mLayers->combatLayer()->clickOK();
+        mLayers->combatLayer()->replay(s.substr(s.find("combatok") + 8));
     } else if (s == "p1" || s == "p2") {
         cardClick(NULL, p);
     } else if (s.find("choice") != string::npos) {

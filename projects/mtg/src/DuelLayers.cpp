@@ -8,6 +8,7 @@
 #include "GuiPhaseBar.h"
 #include "GuiAvatars.h"
 #include "GuiHand.h"
+#include "GuiImpact.h"
 #include "GuiPlay.h"
 #include "GuiMana.h"
 #include "GuiStatic.h"
@@ -262,6 +263,7 @@ DuelLayers::DuelLayers(GameObserver* go, int playerViewIndex) :
     Add(stack = NEW ActionStack(go));
     Add(combat = NEW GuiCombat(go));
     Add(action);
+    Add(NEW GuiImpact(this)); //drawn over the cards and the portraits, but under the menus
     Add(mCardSelector);
     Add(hand = NEW GuiHandSelf(go, getRenderedPlayer()->game->hand));
     Add(avatars = NEW GuiAvatars(this));
