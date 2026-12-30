@@ -66,6 +66,7 @@ class Damage: public Interruptible
   Damage(GameObserver* observer, MTGCardInstance* source, Damageable * target, int damage, DamageType typeOfDamage = DAMAGE_OTHER);
   int resolve();
   int amplified(); //damage after "that much plus X" and "double that" effects
+  MTGCardInstance * card() const;
   virtual ostream& toString(ostream& out) const;
   bool canBePrevented();
  protected:

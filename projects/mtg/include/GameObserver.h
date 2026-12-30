@@ -61,6 +61,9 @@ class GameObserver{
   friend ostream& operator<<(ostream&, const GameObserver&);
   bool mLoading;
   void nextGamePhase();
+ public:
+  static int sAlive; //how many duels exist now
+ protected:
   void shuffleLibrary(Player* p);
   Player* createPlayer(const string& playerMode
                   #ifdef TESTSUITE
@@ -74,7 +77,6 @@ class GameObserver{
   int dealing; //counts the times damage is dealt together (combat), negative in between
   int turn;
   int resolveCount; //bumped once per Update (frame) - lets "@discarded ... oneormore" group the cards one effect discards
-  static int sAlive; //how many duels exist now
   int shieldsDown; //the turn in which damage can't be prevented (Skullcrack), -1: none
   int forceShuffleLibraries();
   int targetListIsSet(MTGCardInstance * card);
@@ -123,6 +125,7 @@ class GameObserver{
   const string& getNextGamePhaseName();
   void nextCombatStep();
   void userRequestNextGamePhase(bool allowInterrupt = true, bool log = true);
+  bool stopsHere();
   void cleanupPhase();
   void nextPlayer();
 
@@ -182,6 +185,10 @@ class GameObserver{
   bool undo();
   bool isLoading(){ return mLoading; };
   void Mulligan(Player* player = NULL);
+  Player * playerChoosingMulliganCards();
+  //The computer starts, and the player has not said yet whether the first hand is kept: the computer waits for that
+  bool openingHandPending;
+  bool isOpeningHandAsked();
   void serumMulligan(Player* player = NULL);
   Player* getPlayer(size_t index) { return players[index];};
   bool isStarted() { return (mLayers!=NULL);};

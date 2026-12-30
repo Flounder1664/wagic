@@ -1,5 +1,6 @@
 #include "PrecompiledHeader.h"
 
+#include "TranslateKeys.h"
 #include "DeckMenu.h"
 #include "GameStateDuel.h"
 #include "utils.h"
@@ -1167,12 +1168,16 @@ void GameStateDuel::Update(float dt)
             }
            // this is handled elsewhere.
         }
+        if (!menu && game->isOpeningHandAsked() && !game->playerChoosingMulliganCards() && mEngine->GetButtonClick(JGE_BTN_PREV))
+            game->openingHandPending = false; //L: the first hand is kept, and the opponent starts
         if (mEngine->GetButtonClick(JGE_BTN_MENU))
         {
             if (!menu)
             {
                 menu = NEW SimpleMenu(JGE::GetInstance(), WResourceManager::Instance(), DUEL_MENU_GAME_MENU, this, Fonts::MENU_FONT, SCREEN_WIDTH / 2 - 100, 25);
                 menu->Add(MENUITEM_CANCEL, "Cancel");
+                if (game->mLayers->mayPassTurn()) //upstream #1205
+                    menu->Add(MENUITEM_PASS_TURN, ButtonHints::text("Pass the whole turn  {ctrl}"));
                 if(taskList->getState() != TaskList::TASKS_ACTIVE){
                     //almosthumane - mulligan
                     //A game that began with an opening did its mulligans there (GameObserver::openingMenu)
@@ -2173,6 +2178,11 @@ void GameStateDuel::ButtonPressed(int controllerId, int controlId)
             setGamePhase(DUEL_STATE_BACK_TO_MAIN_MENU);
             break;
         case MENUITEM_CANCEL:
+            menu->Close();
+            setGamePhase(DUEL_STATE_CANCEL);
+            break;
+        case MENUITEM_PASS_TURN:
+            game->mLayers->passTurn();
             menu->Close();
             setGamePhase(DUEL_STATE_CANCEL);
             break;
