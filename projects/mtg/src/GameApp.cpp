@@ -13,6 +13,7 @@
 #include "WCachedResource.h"
 #include "ExtraCost.h"
 #include "MenuSound.h"
+#include "SimpleMenu.h"
 #include "TranslateKeys.h"
 #include "GameApp.h"
 #include "CrashLog.h"
@@ -420,6 +421,16 @@ void GameApp::Update()
     if (dt > 35.0f) // min 30 FPS ;)
         dt = 35.0f;
 
+    //(the fork) a click on a button hint drawn on the screen is that button: the new screens show what to press, and
+    //on Windows the mouse must be able to press it too
+    int clickX, clickY;
+    JButton hinted;
+    if (mEngine->GetLeftClickCoordinates(clickX, clickY) && SimpleMenu::hintAt(clickX, clickY, hinted))
+    {
+        mEngine->LeftClickedProcessed();
+        mEngine->PressKey(hinted);
+    }
+
     TransitionBase * mTrans = NULL;
     if (mCurrentState)
     {
@@ -474,6 +485,7 @@ void GameApp::Update()
 
 void GameApp::Render()
 {
+    SimpleMenu::clearHintSpots();
     if (systemError.size())
     {
         fprintf(stderr, "%s", systemError.c_str());

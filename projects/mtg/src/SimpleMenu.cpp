@@ -70,16 +70,56 @@ void SimpleMenu::RenderHighlight(float x, float y, float width, float height)
     renderer->FillRect(x, y, 2, height, SCREEN_COLOR(255, 255, 205, 96));
 }
 
+namespace
+{
+    struct HintSpot
+    {
+        float left, top, right, bottom;
+        JButton button;
+    };
+    vector<HintSpot> sHintSpots;
+
+    void addHintSpot(JButton button, float left, float right, float y)
+    {
+        HintSpot spot = { left - 2, y - 4, right + 2, y + 18, button };
+        sHintSpots.push_back(spot);
+    }
+}
+
+void SimpleMenu::clearHintSpots()
+{
+    sHintSpots.clear();
+}
+
+bool SimpleMenu::hintAt(int x, int y, JButton& button)
+{
+    for (size_t i = sHintSpots.size(); i-- > 0;) //the last drawn is on top
+    {
+        const HintSpot& s = sHintSpots[i];
+        if (x >= s.left && x <= s.right && y >= s.top && y <= s.bottom)
+        {
+            button = s.button;
+            return true;
+        }
+    }
+    return false;
+}
+
 float SimpleMenu::RenderButtonHint(JButton action, const string& text, float x, float y)
 {
     ButtonHints::draw(action,x+7,y+6,.45f);
     if (text.empty())
+    {
+        addHintSpot(action, x, x + 15, y);
         return x + 15;
+    }
     WFont * font = WResourceManager::Instance()->GetWFont(Fonts::MAIN_FONT);
     font->SetScale(SCALE_NORMAL);
     font->SetColor(SCREEN_COLOR(220, 255, 255, 255));
     font->DrawString(text.c_str(), x + 17, y);
-    return x + 17 + font->GetStringWidth(text.c_str()) + 14;
+    const float right = x + 17 + font->GetStringWidth(text.c_str());
+    addHintSpot(action, x, right, y);
+    return right + 14;
 }
 
 PIXEL_TYPE SimpleMenu::TextColor(bool selected)

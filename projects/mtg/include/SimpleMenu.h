@@ -67,6 +67,10 @@ public:
 
     //A button of the gamepad and what it does. Returns the x position after it, so that they can be chained.
     static float RenderButtonHint(JButton action, const string& text, float x, float y);
+    //(the fork) The hints drawn in the last frame can be clicked: a click on one is that button. GameApp clears them
+    //before each frame is drawn and asks before each update
+    static void clearHintSpots();
+    static bool hintAt(int x, int y, JButton& button);
 };
 
 #endif

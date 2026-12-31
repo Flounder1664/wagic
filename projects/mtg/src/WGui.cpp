@@ -1181,26 +1181,30 @@ bool WGuiTabMenu::CheckUserInput(JButton key)
     if (!mEngine->GetButtonState(held)) //Key isn't held down.
         held = JGE_BTN_NONE;
 
-    if (mEngine->GetLeftClickCoordinates(i, j))
-    {
-        if(j <= 25)
-        { // a dude clicked in the tab title bar, let's compute which tab from i
-            float offset = x;
-            WFont * mFont = WResourceManager::Instance()->GetWFont(Fonts::OPTION_FONT);
-            mFont->SetScale(0.8f);
-            for (vector<WGuiBase*>::iterator it = items.begin(); it != items.end(); it++)
-            {
-                float w = mFont->GetStringWidth(_((*it)->getDisplay()).c_str());
-
-                if(i >= offset+5 && i <= offset+w+10+2)
-                {
-                    setSelected(it);
-                    mEngine->LeftClickedProcessed();
-                    return true;
-                }
-                offset += w + 10 + 2;
-            }
-            mFont->SetScale(1);
+    if (mEngine->GetLeftClickCoordinates(i, j) && j <= 34 && nbitems)
+    { // a click in the tab title bar: the tabs as MenuSheet::tabs draws them
+        vector<string> names;
+        vector<const char *> pointers;
+        for (int k = 0; k < nbitems; ++k)
+            names.push_back(items[k]->getDisplay());
+        for (int k = 0; k < nbitems; ++k)
+            pointers.push_back(names[k].c_str());
+        const int tab = MenuSheet::tabAt(&pointers[0], nbitems, (float) i);
+        bool moved = false;
+        if (tab >= 0 && tab != currentItem)
+        {
+            setSelected(tab);
+            moved = true;
+        }
+        else if (tab == MenuSheet::kTabPrev)
+            moved = prevItem();
+        else if (tab == MenuSheet::kTabNext)
+            moved = nextItem();
+        if (tab != -1)
+        {
+            if (moved) MenuSound::play(MenuSound::TAB);
+            mEngine->LeftClickedProcessed();
+            return true;
         }
     }
 

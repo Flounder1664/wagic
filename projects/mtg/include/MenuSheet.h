@@ -69,6 +69,39 @@ namespace MenuSheet
         ButtonHints::draw(JGE_BTN_PREV, x - 6, line + 6, .45f);
     }
 
+    //Which tab tabs() drew under a click at x (the fork: a mouse on Windows). The index, kTabPrev or kTabNext for the
+    //two button pictures beside them, or -1. Same measures as tabs(): keep the two together
+    enum { kTabPrev = -2, kTabNext = -3 };
+    inline int tabAt(const char * const * names, int count, float clickX)
+    {
+        WFont * font = WResourceManager::Instance()->GetWFont(Fonts::MAIN_FONT);
+        float x = SCREEN_WIDTH_F - kLeft - 8, all = 0;
+        font->SetScale(1.1f);
+        for (int i = 0; i < count; ++i)
+            all += font->GetStringWidth(_(names[i]).c_str());
+        if (all <= 0)
+            return -1;
+        const float room = SCREEN_WIDTH_F - 175, scale = 1.1f * MIN(1.0f, (room - 9 * count) / all);
+        const float gap = MIN(18.0f, (room - all * scale / 1.1f) / count);
+        int found = -1;
+        if (clickX >= x - 12 && clickX <= x + 14)
+            found = kTabNext;
+        x -= 20;
+        for (int i = count - 1; i >= 0 && found == -1; --i)
+        {
+            font->SetScale(scale);
+            const float width = font->GetStringWidth(_(names[i]).c_str());
+            //a click in the gap counts for the nearer tab
+            if (clickX >= x - width - gap / 2 && clickX <= x + gap / 2)
+                found = i;
+            x -= width + gap;
+        }
+        if (found == -1 && clickX >= x - 20 && clickX <= x + 8)
+            found = kTabPrev;
+        font->SetScale(1.0f);
+        return found;
+    }
+
     inline void panel(float x = kLeft, float width = kListWidth)
     {
         SimpleMenu::RenderPanel(x, kTop, width, kHeight);
