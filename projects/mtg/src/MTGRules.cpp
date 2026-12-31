@@ -50,7 +50,8 @@ static bool canAffordCast(MTGCardInstance * card, ManaCost * pool, ManaCost * co
         ok = spendable->canAfford(cost, anyType);
         delete spendable;
     }
-    if (!ok && autoMana && pool == real)
+    //(AutoMana plans with untagged mana only: with tagged mana in the pool the player taps by hand)
+    if (!ok && autoMana && pool == real && !real->tags.size() && AutoMana::isEnabled(card->controller()))
         ok = AutoMana::canPay(card->controller(), cost, card, anyType, allowX);
     return ok;
 }

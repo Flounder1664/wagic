@@ -8970,7 +8970,7 @@ int ActivatedAbility::isReactingToClick(MTGCardInstance * card, ManaCost * mana)
         }
         else
             affordable = mana->canAfford(manaCost, anyType);
-        if (!affordable && (!isFromPool || !AutoMana::isEnabled(player) || AutoMana::isBusyFighting(card) || !AutoMana::canPay(player, manaCost, card, anyType)))
+        if (!affordable && (!isFromPool || player->getManaPool()->tags.size() || !AutoMana::isEnabled(player) || AutoMana::isBusyFighting(card) || !AutoMana::canPay(player, manaCost, card, anyType)))
         {
             SAFE_DELETE(lessCost);
             return 0;
