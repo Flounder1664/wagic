@@ -71,12 +71,10 @@ class BotDraftPicker: public DraftPicker
 {
 public:
     virtual MTGCard* pick(DraftSeat& seat, MTGDeck& pack);
+    // How much this seat wants this card now: what the card does (body for its cost, evasion, removal), a
+    // learned correction for upstream's draft sets, and from pick 12 on only cards of the seat's two best
+    // colours (upstream #1211, DraftBrain::pick)
     static float scoreCard(MTGCard* card, const DraftSeat& seat);
-
-private:
-    // Below this many total picks, a bot hasn't committed to colors yet and
-    // just takes the best card in the pack.
-    static const int kColorCommitThreshold = 6;
 };
 
 // Runs the pack-passing rotation for a full booster draft: numRounds packs
@@ -167,14 +165,11 @@ private:
     std::vector<bool> mPickedThisStep;
 };
 
-// Turns a seat's raw drafted pool into a playable ~40-card deck. A pool
-// always contains some off-color/forced picks (best-available-card taken
-// when nothing on-color was open, hate-picks, etc.) that shouldn't be played
-// -- this commits to the seat's top 1-2 colors (DraftSeat::getTopColors),
-// keeps only on-color/colorless cards from the pool (best-scored first, via
-// BotDraftPicker::scoreCard, capped to leave room for lands), and fills the
-// remaining slots with basics weighted by colored-mana-symbol count across
-// the kept spells -- not an even split. Basics aren't drafted (no pack has a
+// Turns a seat's raw drafted pool into a playable 40-card deck (upstream #1211, DraftBrain::build): every
+// pair of colours is tried, keeping only cards castable with it, taken best first with a mana curve and
+// about 16 creatures in mind; the best pair wins. A very cheap deck plays one land less, a very expensive
+// one one more, and the basics are shared out by the colour symbols of the spells -- not an even split.
+// Basics aren't drafted (no pack has a
 // land slot); they're pulled fresh from MTGAllCards by name, since Wagic has
 // no unlimited/free-basic-land mechanic to reuse (see the GH issue's
 // addendum).
@@ -190,6 +185,7 @@ public:
 
 #ifdef TESTSUITE
 bool runDraftEngineSmokeTest();
+bool runDraftScoringTest();
 #endif
 
 #endif

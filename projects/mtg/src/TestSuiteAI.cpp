@@ -1,6 +1,7 @@
 #include "PrecompiledHeader.h"
 
 #include "TestSuiteAI.h"
+#include "MTGDraft.h"
 #include "MTGAbility.h"
 #include "AllAbilities.h"
 #include "MTGRules.h"
@@ -1672,6 +1673,15 @@ void TestSuite::pregameTests()
     if (!draftPack.isValid())
     {
         Log("<span class=\"error\">packs/draft_booster.txt did not load through JFileSystem</span><br />");
+        nbFailed++;
+    }
+
+    //Draft bots judge cards by what they do (upstream #1211). The draft smoke test itself runs after the suite (Qtconsole.cpp)
+    nbTests++;
+    Log("<h3>pregame/DraftScoring</h3>");
+    if (!runDraftScoringTest())
+    {
+        Log("<span class=\"error\">a bot took the rare wall over Doom Blade</span><br />");
         nbFailed++;
     }
 
