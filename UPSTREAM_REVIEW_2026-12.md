@@ -160,3 +160,77 @@ and, in card data and tests, URLs, paths, executables and credentials.
   [[Cytoplast Manipulator]] showed it while the merge was in progress). Upstream's
   `setOwnSeed` gives each game its own generator; using it for every test would need the fork's
   seeded tests re-seeded.
+
+# Second batch: #1199 to #1213 (merged upstream 2026-12-30)
+
+The same contributor sent 15 pull requests as one chain: each contains all the ones before
+it. Upstream merged them in order on 2026-12-30. Each one adds a single commit.
+
+## Taken
+
+| PR | Upstream commit | What it does | Fork side |
+|---|---|---|---|
+| #1200 Automatic mana payment | `7b4b9b374` | When you play a card or activate an ability, the lands it needs are tapped for you, keeping lands that can pay for the rest of your hand. Option "Tap Lands By Hand" turns it off. 13 tests. | The fork's `canAffordCast` (tagged mana, target discounts, harmonize) falls back on `AutoMana::canPay`, but only when automatic payment is on and no tagged mana is in the pool. Lands are tapped for the reduced cost (activation reductions, harmonize). |
+| #1201 Stronger computer player | `2ff0d8aa3` | The AI works out attacks and blocks, picks the best target for removal and Auras, chooses which land to play, can hold spells for the opponent's turn and follows `plan(...)` deck hints. Five AI decks swap out cards the fork does not support either. | The fork's FORCEABILITY rule stays ahead of the new play condition, and airbent cards in exile keep their {2} cost. `(std::max)` for MSVC. |
+
+#1199 (pieces lost in upstream's merge) is already on trunk. Its cycling and X fixes and its 28
+test lines came with the first batch. Its font and language-file parts repair #1196, which the
+fork did not take.
+
+## Not taken yet: John's call
+
+#1202 to #1213 are one chain built on #1202's new look: a new font, dark panels with gold
+writing, picture buttons and round card corners. #1204 and #1205 cannot be taken without
+most of #1202. Together they are about 38,000 lines in 300 files, and most of it reshapes the
+menus and adds game modes:
+
+| PR | What it does | Notes for the fork |
+|---|---|---|
+| #1202 Clearer font and menus | New font (option: Original / Even / Clear), one look for all menus, typing to search long filter lists, pictures loaded in slices, menu sounds | Changes how every menu looks on Windows. Font under SIL OFL, sounds CC0 (Kenney). |
+| #1203 Cross chooses, Circle goes back | Swaps the PSP buttons | PSP only. No value here. |
+| #1204 Damage on one screen | Divide combat damage on one screen; damage numbers and flashes; sounds | Useful in play. Sounds CC0. |
+| #1205 Responding to spells | The respond-or-pass prompt shows the card and the stack; pass the whole turn; asked before the opponent attacks; the AI waits for your mulligan | Useful, but it touches the response prompt and the opening hand, where the fork has its own work. |
+| #1206 Deck editor | Delete decks, import and export plain lists, deck boxes | Import and export would be handy. |
+| #1207 Opening booster packs | Animated pack opening, foils | Cosmetic. |
+| #1208 Binders, foils and trophies | Collection as binders on a shelf; replaces "Exit" in the main menu and the trophy room | Changes the main menu. |
+| #1209 New main menu and Play screen | One Play screen for all duel kinds; removes the version line and the scroller | Changes the main menu. |
+| #1210 Challenges and unlocks | Three challenges replace the task board; locked opponents and sets; Urza AI; hidden jokes (`Surprises.h`) | Changes progression. |
+| #1211 Draft against the computer | Booster draft with seven AI players | A new mode. |
+| #1212 Play, trade and draft with a friend | PSP ad hoc Wi-Fi play | PSP only, and it changes `GameObserver`, `ActionStack` and `AllAbilities` for lockstep play. No value here. |
+| #1213 Tutorial and starter decks | Six teaching duels, a first-deck choice, tips | For new players. |
+
+## Security review
+
+The combined diff (`96e2ebb2c..1e2988124`) was read for process launching, network access, file
+deletion, unchecked copies and binary content:
+
+- **No process launching, no shell, no URL fetching.** The only network code is #1212's PSP ad
+  hoc transport (`AdhocTransport.cpp`, compiled only `#ifdef PSP`). It talks to nearby PSPs and
+  to no server.
+- **File deletion** is limited to the game's own files: `Draft::remove` deletes a saved draft,
+  and the deck code renumbers `deck%i.txt` files in the profile folder.
+- **Binary parsing**: `CoverArt::readCopy` checks the size, magic number, dimensions and a
+  checksum before it copies anything.
+- **`sprintf` with translated format strings** appears in #1206 to #1211 (money, page and binder
+  counts). The format strings come from the game's own language files, so this is not an
+  outside input. On Windows, a translation longer than its buffer would abort. Worth a look if
+  that chain is taken.
+- **Binaries**: 83 images and 23 sounds in #1202 to #1213, all stated as CC0 or drawn by script.
+  The font is SIL OFL with its licence included. #1208 deliberately leaves out set symbols.
+- #1200 and #1201 contain logic only: no file, network or timing code. The AI's per-decision
+  limit counts fights, not time, so its results are deterministic.
+
+No security findings in what was taken.
+
+## Verification
+
+- WSL full suite with #1200 and #1201: 2 failures out of 5354, both known before this batch:
+  `promo_gifts_given_ai_picks_two` also fails on trunk before the first batch, and
+  `lci_compass_gnome_on_top` passes alone (the shared `rand()` follow-up above). The first run
+  showed 37 more failures, all tagged-mana tests; the fix is in `411cf7dbd`.
+- The 13 automatic-mana tests pass.
+- Windows: `Wagic.exe` and `Wagic-testsuite.exe` built from `347724485` with 0 errors. The new
+  `Wagic.exe` ran 30 seconds from a side copy on G: with the live data: window up, responding,
+  no crash log.
+- Not shipped: the five AI deck edits in #1201 (`ai/baka/deck55, 138, 151, 155, 160`), because
+  `ship_card_data.py` ships only `sets/` and `rules/`; `deck161` from the first batch waits too.
