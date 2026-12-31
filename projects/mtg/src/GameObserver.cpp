@@ -641,6 +641,7 @@ void GameObserver::startGame(GameType gtype, Rules * rules)
     turn = 0;
     resolveCount = 0;
     shieldsDown = -1;
+    facts.reset(); //upstream #1210
     mRules = rules;
     if (rules) 
         rules->initPlayers(this);
@@ -844,6 +845,7 @@ void GameObserver::Update(float dt)
             mLayers->actionLayer()->Update(0);
         }
         gameStateBasedEffects();
+        facts.seeLife(this);
     }
     oldGamePhase = mCurrentGamePhase;
 }
@@ -2345,6 +2347,7 @@ int GameObserver::receiveEvent(WEvent * e)
                 sac->card->controller()->sacrificedThisTurn++;
         }
         countTurnHistory(ev);
+        facts.see(this, ev); //upstream #1210: for the challenges
         result += mLayers->receiveEvent(ev);
         for (int i = 0; i < 2; ++i)
         {

@@ -9,6 +9,8 @@
 #include "GameObserver.h"
 #include "GameStateShop.h"
 #include "AIPlayer.h"
+#include "Challenges.h"
+#include "WonDeck.h"
 
 
 map <string, Unlockable *> Unlockable::unlockables;
@@ -168,7 +170,7 @@ Credits::~Credits()
     kBgFile = ""; //Reset the chosen background.
 }
 
-void Credits::compute(GameObserver* g, GameApp * _app)
+void Credits::compute(GameObserver* g, GameApp * _app, ChallengeList * challenges)
 {
     if (!g->turn)
         return;
@@ -182,7 +184,25 @@ void Credits::compute(GameObserver* g, GameApp * _app)
     if (p1->isAI())
         return;
 
+    progress = UnlockProgress::duelEnded(g->didWin(p1) != 0, p2, _app->gameType); //upstream #1210
+
     PlayerData * playerdata = NEW PlayerData(MTGCollection());
+    if (progress.unlockedDeck)
+        progress.copiedCards = giveCopyOf(p2->deckFile, playerdata);
+    vector<Challenge> finished;
+    if (challenges && p2->isAI())
+    {
+        const int shown = challenges->shown(g);
+        if (shown >= 0)
+            challengeNote = challenges->all[shown].counts() ? challenges->all[shown].progress(g) : _("Challenge: ") + challenges->all[shown].result(g, g->didWin(p1) != 0);
+        finished = challenges->finish(g, g->didWin(p1) != 0);
+        if (finished.size())
+        {
+            challengeNote = "";
+            challenges->fill(CardFacts(playerdata->collection));
+        }
+        challenges->save();
+    }
     if (p2->isAI() && g->didWin(p1))
     {
         gameLength = time(0) - g->startedAt;
@@ -249,6 +269,9 @@ void Credits::compute(GameObserver* g, GameApp * _app)
             bonus.push_back(b);
         }
 
+        for (size_t i = 0; i < finished.size(); ++i)
+            bonus.push_back(NEW CreditBonus(finished[i].reward(), _("Challenge: ") + finished[i].text()));
+
         GameOptionAward * goa = NULL;
         // <Tasks handling>
         vector<Task*> finishedTasks;
@@ -264,6 +287,18 @@ void Credits::compute(GameObserver* g, GameApp * _app)
             playerdata->taskList->removeTask(*it);
         }
         // </Tasks handling>
+
+        //upstream #1210: the challenger was beaten. They join the opponents, with the set most of their deck is from
+        if (unlocked == -1 && progress.unlockedDeck)
+        {
+            unlocked = 1;
+            unlockedTextureName = "ai_unlocked.png";
+            unlockedString = progress.unlockedDeckName;
+            if (progress.unlockedSetName.size())
+                unlockedString += _("  and the set  ") + progress.unlockedSetName;
+            if (options[Options::SFXVOLUME].number > 0)
+                WResourceManager::Instance()->PlaySample("bonus.wav");
+        }
 
         if (unlocked == -1)
         {
@@ -310,19 +345,7 @@ void Credits::compute(GameObserver* g, GameApp * _app)
                     goa = (GameOptionAward*) &options[Options::RANDOMDECK_MODE_UNLOCKED];
                     goa->giveAward();
                 }
-                else if ((unlocked = unlockRandomSet()))
-                {
-                    unlockedTextureName = "set_unlocked.png";
-                    MTGSetInfo * si = setlist.getInfo(unlocked - 1);
-                    if (si)
-                        unlockedString = si->getName(); //Show the set's pretty name for unlocks.
-                }
-                else if ((unlocked = IsMoreAIDecksUnlocked(stats)))
-                {
-                    options[Options::AIDECKS_UNLOCKED].number += 10;
-                    options.save();
-                    unlockedTextureName = "ai_unlocked.png";
-                }
+                //new sets and opponents are no matter of luck any more: see UnlockProgress (upstream #1210)
             }
 
             if (unlocked && options[Options::SFXVOLUME].number > 0)
@@ -355,6 +378,12 @@ void Credits::compute(GameObserver* g, GameApp * _app)
     else
     {
         unlocked = 0;
+        for (size_t i = 0; i < finished.size(); ++i)
+        {
+            playerdata->credits += finished[i].reward();
+            challengeNote = _("Challenge won: ") + finished[i].text();
+        }
+        GameApp::mycredits = playerdata->credits;
         playerdata->taskList->passOneDay();
     }
 
@@ -385,7 +414,11 @@ void Credits::computeTournament(GameObserver* g, GameApp * _app,bool tournament,
     if (p1->isAI())
         return;
 
+    progress = UnlockProgress::duelEnded(mPlayerWin, p2, _app->gameType); //upstream #1210
+
     PlayerData * playerdata = NEW PlayerData(MTGCollection());
+    if (progress.unlockedDeck)
+        progress.copiedCards = giveCopyOf(p2->deckFile, playerdata);
     if (p2->isAI() && mPlayerWin)
     {
         value = 500;
@@ -429,6 +462,18 @@ void Credits::computeTournament(GameObserver* g, GameApp * _app,bool tournament,
 
         // </Tasks handling>
 
+        //upstream #1210: the challenger was beaten. They join the opponents, with the set most of their deck is from
+        if (unlocked == -1 && progress.unlockedDeck)
+        {
+            unlocked = 1;
+            unlockedTextureName = "ai_unlocked.png";
+            unlockedString = progress.unlockedDeckName;
+            if (progress.unlockedSetName.size())
+                unlockedString += _("  and the set  ") + progress.unlockedSetName;
+            if (options[Options::SFXVOLUME].number > 0)
+                WResourceManager::Instance()->PlaySample("bonus.wav");
+        }
+
         if (unlocked == -1)
         {
             DeckStats * stats = DeckStats::GetInstance();
@@ -454,31 +499,7 @@ void Credits::computeTournament(GameObserver* g, GameApp * _app,bool tournament,
                 }
             }
 
-            if (!unlocked)
-            {
-                //   EvilTwin and RandomDeck cannot be unlocked in tournamentmode
-                // for each won game, one change to unlock a set
-                for (int i=0;i<mGamesWon;i++){
-                    if (!unlocked)
-                        unlocked = unlockRandomSet();
-                }
-                if (unlocked)
-                {
-                    unlockedTextureName = "set_unlocked.png";
-                    MTGSetInfo * si = setlist.getInfo(unlocked - 1);
-                    if (si)
-                        unlockedString = si->getName(); //Show the set's pretty name for unlocks.
-                }
-            }
-            if (!unlocked)
-            {
-                if ((unlocked = IsMoreAIDecksUnlocked(stats)))
-                {
-                    options[Options::AIDECKS_UNLOCKED].number += 10;
-                    options.save();
-                    unlockedTextureName = "ai_unlocked.png";
-                }
-            }
+            //new sets and opponents are no matter of luck any more: see UnlockProgress (upstream #1210)
 
             if (unlocked && options[Options::SFXVOLUME].number > 0)
             {
@@ -636,6 +657,28 @@ void Credits::Render()
     }
     f2->DrawString(buffer, 10, y);
     y += 15;
+
+    //upstream #1210: the challenge of this duel, the deck that was won, how close the next set and challenger are
+    if (challengeNote.size())
+    {
+        f->DrawString(challengeNote.c_str(), 10, y);
+        y += 12;
+    }
+    if (progress.unlockedDeck)
+    {
+        if (progress.copiedCards)
+            sprintf(buffer, _("Their deck is now one of yours (%i cards)").c_str(), progress.copiedCards);
+        else
+            sprintf(buffer, "%s", _("Their deck could not be copied").c_str());
+        f->DrawString(buffer, 10, y);
+        y += 12;
+    }
+    if (progress.counted)
+    {
+        UnlockProgress::renderProgress(progress, SCREEN_WIDTH_F - 165, SCREEN_HEIGHT_F - 52);
+        f->SetScale(1);
+        f->SetColor(ARGB(255,255,255,255));
+    }
 
     //!!
 

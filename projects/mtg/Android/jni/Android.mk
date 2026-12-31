@@ -51,6 +51,10 @@ LOCAL_SRC_FILES := $(SDL_PATH)/src/main/android/SDL_android_main.cpp \
         $(MTG_PATH)/src/Counters.cpp \
         $(MTG_PATH)/src/CrashLog.cpp \
         $(MTG_PATH)/src/Credits.cpp \
+        $(MTG_PATH)/src/Challenges.cpp \
+        $(MTG_PATH)/src/DuelFacts.cpp \
+        $(MTG_PATH)/src/UnlockProgress.cpp \
+        $(MTG_PATH)/src/WonDeck.cpp \
         $(MTG_PATH)/src/Damage.cpp \
         $(MTG_PATH)/src/DamagerDamaged.cpp \
         $(MTG_PATH)/src/DeckDataWrapper.cpp \

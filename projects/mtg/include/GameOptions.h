@@ -66,6 +66,7 @@ public:
         NOMENUSOUNDS,
         NODUELPOINTER,
         CLASSICLOADING,
+        NOCHALLENGELINE,
         DISABLEIMPACT,
         DISABLEAUTOMANA,
         FONT,

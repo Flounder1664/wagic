@@ -7,6 +7,8 @@
 #include "SimplePopup.h"
 #include "DeckMenu.h"
 #include "Tasks.h"
+class ChallengeList;
+class SetChooser;
 #include "MTGDeck.h"
 #include "GameObserver.h"
 #ifdef AI_CHANGE_TESTING
@@ -193,6 +195,16 @@ private:
     DeckMenu * opponentMenu;
     SimpleMenu * menu;
     TaskList * taskList;
+    //upstream #1210: challenges, and the set chosen when the bar is full
+    ChallengeList * challenges;
+    bool mChallengesOn; //only in a single duel of the classic format
+    float mMissedFor;
+    SetChooser * mSetChooser;
+    void beginChallenges();
+    void leaveChallenges();
+    void renderChallenges();
+    void renderChallengeLine();
+    void afterEndScreen();
     SimplePopup * popupScreen; // used for informational screens, modal
     static int selectedPlayerDeckId;
     static int selectedAIDeckId;
@@ -285,6 +297,9 @@ public:
         MENUITEM_COMMANDER = kCommanderMenuID,
         MENUITEM_MULLIGAN = -15,
         MENUITEM_PASS_TURN = -48,
+        MENUITEM_CHALLENGER = -42,
+        MENUITEM_START_AGAIN = -43,
+        MENUITEM_CHALLENGES = -44,
         MENUITEM_UNDO = -16,
 #ifdef TESTSUITE
         MENUITEM_LOAD = -17,

@@ -76,6 +76,10 @@ SOURCES += \
         src/Counters.cpp\
         src/CrashLog.cpp\
         src/Credits.cpp\
+        src/Challenges.cpp\
+        src/DuelFacts.cpp\
+        src/UnlockProgress.cpp\
+        src/WonDeck.cpp\
         src/Damage.cpp\
         src/DamagerDamaged.cpp\
         src/DeckDataWrapper.cpp\
@@ -267,6 +271,10 @@ HEADERS  += \
         include/utils.h\
         include/CrashLog.h\
         include/Credits.h\
+        include/Challenges.h\
+        include/DuelFacts.h\
+        include/UnlockProgress.h\
+        include/WonDeck.h\
         include/GuiFrame.h\
         include/PlayGuiObjectController.h\
         include/WCachedResource.h\

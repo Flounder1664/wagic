@@ -7,9 +7,11 @@
 #include "WFont.h"
 #include <time.h>
 #include "Player.h"
+#include "UnlockProgress.h"
 
 class GameApp;
 class DeckStats;
+class ChallengeList;
 
 using namespace std;
 
@@ -64,10 +66,12 @@ public:
     int showMsg;
     int unlocked;
     string unlockedString;
+    UnlockProgress::Result progress; //new opponents and sets: what this duel changed (upstream #1210)
+    string challengeNote; //about a challenge that is not among the winnings
     vector<CreditBonus *> bonus;
     Credits();
     ~Credits();
-    void compute(GameObserver* observer, GameApp * _app);
+    void compute(GameObserver* observer, GameApp * _app, ChallengeList * challenges = NULL);
     void computeTournament(GameObserver* g, GameApp * _app,bool tournament,bool match, bool playerWin,int gamesWon,int gamesPlayed,int matchesWon,int matchesPlayed);
     void Render();
     static int unlockRandomSet(bool force = false);

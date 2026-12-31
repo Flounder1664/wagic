@@ -3,6 +3,9 @@
 #include "TranslateKeys.h"
 #include "DeckMenu.h"
 #include "GameStateDuel.h"
+#include "Challenges.h"
+#include "UnlockProgress.h"
+#include "MenuSheet.h"
 #include "utils.h"
 #include "AIPlayer.h"
 #include "AIMomirPlayer.h"
@@ -48,6 +51,8 @@ enum ENUM_DUEL_STATE
     DUEL_STATE_PLAY,
     DUEL_STATE_BACK_TO_MAIN_MENU,
     DUEL_STATE_MENU,
+    DUEL_STATE_CHALLENGES,
+    DUEL_STATE_START_AGAIN,
     DUEL_STATE_OPPONENT_WAIT, // used For Network only
     DUEL_STATE_PREPARE_CNOGMENU,
     DUEL_STATE_CHOOSE_NUMBER_OF_GAMES,
@@ -63,7 +68,7 @@ enum ENUM_DUEL_STATE
 };
 
 const char * stateStrings[] = { "unset", "start", "end", "choose_deck1", "deck1_detailed_info", "deck2_detailed_info", "choose_deck1_to_2", "choose_deck1_to_play","choose_deck2_to_1", "choose_deck2",
-                                "choose_deck2_to_2", "choose_deck2_to_play","error_no_deck", "cancel", "play", "back_to_main_menu", "menu", "oponent_wait","prepare_cnogmenu",
+                                "choose_deck2_to_2", "choose_deck2_to_play","error_no_deck", "cancel", "play", "back_to_main_menu", "menu", "challenges", "start_again", "oponent_wait","prepare_cnogmenu",
                                 "choose_number_games","cnogmenu_closes","cancel_cnogmenu","continue_tournament","show_score","menu_to_score","end_of_game","end_of_match","end_of_tournament", "error"};
 
 
@@ -151,6 +156,10 @@ GameState(parent, "duel")
     popupScreen = NULL;
     mGamePhase = DUEL_STATE_UNSET;
     taskList = NEW TaskList();
+    challenges = NULL;
+    mChallengesOn = false;
+    mMissedFor = 0;
+    mSetChooser = NULL;
     rematchDecks[0].valid = rematchDecks[1].valid = false;
     gameOverChoice = 0;
 
@@ -202,6 +211,8 @@ void GameStateDuel::Start()
 
     SAFE_DELETE(taskList);
     taskList = NEW TaskList();
+    SAFE_DELETE(challenges);
+    mChallengesOn = false;
 
 #ifdef NETWORK_SUPPORT
     if(!mParent->mpNetwork) {
@@ -529,6 +540,137 @@ void GameStateDuel::restartDuel(bool sameDecks)
     setGamePhase(DUEL_STATE_PLAY);
 }
 
+//upstream #1210. The player has seen the screen that ends a duel. What comes next: a new set to choose if the bar is full,
+//then the challenger who arrived with this win, otherwise the menu (rematch, new decks, main menu)
+void GameStateDuel::afterEndScreen()
+{
+    if (UnlockProgress::setChoiceDue())
+    {
+        mSetChooser = NEW SetChooser();
+        if (!mSetChooser->empty())
+            return;
+        SAFE_DELETE(mSetChooser);
+    }
+
+    int challenger = credits ? credits->progress.challenger : 0;
+    if (challenger && rematchDecks[0].valid && rematchDecks[1].valid && mParent->players[1] == PLAYER_TYPE_CPU
+        && mParent->rules->canChooseDeck() && (mParent->gameType == GAME_TYPE_CLASSIC || mParent->gameType == GAME_TYPE_COMMANDER))
+    {
+        //the same deck again, against the challenger. If they win, they wait in the list of opponents
+        rematchDecks[1].number = challenger;
+        rematchDecks[1].premade = false;
+        OpponentsDeckid = challenger;
+        restartDuel(true);
+        return;
+    }
+
+    gameOverChoice = 0;
+    menu = NEW SimpleMenu(JGE::GetInstance(), WResourceManager::Instance(), DUEL_MENU_GAME_OVER, this, Fonts::MENU_FONT, SCREEN_WIDTH / 2 - 100, 25);
+    if (rematchDecks[0].valid && rematchDecks[1].valid)
+        menu->Add(MENUITEM_REMATCH, "Rematch (same decks)");
+    else
+        menu->Add(MENUITEM_REMATCH, "Play again");
+    menu->Add(MENUITEM_NEW_DUEL, "Choose new decks");
+    menu->Add(MENUITEM_MAIN_MENU, "Main Menu");
+}
+
+//The challenges of this duel. They are for a single duel of the classic format, with a deck the player chose
+void GameStateDuel::beginChallenges()
+{
+    mChallengesOn = false;
+    mMissedFor = 0;
+    string format = mParent->rules->filename;
+    std::transform(format.begin(), format.end(), format.begin(), ::tolower);
+    if (mParent->gameType != GAME_TYPE_CLASSIC || !mParent->rules->canChooseDeck() || game->players.size() != 2
+        || format.find("classic.txt") == string::npos || game->players[0]->isAI() || !game->players[1]->isAI()
+        || !rematchDecks[0].valid || !rematchDecks[1].valid || tournament->isTournament() || tournament->getGamesToPlay() > 1)
+        return;
+    std::ostringstream file;
+    if (rematchDecks[0].premade)
+        file << "player/premade";
+    else
+        file << options.profileFile();
+    file << "/deck" << rematchDecks[0].number << ".txt";
+    if (!challenges)
+        challenges = NEW ChallengeList();
+    if (!challenges->complete())
+    {
+        MTGDeck collection(options.profileFile(PLAYER_COLLECTION), MTGCollection());
+        challenges->fill(CardFacts(&collection));
+        challenges->save();
+    }
+    challenges->begin(file.str(), rematchDecks[1].number == MENUITEM_EVIL_TWIN ? -1 : game->players[1]->deckId);
+    mChallengesOn = true;
+}
+
+//The duel is left before its end: what was counted so far stays counted
+void GameStateDuel::leaveChallenges()
+{
+    if (!mChallengesOn || !game || game->facts.counted)
+        return;
+    const vector<Challenge> finished = challenges->finish(game, false);
+    if (finished.size())
+    {
+        PlayerData playerdata(MTGCollection());
+        for (size_t i = 0; i < finished.size(); ++i)
+            playerdata.credits += finished[i].reward();
+        GameApp::mycredits = playerdata.credits;
+        challenges->fill(CardFacts(playerdata.collection));
+        playerdata.save();
+    }
+    challenges->save();
+}
+
+//One short line in the top right corner: how the challenge is going
+void GameStateDuel::renderChallengeLine()
+{
+    if (!mChallengesOn || !game || game->didWin() || options[Options::NOCHALLENGELINE].number)
+        return;
+    if (game->mLayers && game->mLayers->stackLayer()->askIfWishesToInterrupt && !game->mLayers->stackLayer()->askIfWishesToInterrupt->isAI())
+        return; //the question stands there
+    const int at = challenges->shown(game);
+    if (at < 0)
+        return;
+    const bool missed = challenges->all[at].state(game) == Challenge::MISSED;
+    if (!missed)
+        mMissedFor = 0;
+    string text = challenges->all[at].progress(game);
+    if (missed)
+        text += mMissedFor < 6 ? _(". Pause to start again") : "";
+    using namespace PanelLook;
+    const float x = SCREEN_WIDTH_F - 5, y = 15;
+    WFont * font = WResourceManager::Instance()->GetWFont(Fonts::MAIN_FONT);
+    font->SetScale(DEFAULT_MAIN_FONT_SCALE);
+    const float width = font->GetStringWidth(text.c_str());
+    JRenderer * r = JRenderer::GetInstance();
+    r->FillRect(x - width - 16, y - 1, width + 21, 13, SCREEN_COLOR(150, 0, 0, 0));
+    r->FillPolygon(x - width - 8, y + 5, 4, 4, 0, missed ? grey(200) : gold());
+    write(text, x, y, DEFAULT_MAIN_FONT_SCALE, missed ? grey() : gold(), JGETEXT_RIGHT);
+}
+
+//From the pause menu: all three, and how each of them stands in this duel
+void GameStateDuel::renderChallenges()
+{
+    using namespace PanelLook;
+    MenuSheet::background(110);
+    MenuSheet::title(_("Challenges"));
+    for (int i = 0; i < Challenge::LEVELS; ++i)
+    {
+        const Challenge& it = challenges->all[i];
+        const float y = MenuSheet::kTop + i * 66;
+        SimpleMenu::RenderPanel(MenuSheet::kLeft, y, SCREEN_WIDTH_F - 2 * MenuSheet::kLeft, 62);
+        if (!it.goal)
+            continue;
+        char reward[24];
+        snprintf(reward, sizeof(reward), "+$%i", it.reward());
+        write(it.levelName(), 28, y + 7, 1.05f, gold());
+        write(reward, SCREEN_WIDTH_F - 28, y + 7, 1.05f, gold(), JGETEXT_RIGHT);
+        write(it.text(), 28, y + 23, 1.1f, white(), JGETEXT_LEFT, SCREEN_WIDTH_F - 56);
+        write(challenges->plays(i) ? it.progress(game) : _("Not in this duel"), 28, y + 41, 1.05f, challenges->plays(i) ? gold() : grey(170));
+    }
+    MenuSheet::Hints().back(_("Back"));
+}
+
 void GameStateDuel::End()
 {
     DebugTrace("Ending GameStateDuel");
@@ -548,6 +690,8 @@ void GameStateDuel::End()
     SAFE_DELETE(deckmenu);
     SAFE_DELETE(popupScreen);
     SAFE_DELETE(taskList);
+    SAFE_DELETE(mSetChooser);
+    SAFE_DELETE(challenges);
 
     //reset player for next match (only if actual match is finished)
     tournament->End();
@@ -593,6 +737,10 @@ void GameStateDuel::ConstructOpponentMenu()
                 }
                 if (mParent->players[0] ==  PLAYER_TYPE_CPU)
                     opponentMenu->Add(MENUITEM_GAUNTLET,"Gauntlet",_("Prove your mettle against each and every opponent, one at a time.").c_str());
+                //upstream #1210: a challenger who was not beaten yet waits here
+                if (mParent->players[0] == PLAYER_TYPE_HUMAN && mParent->gameType != GAME_TYPE_DEMO && !tournament->isGauntlet()
+                    && UnlockProgress::challenger(mParent->gameType))
+                    opponentMenu->Add(MENUITEM_CHALLENGER, "Challenger", _("A locked opponent is waiting for you. Beat them and they join your opponents. You also get a copy of their deck.").c_str());
                 opponentMenu->Add(MENUITEM_RANDOM_AI, "Random");
                 if (mParent->players[0] ==  PLAYER_TYPE_HUMAN)
                 {
@@ -969,6 +1117,7 @@ void GameStateDuel::Update(float dt)
         if (!game->isStarted())
         {
             game->startGame(mParent->gameType, mParent->rules);
+            beginChallenges();
 
             //start of in game music code
             musictrack = "";
@@ -1015,6 +1164,7 @@ void GameStateDuel::Update(float dt)
             }
         }
         game->Update(dt);
+        mMissedFor += dt;
         //run a "post update" init call in the rules. This is for things such as Manapool, which gets emptied in the update
         // That's mostly because of a legacy bug, where we use the update sequence for some things when we should use events (such as phase changes)
         mParent->rules->postUpdateInit(game);
@@ -1100,7 +1250,7 @@ void GameStateDuel::Update(float dt)
             {
                 if (game->players[1]->playMode != Player::MODE_TEST_SUITE)
                 {
-                    credits->compute(game, mParent);
+                    credits->compute(game, mParent, mChallengesOn ? challenges : NULL);
                     if (!options[Options::DISABLEIMPACT].number)
                         WResourceManager::Instance()->PlaySample(game->didWin(game->players[0]) ? "card_rare.wav" : "defeat.wav");
                 }
@@ -1243,6 +1393,12 @@ void GameStateDuel::Update(float dt)
             } else {
                 menu->Add(MENUITEM_TASKBOARD, "Close task board");
             }
+            if (mChallengesOn) //upstream #1210
+            {
+                menu->Add(MENUITEM_CHALLENGES, "Challenges");
+                if (challenges->canRetry())
+                    menu->Add(MENUITEM_START_AGAIN, "Start again");
+            }
             setGamePhase(DUEL_STATE_MENU);
         }
         break;
@@ -1271,6 +1427,25 @@ void GameStateDuel::Update(float dt)
 #endif //NETWORK_SUPPORT
     case DUEL_STATE_MENU:
         menu->Update(dt);
+        break;
+    case DUEL_STATE_CHALLENGES: //upstream #1210
+    {
+        const JButton key = mEngine->ReadButton();
+        if (key == JGE_BTN_SEC || key == JGE_BTN_CANCEL || key == JGE_BTN_MENU)
+        {
+            mEngine->ResetInput();
+            setGamePhase(DUEL_STATE_MENU);
+        }
+        break;
+    }
+    case DUEL_STATE_START_AGAIN: //the same duel from the start, as soon as the menu is gone
+        menu->Update(dt);
+        if (menu->isClosed())
+        {
+            SAFE_DELETE(menu);
+            leaveChallenges();
+            restartDuel(true);
+        }
         break;
     case DUEL_STATE_MENU_TO_SCORE:
         menu->Update(dt);
@@ -1333,6 +1508,7 @@ void GameStateDuel::Update(float dt)
             menu->Update(dt);
             if (menu->isClosed())
             {
+                leaveChallenges();
                 PlayerData * playerdata = NEW PlayerData(MTGCollection());
                 playerdata->taskList->passOneDay();
                 playerdata->taskList->save();
@@ -1359,20 +1535,22 @@ void GameStateDuel::Update(float dt)
             break;
         }
 #endif
-        //End-of-game screen: confirm opens a menu to play again (same or new decks) or go back to the main menu
-        if (!menu)
+        //End-of-game screen: confirm offers a new set if the bar is full, then the challenger, otherwise
+        //a menu to play again (same or new decks) or go back to the main menu (upstream #1210)
+        if (mSetChooser)
+        {
+            if (mSetChooser->Update(dt))
+            {
+                SAFE_DELETE(mSetChooser);
+                mEngine->ResetInput();
+                if (credits) credits->progress.points = UnlockProgress::points();
+                afterEndScreen();
+            }
+        }
+        else if (!menu)
         {
             if (JGE_BTN_OK == mEngine->ReadButton())
-            {
-                gameOverChoice = 0;
-                menu = NEW SimpleMenu(JGE::GetInstance(), WResourceManager::Instance(), DUEL_MENU_GAME_OVER, this, Fonts::MENU_FONT, SCREEN_WIDTH / 2 - 100, 25);
-                if (rematchDecks[0].valid && rematchDecks[1].valid)
-                    menu->Add(MENUITEM_REMATCH, "Rematch (same decks)");
-                else
-                    menu->Add(MENUITEM_REMATCH, "Play again");
-                menu->Add(MENUITEM_NEW_DUEL, "Choose new decks");
-                menu->Add(MENUITEM_MAIN_MENU, "Main Menu");
-            }
+                afterEndScreen();
         }
         else
         {
@@ -1442,6 +1620,13 @@ void GameStateDuel::Render()
     //render the game until someone did win the game (otherwise it crashes sometimes under linux)
     if (game && !game->didWin())
         game->Render();
+    if (mGamePhase == DUEL_STATE_CHALLENGES && challenges) //upstream #1210
+    {
+        renderChallenges();
+        return;
+    }
+    if (mGamePhase == DUEL_STATE_PLAY)
+        renderChallengeLine();
 
 #ifdef AI_CHANGE_TESTING
     if (game && totalTestGames)
@@ -1490,6 +1675,8 @@ void GameStateDuel::Render()
             r->FillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, ARGB(200,0,0,0));
             credits->Render();
             mEnding.render();
+            if (mSetChooser)
+                mSetChooser->Render();
             if (menu)
                 menu->Render();
 #ifdef TESTSUITE
@@ -1590,6 +1777,7 @@ void GameStateDuel::Render()
 #endif //NETWORK_SUPPORT
     case DUEL_STATE_MENU:
     case DUEL_STATE_CANCEL:
+    case DUEL_STATE_START_AGAIN:
     case DUEL_STATE_MENU_TO_SCORE:
     case DUEL_STATE_BACK_TO_MAIN_MENU:
         if (game)
@@ -1758,6 +1946,19 @@ void GameStateDuel::ButtonPressed(int controllerId, int controlId)
 
         switch (controlId)
         {
+        case MENUITEM_CHALLENGER: //upstream #1210
+            {
+                int deck = UnlockProgress::challenger(mParent->gameType);
+                if (deck <= 0)
+                    break;
+                loadPlayerDeck(1, mParent->players[1], deck);
+                tournament->addDeck(1, deck, mParent->players[1]);
+                OpponentsDeckid = deck;
+                setAISpeed();
+                if (opponentMenu) opponentMenu->Close();
+                setGamePhase(DUEL_STATE_CHOOSE_DECK2_TO_PLAY);
+            }
+            break;
         case MENUITEM_RANDOM_AI:
             {
                 int deck = tournament->getRandomDeck(false, mParent->gameType);
@@ -2103,6 +2304,14 @@ void GameStateDuel::ButtonPressed(int controllerId, int controlId)
 //          menu->Close();
 //          mGamePhase = DUEL_STATE_CONTINUE;
 //          break;
+        case MENUITEM_CHALLENGES: //upstream #1210: the menu stays, the challenges are drawn over it
+            mEngine->ResetInput();
+            setGamePhase(DUEL_STATE_CHALLENGES);
+            break;
+        case MENUITEM_START_AGAIN:
+            menu->Close();
+            setGamePhase(DUEL_STATE_START_AGAIN);
+            break;
         case MENUITEM_TASKBOARD:
             if(taskList->getState() != TaskList::TASKS_ACTIVE){
                 taskList->Start();

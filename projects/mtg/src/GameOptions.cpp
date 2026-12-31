@@ -44,6 +44,7 @@ const string Options::optionNames[] = {
   "noMenuSounds",
   "noDuelPointer",
   "classicLoading",
+  "noChallengeLine",
   "disableImpact",
   "disableAutoMana",
   "font",

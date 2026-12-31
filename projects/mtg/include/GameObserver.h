@@ -10,6 +10,7 @@
 #include "PhaseRing.h"
 #include "ReplacementEffects.h"
 #include "GuiStatic.h"
+#include "DuelFacts.h"
 #include <queue>
 #include <time.h>
 #ifdef NETWORK_SUPPORT
@@ -63,6 +64,7 @@ class GameObserver{
   void nextGamePhase();
  public:
   static int sAlive; //how many duels exist now
+  DuelFacts facts; //for the challenges (upstream #1210)
  protected:
   void shuffleLibrary(Player* p);
   Player* createPlayer(const string& playerMode
