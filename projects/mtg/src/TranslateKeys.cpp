@@ -144,10 +144,10 @@ JQuadPtr ButtonHints::icon(JButton action)
     const PadButton * b = bound(action);
     if (!b) return JQuadPtr();
     const int width = b->y ? 64 : 32;
-    JQuadPtr q = WResourceManager::Instance()->RetrieveQuad("iconspsp.png",b->x*32,b->y*32,width,32,b->sprite,RETRIEVE_MANAGE);
+    JQuadPtr q = WResourceManager::Instance()->RetrieveQuad("iconspsp.png",(float)(b->x*32),(float)(b->y*32),(float)width,32,b->sprite,RETRIEVE_MANAGE);
     if (q.get())
     {
-        q->SetHotSpot(width/2,16);
+        q->SetHotSpot(width/2.0f,16);
         q->SetColor(ARGB(255,255,255,255));
     }
     return q;

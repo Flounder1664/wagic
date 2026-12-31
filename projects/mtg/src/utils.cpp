@@ -351,7 +351,7 @@ namespace
         const unsigned char c = (unsigned char) text[at];
         if (!neofont || c < 0x80) return 1;
         const size_t size = options[Options::LANG].str == "cn" ? 2 : c >= 0xF0 ? 4 : c >= 0xE0 ? 3 : 2;
-        return std::min(size, text.size() - at);
+        return (std::min)(size, text.size() - at);
     }
 
     //Full stops, commas and closing brackets of Chinese and Japanese: no line begins with one

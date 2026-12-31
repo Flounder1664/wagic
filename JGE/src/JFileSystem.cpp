@@ -86,7 +86,7 @@ bool JZipCache::start(std::istream& zip, std::streamoff begin, std::streamoff en
     //The end of a zip says where its list is. Behind that there can be a comment, of 64 KB at the most
     for (size_t look = 1024; ; look = 65536 + kEndHead)
     {
-        const size_t size = std::min((std::streamoff) look, end - begin) > 0 ? (size_t) std::min((std::streamoff) look, end - begin) : 0;
+        const size_t size = (std::min)((std::streamoff) look, end - begin) > 0 ? (size_t) (std::min)((std::streamoff) look, end - begin) : 0;
         if (size < kEndHead)
             return false;
         vector<char> tail(size);
@@ -114,7 +114,7 @@ bool JZipCache::step(std::istream& zip)
 {
     if (mReady)
         return true;
-    const size_t rest = mRest.size(), piece = std::min(mLeft, kIndexPiece);
+    const size_t rest = mRest.size(), piece = (std::min)(mLeft, kIndexPiece);
     mRest.resize(rest + piece);
     if (piece == 0 || !zip.seekg(mAt) || !zip.read(&mRest[rest], piece))
     {

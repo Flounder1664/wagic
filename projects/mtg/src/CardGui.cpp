@@ -1594,9 +1594,9 @@ void CardGui::RenderBig(MTGCard* card, const Pos& pos, bool thumb, bool noborder
     const JQuadPtr back = WResourceManager::Instance()->GetQuad(kGenericCardID);
     if (!thumb && quad.get() && back.get() && quad->mTex == back->mTex && (!kcard || kcard->name == kcard->model->data->name))
     {
-        JQuadPtr small = WResourceManager::Instance()->RetrieveCard(card, RETRIEVE_EXISTING, TEXTURE_SUB_THUMB);
-        if (small.get())
-            quad = small;
+        JQuadPtr small_ = WResourceManager::Instance()->RetrieveCard(card, RETRIEVE_EXISTING, TEXTURE_SUB_THUMB);
+        if (small_.get())
+            quad = small_;
     }
 #endif
     if (kcard && kcard->hasCopiedToken && !quad.get())

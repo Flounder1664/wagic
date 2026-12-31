@@ -34,7 +34,7 @@ namespace MenuSheet
     //The title, and the tabs between the two buttons that change them. "low": where the screen leaves less room for them
     inline void tabs(const string& text, const char * const * names, int count, int selected, bool low = false)
     {
-        const float line = low ? 6 : 11;
+        const float line = low ? 6.0f : 11.0f;
         if (!low)
             PanelLook::titleBar(text);
         else
@@ -63,7 +63,7 @@ namespace MenuSheet
             x -= width;
             PanelLook::write(name, x, line + (1.1f - scale) * 6, scale, i == selected ? PanelLook::gold() : PanelLook::grey());
             if (i == selected)
-                JRenderer::GetInstance()->FillRect(x, low ? 19 : 30, width, low ? 2 : 3, PanelLook::gold());
+                JRenderer::GetInstance()->FillRect(x, low ? 19.0f : 30.0f, width, low ? 2.0f : 3.0f, PanelLook::gold());
             x -= gap;
         }
         ButtonHints::draw(JGE_BTN_PREV, x - 6, line + 6, .45f);
@@ -86,7 +86,7 @@ namespace MenuSheet
 
     inline void row(const string& text, float y, bool selected, const string& mark = "", float x = kLeft, float width = kListWidth)
     {
-        const float markWidth = mark.empty() ? 0 : 34;
+        const float markWidth = mark.empty() ? 0.0f : 34.0f;
         //a long name is written smaller, and then cut in the middle: names of a series differ at their end
         const float room = width - 28 - markWidth;
         WFont * font = WResourceManager::Instance()->GetWFont(Fonts::MAIN_FONT);
