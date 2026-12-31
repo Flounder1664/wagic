@@ -6,6 +6,8 @@
 #include "GameApp.h"
 #include <iomanip>
 #include "Translate.h"
+#include "MenuSheet.h"
+#include "DeckMenuItem.h"
 
 DeckEditorMenu::DeckEditorMenu(int id, JGuiListener* listener, int fontId, const string& _title, DeckDataWrapper *_selectedDeck, StatsWrapper *stats) :
     DeckMenu(id, listener, fontId, _title), selectedDeck(_selectedDeck), stw(stats)
@@ -70,61 +72,38 @@ DeckEditorMenu::DeckEditorMenu(int id, JGuiListener* listener, int fontId, const
 
 void DeckEditorMenu::Render()
 {
-    JRenderer *r = JRenderer::GetInstance();
-    r->FillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, ARGB(200,0,0,0));//bg??
-
     DeckMenu::Render();
-    if (deckTitle.size() > 0)
-    {
-        float modt = (float)deckTitle.size()/2;
-        WFont *mainFont = WResourceManager::Instance()->GetWFont(Fonts::OPTION_FONT);
-        DWORD currentColor = mainFont->GetColor();
-        mainFont->SetColor(ARGB(255,255,255,255));
-#if defined PSP
-        mainFont->DrawString(deckTitle.c_str(), (SCREEN_WIDTH_F / 2)-modt+10, (statsHeight / 2)+4, JGETEXT_CENTER);
-#else
-        mainFont->DrawString(deckTitle.c_str(), (SCREEN_WIDTH_F / 2)-modt, (statsHeight / 2)+4, JGETEXT_CENTER);
-#endif 
-        mainFont->SetColor(currentColor);
-    }
-
-    if (stw && selectedDeck) drawDeckStatistics();
-
 }
 
-void DeckEditorMenu::drawDeckStatistics()
+//In the deck editor's own menu the info panel shows the deck being edited: its name, its numbers, then what the entry does
+void DeckEditorMenu::renderInfo(DeckMenuItem * item)
 {
-    ostringstream deckStatsString;
+    if (!stw || !selectedDeck)
+    {
+        DeckMenu::renderInfo(item);
+        return;
+    }
+    MenuSheet::info(deckTitle.size() ? deckTitle : item->getText(), deckStatistics(), _(item->getDescription()));
+}
 
-    deckStatsString
-        << _("------- Deck Summary -----") << endl
-        << _("Cards: ") << stw->cardCount << "      Sideboard: " << selectedDeck->parent->Sideboard.size() << endl
-        << _("Creatures: ") << setw(2) << stw->countCreatures
-        << _("  Enchantments: ") << stw->countEnchantments << endl
-        << _("Instants: ") << setw(4) << stw->countInstants
-        << _("   Sorceries:      ") << setw(2) << stw->countSorceries << endl
-        << _("Lands: ")
-        << _("A: ") << setw(2) << left  << stw->countLandsPerColor[ Constants::MTG_COLOR_ARTIFACT ] + stw->countBasicLandsPerColor[ Constants::MTG_COLOR_ARTIFACT ] << " "
-        << _("G: ") << setw(2) << left  << stw->countLandsPerColor[ Constants::MTG_COLOR_GREEN ] + stw->countLandsPerColor[ Constants::MTG_COLOR_GREEN ] << " "
-        << _("R: ") << setw(2) << left  << stw->countLandsPerColor[ Constants::MTG_COLOR_RED ] + stw->countBasicLandsPerColor[ Constants::MTG_COLOR_RED ] << " "
-        << _("U: ") << setw(2) << left  << stw->countLandsPerColor[ Constants::MTG_COLOR_BLUE ] + stw->countBasicLandsPerColor[ Constants::MTG_COLOR_BLUE ] << " "
-        << _("B: ") << setw(2) << left  << stw->countLandsPerColor[ Constants::MTG_COLOR_BLACK ] + stw->countBasicLandsPerColor[ Constants::MTG_COLOR_BLACK ] << " "
-        << _("W: ") << setw(2) << left  << stw->countLandsPerColor[ Constants::MTG_COLOR_WHITE ] + stw->countBasicLandsPerColor[ Constants::MTG_COLOR_WHITE ] << endl
-        << _("  --- Card color count ---  ") << endl
-        << _("A: ") << setw(2) << left  << selectedDeck->getCount(Constants::MTG_COLOR_ARTIFACT) << " "
-        << _("G: ") << setw(2) << left << selectedDeck->getCount(Constants::MTG_COLOR_GREEN) << " "
-        << _("U: ") << setw(2) << left << selectedDeck->getCount(Constants::MTG_COLOR_BLUE) << " "
-        << _("R: ") << setw(2) << left << selectedDeck->getCount(Constants::MTG_COLOR_RED) << " "
-        << _("B: ") << setw(2) << left << selectedDeck->getCount(Constants::MTG_COLOR_BLACK) << " "
-        << _("W: ") << setw(2) << left << selectedDeck->getCount(Constants::MTG_COLOR_WHITE) << endl
-
-        << _(" --- Average Cost --- ") << endl
-        << _("Creature: ") << setprecision(2) << stw->avgCreatureCost << endl
-        << _("Mana: ") << setprecision(2) << stw->avgManaCost << "   "
-        << _("Spell: ") << setprecision(2) << stw->avgSpellCost << endl;
-
-    WFont *mainFont = WResourceManager::Instance()->GetWFont(Fonts::MAIN_FONT);
-    mainFont->DrawString(deckStatsString.str().c_str(), descX, descY + 25);
+string DeckEditorMenu::deckStatistics()
+{
+    ostringstream s;
+    const int colours[] = { Constants::MTG_COLOR_WHITE, Constants::MTG_COLOR_BLUE, Constants::MTG_COLOR_BLACK,
+            Constants::MTG_COLOR_RED, Constants::MTG_COLOR_GREEN, Constants::MTG_COLOR_ARTIFACT };
+    const char * letters[] = { "W", "U", "B", "R", "G", "A" };
+    s << _("Cards: ") << stw->cardCount << "   " << _("Sideboard: ") << selectedDeck->parent->Sideboard.size() << endl;
+    s << _("Creatures: ") << stw->countCreatures << "   " << _("Enchantments: ") << stw->countEnchantments << endl;
+    s << _("Instants: ") << stw->countInstants << "   " << _("Sorceries: ") << stw->countSorceries << endl;
+    s << _("Lands: ");
+    for (int i = 0; i < 6; ++i)
+        s << letters[i] << " " << stw->countLandsPerColor[colours[i]] + stw->countBasicLandsPerColor[colours[i]] << "  ";
+    s << endl << _("Colours: ");
+    for (int i = 0; i < 6; ++i)
+        s << letters[i] << " " << selectedDeck->getCount(colours[i]) << "  ";
+    s << endl << _("Average cost: ") << setprecision(2) << stw->avgManaCost << "   " << _("Creature: ") << setprecision(2)
+            << stw->avgCreatureCost;
+    return s.str();
 }
 
 DeckEditorMenu::~DeckEditorMenu()

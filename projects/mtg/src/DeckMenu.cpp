@@ -10,6 +10,7 @@
 #include "Translate.h"
 #include "TextScroller.h"
 #include "Tasks.h"
+#include "MenuSheet.h"
 
 #include <iomanip>
 
@@ -73,7 +74,7 @@ JGuiController(JGE::GetInstance(), id, listener), fontId(fontId), mShowDetailsSc
     mScroller = NEW VerticalTextScroller(Fonts::MAIN_FONT, 14, 235, scrollerWidth, scrollerHeight, DeckMenuConst::kVerticalScrollSpeed);
 
     mAutoTranslate = true;
-    maxItems = 6;
+    maxItems = MenuSheet::kRows;
     mHeight = 2 * DeckMenuConst::kVerticalMargin + (maxItems * DeckMenuConst::kLineHeight);
 
     // we want to cap the deck titles to 15 characters to avoid overflowing deck names
@@ -92,7 +93,7 @@ JGuiController(JGE::GetInstance(), id, listener), fontId(fontId), mShowDetailsSc
     else
         titleFontScale = SCALE_NORMAL;
 
-    mSelectionTargetY = selectionY = DeckMenuConst::kVerticalMargin;
+    mSelectionTargetY = selectionY = MenuSheet::rowY(0);
 
     if (NULL == stars)
         stars = NEW hgeParticleSystem(WResourceManager::Instance()->RetrievePSI("stars.psi", WResourceManager::Instance()->GetQuad("stars").get()));
@@ -204,12 +205,13 @@ bool DeckMenu::showDetailsScreen()
 
 void DeckMenu::initMenuItems()
 {
-    float sY = mY + DeckMenuConst::kVerticalMargin;
-    for (int i = startId; i < mCount; ++i)
+    //the rows of the list on the left of the sheet (MenuSheet)
+    float sY = MenuSheet::rowY(0);
+    for (int i = 0; i < mCount; ++i)
     {
-        float y = mY + DeckMenuConst::kVerticalMargin + i * DeckMenuConst::kLineHeight;
+        float y = MenuSheet::rowY(i);
         DeckMenuItem * currentMenuItem = static_cast<DeckMenuItem*> (mObjects[i]);
-        currentMenuItem->Relocate(mX, y);
+        currentMenuItem->Relocate(MenuSheet::kLeft, y);
         if (currentMenuItem->hasFocus()) sY = y;
     }
     mSelectionTargetY = selectionY = sY;
@@ -244,160 +246,110 @@ void DeckMenu::selectDeck(int deckId, bool isAi)
     mSelectedDeck = deckList->at(deckId);
 }
 
-void DeckMenu::Render()
+//The picture of the deck under the cursor (an opponent's portrait, the avatar of the player's deck), its name, its record,
+//its colours and its text, in the info panel on the right of the sheet
+void DeckMenu::renderInfo(DeckMenuItem * item)
 {
+    using namespace PanelLook;
     JRenderer * renderer = JRenderer::GetInstance();
-    float height = mHeight;
-    JQuadPtr avatarholder;
-    JQuadPtr menupanel;
-    JQuadPtr menuholder;
-#if defined (PSP)
-    avatarholder = WResourceManager::Instance()->RetrieveTempQuad("pspavatarholder.png");//new graphics avatarholder for PSP
-    menupanel = WResourceManager::Instance()->RetrieveTempQuad("pspmenupanel.jpg");//new graphics menupanel for PSP
-    menuholder = WResourceManager::Instance()->RetrieveTempQuad("pspmenuholder.png");//new graphics menuholder for PSP
-#else
-    avatarholder = WResourceManager::Instance()->RetrieveTempQuad("avatarholder.png");//new graphics avatarholder
-    if(isOpponent){
-        menupanel = WResourceManager::Instance()->RetrieveTempQuad("menupanel2.jpg");//try to load the new graphics menupanel for opponent.
-        if(!menupanel.get())
-            menupanel = WResourceManager::Instance()->RetrieveTempQuad("menupanel.jpg");//fallback to new graphics menupanel for player
-    } else
-        menupanel = WResourceManager::Instance()->RetrieveTempQuad("menupanel.jpg");//new graphics menupanel for player
-    menuholder = WResourceManager::Instance()->RetrieveTempQuad("menuholder.png");//new graphics menuholder
-#endif
-    bool inDeckMenu = backgroundName.find("DeckMenuBackdrop") != string::npos;
-    float modAvatarX = 0.f;
-    float modAvatarY = 0.f;
-
-    if(inDeckMenu)
+    const string text = _(item->getDescription());
+    DeckMetaData * deck = item->getMetaData();
+    if (!deck)
     {
-        modAvatarX =26.f;
-        modAvatarY =1.f;
+        MenuSheet::info(item->getText(), "", text);
+        return;
+    }
+    if (!deck->mStatsLoaded)
+        deck->LoadStats();
+    const float x = MenuSheet::kInfoX + 12, y = MenuSheet::kTop + 12;
+    const float pictureWidth = 56, pictureHeight = 78;
+    JQuadPtr quad;
+    const string avatar = item->getImageFilename();
+    if (avatar.size())
+        quad = WResourceManager::Instance()->RetrieveTempQuad(avatar, TEXTURE_SUB_AVATAR);
+    if (quad.get())
+    {
+        quad->SetHFlip(item->getText() == "Evil Twin");
+        renderer->RenderQuad(quad.get(), x, y, 0, pictureWidth / quad->mWidth, pictureHeight / quad->mHeight);
+        quad->SetHFlip(false);
     }
     else
+        renderer->FillRect(x, y, pictureWidth, pictureHeight, SCREEN_COLOR(255, 24, 24, 29));
+    renderer->DrawRect(x, y, pictureWidth, pictureHeight, SCREEN_COLOR(200, 3, 3, 3));
+
+    const float textX = x + 70, width = MenuSheet::kInfoWidth - 94;
+    write(item->getText(), textX, y, 1.4f, gold(), JGETEXT_LEFT, width);
+    float line = y + 23;
+    if (deck->mIsAI)
     {
-        modAvatarX =-76.f;
-        modAvatarY =-1.5f;
+        write(_(deck->getDifficultyString()), textX, line, 1.05f, white(), JGETEXT_LEFT, width);
+        line += 16;
     }
+    char record[64];
+    if (deck->getGamesPlayed())
+        sprintf(record, "%s %i / %i", _("Won").c_str(), deck->getVictories(), deck->getGamesPlayed());
+    else
+        sprintf(record, "%s", _("Not played yet").c_str());
+    write(record, textX, line, 1.05f, grey(), JGETEXT_LEFT, width);
+
+    const string colours = deck->getColorIndex();
+    float manaX = textX;
+    if (colours.size() >= 6)
+        for (int i = Constants::MTG_COLOR_ARTIFACT; i < Constants::MTG_COLOR_WASTE; ++i)
+            if (colours[i] == '1')
+            {
+                renderer->RenderQuad(manaIcons[i].get(), manaX + 7, line + 25, 0, 0.45f, 0.45f);
+                manaX += 17;
+            }
+    renderer->FillRect(x, y + 86, MenuSheet::kInfoWidth - 24, 1, SCREEN_COLOR(160, 92, 84, 66));
+    paragraph(text, x, y + 94, MenuSheet::kInfoWidth - 24);
+}
+
+//The sheet of the new menus (MenuSheet): the title, the list on the left, the entry under the cursor on the right,
+//what the buttons do at the bottom
+void DeckMenu::Render()
+{
     if (!menuInitialized)
     {
         initMenuItems();
-        stars->Fire();
         timeOpen = 0;
         menuInitialized = true;
     }
+    MenuSheet::background();
+    char place[24] = "";
+    if (mCount > maxItems)
+        sprintf(place, "%i / %i", mCurr + 1, mCount);
+    MenuSheet::title(title, place);
 
-    if (avatarholder.get() && menupanel.get() && inDeckMenu)//bg panel
-         renderer->RenderQuad(menupanel.get(), 225.f, 0, 0 ,SCREEN_WIDTH_F / avatarholder.get()->mWidth, SCREEN_HEIGHT_F / avatarholder.get()->mHeight);
-
-    RenderBackground();//background deck menu
-    mScroller->Render();
-
-    if (menuholder.get() && inDeckMenu)//menuholder
-         renderer->RenderQuad(menuholder.get(), 0, 0, 0 ,SCREEN_WIDTH_F / menuholder.get()->mWidth, SCREEN_HEIGHT_F / menuholder.get()->mHeight);
-
-    if (timeOpen < 1) height *= timeOpen > 0 ? timeOpen : -timeOpen;
-    
-    for (int i = startId; i < startId + maxItems; i++)
+    MenuSheet::panel();
+    DeckMenuItem::setYOffset(-MenuSheet::kRow * startId); //where a click finds the rows
+    MenuSheet::highlight(selectionY - MenuSheet::kRow * startId);
+    for (int i = startId; i < startId + maxItems && i < mCount; ++i)
     {
-        if (i > mCount - 1) break;        
-        DeckMenuItem *currentMenuItem = static_cast<DeckMenuItem*> (mObjects[i]);
-        if (currentMenuItem->getY() - DeckMenuConst::kLineHeight * startId < mY + height - DeckMenuConst::kLineHeight + 7)
+        DeckMenuItem * item = static_cast<DeckMenuItem*> (mObjects[i]);
+        DeckMetaData * deck = item->getMetaData();
+        if (deck && !deck->mStatsLoaded)
+            deck->LoadStats();
+        MenuSheet::row(item->getText(), item->getY() - MenuSheet::kRow * startId, item->hasFocus(),
+                deck && !deck->getGamesPlayed() ? _("new") : "");
+    }
+    MenuSheet::scrollbar(startId, mCount);
+
+    MenuSheet::infoPanel();
+    MenuSheet::Hints hints;
+    dismissButton->setIsSelectionValid(false);
+    if (mCurr < mCount)
+    {
+        DeckMenuItem * item = static_cast<DeckMenuItem*> (mObjects[mCurr]);
+        mSelectedDeck = item->getMetaData();
+        renderInfo(item);
+        hints.add(JGE_BTN_OK, _("Choose"));
+        if (showDetailsScreen())
         {
-            // only load stats for visible items in the list
-            DeckMetaData* metaData = currentMenuItem->getMetaData();
-            if (metaData && !metaData->mStatsLoaded)
-            {
-                metaData->LoadStats();
-            }
-
-            if (currentMenuItem->hasFocus())
-            {
-                mSelectedDeck = metaData;
-                WFont *descriptionFont = WResourceManager::Instance()->GetWFont(Fonts::MAIN_FONT);
-
-                // display the "more info" button if special condition is met
-                if (showDetailsScreen())
-                {                    
-                    dismissButton->setIsSelectionValid(true);
-                    dismissButton->Render();
-                }
-                else
-                {
-                    dismissButton->setIsSelectionValid(false);
-                }//detailed info???
-                // display the avatar image
-                string currentAvatarImageName = currentMenuItem->getImageFilename();
-                if (currentAvatarImageName.size() > 0)
-                {
-                    JQuadPtr quad = WResourceManager::Instance()->RetrieveTempQuad(currentAvatarImageName, TEXTURE_SUB_AVATAR);
-                    if(quad.get())
-                    {
-                        float xscale = 37.f / quad->mWidth;//orig 35.f
-                        float yscale = 50.f / quad->mHeight;
-                        if (currentMenuItem->getText() == "Evil Twin")
-                        {
-                            JQuad * evil = quad.get();
-                            evil->SetHFlip(true);
-
-                            if (avatarholder.get() && inDeckMenu)
-                                renderer->RenderQuad(avatarholder.get(), 0, 0, 0 ,SCREEN_WIDTH_F / avatarholder.get()->mWidth, SCREEN_HEIGHT_F / avatarholder.get()->mHeight);
-
-                            renderer->RenderQuad(quad.get(), avatarX+modAvatarX, avatarY+modAvatarY, 0, xscale, yscale);
-                            renderer->DrawRect(avatarX+modAvatarX, avatarY+modAvatarY,37.f,50.f,ARGB(200,3,3,3));
-                            evil = NULL;
-                        }
-                        else
-                        {
-
-                            if (avatarholder.get() && inDeckMenu)
-                                renderer->RenderQuad(avatarholder.get(), 0, 0, 0 ,SCREEN_WIDTH_F / avatarholder.get()->mWidth, SCREEN_HEIGHT_F / avatarholder.get()->mHeight);
-
-                            renderer->RenderQuad(quad.get(), avatarX+modAvatarX, avatarY+modAvatarY, 0, xscale, yscale);
-                            renderer->DrawRect(avatarX+modAvatarX, avatarY+modAvatarY,37.f,50.f,ARGB(200,3,3,3));
-                        }
-                    }
-                }
-                
-                // fill in the description part of the screen
-                string text = wordWrap(_(currentMenuItem->getDescription()), descWidth, descriptionFont->mFontID );
-                descriptionFont->SetColor(ARGB(255,255,255,255));
-                descriptionFont->DrawString(text.c_str(), descX, descY);
-                
-                // fill in the statistical portion
-                if (currentMenuItem->hasMetaData())
-                {
-                    ostringstream oss;
-                    oss << _("Deck: ") << currentMenuItem->getDeckName() << endl;
-                    oss << currentMenuItem->getDeckStatsSummary();
-                    descriptionFont->SetColor(ARGB(255,255,255,255));
-                    if(inDeckMenu)
-                        descriptionFont->DrawString(oss.str(), statsX+2, statsY-2);
-                    else
-                        descriptionFont->DrawString(oss.str(), statsX-86, statsY-4);
-                }
-                
-                // change the font color of the current menu item
-                mFont->SetColor(ARGB(255,255,255,255));
-            }
-            else // reset the font color to be slightly muted
-                mFont->SetColor(ARGB(150,255,255,255));
-            currentMenuItem->RenderWithOffset(-DeckMenuConst::kLineHeight * startId);
+            dismissButton->setIsSelectionValid(true);
+            hints.add(JGE_BTN_CANCEL, _("Details"));
         }
     }
-    //psp
-    RenderDeckManaColors();
-
-    if (!title.empty())
-    {
-        mFont->SetColor(ARGB(255,255,255,255));
-        mFont->DrawString(title.c_str(), titleX, titleY, JGETEXT_CENTER);
-    }
-    
-    renderer->SetTexBlend(BLEND_SRC_ALPHA, BLEND_ONE);
-    stars->Render();
-    renderer->SetTexBlend(BLEND_SRC_ALPHA, BLEND_ONE_MINUS_SRC_ALPHA);
-
 }
 
 void DeckMenu::Update(float dt)
@@ -441,8 +393,8 @@ void DeckMenu::Update(float dt)
 
 void DeckMenu::Add(int id, const string& text, const string& desc, bool forceFocus, DeckMetaData * deckMetaData)
 {
-    DeckMenuItem * menuItem = NEW DeckMenuItem(this, id, fontId, text, 0, 
-            mY + DeckMenuConst::kVerticalMargin + mCount * DeckMenuConst::kLineHeight, (mCount == 0), mAutoTranslate, deckMetaData);
+    DeckMenuItem * menuItem = NEW DeckMenuItem(this, id, fontId, text, MenuSheet::kLeft,
+            MenuSheet::rowY(mCount), (mCount == 0), mAutoTranslate, deckMetaData);
     const char * found = Translator::GetInstance()->deckValues.find(text);
     string deckDescription = "";
     

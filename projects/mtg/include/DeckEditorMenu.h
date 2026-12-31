@@ -11,7 +11,7 @@ protected:
     string deckTitle;
 
 private:
-    void drawDeckStatistics();
+    string deckStatistics();
 
     DeckDataWrapper *selectedDeck;
     StatsWrapper *stw;
@@ -19,6 +19,7 @@ private:
 public:
     DeckEditorMenu(int id, JGuiListener* listener = NULL, int fontId = 1, const string& _title = "", DeckDataWrapper *selectedDeck = NULL, StatsWrapper *stats = NULL);
     void Render();
+    void renderInfo(DeckMenuItem * item);
     virtual ~DeckEditorMenu();
 };
 #endif //_DECK_EDITOR_MENU_H

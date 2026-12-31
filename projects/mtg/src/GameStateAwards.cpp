@@ -3,6 +3,7 @@
  */
 #include "PrecompiledHeader.h"
 
+#include "MenuSheet.h"
 #include <JRenderer.h>
 #include "GameStateAwards.h"
 #include "GameApp.h"
@@ -172,27 +173,8 @@ void GameStateAwards::Destroy()
 
 void GameStateAwards::Render()
 {
-    JRenderer * r = JRenderer::GetInstance();
-    r->ClearScreen(ARGB(0,0,0,0));
-
-#if defined (PSP)
-    JQuadPtr background = WResourceManager::Instance()->RetrieveTempQuad("pspawardback.jpg", TEXTURE_SUB_5551);
-#else
-    //Now it's possibile to randomly use up to 10 background images for trophies room (if random index is 0, it will be rendered the default "awardback.jpg" image).
-    JQuadPtr background;
-    if(kAwardFile == ""){
-        char temp[4096];
-        sprintf(temp, "awardback%i.jpg", std::rand() % 10);
-        kAwardFile.assign(temp);
-        JQuadPtr background = WResourceManager::Instance()->RetrieveTempQuad(kAwardFile, TEXTURE_SUB_5551);
-        if (!background.get())
-            kAwardFile = "awardback.jpg"; //Fallback to default background image for trophies room.
-    }
-    background = WResourceManager::Instance()->RetrieveTempQuad(kAwardFile, TEXTURE_SUB_5551);
-#endif
-
-    if (background.get())
-        r->RenderQuad(background.get(), 0, 0, 0, SCREEN_WIDTH_F / background->mWidth, SCREEN_HEIGHT_F / background->mHeight);
+    //the parchment of the new menus (MenuSheet); the lists on it already have their look
+    MenuSheet::background();
 
     switch (mState)
     {

@@ -78,6 +78,7 @@ public:
     virtual bool isClosed() const { return mClosed; }
 
     virtual void Render();
+    virtual void renderInfo(class DeckMenuItem * item);
     virtual void Update(float dt);
     using JGuiController::Add;
     virtual void Add(int id, const string& Text, const string& desc = "", bool forceFocus = false, DeckMetaData *deckMetaData = NULL);

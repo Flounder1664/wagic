@@ -44,6 +44,9 @@ public:
     virtual bool ButtonPressed();
     virtual ostream& toString(ostream& out) const;
     
+    //How far the list is scrolled, for clicks on the rows (the sheet of DeckMenu draws them)
+    static void setYOffset(float offset) { mYOffset = offset; }
+
     virtual bool getTopLeft(float& top, float& left)
     {
         top = mY + mYOffset;

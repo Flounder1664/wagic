@@ -6,8 +6,8 @@
 #include <algorithm>
 
 #define ITEM_PX_WIDTH 190.0f
-#define kItemXOffset 22
-#define kItemYHeight 30
+#define kItemXOffset 16
+#define kItemYHeight 23
 
 const int kHorizontalScrollSpeed = 30; // higher numbers mean faster scrolling
 

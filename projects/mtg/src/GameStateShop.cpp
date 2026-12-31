@@ -3,6 +3,7 @@
  */
 #include "PrecompiledHeader.h"
 
+#include "MenuSheet.h"
 #include <JRenderer.h>
 #include "GameStateShop.h"
 #include "GameStateMenu.h"
@@ -717,30 +718,8 @@ void GameStateShop::Render()
     if (mStage == STAGE_FADE_IN)
         return;
 
-#if defined (PSP)
-    JQuadPtr mBg = WResourceManager::Instance()->RetrieveTempQuad("pspshop.jpg", TEXTURE_SUB_5551);
-    if (mBg.get())
-        r->RenderQuad(mBg.get(), 0, 0, 0, SCREEN_WIDTH_F / mBg->mWidth, SCREEN_HEIGHT_F / mBg->mHeight);
-
-    JQuadPtr quad = WResourceManager::Instance()->RetrieveTempQuad("pspshop_light.jpg", TEXTURE_SUB_5551);
-#else
-    JQuadPtr mBg = WResourceManager::Instance()->RetrieveTempQuad("shop.jpg", TEXTURE_SUB_5551);
-    if (mBg.get())
-        r->RenderQuad(mBg.get(), 0, 0, 0, SCREEN_WIDTH_F / mBg->mWidth, SCREEN_HEIGHT_F / mBg->mHeight);
-
-    JQuadPtr quad = WResourceManager::Instance()->RetrieveTempQuad("shop_light.jpg", TEXTURE_SUB_5551);
-#endif
-
-    if (quad.get())
-    {
-        r->EnableTextureFilter(false);
-        r->SetTexBlend(BLEND_SRC_ALPHA, BLEND_ONE);
-        quad->SetColor(ARGB(lightAlpha,255,255,255));
-        quad->SetHotSpot(0,quad->mHeight);
-        r->RenderQuad(quad.get(), 0, SCREEN_HEIGHT, 0, 255.f / quad->mWidth, 272.f / quad->mHeight);
-        r->SetTexBlend(BLEND_SRC_ALPHA, BLEND_ONE_MINUS_SRC_ALPHA);
-        r->EnableTextureFilter(true);
-    }
+    //the parchment of the new menus (MenuSheet), shaded a little so the cards stand out
+    MenuSheet::background(60);
 
     if (shopMenu)
         shopMenu->Render();
@@ -768,15 +747,14 @@ void GameStateShop::Render()
                     alpha = static_cast<int> (800 * (elp - LIST_FADEIN));
                 }
                 //r->FillRoundRect(300, 10, 160, SHOP_SLOTS * 20 + 15, 5, ARGB(alpha,0,0,0));
-                r->FillRect(297, 9.5f, 175, SHOP_SLOTS * 20 + 31, ARGB(alpha,0,0,0));
-                r->DrawRect(297, 9.5f, 175, SHOP_SLOTS * 20 + 31, ARGB(alpha,20,20,20));
+                SimpleMenu::RenderPanel(297, 9.5f, 175, SHOP_SLOTS * 20 + 31);
                 alpha += 55;
                 for (int i = 0; i < SHOP_SLOTS; i++)
                 {
                     if (i == shopMenu->getSelected())
-                        mFont->SetColor(ARGB(alpha,255,255,0));
+                        mFont->SetColor(PanelLook::gold(alpha));
                     else
-                        mFont->SetColor(ARGB(alpha,255,255,255));
+                        mFont->SetColor(SCREEN_COLOR(alpha, 206, 203, 194));
                     char buffer[512];
                     string s = descPurchase(i, true);
                     sprintf(buffer, "%s", s.c_str());
@@ -789,10 +767,10 @@ void GameStateShop::Render()
     }
 
     //Render the info bar
-    r->FillRect(0, SCREEN_HEIGHT - 17, SCREEN_WIDTH, 17, ARGB(128,0,0,0));
+    r->FillRect(0, SCREEN_HEIGHT - 17, SCREEN_WIDTH, 17, SCREEN_COLOR(140, 0, 0, 0));
     std::ostringstream stream;
     stream << kCreditsString << playerdata->credits;
-    mFont->SetColor(ARGB(255,255,255,255));
+    mFont->SetColor(PanelLook::gold());
     mFont->DrawString(stream.str(), 5, SCREEN_HEIGHT - 14);
 
 #ifndef TOUCH_ENABLED
@@ -803,7 +781,7 @@ void GameStateShop::Render()
     enableButtons();
 #endif
     
-    mFont->SetColor(ARGB(255,255,255,0));
+    mFont->SetColor(PanelLook::white());
     mFont->DrawString(descPurchase(bigSync.getPos()).c_str(), SCREEN_WIDTH / 2, SCREEN_HEIGHT - 14, JGETEXT_CENTER);
     mFont->SetColor(ARGB(255,255,255,255));
 
