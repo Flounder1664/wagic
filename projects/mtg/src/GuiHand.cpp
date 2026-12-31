@@ -161,12 +161,12 @@ void GuiHandSelf::Repos()
                 y -= dist;
                 (*it)->alpha = static_cast<float> (q ? 0 : 255);
             }
-            mPanelLength = std::min(kPanelLength, kPanelRight - (y + dist - 26));
+            mPanelLength = (std::min)(kPanelLength, kPanelRight - (y + dist - 26));
         }
         else
         {
             const size_t rows = (cards.size() + 1) / 2;
-            const float dist = rows > 1 ? std::min(65.0f, (kLastRowY - kFirstRowY) / (rows - 1)) : 65;
+            const float dist = rows > 1 ? (std::min)(65.0f, (kLastRowY - kFirstRowY) / (rows - 1)) : 65;
             mPanelLength = kPanelBottom - kPanelTop;
             bool flip = false;
             for (vector<CardView*>::iterator it = cards.begin(); it != cards.end(); ++it)
@@ -242,7 +242,7 @@ void GuiHandSelf::renderBack()
 {
     if (!back.get()) return;
     const bool level = OptionHandDirection::HORIZONTAL == options[Options::HANDDIRECTION].number;
-    const float length = std::max(2 * kPanelEnd, mPanelLength), upper = length - kPanelEnd;
+    const float length = (std::max)(2 * kPanelEnd, mPanelLength), upper = length - kPanelEnd;
     float fromX, fromY, width, height;
     back->GetTextureRect(&fromX, &fromY, &width, &height);
     for (int part = 0; part < 2; ++part)

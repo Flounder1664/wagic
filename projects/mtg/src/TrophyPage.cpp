@@ -109,7 +109,7 @@ namespace
                 if (played > 0 && 100 * won / played >= 67)
                     ++beaten;
             }
-            tamed = std::max(tamed, beaten);
+            tamed = (std::max)(tamed, beaten);
         }
     }
 }
@@ -303,7 +303,7 @@ void TrophyPage::render(JQuad * background)
     const int page = mSelected / kPerPage, before = mMotion.moving() ? mFrom / kPerPage : page;
     const bool pan = before != page && background;
     JQuadPtr metal = resources->RetrieveTempQuad("trophy_metal.png");
-    const float t = std::min(1.0f, mRest / kGrow);
+    const float t = (std::min)(1.0f, mRest / kGrow);
     for (int pass = pan ? 1 : 0; pass >= 0; --pass)
     {
         const int shown = pass ? before : page;
@@ -369,7 +369,7 @@ void TrophyPage::renderText()
         JRenderer * r = JRenderer::GetInstance();
         r->FillRect(right - width, 229, width, 4, SCREEN_COLOR(190, 10, 8, 6));
         if (plate.have > 0)
-            r->FillRect(right - width, 229, std::max(2.0f, width * std::min(1.0f, (float) plate.have / plate.next)), 4, gold());
+            r->FillRect(right - width, 229, (std::max)(2.0f, width * (std::min)(1.0f, (float) plate.have / plate.next)), 4, gold());
         y = 236;
     }
     write(note, right, y, 0.85f, grey(), JGETEXT_RIGHT, width);

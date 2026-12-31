@@ -118,15 +118,15 @@ namespace
     {
         //the empty panel (it has no edge colour) is whole on the front, and its left part goes on the side
         const bool panel = edge < 0;
-        const float front = panel ? width : width * 66 / 93, side = panel ? width * 0.2f : width - front, sideX = panel ? x : x + front, near = 0, far = 26.6f; //a little inside the soft edge of the box
+        const float front = panel ? width : width * 66 / 93, side = panel ? width * 0.2f : width - front, sideX = panel ? x : x + front, near_ = 0, far_ = 26.6f; //a little inside the soft edge of the box
         const PIXEL_TYPE light = ARGB(alpha, 255, 255, 255);
         float c[8];
         //the lid
-        frame.at(0.2f, 0, far, c[0], c[1]);
-        frame.at(66, 0, far, c[2], c[3]);
-        frame.at(66, 0, near, c[4], c[5]);
-        frame.at(0.2f, 0, near, c[6], c[7]);
-        slanted(texture, x, y, front, std::max(1.f, height / 24), c, light);
+        frame.at(0.2f, 0, far_, c[0], c[1]);
+        frame.at(66, 0, far_, c[2], c[3]);
+        frame.at(66, 0, near_, c[4], c[5]);
+        frame.at(0.2f, 0, near_, c[6], c[7]);
+        slanted(texture, x, y, front, (std::max)(1.f, height / 24), c, light);
         float px[4], py[4];
         for (int i = 0; i < 4; ++i)
         {
@@ -139,14 +139,14 @@ namespace
         const int strips = 4;
         for (int i = 0; i < strips; ++i)
         {
-            const float from = near + (far - near) * i / strips, to = near + (far - near) * (i + 1) / strips;
+            const float from = near_ + (far_ - near_) * i / strips, to = near_ + (far_ - near_) * (i + 1) / strips;
             frame.at(66, 0, from, c[0], c[1]);
             frame.at(66, 0, to, c[2], c[3]);
             frame.at(66, 88, to, c[4], c[5]);
             frame.at(66, 88, from, c[6], c[7]);
             slanted(texture, sideX + side * i / strips, y, side / strips, height, c, light);
         }
-        upright(frame, texture, x, y, front, height, 0, 0, 66, 88, near, light);
+        upright(frame, texture, x, y, front, height, 0, 0, 66, 88, near_, light);
     }
 
     //What is seen of the card on each box, and how large on a picture of 100x128
@@ -232,7 +232,7 @@ void DeckBoxes::choose(int deckId, const DeckLook& look)
     else
     {
         ostringstream word;
-        word << kStart << kBoxFiles[std::max(0, look.box)];
+        word << kStart << kBoxFiles[(std::max)(0, look.box)];
         if (look.colour >= 0)
             word << "_" << kColourFiles[look.colour];
         word << ".png";
@@ -356,7 +356,7 @@ DeckLook DeckBoxes::lookOf(DeckMetaData * deck)
     return look;
 }
 
-void DeckBoxes::render(const DeckLook& look, float x, float y, float height, CoverArt& art, bool ask, bool small)
+void DeckBoxes::render(const DeckLook& look, float x, float y, float height, CoverArt& art, bool ask, bool small_)
 {
     JRenderer * r = JRenderer::GetInstance();
     WResourceManager * pictures = WResourceManager::Instance();
@@ -369,7 +369,7 @@ void DeckBoxes::render(const DeckLook& look, float x, float y, float height, Cov
     {
         MTGCard * card = look.card ? MTGCollection()->getCardById(look.card) : NULL;
         CoverArt::Art shown;
-        const bool there = art.find(card, kCrops[look.box], kSizes[look.box][0] * frame.scale, kSizes[look.box][1] * frame.scale, shown, ask, small);
+        const bool there = art.find(card, kCrops[look.box], kSizes[look.box][0] * frame.scale, kSizes[look.box][1] * frame.scale, shown, ask, small_);
         if (!there || shown.alpha < 255)
         {
             //no picture, or it is still on its way: a star on dark leather

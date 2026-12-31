@@ -242,7 +242,7 @@ namespace
 
     int coinsFor(int value)
     {
-        return std::max(2, std::min(10, 2 + value / 110));
+        return (std::max)(2, (std::min)(10, 2 + value / 110));
     }
 }
 
@@ -265,7 +265,7 @@ float Credits::countedPart(int line, float * start, int * coins) const
     if (coins) *coins = nb;
     if (mCounted) return 1;
     if (mCountTime < begin) return 0;
-    return std::min(1.0f, (mCountTime - begin + kCoinEvery * 0.5f) / (nb * kCoinEvery));
+    return (std::min)(1.0f, (mCountTime - begin + kCoinEvery * 0.5f) / (nb * kCoinEvery));
 }
 
 bool Credits::counting() const
@@ -293,12 +293,12 @@ void Credits::Update(float dt)
             mSetTip = Learning::first(Learning::SET);
         if (mRevealAge == 0 && progress.unlockedDeck && options[Options::SFXVOLUME].number > 0)
             WResourceManager::Instance()->PlaySample("bonus.wav");
-        mRevealAge += std::min(dt, 0.05f);
+        mRevealAge += (std::min)(dt, 0.05f);
     }
 #endif
     if (!counting()) return;
     const float before = mCountTime;
-    mCountTime += std::min(dt, 0.05f);
+    mCountTime += (std::min)(dt, 0.05f);
     const bool sound = options[Options::SFXVOLUME].number > 0;
     float start = 0;
     int coins = 0;
@@ -760,7 +760,7 @@ namespace
 
 void Credits::scrollRewards(int direction)
 {
-    mFirstLine = std::max(0,std::min(countedLines()-kRows,mFirstLine+direction));
+    mFirstLine = (std::max)(0,(std::min)(countedLines()-kRows,mFirstLine+direction));
 }
 
 // The set id is known at unlock time. Look up its binder stamp once, never per frame.
@@ -909,7 +909,7 @@ void Credits::Render()
                 float part = countedPart(i);
                 int n = bonus.empty() ? value : bonus[i]->value;
                 total += (int)(n*part+0.5f);
-                if (part > 0) mFirstLine = std::max(0,i-kRows+1);
+                if (part > 0) mFirstLine = (std::max)(0,i-kRows+1);
             }
             snprintf(buf,sizeof(buf),_("+%i credits").c_str(),total);
             write(buf,240,39,1.38f,white(),JGETEXT_CENTER,350);

@@ -75,7 +75,7 @@ void Personalize::save()
 
 void Personalize::update(float dt)
 {
-    dt = std::min(dt, 0.05f);
+    dt = (std::min)(dt, 0.05f);
     mArt.update(dt);
     if (options.keypadActive())
     {
@@ -106,7 +106,7 @@ void Personalize::update(float dt)
     //the small pictures: of the grid, or of the cards next to the chosen one, so that they are there when it changes
     if (mGrid)
     {
-        const int end = std::min((int) mPictures.size(), (mTop + kRowsShown) * kColumns);
+        const int end = (std::min)((int) mPictures.size(), (mTop + kRowsShown) * kColumns);
         for (int i = mTop * kColumns; i < end; ++i)
             if (DraftLook::fetch(mPictures[i], true))
                 return;
@@ -191,7 +191,7 @@ void Personalize::openGrid()
     const vector<int>::iterator it = std::find(mPictures.begin(), mPictures.end(), shownCard());
     mCursor = it == mPictures.end() ? 0 : (int) (it - mPictures.begin());
     const int rows = ((int) mPictures.size() + kColumns - 1) / kColumns;
-    mTop = std::max(0, std::min(mCursor / kColumns - 1, rows - kRowsShown));
+    mTop = (std::max)(0, (std::min)(mCursor / kColumns - 1, rows - kRowsShown));
     mGrid = true;
     mStill = 0;
 }
@@ -201,12 +201,12 @@ void Personalize::pressGrid(JButton key)
     const int count = (int) mPictures.size(), before = mCursor;
     switch (key)
     {
-    case JGE_BTN_LEFT: mCursor = std::max(0, mCursor - 1); break;
-    case JGE_BTN_RIGHT: mCursor = std::min(count - 1, mCursor + 1); break;
+    case JGE_BTN_LEFT: mCursor = (std::max)(0, mCursor - 1); break;
+    case JGE_BTN_RIGHT: mCursor = (std::min)(count - 1, mCursor + 1); break;
     case JGE_BTN_UP: if (mCursor >= kColumns) mCursor -= kColumns; break;
-    case JGE_BTN_DOWN: if (mCursor / kColumns < (count - 1) / kColumns) mCursor = std::min(count - 1, mCursor + kColumns); break;
-    case JGE_BTN_PREV: mCursor = std::max(0, mCursor - kColumns * kRowsShown); break;
-    case JGE_BTN_NEXT: mCursor = std::min(count - 1, mCursor + kColumns * kRowsShown); break;
+    case JGE_BTN_DOWN: if (mCursor / kColumns < (count - 1) / kColumns) mCursor = (std::min)(count - 1, mCursor + kColumns); break;
+    case JGE_BTN_PREV: mCursor = (std::max)(0, mCursor - kColumns * kRowsShown); break;
+    case JGE_BTN_NEXT: mCursor = (std::min)(count - 1, mCursor + kColumns * kRowsShown); break;
     case JGE_BTN_OK:
         MenuSound::play(MenuSound::CHOOSE);
         mCard = mPictures[mCursor];
@@ -220,7 +220,7 @@ void Personalize::pressGrid(JButton key)
     default:
         break;
     }
-    mTop = std::max(mCursor / kColumns - kRowsShown + 1, std::min(mTop, mCursor / kColumns));
+    mTop = (std::max)(mCursor / kColumns - kRowsShown + 1, (std::min)(mTop, mCursor / kColumns));
     MenuSound::moved(before, mCursor);
     if (mCursor != before || !mGrid)
         mStill = 0;
@@ -233,7 +233,7 @@ void Personalize::renderGrid()
     const int count = (int) mPictures.size();
     MenuSheet::background();
     MenuSheet::title(_("Choose a picture"), numbers("%i / %i", mCursor + 1, count));
-    for (int i = mTop * kColumns; i < std::min(count, (mTop + kRowsShown) * kColumns); ++i)
+    for (int i = mTop * kColumns; i < (std::min)(count, (mTop + kRowsShown) * kColumns); ++i)
     {
         const float x = kGridX + (i % kColumns) * kStepX, y = kGridY + 1 + (i / kColumns - mTop) * kStepY;
         if (i == mCursor)
@@ -243,7 +243,7 @@ void Personalize::renderGrid()
     const int rows = (count + kColumns - 1) / kColumns;
     if (rows > kRowsShown)
     {
-        const float height = kStepY * kRowsShown - 6, part = std::max(10.f, height * kRowsShown / rows);
+        const float height = kStepY * kRowsShown - 6, part = (std::max)(10.f, height * kRowsShown / rows);
         r->FillRect(311, kGridY + 1, 2, height, SCREEN_COLOR(255, 70, 64, 50));
         r->FillRect(311, kGridY + 1 + (height - part) * mTop / (rows - kRowsShown), 2, part, gold());
     }

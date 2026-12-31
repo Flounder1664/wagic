@@ -8314,7 +8314,7 @@ int AAbilityCost::changeFor(ActivatedAbility * ability)
         else if (kind == "loyalty")
         {
             CounterCost * counters = dynamic_cast<CounterCost *>(extra->costs[i]);
-            right = counters && counters->counter && !strcasecmp(counters->counter->name.c_str(), "loyalty");
+            right = counters && counters->counter && !_stricmp(counters->counter->name.c_str(), "loyalty");
         }
     }
     if (!right)

@@ -243,7 +243,7 @@ bool DuelLayers::needsPlayer()
                 return true;
             }
         }
-    const int most = std::max(0, me->handsize + me->handmodifier);
+    const int most = (std::max)(0, me->handsize + me->handmodifier);
     if (observer->getCurrentGamePhase() != MTG_PHASE_CLEANUP || me->nomaxhandsize || me->game->hand->nb_cards <= most)
         return false;
     std::ostringstream cards;

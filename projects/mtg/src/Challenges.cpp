@@ -26,7 +26,7 @@ namespace
 
     int between(int low, int value, int high)
     {
-        return std::max(low, std::min(value, high));
+        return (std::max)(low, (std::min)(value, high));
     }
 
     string numbers(const char * text, int one, int two = 0)
@@ -107,7 +107,7 @@ CardFacts::CardFacts(MTGDeck * deck, bool withTribes) :
             continue;
         }
         int& had = seen[data->name];
-        const int nb = std::min(4 - had, it->second);
+        const int nb = (std::min)(4 - had, it->second);
         if (nb <= 0)
             continue;
         had += nb;
@@ -156,7 +156,7 @@ int CardFacts::inTwoColors(const int * counts) const
     int best = 0;
     for (int a = 1; a < 6; ++a)
         for (int b = a + 1; b < 6; ++b)
-            best = std::max(best, counts[a] + counts[b]);
+            best = (std::max)(best, counts[a] + counts[b]);
     return best;
 }
 
@@ -232,7 +232,7 @@ bool Challenge::fits(const string& deckFile) const
 int Challenge::counted(GameObserver * game) const
 {
     const int now = !counts() || !game || game->facts.counted ? 0 : kind == SPELLS ? game->facts.spells[0] : game->facts.kills[0];
-    return std::min(goal, done + now);
+    return (std::min)(goal, done + now);
 }
 
 Challenge::State Challenge::state(GameObserver * game) const
@@ -258,7 +258,7 @@ string Challenge::progress(GameObserver * game) const
         return numbers(now == MISSED ? "Missed: turn %i of %i" : "Turn %i of %i", game->turn / 2 + 1, goal);
     case SAFE:
         if (now == MISSED)
-            return numbers("Missed: %i life, below %i", std::max(0, game->facts.lowestLife[0]), goal);
+            return numbers("Missed: %i life, below %i", (std::max)(0, game->facts.lowestLife[0]), goal);
         return numbers("Life %i, keep %i", game->players[0]->life, goal);
     case HIT:
         return now == READY ? numbers("Hit for %i. Now win!", game->facts.biggestHit[0]) : numbers("Best hit %i of %i", game->facts.biggestHit[0], goal);
@@ -277,7 +277,7 @@ string Challenge::result(GameObserver * game, bool won) const
     if (kind == SPEED && state(game) == MISSED)
         return numbers("you needed %i turns, not %i.", game->turn / 2 + 1, goal);
     if (kind == SAFE && state(game) == MISSED)
-        return numbers("you fell to %i life, below %i.", std::max(0, game->facts.lowestLife[0]), goal);
+        return numbers("you fell to %i life, below %i.", (std::max)(0, game->facts.lowestLife[0]), goal);
     return _("still open. Try again!");
 }
 
@@ -368,7 +368,7 @@ void ChallengeList::make(int level, const CardFacts& cards, const Challenge * no
         opponents.push_back(1);
     std::sort(opponents.begin(), opponents.end(), weaker);
     const int count = (int) opponents.size();
-    const int from = count * level / Challenge::LEVELS, to = std::max(from + 1, count * (level + 1) / Challenge::LEVELS);
+    const int from = count * level / Challenge::LEVELS, to = (std::max)(from + 1, count * (level + 1) / Challenge::LEVELS);
 
     for (int attempt = 0; attempt < 300; ++attempt)
     {
@@ -388,15 +388,15 @@ void ChallengeList::make(int level, const CardFacts& cards, const Challenge * no
         if (strict && (isTaken(level, made, sameOpponent)
             || (notThis && (made.kind == notThis->kind || (!sameOpponent && made.opponent && made.opponent == notThis->opponent)))))
             continue;
-        const Measured& deck = kDecks[std::max(1, made.opponent) - 1];
+        const Measured& deck = kDecks[(std::max)(1, made.opponent) - 1];
 
         switch (made.kind)
         {
         case Challenge::SPEED:
-            made.goal = std::max(5, (int) (level == Challenge::EASY ? std::min((int) deck.slow, deck.usual + 2) : level == Challenge::MEDIUM ? deck.usual : deck.fast));
+            made.goal = (std::max)(5, (int) (level == Challenge::EASY ? (std::min)((int) deck.slow, deck.usual + 2) : level == Challenge::MEDIUM ? deck.usual : deck.fast));
             break;
         case Challenge::SAFE:
-            made.goal = std::min(level == Challenge::HARD ? 15 : 12, (int) (level == Challenge::HARD ? deck.highLife : deck.life));
+            made.goal = (std::min)(level == Challenge::HARD ? 15 : 12, (int) (level == Challenge::HARD ? deck.highLife : deck.life));
             if (made.goal < 5 || level == Challenge::EASY)
                 continue;
             break;

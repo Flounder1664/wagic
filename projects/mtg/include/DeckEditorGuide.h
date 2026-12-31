@@ -177,7 +177,7 @@ inline void controls(DeckView& view, DeckDataWrapper& mainDeck, bool grid, const
 
 inline int pageCount(const StatsWrapper& s)
 {
-    return 8+std::max(0,((int)s.aiDeckStats.size()-1)/10);
+    return 8+(std::max)(0,((int)s.aiDeckStats.size()-1)/10);
 }
 
 inline void number(int n, float x, float y, float width=28)
@@ -223,7 +223,7 @@ inline void stats(StatsWrapper& s, const vector<JQuadPtr>& icons)
 {
     static const char * titles[]={"","Deck overview","Mana curve","Creature costs","Noncreature spells",
                                 "Mana production","Mana balance","Draw odds","Match record"};
-    const int page=std::min(8,s.currentPage);
+    const int page=(std::min)(8,s.currentPage);
     char buf[96];
     JRenderer * r=JRenderer::GetInstance();
     r->FillRect(0,0,480,272,SCREEN_COLOR(212,7,6,10));
@@ -268,7 +268,7 @@ inline void stats(StatsWrapper& s, const vector<JQuadPtr>& icons)
         write(_("Cards"),78,45,.9f,gold(),JGETEXT_CENTER,52);
         for (int j=0;j<6;++j) r->RenderQuad(icons[j].get(),124+j*23,51,0,.45f,.45f);
         int peak=1;
-        for (int i=0;i<=Constants::STATS_MAX_MANA_COST;++i) peak=std::max(peak,costs[i]);
+        for (int i=0;i<=Constants::STATS_MAX_MANA_COST;++i) peak=(std::max)(peak,costs[i]);
         for (int i=0;i<=Constants::STATS_MAX_MANA_COST;++i)
         {
             const int y=64+15*i;
@@ -354,7 +354,7 @@ inline void stats(StatsWrapper& s, const vector<JQuadPtr>& icons)
     {
         const int first=(s.currentPage-8)*10;
         if (!s.gamesPlayed) write(_("No games yet"),135,117,1,gold(),JGETEXT_CENTER);
-        for (int i=first;i<std::min(first+10,(int)s.aiDeckStats.size());++i)
+        for (int i=first;i<(std::min)(first+10,(int)s.aiDeckStats.size());++i)
         {
             DeckStat * d=&s.aiDeckStats[i];
             const int y=51+18*(i-first);

@@ -16,7 +16,7 @@ public:
 
     void load(); //the places of the letters
     //False: there is no picture for it. "small" and "ask": see CoverArt
-    bool render(const std::string& name, const int * dye, MTGCard * card, float x, float y, Size size, bool chosen, CoverArt& art, bool ask, bool small);
+    bool render(const std::string& name, const int * dye, MTGCard * card, float x, float y, Size size, bool chosen, CoverArt& art, bool ask, bool small_);
 
 private:
     struct Letter

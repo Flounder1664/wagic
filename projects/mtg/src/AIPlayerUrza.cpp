@@ -121,7 +121,7 @@ bool AIPlayerUrza::canCast(MTGCardInstance * card)
     //never more cards than there are: that loses the duel
     const int left = game->library->nb_cards;
     if (card->getName() == kRecall) return left >= 3;
-    if (card->getName() == kWindfall) return left >= std::max(game->hand->nb_cards - 1, opponent()->game->hand->nb_cards);
+    if (card->getName() == kWindfall) return left >= (std::max)(game->hand->nb_cards - 1, opponent()->game->hand->nb_cards);
     return true;
 }
 
@@ -237,7 +237,7 @@ bool AIPlayerUrza::drawOrWin(MTGCardInstance * spell)
         mWhoDraws = opponent();
         return cast(spell, deadly + price, blue, deadly);
     }
-    const int x = std::min(mMana - price, (int) game->library->nb_cards);
+    const int x = (std::min)(mMana - price, (int) game->library->nb_cards);
     if (x < kLeastX) return false;
     mWhoDraws = this;
     return cast(spell, x + price, blue, x);
@@ -287,7 +287,7 @@ bool AIPlayerUrza::worthKeeping() const
         if (card->hasType(Subtypes::TYPE_ARTIFACT)) ++artifacts;
         else if (card->isLand() && name != kAcademy)
         {
-            land = std::max(land, name == "Ancient Tomb" ? 2 : 1);
+            land = (std::max)(land, name == "Ancient Tomb" ? 2 : 1);
             if (name == "Island") landBlue = 1;
         }
         if (name == "Black Lotus") mana += 3, blue += 3;

@@ -87,7 +87,7 @@ void BinderCover::write(JTexture * sheet, const string& text, float centre, floa
 }
 
 //Measured on the small cover, 56x75
-bool BinderCover::render(const string& name, const int * dye, MTGCard * card, float x, float top, Size size, bool chosen, CoverArt& art, bool ask, bool small)
+bool BinderCover::render(const string& name, const int * dye, MTGCard * card, float x, float top, Size size, bool chosen, CoverArt& art, bool ask, bool small_)
 {
     JRenderer * r = JRenderer::GetInstance();
     const Sheet& made = kSheets[size];
@@ -97,12 +97,12 @@ bool BinderCover::render(const string& name, const int * dye, MTGCard * card, fl
     if (!sheet.get())
         return false;
     JQuad cover(sheet->mTex, 1, made.line, width, height);
-    cover.SetColor(SCREEN_COLOR(255, std::min(255, dye[0] * light / 100), std::min(255, dye[1] * light / 100), std::min(255, dye[2] * light / 100)));
+    cover.SetColor(SCREEN_COLOR(255, (std::min)(255, dye[0] * light / 100), (std::min)(255, dye[1] * light / 100), (std::min)(255, dye[2] * light / 100)));
     r->RenderQuad(&cover, x, top);
 
     const float left = x + 10.2f * scale, up = top + 5.7f * scale, wide = 41.1f * scale, deep = 46.6f * scale;
     CoverArt::Art shown;
-    const bool there = art.find(card, CoverArt::WINDOW, wide, deep, shown, ask, small);
+    const bool there = art.find(card, CoverArt::WINDOW, wide, deep, shown, ask, small_);
     if (!there || shown.alpha < 255)
     {
         //nothing in it, or the art is still on its way: a star on dark leather
@@ -131,16 +131,16 @@ bool BinderCover::render(const string& name, const int * dye, MTGCard * card, fl
         for (size_t at = name.find(' '); at != string::npos; at = name.find(' ', at + 1))
         {
             const string a = name.substr(0, at), b = name.substr(at + 1);
-            const float longer = std::max(widthIn(a), widthIn(b));
+            const float longer = (std::max)(widthIn(a), widthIn(b));
             if (longer >= best) continue;
             best = longer;
             first = a;
             second = b;
         }
     }
-    const float longest = std::max(1.f, std::max(widthIn(first), widthIn(second)));
-    const float letter = std::min(second.empty() ? normal : 0.52f, room / longest);
-    const float tall = std::min(second.empty() ? normal : 0.52f, letter * 1.4f); //long words are narrower, not only smaller
+    const float longest = (std::max)(1.f, (std::max)(widthIn(first), widthIn(second)));
+    const float letter = (std::min)(second.empty() ? normal : 0.52f, room / longest);
+    const float tall = (std::min)(second.empty() ? normal : 0.52f, letter * 1.4f); //long words are narrower, not only smaller
     const float centre = x + 31 * scale;
     //the middle of a small letter is 11 below the top of its row
     if (second.empty())

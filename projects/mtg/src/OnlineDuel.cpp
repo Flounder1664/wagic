@@ -209,7 +209,7 @@ void OnlineDuel::receive()
         else if (series && message == "concede")
             mConceded = true;
         else if (series && mGaveUp && message.compare(0, 5, "over ") == 0)
-            mAnswer = std::min((unsigned int) atoi(message.c_str() + 5), 2u);
+            mAnswer = (std::min)((unsigned int) atoi(message.c_str() + 5), 2u);
         else if (series && message == "again")
             mPeerChoice = AGAIN;
         else if (series && message == "lobby")

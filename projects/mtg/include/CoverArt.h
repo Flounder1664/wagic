@@ -43,7 +43,7 @@ public:
     void forget();
     //False: it is not there (yet). Width and height are what it covers on the screen. Without "ask" nothing is loaded;
     //with "small" the thumbnail stands in for it, if there is one
-    bool find(MTGCard * card, Crop crop, float width, float height, Art& art, bool ask = true, bool small = false);
+    bool find(MTGCard * card, Crop crop, float width, float height, Art& art, bool ask = true, bool small_ = false);
     //The same without showing it. True: there is nothing more to wait for
     bool fetch(MTGCard * card, Crop crop, float width, float height);
 

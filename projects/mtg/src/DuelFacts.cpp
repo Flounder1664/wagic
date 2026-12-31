@@ -39,7 +39,7 @@ void DuelFacts::see(GameObserver * game, WEvent * event)
     {
         for (int i = 0; i < 2; ++i)
             if (hit->damage && hit->damage->target == game->players[i])
-                biggestHit[1 - i] = std::max(biggestHit[1 - i], hit->damage->damage);
+                biggestHit[1 - i] = (std::max)(biggestHit[1 - i], hit->damage->damage);
     }
 }
 
@@ -47,5 +47,5 @@ void DuelFacts::seeLife(GameObserver * game)
 {
     if (game->players.size() == 2)
         for (int i = 0; i < 2; ++i)
-            lowestLife[i] = std::min(lowestLife[i], game->players[i]->life);
+            lowestLife[i] = (std::min)(lowestLife[i], game->players[i]->life);
 }

@@ -46,8 +46,8 @@ namespace
         if (!quad)
             return true;
         //what the PSP gives while a picture loads: the back of a card
-        const JQuadPtr back = WResourceManager::Instance()->GetQuad(kGenericCardID), small = WResourceManager::Instance()->GetQuad(kGenericCardThumbnailID);
-        return (back.get() && quad->mTex == back->mTex) || (small.get() && quad->mTex == small->mTex);
+        const JQuadPtr back = WResourceManager::Instance()->GetQuad(kGenericCardID), small_ = WResourceManager::Instance()->GetQuad(kGenericCardThumbnailID);
+        return (back.get() && quad->mTex == back->mTex) || (small_.get() && quad->mTex == small_->mTex);
     }
 
 #ifdef PSP
@@ -85,8 +85,8 @@ namespace
         if (!readable(from)) return NULL;
         float left, top, width, height;
         place(from, area, shownWidth / shownHeight, left, top, width, height);
-        const float step = std::max(1.f, std::max(height / (shownHeight * 1.25f), std::max(width, height) / 128));
-        const int columns = std::min(128, (int) (width / step)), rows = std::min(128, (int) (height / step));
+        const float step = (std::max)(1.f, (std::max)(height / (shownHeight * 1.25f), (std::max)(width, height) / 128));
+        const int columns = (std::min)(128, (int) (width / step)), rows = (std::min)(128, (int) (height / step));
         if (columns < 8 || rows < 8) return NULL;
         const int side = columns > 64 || rows > 64 ? 128 : 64;
         //half as high with 32 bits is the same room as this with 16
@@ -102,8 +102,8 @@ namespace
         for (int y = 0; y < rows; ++y)
             for (int x = 0; x < columns; ++x)
             {
-                const int x0 = (int) (left + x * step), x1 = std::max(x0 + 1, std::min(from->mWidth, (int) (left + (x + 1) * step + 0.5f)));
-                const int y0 = (int) (top + y * step), y1 = std::max(y0 + 1, std::min(from->mHeight, (int) (top + (y + 1) * step + 0.5f)));
+                const int x0 = (int) (left + x * step), x1 = (std::max)(x0 + 1, (std::min)(from->mWidth, (int) (left + (x + 1) * step + 0.5f)));
+                const int y0 = (int) (top + y * step), y1 = (std::max)(y0 + 1, (std::min)(from->mHeight, (int) (top + (y + 1) * step + 0.5f)));
                 target[blockPlace(x, y, side)] = average(from, x0, y0, x1, y1);
             }
         sceKernelDcacheWritebackAll();
@@ -215,7 +215,7 @@ namespace
         if (readable(from))
         {
             const int left = (int) x, top = (int) y;
-            const int dot = average(from, left, top, std::max(left + 1, (int) (x + width)), std::max(top + 1, (int) (y + height / 24)));
+            const int dot = average(from, left, top, (std::max)(left + 1, (int) (x + width)), (std::max)(top + 1, (int) (y + height / 24)));
             return ((dot & 31) * 255 / 31) << 16 | (((dot >> 5) & 31) * 255 / 31) << 8 | ((dot >> 10) & 31) * 255 / 31;
         }
 #else
@@ -272,7 +272,7 @@ bool CoverArt::fetch(MTGCard * card, Crop crop, float width, float height)
         || WResourceManager::Instance()->RetrieveError() == CACHE_ERROR_404 || mPieces[std::make_pair(card->getMTGId(), (int) crop)].asked > 3;
 }
 
-bool CoverArt::find(MTGCard * card, Crop crop, float width, float height, Art& art, bool ask, bool small)
+bool CoverArt::find(MTGCard * card, Crop crop, float width, float height, Art& art, bool ask, bool small_)
 {
     if (!card) return false;
     const std::pair<int, int> key(card->getMTGId(), crop);
@@ -332,7 +332,7 @@ bool CoverArt::find(MTGCard * card, Crop crop, float width, float height, Art& a
             piece.since = mTime;
         if (!ready)
         {
-            if (!small)
+            if (!small_)
                 return false;
             whole = pictures->RetrieveCard(card, RETRIEVE_EXISTING, TEXTURE_SUB_THUMB);
             if (isPlaceholder(whole.get()))
@@ -356,7 +356,7 @@ bool CoverArt::find(MTGCard * card, Crop crop, float width, float height, Art& a
     art.texture = whole->mTex;
     place(whole->mTex, kAreas[crop], width / height, art.x, art.y, art.width, art.height);
 #endif
-    art.alpha = (int) (255 * std::max(0.f, std::min(1.f, (mTime - piece.since) / 0.25f)));
+    art.alpha = (int) (255 * (std::max)(0.f, (std::min)(1.f, (mTime - piece.since) / 0.25f)));
     art.edge = piece.edge;
     return true;
 }

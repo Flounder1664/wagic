@@ -326,10 +326,10 @@ void CardDisplay::Render(bool norect)
             {
                 details.append("\n");
                 details.append(it->c_str());
-                widest = std::max(widest, mFont->GetStringWidth(it->c_str()));
+                widest = (std::max)(widest, mFont->GetStringWidth(it->c_str()));
             }
             //long texts are written smaller rather than over the edge
-            mFont->SetScale(std::min(1.0f, std::min(roomX / widest, roomY / ((txt.size() + 1) * mFont->GetHeight()))));
+            mFont->SetScale(std::min(1.0f, (std::min)(roomX / widest, roomY / ((txt.size() + 1) * mFont->GetHeight()))));
             mFont->DrawString(details.c_str(),SCREEN_WIDTH_F/2,25);
             mFont->SetScale(1.0f);
         }

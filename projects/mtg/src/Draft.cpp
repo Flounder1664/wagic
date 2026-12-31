@@ -54,7 +54,7 @@ namespace
         for (size_t at = text.find(what); at != string::npos; at = text.find(what, at + length))
         {
             const char next = at + length < text.size() ? text[at + length] : 0;
-            most = std::max(most, isdigit((unsigned char) next) ? atoi(text.c_str() + at + length) : next == 'x' ? 4 : 1);
+            most = (std::max)(most, isdigit((unsigned char) next) ? atoi(text.c_str() + at + length) : next == 'x' ? 4 : 1);
         }
         return most;
     }
@@ -84,7 +84,7 @@ namespace
         if (has(text, "destroy") || has(text, "bury") || has(text, "moveto(exile)") || has(text, "moveto(removedfromgame)"))
             return 10;
         if (has(text, "damage:"))
-            return std::min(10, 3 + 2 * amount(text, "damage:"));
+            return (std::min)(10, 3 + 2 * amount(text, "damage:"));
         if (has(text, "cantattack") || has(text, "doesnotuntap") || has(text, "cantuntap"))
             return 8;
         if (has(text, "fight") || has(text, "dynamicability"))
@@ -111,7 +111,7 @@ namespace
     }
 
     //A fixed number for a player and a card: two players never see quite the same card
-    int hash(unsigned int a, unsigned int b)
+    int mixHash(unsigned int a, unsigned int b)
     {
         unsigned int h = a * 2654435761u ^ (b * 40503u + 977u);
         h ^= h >> 13;
@@ -224,9 +224,9 @@ int DraftBrain::score(MTGCard * card) const
         value = data->hasType(Subtypes::TYPE_BASIC) ? -20 : 8;
     else if (isCreature(card))
     {
-        const int power = std::max(0, std::min(9, data->getPower())), toughness = std::max(0, std::min(9, data->getToughness()));
+        const int power = (std::max)(0, (std::min)(9, data->getPower())), toughness = (std::max)(0, (std::min)(9, data->getToughness()));
         //what it is, against what its cost should buy; large ones win games, those that cost too much stay in the hand
-        int body = 4 * power + 3 * toughness - 7 * cost + 2 * std::min(cost, 6) + (power ? 0 : -8);
+        int body = 4 * power + 3 * toughness - 7 * cost + 2 * (std::min)(cost, 6) + (power ? 0 : -8);
         if (cost > 6) body -= 5 * (cost - 6);
         int air = 0;
         if (data->basicAbilities[Constants::FLYING]) air += 5 + 2 * power;
@@ -252,13 +252,13 @@ int DraftBrain::score(MTGCard * card) const
     {
         const bool aura = has(text, "target(") && data->hasSubtype("aura");
         if (kills)
-            value = 14 + kills * 34 * removal / 1000 - std::max(0, cost - 3) * 2;
+            value = 14 + kills * 34 * removal / 1000 - (std::max)(0, cost - 3) * 2;
         else if (data->hasType("planeswalker"))
             value = 44;
         else if (has(text, "token("))
-            value = 30 - std::max(0, cost - 4) * 2;
+            value = 30 - (std::max)(0, cost - 4) * 2;
         else if (has(text, "draw:"))
-            value = 16 + 5 * std::min(4, amount(text, "draw:")) - 2 * std::max(0, cost - 2);
+            value = 16 + 5 * (std::min)(4, amount(text, "draw:")) - 2 * (std::max)(0, cost - 2);
         else if (data->hasSubtype("equipment"))
             value = 22;
         else if (aura)
@@ -301,7 +301,7 @@ size_t DraftBrain::pick(const vector<int>& pack, const vector<int>& taken, unsig
             continue;
         ++nbCards;
         if (isCreature(card)) ++nbCreatures;
-        const int worth = std::max(1, score(card) - 20);
+        const int worth = (std::max)(1, score(card) - 20);
         for (int color = 1; color < 6; ++color)
             if (card->data->hasColor(color))
                 pull[color] += worth;
@@ -321,13 +321,13 @@ size_t DraftBrain::pick(const vector<int>& pack, const vector<int>& taken, unsig
         MTGCard * card = cardOf(pack[i]);
         if (!card)
             continue;
-        int value = 10 * score(card) + (taste ? hash(player, pack[i]) % (20 * taste + 1) - 10 * taste : 0);
+        int value = 10 * score(card) + (taste ? mixHash(player, pack[i]) % (20 * taste + 1) - 10 * taste : 0);
         int colors = 0, weakest = 1000000;
         for (int color = 1; color < 6; ++color)
             if (card->data->hasColor(color))
             {
                 ++colors;
-                weakest = std::min(weakest, pull[color]);
+                weakest = (std::min)(weakest, pull[color]);
             }
         if (colors && picks)
         {
@@ -337,7 +337,7 @@ size_t DraftBrain::pick(const vector<int>& pack, const vector<int>& taken, unsig
                     value -= 3 * settle;
             }
             else //a card of a colour the player has already is worth more, the more so the later it is
-                value += settle * std::min(picks, 8) * weakest / (6 * std::max(1, pull[one]));
+                value += settle * (std::min)(picks, 8) * weakest / (6 * (std::max)(1, pull[one]));
         }
         if (colors > 1 && picks < settledAt)
             value -= 40 * (colors - 1); //it closes doors
@@ -377,8 +377,8 @@ DraftDeck DraftBrain::build(const vector<int>& pool, int * strength) const
                 int highest = -1000000;
                 for (size_t i = 0; i < left.size(); ++i)
                 {
-                    const int cost = std::min(7, costOf(left[i]));
-                    int value = score(left[i]) - curve * std::max(0, costs[cost] + 1 - kCurve[cost]);
+                    const int cost = (std::min)(7, costOf(left[i]));
+                    int value = score(left[i]) - curve * (std::max)(0, costs[cost] + 1 - kCurve[cost]);
                     if (isCreature(left[i]))
                         value += nbCreatures < creatures ? 6 : -4;
                     if (value > highest)
@@ -392,7 +392,7 @@ DraftDeck DraftBrain::build(const vector<int>& pool, int * strength) const
                 deck.cards.push_back(card->getMTGId());
                 worth += highest;
                 total += costOf(card);
-                ++costs[std::min(7, costOf(card))];
+                ++costs[(std::min)(7, costOf(card))];
                 if (isCreature(card)) ++nbCreatures;
                 ManaCost * cost = card->data->getManaCost();
                 for (int color = 1; color < 6; ++color)
@@ -410,7 +410,7 @@ DraftDeck DraftBrain::build(const vector<int>& pool, int * strength) const
 
             int count = DraftDeck::SIZE - (int) deck.cards.size();
             //a very cheap deck does with one land less, a very expensive one wants one more
-            const int nb = std::max(1, (int) deck.cards.size());
+            const int nb = (std::max)(1, (int) deck.cards.size());
             if (count == lands && total * 10 < nb * 24 && left.size())
             {
                 size_t next = 0;
@@ -426,7 +426,7 @@ DraftDeck DraftBrain::build(const vector<int>& pool, int * strength) const
             }
             const int all = symbols[one] + symbols[two];
             int first = all ? (count * symbols[one] + all / 2) / all : (count + 1) / 2;
-            const int least = std::min(6, count / 2);
+            const int least = (std::min)(6, count / 2);
             if (symbols[one] && first < least) first = least;
             if (symbols[two] && count - first < least) first = count - least;
             deck.lands[one] = first;
@@ -817,7 +817,7 @@ bool Draft::load(const string& file)
         else if (name == "seed") mSeed = (unsigned int) strtoul(value.c_str(), NULL, 10);
         else if (name == "state") mState = (unsigned int) strtoul(value.c_str(), NULL, 10);
         else if (name == "kept") kept = number != 0;
-        else if (name == "prizes") prizes = std::max(0, std::min((int) DUELS, number));
+        else if (name == "prizes") prizes = (std::max)(0, (std::min)((int) DUELS, number));
         else if (name == "opened") opened = number;
         else if (name == "end") whole = true;
         else
@@ -826,8 +826,8 @@ bool Draft::load(const string& file)
             if (name == "foes" || name == "results")
             {
                 for (size_t i = 0; i < DUELS && i < list.size(); ++i)
-                    if (name == "results") results[i] = std::max(-1, std::min(1, list[i]));
-                    else foes[i] = std::max(1, std::min(SEATS - 1, list[i]));
+                    if (name == "results") results[i] = (std::max)(-1, (std::min)(1, list[i]));
+                    else foes[i] = (std::max)(1, (std::min)(SEATS - 1, list[i]));
             }
             else if (name == "foilstaken") foilPicks = list;
             else if (name == "foils" || name == "foilsnext")
@@ -839,7 +839,7 @@ bool Draft::load(const string& file)
             else if (name == "lands")
             {
                 for (size_t i = 0; i < 6 && i < list.size(); ++i)
-                    deck.lands[i] = std::max(0, std::min((int) MAX_COPIES, list[i]));
+                    deck.lands[i] = (std::max)(0, (std::min)((int) MAX_COPIES, list[i]));
             }
             else
             {

@@ -188,7 +188,7 @@ namespace
         JRenderer * r = JRenderer::GetInstance();
         r->FillRect(x, y, width, height, SCREEN_COLOR(170, 10, 8, 6));
         if (have > 0 && total > 0)
-            r->FillRect(x, y, std::max(1.5f, width * have / total), height, gold());
+            r->FillRect(x, y, (std::max)(1.5f, width * have / total), height, gold());
     }
 
     int rarityOf(MTGCard * card)
@@ -380,7 +380,7 @@ int GameStateBinders::owned(MTGCard * card) const
 {
     if (!card || !mPlayer || !mPlayer->collection) return 0;
     map<int, int>::const_iterator it = mPlayer->collection->cards.find(card->getMTGId());
-    return it == mPlayer->collection->cards.end() ? 0 : std::max(0, it->second);
+    return it == mPlayer->collection->cards.end() ? 0 : (std::max)(0, it->second);
 }
 
 bool GameStateBinders::unlockedFoil(const MTGCard * card) const
@@ -488,8 +488,8 @@ void GameStateBinders::buildSetProgress()
 
 void GameStateBinders::moveProgress(int step)
 {
-    mProgressSelection = std::max(0, std::min((int) mSetRows.size() - 1, mProgressSelection + step));
-    mProgressFirst = std::max(mProgressSelection - MenuSheet::kRows + 1, std::min(mProgressFirst, mProgressSelection));
+    mProgressSelection = (std::max)(0, (std::min)((int) mSetRows.size() - 1, mProgressSelection + step));
+    mProgressFirst = (std::max)(mProgressSelection - MenuSheet::kRows + 1, (std::min)(mProgressFirst, mProgressSelection));
 }
 
 void GameStateBinders::openProgress()
@@ -864,7 +864,7 @@ void GameStateBinders::moveShelf(int rows)
         // Preserve the row within the case, including an incomplete last case.
         const int cases = (count + 1) / 2;
         const int page = (from.row / 2 + rows / 2 + cases) % cases;
-        row = std::min(count - 1, page * 2 + from.row % 2);
+        row = (std::min)(count - 1, page * 2 + from.row % 2);
     }
     else
         row = (row + count) % count;
@@ -948,7 +948,7 @@ void GameStateBinders::updateShelf(float dt)
         }
     }
 
-    mRaise = std::min(1.0f, mRaise + dt / 0.12f);
+    mRaise = (std::min)(1.0f, mRaise + dt / 0.12f);
 
 }
 
@@ -969,11 +969,11 @@ void GameStateBinders::renderSpine(const ShelfItem& item, float x, float kShelfY
         const Look& look = lookOf(mData);
         const int * dye = look.dyes[(item.ref * 11 + 3) % look.nbDyes];
         int strength = started ? light : 46; //the binders that are still empty stay in the dark
-        sprite(0, 0, 22, 136, x, top, SCREEN_COLOR(255, std::min(255, dye[0] * strength / 100), std::min(255, dye[1] * strength / 100),
-            std::min(255, dye[2] * strength / 100)), 1, tall);
+        sprite(0, 0, 22, 136, x, top, SCREEN_COLOR(255, (std::min)(255, dye[0] * strength / 100), (std::min)(255, dye[1] * strength / 100),
+            (std::min)(255, dye[2] * strength / 100)), 1, tall);
 
         const string code = setlist[item.ref];
-        int dim = started ? 100 : 50, paper = started ? std::min(255, 230 * light / 100) : 105;
+        int dim = started ? 100 : 50, paper = started ? (std::min)(255, 230 * light / 100) : 105;
         PIXEL_TYPE ink = SCREEN_COLOR(255, look.ink[0] * dim / 100, look.ink[1] * dim / 100, look.ink[2] * dim / 100);
         //what is not dyed: a label, lines of gold... (nothing at all in some looks)
         sprite(100, 0, 22, 136, x, top, SCREEN_COLOR(255, paper, paper, paper), 1, tall);
@@ -986,7 +986,7 @@ void GameStateBinders::renderSpine(const ShelfItem& item, float x, float kShelfY
             stamp.SetColor(SCREEN_COLOR(started ? 170 : 110, 0, 0, 0));
             r->RenderQuad(&stamp, left - 0.8f, up - 0.8f, 0, size, size);
             int shine = started ? light : 46;
-            stamp.SetColor(SCREEN_COLOR(255, std::min(255, look.ink[0] * shine / 100), std::min(255, look.ink[1] * shine / 100), std::min(255, look.ink[2] * shine / 100)));
+            stamp.SetColor(SCREEN_COLOR(255, (std::min)(255, look.ink[0] * shine / 100), (std::min)(255, look.ink[1] * shine / 100), (std::min)(255, look.ink[2] * shine / 100)));
             r->RenderQuad(&stamp, left, up, 0, size, size);
         }
         else
@@ -1004,7 +1004,7 @@ void GameStateBinders::renderSpine(const ShelfItem& item, float x, float kShelfY
             //a strip of brass that fills up with the set
             float height = compact ? 13 : 24, bottom = kShelfY - lift - (compact ? 7 : 14);
             r->FillRect(x + 9, bottom - height, 4, height, SCREEN_COLOR(150, 12, 9, 6));
-            float filled = std::max(1.5f, height * item.have / item.total);
+            float filled = (std::max)(1.5f, height * item.have / item.total);
             r->FillRect(x + 10, bottom - filled, 2, filled, gold());
             if (item.have >= item.total) sprite(132, 144, 16, 16, x + 3, top + 3, SCREEN_COLOR(255, 255, 255, 255));
         }
@@ -1224,7 +1224,7 @@ void GameStateBinders::shelfMenu()
 
 int GameStateBinders::pageCount() const
 {
-    return std::max(1, ((int) mCards.size() + kPerPage - 1) / kPerPage);
+    return (std::max)(1, ((int) mCards.size() + kPerPage - 1) / kPerPage);
 }
 
 MTGCard * GameStateBinders::chosenCard() const
@@ -1340,8 +1340,8 @@ void GameStateBinders::applyShow(MTGCard * keep)
         mSel = index % kPerPage;
     }
     if (mPage >= pageCount()) mPage = pageCount() - 1;
-    int onPage = std::min(kPerPage, (int) mCards.size() - mPage * kPerPage);
-    if (mSel >= onPage) mSel = std::max(0, onPage - 1);
+    int onPage = (std::min)(kPerPage, (int) mCards.size() - mPage * kPerPage);
+    if (mSel >= onPage) mSel = (std::max)(0, onPage - 1);
     forgetAsked();
     mRest = 0;
     mPageTime = 0;
@@ -1368,8 +1368,8 @@ void GameStateBinders::turnPage(int direction)
     mPage += direction;
     mTurn = 0;
     mTurnDirection = direction;
-    int onPage = std::min(kPerPage, (int) mCards.size() - mPage * kPerPage);
-    if (mSel >= onPage) mSel = std::max(0, onPage - 1);
+    int onPage = (std::min)(kPerPage, (int) mCards.size() - mPage * kPerPage);
+    if (mSel >= onPage) mSel = (std::max)(0, onPage - 1);
     forgetAsked();
     mRest = 0;
     mPageTime = 0;
@@ -1387,7 +1387,7 @@ void GameStateBinders::turnPage(int direction)
 
 void GameStateBinders::updatePages(float dt)
 {
-    mTurn = std::min(1.0f, mTurn + dt / kTurnTime);
+    mTurn = (std::min)(1.0f, mTurn + dt / kTurnTime);
     mRest += dt;
     mPageTime += dt;
     if (mCloser && !options[Options::NOFOILPREVIEW].number)
@@ -1494,8 +1494,8 @@ void GameStateBinders::updatePages(float dt)
         default:
             continue;
         }
-        int onPage = std::min(kPerPage, (int) mCards.size() - mPage * kPerPage);
-        mSel = std::max(0, std::min((column / 3) * 9 + row * 3 + column % 3, onPage - 1));
+        int onPage = (std::min)(kPerPage, (int) mCards.size() - mPage * kPerPage);
+        mSel = (std::max)(0, (std::min)((column / 3) * 9 + row * 3 + column % 3, onPage - 1));
         if (mPage * kPerPage + mSel != before)
         {
             if (mPage == page) //the page that turns has its own sound
@@ -1576,7 +1576,7 @@ void GameStateBinders::renderBigCard(MTGCard * card, bool closer)
 void GameStateBinders::warmUp()
 {
     WResourceManager * resources = WResourceManager::Instance();
-    const int onPage = std::min(kPerPage, (int) mCards.size() - mPage * kPerPage), first = mPage * kPerPage;
+    const int onPage = (std::min)(kPerPage, (int) mCards.size() - mPage * kPerPage), first = mPage * kPerPage;
     if (mSel < onPage && mRest > kRestTime && !isPlaceholder(resources->RetrieveCard(mCards[first + mSel], RETRIEVE_EXISTING, binderInk(mCards[first + mSel])).get()))
     {
         if (mNearFor != first + mSel)
@@ -1650,7 +1650,7 @@ void GameStateBinders::renderPages()
         write(buffer, 316, 7, 0.85f, pale(), JGETEXT_RIGHT);
     }
 
-    int onPage = std::min(kPerPage, (int) mCards.size() - mPage * kPerPage);
+    int onPage = (std::min)(kPerPage, (int) mCards.size() - mPage * kPerPage);
     int budget = kThumbsPerFrame;
     float turn = easeOut(mTurn), slide = (1 - turn) * 12 * mTurnDirection;
     int alpha = (int) (255 * turn);
@@ -2043,7 +2043,7 @@ void GameStateBinders::sprite(float fromX, float fromY, float width, float heigh
 void GameStateBinders::Update(float dt)
 {
     mTime += dt;
-    if (mBannerTime > 0) mBannerTime -= std::min(dt, 0.05f);
+    if (mBannerTime > 0) mBannerTime -= (std::min)(dt, 0.05f);
     mCoverArt.update(dt);
 
     if (mPersonalize)

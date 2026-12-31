@@ -123,7 +123,7 @@ bool Winston::move(char what)
 
 bool Winston::follow(const string& theirMoves)
 {
-    const size_t common = std::min(mMoves.size(), theirMoves.size());
+    const size_t common = (std::min)(mMoves.size(), theirMoves.size());
     if (mMoves.compare(0, common, theirMoves, 0, common) != 0)
         return false;
     while (mMoves.size() < theirMoves.size())
@@ -188,8 +188,8 @@ bool Winston::read(const string& text)
     given = gave;
     deck = made;
     for (int i = 0; i < 6; ++i)
-        lands[i] = std::max(0, std::min(30, basics[i]));
+        lands[i] = (std::max)(0, (std::min)(30, basics[i]));
     for (int i = 0; i < 2; ++i)
-        wins[i] = std::max(0, std::min((int) WINS, won[i]));
+        wins[i] = (std::max)(0, (std::min)((int) WINS, won[i]));
     return true;
 }

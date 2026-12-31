@@ -111,14 +111,14 @@ namespace
             const char * const kEnds[] = { " (", " [", " *", " #", " <", "\t", " ^" };
             size_t end = name.size();
             for (size_t i = 0; i < sizeof(kEnds) / sizeof(kEnds[0]); ++i)
-                end = std::min(end, name.find(kEnds[i]));
+                end = (std::min)(end, name.find(kEnds[i]));
             if (end + 2 < name.size() && (name[end + 1] == '(' || name[end + 1] == '['))
             {
                 const size_t close = name.find_first_of(")]", end);
                 if (close != string::npos) wish.set = plain(name.substr(end + 2, close - end - 2));
             }
             wish.name = trimmed(name.substr(0, end));
-            wish.count = std::max(0, std::min(wish.count, 99));
+            wish.count = (std::max)(0, (std::min)(wish.count, 99));
             if (wish.count && !plain(wish.name).empty()) wishes.push_back(wish);
         }
         return !wishes.empty();

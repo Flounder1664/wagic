@@ -68,7 +68,7 @@ void CardBurn::start(MTGCard * card, float x, float y, float scale)
             for (int k = 0; k < 2; ++k)
             {
                 const float dx = (u - fx[k]) * 0.7f, dy = v - fy[k]; //a card is 0.7 times as wide as it is high
-                distance = std::min(distance, sqrtf(dx * dx + dy * dy));
+                distance = (std::min)(distance, sqrtf(dx * dx + dy * dy));
             }
             const float gu = u * 4.999f, gv = v * 5.999f; //the grid of chances is 6 by 7
             const int cu = (int) gu, cv = (int) gv;
@@ -76,8 +76,8 @@ void CardBurn::start(MTGCard * card, float x, float y, float scale)
             const float rough = (coarse[cv][cu] * (1 - tu) + coarse[cv][cu + 1] * tu) * (1 - tv) + (coarse[cv + 1][cu] * (1 - tu) + coarse[cv + 1][cu + 1] * tu) * tv;
             const float at = distance + 0.45f * rough + 0.06f * unit();
             mBurnAt[row * (kCols + 1) + col] = at;
-            least = std::min(least, at);
-            most = std::max(most, at);
+            least = (std::min)(least, at);
+            most = (std::max)(most, at);
         }
     for (int i = 0; i < (kRows + 1) * (kCols + 1); ++i)
         mBurnAt[i] = 0.06f + (kBurnTime - 0.06f) * (mBurnAt[i] - least) / (most - least);
@@ -207,8 +207,8 @@ void CardBurn::Render()
             for (int col = 0; col < kCols; ++col)
             {
                 const int at = row * (kCols + 1) + col;
-                const float nearest = std::min(std::min(fabsf(mBurnAt[at] - mTime), fabsf(mBurnAt[at + 1] - mTime)),
-                                               std::min(fabsf(mBurnAt[at + kCols + 1] - mTime), fabsf(mBurnAt[at + kCols + 2] - mTime)));
+                const float nearest = (std::min)(std::min(fabsf(mBurnAt[at] - mTime), fabsf(mBurnAt[at + 1] - mTime)),
+                                               (std::min)(fabsf(mBurnAt[at + kCols + 1] - mTime), fabsf(mBurnAt[at + kCols + 2] - mTime)));
                 if (nearest > 0.06f)
                     continue;
                 PIXEL_TYPE colors[4] = { glowAt(at), glowAt(at + 1), glowAt(at + kCols + 1), glowAt(at + kCols + 2) };

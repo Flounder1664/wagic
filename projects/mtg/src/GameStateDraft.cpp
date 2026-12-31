@@ -288,7 +288,7 @@ float GameStateDraft::dealEnd() const
 
 void GameStateDraft::updateDeal(float dt, JButton key)
 {
-    mDeal += std::min(dt, 0.05f);
+    mDeal += (std::min)(dt, 0.05f);
     const vector<int>& pack = mDraft.packs[0];
     int left = 0;
     for (size_t i = 0; i < pack.size(); ++i)
@@ -324,7 +324,7 @@ void GameStateDraft::renderDeal()
     for (size_t i = 0; i < pack.size(); ++i)
         if (mDeal < leavesAt(i)) ++waiting;
     //what is left of the pile gets smaller, down to the size of the cards on the table
-    const float shrink = std::min(1.0f, mDeal / (kDealStep * pack.size()));
+    const float shrink = (std::min)(1.0f, mDeal / (kDealStep * pack.size()));
     const float pile = full + (120 - full) * shrink * shrink * (3 - 2 * shrink);
     const bool foilWaits = mDraft.foils[0] && waiting == 1;
     for (int pass = 0; pass < 2; ++pass) //the cards that fly are over those that lie there
@@ -359,7 +359,7 @@ void GameStateDraft::renderDeal()
             if (party && (foil || (i == pack.size() && foilWaits)))
             {
                 const float since = mDeal - kDealStep * pack.size(), rest = dealEnd() - mDeal;
-                const float light = std::min(1.0f, std::max(0.0f, since) / kFoilWait) * std::min(1.0f, rest / 0.7f);
+                const float light = (std::min)(1.0f, (std::max)(0.0f, since) / kFoilWait) * (std::min)(1.0f, rest / 0.7f);
                 JQuadPtr glow = WResourceManager::Instance()->GetQuad("stars");
                 if (glow.get())
                 {
@@ -406,7 +406,7 @@ void GameStateDraft::updatePick(JButton key)
     switch (key)
     {
     case JGE_BTN_LEFT:
-        at = at % GRID ? at - 1 : std::min(at + GRID - 1, count - 1);
+        at = at % GRID ? at - 1 : (std::min)(at + GRID - 1, count - 1);
         break;
     case JGE_BTN_RIGHT:
         at = at % GRID == GRID - 1 || at == count - 1 ? at / GRID * GRID : at + 1;
@@ -477,7 +477,7 @@ void GameStateDraft::renderPick()
     }
     for (size_t i = 0; i < pack.size(); ++i)
     {
-        const float in = std::max(0.0f, std::min(1.0f, (mAge - 0.012f * i) * 7));
+        const float in = (std::max)(0.0f, (std::min)(1.0f, (mAge - 0.012f * i) * 7));
         const float x = kGridX + (i % GRID) * kStepX + (mDraft.round == 1 ? -1 : 1) * 24 * (1 - in), y = kGridY + (i / GRID) * kStepY;
         if (i == mCursor)
             r->FillRect(x - 2.5f, y - 2.5f, MTG_MINIIMAGE_WIDTH + 5, MTG_MINIIMAGE_HEIGHT + 5, gold());

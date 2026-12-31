@@ -143,7 +143,7 @@ namespace
     void cardShape(float x, float y, float width, float height, float turn, PIXEL_TYPE color)
     {
         static const float at[4][2] = { { 0, 1 }, { 0.293f, 0.293f }, { 1, 0 }, { 0, 0 } }; //the corner of the unit square, cut in two
-        const float radius = std::min(height * 0.032f, width / 2), c = cosf(turn), s = sinf(turn);
+        const float radius = (std::min)(height * 0.032f, width / 2), c = cosf(turn), s = sinf(turn);
         float xs[12], ys[12];
         for (int k = 0; k < 4; ++k)
             for (int j = 0; j < 3; ++j)
@@ -516,7 +516,7 @@ void BoosterOpening::Update(float dt, JButton key, bool held)
             }
             if (mGrip > 0)
             {
-                mGrip = std::max(0.f, mGrip - dt);
+                mGrip = (std::max)(0.f, mGrip - dt);
                 if (mGrip > 0) break;
                 pressed = true; //retain even a short tap while the pack levels
             }
@@ -595,7 +595,7 @@ void BoosterOpening::updateTear(float dt, bool pressed, bool held)
         // Tap or hold sets the destination. Let the seal resist at its
         // corners and release faster through the middle, even on a tap.
         const float speed = 1.64f + 1.32f * sinf(mTear * (float)M_PI);
-        mTear = std::min(mPullTarget, mTear + speed * dt);
+        mTear = (std::min)(mPullTarget, mTear + speed * dt);
     }
 
     if (mClassic && (pressed || (held && mTear > 0)))
@@ -655,7 +655,7 @@ void BoosterOpening::updateReveal(float dt, bool pressed, bool held)
     if (!isFaceUp())
     {
         if (pressed) //the player is in a hurry
-            mStageTime = std::max(mStageTime, flipDelay());
+            mStageTime = (std::max)(mStageTime, flipDelay());
         return;
     }
 
@@ -826,7 +826,7 @@ void BoosterOpening::renderPack(float y, float alpha)
         int tint[3] = { 255, 255, 255 };
         if (mBlank) //the wrapper is drawn in greys
             for (int i = 0; i < 3; ++i)
-                tint[i] = std::min(255, getFoil()[i] * 5 / 4 + 14);
+                tint[i] = (std::min)(255, getFoil()[i] * 5 / 4 + 14);
         if (mStage == SEALED && mTear <= 0)
         {
             if (!mClassic)
@@ -866,8 +866,8 @@ void BoosterOpening::renderPack(float y, float alpha)
         const float sliceHeight = (mPackHeight - mCrimpHeight) / kSlices;
         for (int i = 0; i < kSlices; ++i)
         {
-            float from = std::max(2.0f, sheen - i * 1.1f);
-            float to = std::min(mPackWidth - 2, sheen - i * 1.1f + 26);
+            float from = (std::max)(2.0f, sheen - i * 1.1f);
+            float to = (std::min)(mPackWidth - 2, sheen - i * 1.1f + 26);
             if (to > from)
                 r->FillRect(left + from, top + mCrimpHeight + i * sliceHeight, to - from, sliceHeight, SCREEN_COLOR(a / 8, 255, 255, 255));
         }
@@ -904,7 +904,7 @@ void BoosterOpening::renderInside(float x, float y, float width, float height, f
     //the cards, seen from above: a pale band of edges at the bottom of the opening, in the shadow of the front wall
     if (height > 6 && across > 0.1f * mPackWidth && across < 0.9f * mPackWidth)
     {
-        const float band = std::min(5.0f, height * 0.4f), from = floorf(y + height - band);
+        const float band = (std::min)(5.0f, height * 0.4f), from = floorf(y + height - band);
         r->FillRect(x, from - 1, width, 1, SCREEN_COLOR(a * 170 / 255, 12, 11, 10));
         fillDown(x, from, width, y + height - from, SCREEN_COLOR(a, 226, 220, 204), SCREEN_COLOR(a, 150, 145, 134));
         for (float line = from + 2; line < y + height - 0.6f; line += 2)
@@ -936,16 +936,16 @@ void BoosterOpening::renderFirstCard(float left, float top, bool behindFront)
     const float kSlice = 6;
     for (float x = 0; x < width; x += kSlice)
     {
-        const float w = std::min(kSlice, width - x), across = x0 + x + w / 2 - left;
+        const float w = (std::min)(kSlice, width - x), across = x0 + x + w / 2 - left;
         float bottom = y0 + height, front = 0, backLip = 0;
         if (across >= 0 && across <= mPackWidth)
-            bottom = std::min(bottom, top + (lips(across, front, backLip) ? front : 0));
+            bottom = (std::min)(bottom, top + (lips(across, front, backLip) ? front : 0));
         if (bottom > y0 && !mClassic)
         {
             //the same back as on the pile: its picture inside a black border
             const float border = width * kBackBorder;
-            const float from = std::max(x, border), to = std::min(x + w, width - border), low = std::min(bottom, y0 + height - border);
-            const float corner = std::max(0.0f, std::max(border - x, x + w - (width - border))) * 0.6f; //round corners
+            const float from = (std::max)(x, border), to = (std::min)(x + w, width - border), low = (std::min)(bottom, y0 + height - border);
+            const float corner = (std::max)(0.0f, (std::max)(border - x, x + w - (width - border))) * 0.6f; //round corners
             JRenderer::GetInstance()->FillRect(x0 + x, y0 + corner, w, bottom - y0 - corner, SCREEN_COLOR(255, 14, 12, 11));
             if (to > from && low > y0 + border)
                 drawPiece(back->mTex, bx + (from - border) / (width - 2 * border) * bw, by, (to - from) / (width - 2 * border) * bw,
@@ -970,7 +970,7 @@ void BoosterOpening::renderOpenTop(JQuad * picture, float left, float top, int a
 
     for (float x = 0; x < mPackWidth; x += kColumn)
     {
-        const float w = std::min(kColumn, mPackWidth - x);
+        const float w = (std::min)(kColumn, mPackWidth - x);
         if (lips(x + w / 2, front, back))
             renderInside(left + x, top + back, w, front - back, x + w / 2, a);
     }
@@ -981,7 +981,7 @@ void BoosterOpening::renderOpenTop(JQuad * picture, float left, float top, int a
 
     for (float x = 0; x < mPackWidth; x += kColumn)
     {
-        const float w = std::min(kColumn, mPackWidth - x);
+        const float w = (std::min)(kColumn, mPackWidth - x);
         if (!lips(x + w / 2, front, back))
             drawPiece(tex, x / scale, 0, w / scale, band / scale, left + x, top, w, band, color);
         else
@@ -1025,7 +1025,7 @@ void BoosterOpening::renderStrip(JQuad * picture, float left, float top, int a, 
         inside->GetTextureRect(&ix, &iy, &iw, &ih);
 
     //it hangs on where the last open column ends
-    const float hinge = std::min(mPackWidth, kColumn * ceilf((to - kColumn / 2) / kColumn));
+    const float hinge = (std::min)(mPackWidth, kColumn * ceilf((to - kColumn / 2) / kColumn));
     float px = left + hinge + 80 * b, py = top + tearLine(to) - 60 * b + 330 * b * b;
     if (!mClassic)
     {
@@ -1036,7 +1036,7 @@ void BoosterOpening::renderStrip(JQuad * picture, float left, float top, int a, 
     const float kStep = 3;
     for (float s = 0; s < to; s += kStep)
     {
-        const float s1 = std::min(s + kStep, to);
+        const float s1 = (std::min)(s + kStep, to);
         const float angle1 = swing * (1 - expf(-s1 / 30)), turned1 = twist * (1 - expf(-s1 / 60));
         const float mid = (angle + angle1) / 2;
         const float px1 = px - cosf(mid) * (s1 - s), py1 = py - sinf(mid) * (s1 - s);
@@ -1086,7 +1086,7 @@ void BoosterOpening::renderGlare(JQuad * picture, float left, float top, int a)
 
     for (float y = from; y < mPackHeight; y += kRow)
     {
-        const float height = std::min(kRow, mPackHeight - y);
+        const float height = (std::min)(kRow, mPackHeight - y);
         const float center = middle - (y + height / 2 - mPackHeight / 2) * kLean;
         for (int i = 0; i < kPieces; ++i)
         {
@@ -1147,8 +1147,8 @@ void BoosterOpening::renderPlainPack(float left, float top, int a)
     {
         bool odd = ((int) (x / kRibWidth)) % 2 == 1;
         float light = odd ? 1.35f : 0.95f;
-        PIXEL_TYPE color = SCREEN_COLOR(a, std::min(255, (int) (foil[0] * light + 25)), std::min(255, (int) (foil[1] * light + 25)),
-                                std::min(255, (int) (foil[2] * light + 25)));
+        PIXEL_TYPE color = SCREEN_COLOR(a, (std::min)(255, (int) (foil[0] * light + 25)), (std::min)(255, (int) (foil[1] * light + 25)),
+                                (std::min)(255, (int) (foil[2] * light + 25)));
         r->FillRect(left + x, top + mPackHeight - 10, kRibWidth, 10, color);
 
         float lift = getLift(x);
@@ -1180,7 +1180,7 @@ void BoosterOpening::drawLabel(const string& packName, MTGCard * card, float x, 
     const float logoTop = top + 5 * scale;
     if (logo.get())
     {
-        const float size = std::min((width - 14) / logo->mWidth, 72 * scale / logo->mHeight); //these pictures have wide margins
+        const float size = (std::min)((width - 14) / logo->mWidth, 72 * scale / logo->mHeight); //these pictures have wide margins
         JQuad quad(logo->mTex, 0, 0, logo->mWidth, logo->mHeight);
         quad.SetColor(SCREEN_COLOR(a, 255, 255, 255));
         r->RenderQuad(&quad, x - quad.mWidth * size / 2, logoTop + 21 * scale - quad.mHeight * size / 2, 0, size, size);
@@ -1219,7 +1219,7 @@ void BoosterOpening::drawLabel(const string& packName, MTGCard * card, float x, 
         WFont * large = resources->GetWFont(Fonts::MENU_FONT);
         large->SetColor(SCREEN_COLOR(a, 255, 240, 190));
         large->SetScale(1);
-        const float size = std::min(1.9f * scale, (artWidth - 12) / (large->GetStringWidth(letters.c_str()) + 1));
+        const float size = (std::min)(1.9f * scale, (artWidth - 12) / (large->GetStringWidth(letters.c_str()) + 1));
         large->SetScale(size);
         large->DrawString(letters, x, artTop + (artHeight - large->GetHeight() * size) / 2, JGETEXT_CENTER);
         large->SetScale(1);
@@ -1269,7 +1269,7 @@ void BoosterOpening::renderStack()
     const float fly = !mClassic && mStage == BURST ? 1 - easeOut((burst()-.33f)/.57f) : 0;
     if (fly >= 1) return;
     const float x = SCREEN_WIDTH_F - 56 - 172*fly;
-    for (int i = std::min(left, 8) - 1; i >= 0; --i)
+    for (int i = (std::min)(left, 8) - 1; i >= 0; --i)
         JRenderer::GetInstance()->RenderQuad(back.get(), x + i * 1.5f, kCenterY - i * 1.5f, 0, scale, scale);
 
     if (fly > 0) return;
@@ -1283,7 +1283,7 @@ void BoosterOpening::renderStack()
 //Where the card on top of the pile lies, with so many cards below it: the pile stands on the table and gets lower
 void BoosterOpening::pilePlace(size_t below, float& x, float& y) const
 {
-    const float height = std::min((int) below, kMaxPile) - kMaxPile * 0.5f;
+    const float height = (std::min)((int) below, kMaxPile) - kMaxPile * 0.5f;
     x = kCenterX - height * kPileX;
     y = kCenterY - height * kPileY;
 }
@@ -1315,7 +1315,7 @@ void BoosterOpening::renderBack(float x, float y, float height, float turn, floa
 void BoosterOpening::renderPile(size_t first, float x, float y, float height, float spread)
 {
     JQuadPtr back = WResourceManager::Instance()->GetQuad(kGenericCardID);
-    const int below = std::min((int) (mPulls.size() - first), kMaxPile);
+    const int below = (std::min)((int) (mPulls.size() - first), kMaxPile);
     if (!back.get() || below <= 0)
         return;
     const float width = height * back->mWidth / back->mHeight;
@@ -1413,29 +1413,29 @@ void BoosterOpening::renderBinder()
     }
 
     //the cover turns around the back of the binder, on the left
-    const float angle = open * 1.95f, far = kBinderWidth * cosf(angle), rise = 7 * sinf(angle);
+    const float angle = open * 1.95f, far_ = kBinderWidth * cosf(angle), rise = 7 * sinf(angle);
     const float light = 0.62f + 0.38f * fabsf(cosf(angle));
     if (sheet.get())
     {
-        const float dim = far < 0 ? light * 1.0f : light * 1.12f;
-        const PIXEL_TYPE color = SCREEN_COLOR(255, std::min(255, (int) (binder.dye[0] * dim)), std::min(255, (int) (binder.dye[1] * dim)), std::min(255, (int) (binder.dye[2] * dim)));
-        const float xs[4] = { left, left + far, left + far, left }, ys[4] = { top, top - rise, top + kBinderHeight + rise, top + kBinderHeight };
+        const float dim = far_ < 0 ? light * 1.0f : light * 1.12f;
+        const PIXEL_TYPE color = SCREEN_COLOR(255, (std::min)(255, (int) (binder.dye[0] * dim)), (std::min)(255, (int) (binder.dye[1] * dim)), (std::min)(255, (int) (binder.dye[2] * dim)));
+        const float xs[4] = { left, left + far_, left + far_, left }, ys[4] = { top, top - rise, top + kBinderHeight + rise, top + kBinderHeight };
         const PIXEL_TYPE colors[4] = { color, color, color, color };
         drawPiece(sheet->mTex, 126, 0, 88, 124, xs, ys, colors);
     }
-    if (far > 4)
+    if (far_ > 4)
     {
         //the symbol of the set, pressed into the leather and gilded
         JQuadPtr symbols = binder.symbol < 0 ? JQuadPtr() : WResourceManager::Instance()->RetrieveTempQuad("binder_symbols.png");
-        const float middle = left + far * 0.54f, y = top + kBinderHeight * 0.42f, size = 1.9f;
+        const float middle = left + far_ * 0.54f, y = top + kBinderHeight * 0.42f, size = 1.9f;
         if (symbols.get())
         {
             JQuad stamp(symbols->mTex, (float) (binder.symbol % 28 * 18), (float) (binder.symbol / 28 * 18), 18, 18);
             stamp.SetHotSpot(9, 9);
             stamp.SetColor(SCREEN_COLOR(170, 0, 0, 0));
-            r->RenderQuad(&stamp, middle - 1, y - 1, 0, size * far / kBinderWidth, size);
+            r->RenderQuad(&stamp, middle - 1, y - 1, 0, size * far_ / kBinderWidth, size);
             stamp.SetColor(SCREEN_COLOR(255, binder.ink[0], binder.ink[1], binder.ink[2]));
-            r->RenderQuad(&stamp, middle, y, 0, size * far / kBinderWidth, size);
+            r->RenderQuad(&stamp, middle, y, 0, size * far_ / kBinderWidth, size);
         }
     }
 
@@ -1457,10 +1457,10 @@ void BoosterOpening::renderBinder()
     r->FillRect(from - 1, line - 1, width + 2, 6, SCREEN_COLOR(255, 58, 50, 38));
     if (binder.total > 0)
     {
-        const float had = width * std::min(binder.have, binder.total) / binder.total;
-        const float now = width * std::min(binder.have + landed, binder.total) / binder.total;
+        const float had = width * (std::min)(binder.have, binder.total) / binder.total;
+        const float now = width * (std::min)(binder.have + landed, binder.total) / binder.total;
         r->FillRect(from, line, had, 4, SCREEN_COLOR(255, 158, 126, 62));
-        r->FillRect(from + had, line, std::max(landed ? 1.5f : 0.0f, now - had), 4, SCREEN_COLOR(255, 255, 226, 140));
+        r->FillRect(from + had, line, (std::max)(landed ? 1.5f : 0.0f, now - had), 4, SCREEN_COLOR(255, 255, 226, 140));
         if (pop > 0)
         {
             additiveBlend(true);
@@ -1679,7 +1679,7 @@ void BoosterOpening::renderCurrentCard()
 void BoosterOpening::renderParty(float x, float y, bool front)
 {
     const float before = clamp01(mStageTime / (flipDelay() + flipTime() / 2));
-    const float after = std::max(0.0f, mStageTime - flipDelay() - flipTime() / 2);
+    const float after = (std::max)(0.0f, mStageTime - flipDelay() - flipTime() / 2);
     additiveBlend(true);
     if (!front)
     {

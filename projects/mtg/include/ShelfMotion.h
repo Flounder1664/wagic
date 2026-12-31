@@ -22,7 +22,7 @@ public:
         mDirection = direction;
         mStep = options[Options::NOSHELFMOTION].number ? 1.0f : 0.0f;
     }
-    void update(float dt) { mStep = std::min(1.0f, mStep + dt / 0.18f); }
+    void update(float dt) { mStep = (std::min)(1.0f, mStep + dt / 0.18f); }
     bool moving() const { return mStep < 1; }
     float eased() const { return mStep * mStep * (3 - 2 * mStep); }
 

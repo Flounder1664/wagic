@@ -1672,7 +1672,7 @@ void ActionStack::arrange()
     }
     if (!readable)
         mIsOpen = true; //nothing to go to
-    mFirstRow = std::max(0, std::min(chosen - kMostRows / 2, (int) mRows.size() - kMostRows));
+    mFirstRow = (std::max)(0, (std::min)(chosen - kMostRows / 2, (int) mRows.size() - kMostRows));
     for (size_t i = 0; i < mRows.size(); ++i)
     {
         mRows[i]->x = mPanelX + kPanelWidth / 2;
@@ -1711,7 +1711,7 @@ void ActionStack::renderUnasked()
     if (!card)
         return;
     const bool atRight = selector()->showsCard() && !selector()->showsAtRight();
-    const Pos pos(atRight ? observer->mLayers->RightBoundary() - CardGui::BigWidth / 2 : CardGui::BigWidth / 2, 141, 0.8f, 0, 220 * std::min(1.0f, mUnaskedTime / 0.3f));
+    const Pos pos(atRight ? observer->mLayers->RightBoundary() - CardGui::BigWidth / 2 : CardGui::BigWidth / 2, 141, 0.8f, 0, 220 * (std::min)(1.0f, mUnaskedTime / 0.3f));
     CardGui::DrawCard(card, pos, selector()->GetDrawMode());
 }
 
@@ -1774,7 +1774,7 @@ void ActionStack::renderPanel(const string& title, JButton button, const string&
 
 void ActionStack::renderRows(Interruptible * chosen)
 {
-    const int last = std::min((int) mRows.size(), mFirstRow + kMostRows);
+    const int last = (std::min)((int) mRows.size(), mFirstRow + kMostRows);
     for (int i = mFirstRow; i < last; ++i)
     {
         Interruptible * current = mRows[i];
@@ -1828,7 +1828,7 @@ void ActionStack::Render()
         if (!asked && !newest)
             return; //the friend is asked whether a step may end, and says so on the friend's own screen
 
-        const float rows = mIsOpen ? std::min((int) mRows.size(), (int) kMostRows) * kRowHeight + 2 : 0;
+        const float rows = mIsOpen ? (std::min)((int) mRows.size(), (int) kMostRows) * kRowHeight + 2 : 0;
         std::ostringstream title;
         title << (!asked ? _("On the stack") : observer->isOnline() ? _("Respond or pass?") : _(kInterruptMessageString));
         if (asked && options[Options::INTERRUPT_SECONDS].number != 0 && timer >= 0)
@@ -1858,8 +1858,8 @@ void ActionStack::Render()
         }
         if (mRows.empty())
             return;
-        mFirstRow = std::max(0, std::min(chosen - kMostRows / 2, (int) mRows.size() - kMostRows));
-        renderPanel(_("Choose the target"), JGE_BTN_CANCEL, _("Hide"), 23 + std::min((int) mRows.size(), (int) kMostRows) * kRowHeight);
+        mFirstRow = (std::max)(0, (std::min)(chosen - kMostRows / 2, (int) mRows.size() - kMostRows));
+        renderPanel(_("Choose the target"), JGE_BTN_CANCEL, _("Hide"), 23 + (std::min)((int) mRows.size(), (int) kMostRows) * kRowHeight);
         renderRows(mRows[chosen]);
         if (MTGCardInstance * card = mRows[chosen]->state == NOT_RESOLVED ? mRows[chosen]->card() : NULL)
             CardGui::DrawCard(card, Pos(CardGui::BigWidth / 2, 141, 0.8f, 0, 220), selector()->GetDrawMode());

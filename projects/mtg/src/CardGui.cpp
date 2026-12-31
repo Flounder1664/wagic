@@ -58,7 +58,7 @@ namespace
         font->SetColor(ARGB(alpha, 0, 0, 0));
         font->SetScale(1);
         const float width = font->GetStringWidth(text.c_str()), height = font->GetHeight();
-        const float fit = std::min(31 * size / height, 22 * size / width);
+        const float fit = (std::min)(31 * size / height, 22 * size / width);
         font->SetScale(fit);
         font->DrawString(text, x - width * fit / 2, y - height * 0.41f * fit + 0.5f); //the middle of a digit is there
         font->SetScale(scale);
@@ -1490,11 +1490,11 @@ void CardGui::RenderBig(MTGCard* card, const Pos& pos, bool thumb, bool noborder
     bool waiting = !thumb && quad.get() && back.get() && quad->mTex == back->mTex;
     if (waiting && (!kcard || kcard->name == kcard->model->data->name))
     {
-        JQuadPtr small = WResourceManager::Instance()->RetrieveCard(card, RETRIEVE_EXISTING, TEXTURE_SUB_THUMB | ink);
-        if (!small.get() && ink) small = WResourceManager::Instance()->RetrieveCard(card, RETRIEVE_EXISTING, TEXTURE_SUB_THUMB);
-        if (small.get())
+        JQuadPtr small_ = WResourceManager::Instance()->RetrieveCard(card, RETRIEVE_EXISTING, TEXTURE_SUB_THUMB | ink);
+        if (!small_.get() && ink) small_ = WResourceManager::Instance()->RetrieveCard(card, RETRIEVE_EXISTING, TEXTURE_SUB_THUMB);
+        if (small_.get())
         {
-            quad = small;
+            quad = small_;
             waiting = false;
         }
     }

@@ -412,7 +412,7 @@ void WinstonScreen::receive(const string& message)
             return;
         }
         for (int i = 0; i < 2; ++i)
-            mDraft.wins[i] = std::max(mDraft.wins[i], std::min(wins[i], (int) Winston::WINS));
+            mDraft.wins[i] = (std::max)(mDraft.wins[i], (std::min)(wins[i], (int) Winston::WINS));
         mSynced = true;
         pay();
         save();
@@ -468,7 +468,7 @@ void WinstonScreen::press(JButton key)
         else if (mState == CHOOSING && (key == JGE_BTN_UP || key == JGE_BTN_DOWN))
         {
             mLine = (mLine + (key == JGE_BTN_DOWN ? 1 : lines - 1)) % lines;
-            mFirst = std::max(std::min(mFirst, mLine), mLine - MenuSheet::kRows + 1);
+            mFirst = (std::max)(std::min(mFirst, mLine), mLine - MenuSheet::kRows + 1);
             MenuSound::play(MenuSound::MOVE);
         }
         else if (!mLink.isBroken() && (key == JGE_BTN_OK || (key == JGE_BTN_PRI && !again && canPay() && GameStateDraft::price())))
@@ -511,12 +511,12 @@ void WinstonScreen::press(JButton key)
         }
         else if (mShown.size())
         {
-            const int count = (int) mShown.size(), columns = std::max(5, (count + 1) / 2);
+            const int count = (int) mShown.size(), columns = (std::max)(5, (count + 1) / 2);
             int at = mCursor;
             if (key == JGE_BTN_LEFT) at = (at + count - 1) % count;
             else if (key == JGE_BTN_RIGHT) at = (at + 1) % count;
             else if ((key == JGE_BTN_UP || key == JGE_BTN_DOWN) && count > columns)
-                at = at < columns ? std::min(at + columns, count - 1) : at - columns;
+                at = at < columns ? (std::min)(at + columns, count - 1) : at - columns;
             if (at != mCursor)
             {
                 mCursor = at;
@@ -768,17 +768,17 @@ void WinstonScreen::renderPiles()
     for (int i = -1; i < Winston::PILES; ++i)
     {
         const int count = i < 0 ? mDraft.stackSize() : (int) mDraft.piles[i].size();
-        const int backs = i < 0 ? std::min(5, (count + 17) / 18) : std::min(4, count);
+        const int backs = i < 0 ? (std::min)(5, (count + 17) / 18) : (std::min)(4, count);
         const float x = kGridX + (i + 1) * kPileStep, y = kGridY;
         const bool looked = i == mDraft.at;
         if (looked)
-            r->FillRect(x - 3, y - 3, width + 6 + 2 * std::max(0, backs - 1), height + 6, mine ? gold() : grey(150));
+            r->FillRect(x - 3, y - 3, width + 6 + 2 * (std::max)(0, backs - 1), height + 6, mine ? gold() : grey(150));
         for (int c = 0; c < backs; ++c)
             drawBack(x + 2 * c, y, 255);
         if (!backs)
             r->FillRect(x, y, width, height, SCREEN_COLOR(90, 0, 0, 0));
         if (i >= 0)
-            write(numbers("%i", i + 1), x + width + 9 + 2 * std::max(0, backs - 1) - (backs ? 2 : 0), y + 14, 1.3f, looked ? gold() : grey(), JGETEXT_CENTER);
+            write(numbers("%i", i + 1), x + width + 9 + 2 * (std::max)(0, backs - 1) - (backs ? 2 : 0), y + 14, 1.3f, looked ? gold() : grey(), JGETEXT_CENTER);
         write(cardCount(count), x + width / 2 + 2, y + height + 2, 0.85f, looked ? white() : grey(), JGETEXT_CENTER, kPileStep - 6);
     }
 
@@ -797,20 +797,20 @@ void WinstonScreen::renderPiles()
     write(open, kGridX, kLabelY - 1, 1.05f, gold(), JGETEXT_LEFT, 80);
     write(news, kGridX + 244, kLabelY - 1, 0.95f, grey(), JGETEXT_RIGHT, 160);
 
-    const int count = (int) mShown.size(), columns = std::max(5, (count + 1) / 2);
+    const int count = (int) mShown.size(), columns = (std::max)(5, (count + 1) / 2);
     const float step = columns > 5 ? (244.0f - MTG_MINIIMAGE_WIDTH) / (columns - 1) : kStepX;
     for (int pass = 0; pass < 2; ++pass)
         for (int i = 0; i < count; ++i)
         {
             if ((i == mCursor) != (pass == 1)) //the one under the cursor lies over the others
                 continue;
-            const float x = kGridX + (i % columns) * step, y = kCardsY + (i / columns) * kStepY, in = std::max(0.0f, std::min(1.0f, (mStill + mAge - 0.02f * i) * 6));
+            const float x = kGridX + (i % columns) * step, y = kCardsY + (i / columns) * kStepY, in = (std::max)(0.0f, (std::min)(1.0f, (mStill + mAge - 0.02f * i) * 6));
             if (pass)
                 r->FillRect(x - 2.5f, y - 2.5f, MTG_MINIIMAGE_WIDTH + 5, MTG_MINIIMAGE_HEIGHT + 5, mine ? gold() : grey());
             renderThumb(mShown[i], x, y, 1, (int) (255 * in));
         }
     if (count)
-        renderBig(mShown[std::min(mCursor, count - 1)]);
+        renderBig(mShown[(std::min)(mCursor, count - 1)]);
     else
     {
         renderDots(kGridX + 122, 160, mTime);

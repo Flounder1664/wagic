@@ -1050,7 +1050,7 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
                         size[filled] = size[filled ^ (1 << r)] + 1;
         }
         for (int filled = 0; filled < 16; ++filled)
-            intValue = std::max(intValue, size[filled]);
+            intValue = (std::max)(intValue, size[filled]);
     }
     else if (s.find("cardcountabil") != string::npos)//Count Total cards with specific ability
     {

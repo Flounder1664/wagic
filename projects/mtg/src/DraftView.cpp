@@ -95,7 +95,7 @@ bool DraftLook::keep(const vector<int>& cards, const vector<int>& foils, const s
         for (size_t i = receipts.size(); i-- > 0;)
             if (receipts[i].compare(0, receipt.size(), receipt) == 0)
             {
-                already = std::max(already, (size_t) atoi(receipts[i].c_str() + receipt.size()));
+                already = (std::max)(already, (size_t) atoi(receipts[i].c_str() + receipt.size()));
                 receipts.erase(receipts.begin() + i);
             }
         if (already >= cards.size())
@@ -329,10 +329,10 @@ void DraftView::stack()
     for (int i = 0; i < COLUMNS; ++i)
         mStacks[i].clear();
     for (size_t i = 0; i < cards.size(); ++i)
-        mStacks[std::max(1, std::min((int) COLUMNS, costOf(cards[i]))) - 1].push_back(cards[i]);
+        mStacks[(std::max)(1, (std::min)((int) COLUMNS, costOf(cards[i]))) - 1].push_back(cards[i]);
     for (int i = 0; i < COLUMNS && mStacks[mColumn].empty(); ++i)
         mColumn = (mColumn + 1) % COLUMNS;
-    mRow = std::max(0, std::min(mRow, (int) mStacks[mColumn].size() - 1));
+    mRow = (std::max)(0, (std::min)(mRow, (int) mStacks[mColumn].size() - 1));
 }
 
 //Into the deck, or out of it
@@ -367,7 +367,7 @@ DraftView::Event DraftView::press(JButton key)
         {
             int& count = mDeck->lands[kShown[mLandRow]];
             const int before = count;
-            count = std::max(0, std::min(30, count + (key == JGE_BTN_RIGHT ? 1 : -1)));
+            count = (std::max)(0, (std::min)(30, count + (key == JGE_BTN_RIGHT ? 1 : -1)));
             MenuSound::moved(before, count, MenuSound::CHANGE);
             return CHANGED;
         }
@@ -377,7 +377,7 @@ DraftView::Event DraftView::press(JButton key)
             if (mStacks[mColumn].size())
                 break;
         }
-        mRow = std::max(0, std::min(mRow, (int) mStacks[mColumn].size() - 1));
+        mRow = (std::max)(0, (std::min)(mRow, (int) mStacks[mColumn].size() - 1));
         break;
     case JGE_BTN_UP:
     case JGE_BTN_DOWN:
@@ -450,7 +450,7 @@ void DraftView::render(const string& right)
     for (int i = 0; i < COLUMNS; ++i)
     {
         const int count = (int) mStacks[i].size();
-        const float x = kStackX + i * kStackStep, step = count > 1 ? std::min(22.0f, (200 - 12 - height) / (count - 1)) : 0;
+        const float x = kStackX + i * kStackStep, step = count > 1 ? (std::min)(22.0f, (200 - 12 - height) / (count - 1)) : 0;
         any = any || count;
         write(i < COLUMNS - 1 ? numbers("%i", i + 1) : "6+", x + width / 2, kGridY - 2, 0.9f, grey(150), JGETEXT_CENTER);
         for (int c = 0; c < count; ++c)

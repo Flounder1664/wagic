@@ -443,10 +443,10 @@ void CardSelector::UpdatePointer(float dt, bool enabled)
     }
     pointerRest = 0;
     const float strength = sqrtf(dx * dx + dy * dy);
-    const float speed = 95 + 440 * std::min(1.f, strength);
-    const float step = speed * std::min(dt, 0.05f) / std::max(1.f, strength);
-    pointerX = std::max(9.f, std::min(SCREEN_WIDTH_F - 9, pointerX + dx * step));
-    pointerY = std::max(11.f, std::min(SCREEN_HEIGHT_F - 11, pointerY + dy * step));
+    const float speed = 95 + 440 * (std::min)(1.f, strength);
+    const float step = speed * (std::min)(dt, 0.05f) / (std::max)(1.f, strength);
+    pointerX = (std::max)(9.f, (std::min)(SCREEN_WIDTH_F - 9, pointerX + dx * step));
+    pointerY = (std::max)(11.f, (std::min)(SCREEN_HEIGHT_F - 11, pointerY + dy * step));
 
     // Keep the aiming point free of the snap so a slow push can leave a card.
     // The nearest visible centre wins even in tightly overlapped rows.
@@ -470,7 +470,7 @@ void CardSelector::UpdatePointer(float dt, bool enabled)
             y += 23;
         }
         else if (std::find(mWaiting.begin(), mWaiting.end(), target) != mWaiting.end())
-            x = std::max(x - ActionStack::kPanelWidth / 2, std::min(x + ActionStack::kPanelWidth / 2, pointerX)); //a whole line
+            x = (std::max)(x - ActionStack::kPanelWidth / 2, (std::min)(x + ActionStack::kPanelWidth / 2, pointerX)); //a whole line
         const float offsetX = pointerX - x, offsetY = pointerY - y;
         const float distance = offsetX * offsetX + offsetY * offsetY;
         if (distance < best)
@@ -511,7 +511,7 @@ void CardSelector::renderPointer()
     JQuadPtr sheet = WResourceManager::Instance()->RetrieveTempQuad("duel_pointer.png");
     if (!sheet) return;
     JRenderer * renderer = JRenderer::GetInstance();
-    const float fade = overTarget ? std::max(0.f, std::min(1.f, (1.2f - pointerRest) / 0.35f)) : pointerRest > 3 ? 0.7f : 1.f;
+    const float fade = overTarget ? (std::max)(0.f, (std::min)(1.f, (1.2f - pointerRest) / 0.35f)) : pointerRest > 3 ? 0.7f : 1.f;
     const int alpha = (int) (255 * fade);
     if (overTarget)
     {
@@ -563,7 +563,7 @@ void CardSelector::Update(float dt)
     }
     else if (active && mReadTime < .45f && !(options.seenTips & (1 << Learning::FLYING)))
     {
-        mReadTime += std::min(dt, .1f);
+        mReadTime += (std::min)(dt, .1f);
         if (mReadTime >= .45f)
         {
             CardView * view = dynamic_cast<CardView *>(active);

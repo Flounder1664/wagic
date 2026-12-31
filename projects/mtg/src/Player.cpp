@@ -268,7 +268,7 @@ void Player::takeMulligan()
         game->drawFromLibrary(); //Always draw seven
 
     mulliganCount++;
-    mulliganCardsToBottom = std::min(mulliganCount, currentPlayerZones->hand->nb_cards);
+    mulliganCardsToBottom = (std::min)(mulliganCount, currentPlayerZones->hand->nb_cards);
 
     if (playMode == MODE_AI) //the AI doesn't choose: most of them don't choose either (chooseForBottom)
         while (mulliganCardsToBottom > 0 && putOnBottomForMulligan(chooseForBottom()))

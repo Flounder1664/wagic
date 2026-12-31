@@ -149,7 +149,7 @@ string BinderData::properName(const string& typed)
 int BinderData::rewardFor(int cardsInSet)
 {
     //About what a few won duels pay: a nice surprise, not a way to get rich
-    return std::min(3000, 500 + 5 * cardsInSet);
+    return (std::min)(3000, 500 + 5 * cardsInSet);
 }
 
 void BinderData::noteNewCards(const vector<int>& cardIds)

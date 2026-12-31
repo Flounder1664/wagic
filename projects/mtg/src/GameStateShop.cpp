@@ -550,7 +550,7 @@ int GameStateShop::missingFoils(vector<MTGCard *> * some) const
 //One for each pack the missing foils still fill. None: it stays there, sold out
 void GameStateShop::stockDream(int slot)
 {
-    mInventory[slot] = std::min(kDreamStock, (missingFoils() + kDreamCards - 1) / kDreamCards);
+    mInventory[slot] = (std::min)(kDreamStock, (missingFoils() + kDreamCards - 1) / kDreamCards);
 }
 
 int GameStateShop::purchasePrice(int offset)
@@ -942,7 +942,7 @@ bool GameStateShop::renderPack(int slot)
     }
     JQuadPtr picture = WResourceManager::Instance()->RetrieveTempQuad(file);
     if (!picture.get()) return false;
-    float scale = std::min(178.0f / picture->mHeight, 150.0f / picture->mWidth);
+    float scale = (std::min)(178.0f / picture->mHeight, 150.0f / picture->mWidth);
     JQuad quad(picture->mTex, 0, 0, picture->mWidth, picture->mHeight);
     quad.SetHotSpot(picture->mWidth / 2, picture->mHeight / 2);
     const int * foil = BoosterOpening::foilOf(name);
@@ -952,7 +952,7 @@ bool GameStateShop::renderPack(int slot)
         int tint[3] = {255,255,255};
         if (blank)
             for (int i = 0; i < 3; ++i)
-                tint[i] = std::min(255, foil[i] * 5 / 4 + 14);
+                tint[i] = (std::min)(255, foil[i] * 5 / 4 + 14);
         BoosterOpening::drawWrapper(picture.get(), 385, 135, picture->mWidth*scale,
                                     picture->mHeight*scale, tint, mPackTilt, 1);
         if (blank) renderPackLabel(picture->mWidth * scale, picture->mHeight * scale, name);
@@ -961,7 +961,7 @@ bool GameStateShop::renderPack(int slot)
     quad.SetColor(SCREEN_COLOR(110, 0, 0, 0)); //its shadow on the table
     r->RenderQuad(&quad, 385 + 4, 135 + 5, 0, scale, scale);
     if (blank) //the empty wrapper is drawn in greys
-        quad.SetColor(SCREEN_COLOR(255, std::min(255, foil[0] * 5 / 4 + 14), std::min(255, foil[1] * 5 / 4 + 14), std::min(255, foil[2] * 5 / 4 + 14)));
+        quad.SetColor(SCREEN_COLOR(255, (std::min)(255, foil[0] * 5 / 4 + 14), (std::min)(255, foil[1] * 5 / 4 + 14), (std::min)(255, foil[2] * 5 / 4 + 14)));
     else
         quad.SetColor(SCREEN_COLOR(255, 255, 255, 255));
     r->RenderQuad(&quad, 385, 135, 0, scale, scale);

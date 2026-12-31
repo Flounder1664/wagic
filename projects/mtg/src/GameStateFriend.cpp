@@ -197,7 +197,7 @@ void GameStateFriend::pressed(JButton key)
         }
         else if ((key == JGE_BTN_LEFT && mDeckAt > 0) || (key == JGE_BTN_RIGHT && mDeckAt + 1 < mDecks.size())) //a page at once
         {
-            mDeckAt = key == JGE_BTN_RIGHT ? std::min(mDeckAt + kDeckRows, mDecks.size() - 1) : mDeckAt > (size_t) kDeckRows ? mDeckAt - kDeckRows : 0;
+            mDeckAt = key == JGE_BTN_RIGHT ? (std::min)(mDeckAt + kDeckRows, mDecks.size() - 1) : mDeckAt > (size_t) kDeckRows ? mDeckAt - kDeckRows : 0;
             MenuSound::play(MenuSound::MOVE);
         }
         else if (key == JGE_BTN_OK)
@@ -277,9 +277,9 @@ void GameStateFriend::startDuel(unsigned int seed, int first)
     else
     {
         duel->deckFile[me] = mDecks[mDeckAt]->getFilename();
-        char small[64];
-        sprintf(small, "player_deck%i", mDecks[mDeckAt]->getDeckId());
-        duel->deckFileSmall[me] = small;
+        char small_[64];
+        sprintf(small_, "player_deck%i", mDecks[mDeckAt]->getDeckId());
+        duel->deckFileSmall[me] = small_;
     }
     duel->deckFile[1 - me] = options.profileFile(kFriendDeckFile);
     duel->deckFileSmall[1 - me] = "friend_deck";
@@ -308,7 +308,7 @@ void GameStateFriend::startDuel(unsigned int seed, int first)
 void GameStateFriend::Update(float dt)
 {
     mTime += dt;
-    mBannerTime = std::max(0.0f, mBannerTime - dt);
+    mBannerTime = (std::max)(0.0f, mBannerTime - dt);
     for (size_t i = 0; i < mLines.size(); ++i)
         mLines[i].age += dt;
     if (!mLink)
@@ -609,7 +609,7 @@ void GameStateFriend::Render()
     mTip.render(120, 96, 240);
     if (mBannerTime > 0)
     {
-        const int alpha = (int) (255 * std::min(1.0f, std::min(mBannerTime / 0.4f, (3.5f - mBannerTime) / 0.15f)));
+        const int alpha = (int) (255 * (std::min)(1.0f, (std::min)(mBannerTime / 0.4f, (3.5f - mBannerTime) / 0.15f)));
         r->FillRect(kPanelX, kPanelY + kPanelHeight - 34, kPanelWidth, 34, SCREEN_COLOR(alpha * 235 / 255, 52, 40, 20));
         write(mBanner, kCenter, kPanelY + kPanelHeight - 25, 1, gold(alpha), JGETEXT_CENTER, kPanelWidth - 24);
     }

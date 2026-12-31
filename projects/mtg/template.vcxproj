@@ -108,7 +108,7 @@
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
       <AdditionalIncludeDirectories>./include;$(MTGEXTRAS);../../JGE/include;../../JGE/Dependencies/include;../../Boost;../../JGE/Dependencies/SDL/include;../../JGE/src/zipFS;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>TIXML_USE_STL; SDL_CONFIG;WIN32;NDEBUG;_WINDOWS;NETWORK_SUPPORT;BOOST_NO_RVALUE_REFERENCES;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>TIXML_USE_STL; SDL_CONFIG;WIN32;NDEBUG;_WINDOWS;NETWORK_SUPPORT;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <FunctionLevelLinking>true</FunctionLevelLinking>
@@ -122,13 +122,15 @@
       <PrecompiledHeaderFile>PrecompiledHeader.h</PrecompiledHeaderFile>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <TreatWarningAsError>false</TreatWarningAsError>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <AdditionalOptions>/Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <Culture>0x0c09</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>glu32.lib;opengl32.lib;odbc32.lib;odbccp32.lib;SDL.lib;libpng.lib;fmodvc.lib;zdll.lib;libjpeg-static-mt.lib;freetype.lib;legacy_stdio_definitions.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>glu32.lib;opengl32.lib;odbc32.lib;odbccp32.lib;SDL.lib;libpng.lib;fmodvc.lib;zdll.lib;freetype.lib;dbghelp.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <AdditionalLibraryDirectories>..\..\JGE\Dependencies\lib;..\..\JGE\lib\win;..\..\Boost\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <IgnoreSpecificDefaultLibraries>LIBCD;LIBCMT;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
@@ -157,7 +159,7 @@
     <ClCompile>
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>./include;$(MTGEXTRAS);../../JGE/include;../../JGE/Dependencies/include;../../Boost;../../JGE/Dependencies/SDL/include;../../JGE/src/zipFS;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>TIXML_USE_STL; SDL_CONFIG;WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;NETWORK_SUPPORT;BOOST_NO_RVALUE_REFERENCES;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>TIXML_USE_STL; SDL_CONFIG;WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;NETWORK_SUPPORT;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
       <PrecompiledHeaderOutputFile>.\Debug/template.pch</PrecompiledHeaderOutputFile>
@@ -172,6 +174,7 @@
       <PrecompiledHeaderFile>PrecompiledHeader.h</PrecompiledHeaderFile>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <TreatWarningAsError>false</TreatWarningAsError>
+      <LanguageStandard>stdcpp14</LanguageStandard>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -223,14 +226,15 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>PrecompiledHeader.h</PrecompiledHeaderFile>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <TreatWarningAsError>true</TreatWarningAsError>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <LanguageStandard>stdcpp14</LanguageStandard>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <Culture>0x0c09</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>glu32.lib;opengl32.lib;odbc32.lib;odbccp32.lib;SDL.lib;libpng.lib;fmodvc.lib;zdll.lib;libjpeg-static-mt.lib;freetype.lib;legacy_stdio_definitions.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>glu32.lib;opengl32.lib;odbc32.lib;odbccp32.lib;SDL.lib;libpng.lib;fmodvc.lib;zdll.lib;libjpeg-static-mt.lib;freetype.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <AdditionalLibraryDirectories>..\..\JGE\Dependencies\lib;..\..\JGE\lib\win;..\..\Boost\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <IgnoreSpecificDefaultLibraries>LIBCD;LIBCMT;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
@@ -275,7 +279,8 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>PrecompiledHeader.h</PrecompiledHeaderFile>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <TreatWarningAsError>true</TreatWarningAsError>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <LanguageStandard>stdcpp14</LanguageStandard>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -301,33 +306,25 @@
     </Bscmake>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="src\msvc_compat.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="src\crash_handler.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
     <ClCompile Include="src\AbilityParser.cpp" />
     <ClCompile Include="src\ActionElement.cpp" />
     <ClCompile Include="src\ActionLayer.cpp" />
     <ClCompile Include="src\ActionStack.cpp" />
-    <ClCompile Include="src\AdhocTransport.cpp" />
+    <ClCompile Include="src\AIHints.cpp" />
     <ClCompile Include="src\AIChoices.cpp" />
     <ClCompile Include="src\AICombat.cpp" />
-    <ClCompile Include="src\AIHints.cpp" />
     <ClCompile Include="src\AIMomirPlayer.cpp" />
     <ClCompile Include="src\AIPlayer.cpp" />
     <ClCompile Include="src\AIPlayerBaka.cpp" />
-    <ClCompile Include="src\AIPlayerUrza.cpp" />
     <ClCompile Include="src\AIPlayerBakaB.cpp" />
     <ClCompile Include="src\AIStats.cpp" />
     <ClCompile Include="src\AllAbilities.cpp" />
     <ClCompile Include="src\AutoMana.cpp" />
     <ClCompile Include="src\CardDescriptor.cpp" />
     <ClCompile Include="src\CardDisplay.cpp" />
+    <ClCompile Include="src\CardRefs.cpp" />
     <ClCompile Include="src\CardGui.cpp" />
     <ClCompile Include="src\CardPrimitive.cpp" />
-    <ClCompile Include="src\CardRefs.cpp" />
     <ClCompile Include="src\CardSelector.cpp" />
     <ClCompile Include="src\CardSelectorSingleton.cpp" />
     <ClCompile Include="src\CarouselDeckView.cpp">
@@ -346,7 +343,6 @@
     <ClCompile Include="src\DeckMenu.cpp" />
     <ClCompile Include="src\DeckMenuItem.cpp" />
     <ClCompile Include="src\DeckMetaData.cpp" />
-    <ClCompile Include="src\DeckShare.cpp" />
     <ClCompile Include="src\DeckStats.cpp" />
     <ClCompile Include="src\DeckView.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
@@ -356,7 +352,6 @@
     </ClCompile>
     <ClCompile Include="src\DuelLayers.cpp" />
     <ClCompile Include="src\ExtraCost.cpp" />
-    <ClCompile Include="src\FriendLink.cpp" />
     <ClCompile Include="src\GameApp.cpp">
       <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -380,16 +375,14 @@
     <ClCompile Include="src\GameObserver.cpp" />
     <ClCompile Include="src\GameOptions.cpp" />
     <ClCompile Include="src\GameState.cpp" />
-    <ClCompile Include="src\GameStateBinders.cpp" />
     <ClCompile Include="src\GameStateDeckViewer.cpp" />
+    <ClCompile Include="src\GameStateDraft.cpp" />
     <ClCompile Include="src\GameStateDuel.cpp" />
-    <ClCompile Include="src\GameStateFriend.cpp" />
     <ClCompile Include="src\GameStateMenu.cpp" />
     <ClCompile Include="src\GameStateOptions.cpp" />
     <ClCompile Include="src\GameStateShop.cpp" />
     <ClCompile Include="src\GameStateStory.cpp" />
     <ClCompile Include="src\GameStateTransitions.cpp" />
-    <ClCompile Include="src\WonDeck.cpp" />
     <ClCompile Include="src\GridDeckView.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='HQ Debug|Win32'">NotUsing</PrecompiledHeader>
@@ -402,7 +395,6 @@
     <ClCompile Include="src\GuiCombat.cpp" />
     <ClCompile Include="src\GuiFrame.cpp" />
     <ClCompile Include="src\GuiHand.cpp" />
-    <ClCompile Include="src\GuiImpact.cpp" />
     <ClCompile Include="src\GuiLayers.cpp" />
     <ClCompile Include="src\GuiMana.cpp" />
     <ClCompile Include="src\GuiPhaseBar.cpp" />
@@ -413,7 +405,6 @@
     <ClCompile Include="src\ManaCost.cpp" />
     <ClCompile Include="src\ManaCostHybrid.cpp" />
     <ClCompile Include="src\MenuItem.cpp" />
-    <ClCompile Include="src\MenuSound.cpp" />
     <ClCompile Include="src\ModRules.cpp" />
     <ClCompile Include="src\MTGAbility.cpp" />
     <ClCompile Include="src\MTGCard.cpp" />
@@ -427,7 +418,6 @@
     <ClCompile Include="src\Navigator.cpp" />
     <ClCompile Include="src\NetworkPlayer.cpp" />
     <ClCompile Include="src\ObjectAnalytics.cpp" />
-    <ClCompile Include="src\OnlineDuel.cpp" />
     <ClCompile Include="src\OptionItem.cpp" />
     <ClCompile Include="src\PhaseRing.cpp" />
     <ClCompile Include="src\Player.cpp" />
@@ -435,7 +425,6 @@
     <ClCompile Include="src\PlayGuiObject.cpp" />
     <ClCompile Include="src\PlayGuiObjectController.cpp" />
     <ClCompile Include="src\PlayRestrictions.cpp" />
-    <ClCompile Include="src\PlayScreen.cpp" />
     <ClCompile Include="src\Pos.cpp" />
     <ClCompile Include="src\PrecompiledHeader.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -452,20 +441,53 @@
     <ClCompile Include="src\SimpleMenuItem.cpp" />
     <ClCompile Include="src\SimplePad.cpp" />
     <ClCompile Include="src\SimplePopup.cpp" />
-    <ClCompile Include="src\Lesson.cpp" />
-    <ClCompile Include="src\WelcomeScreen.cpp" />
-    <ClCompile Include="src\Speech.cpp" />
-    <ClCompile Include="src\Tip.cpp" />
-    <ClCompile Include="src\Coach.cpp" />
     <ClCompile Include="src\StoryFlow.cpp" />
     <ClCompile Include="src\StyleManager.cpp" />
     <ClCompile Include="src\Subtypes.cpp" />
     <ClCompile Include="src\TargetChooser.cpp" />
     <ClCompile Include="src\TargetsList.cpp" />
+    <ClCompile Include="src\TestSuiteAI.cpp" />
+    <ClCompile Include="src\ThisDescriptor.cpp" />
+    <ClCompile Include="src\Token.cpp" />
+    <ClCompile Include="src\Translate.cpp" />
+    <ClCompile Include="src\TranslateKeys.cpp" />
+    <ClCompile Include="src\Trash.cpp" />
+    <ClCompile Include="src\utils.cpp" />
+    <ClCompile Include="src\WCachedResource.cpp" />
+    <ClCompile Include="src\WDataSrc.cpp" />
+    <ClCompile Include="src\WEvent.cpp" />
+    <ClCompile Include="src\WFilter.cpp" />
+    <ClCompile Include="src\WFont.cpp" />
+    <ClCompile Include="src\WGui.cpp" />
+    <ClCompile Include="src\WParsedInt.cpp" />
+    <ClCompile Include="src\WResourceManager.cpp" />
+    <ClCompile Include="src\msvc_compat.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="src\crash_handler.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="src\AdhocTransport.cpp" />
+    <ClCompile Include="src\AIPlayerUrza.cpp" />
+    <ClCompile Include="src\DeckShare.cpp" />
+    <ClCompile Include="src\FriendLink.cpp" />
+    <ClCompile Include="src\GameStateBinders.cpp" />
+    <ClCompile Include="src\GameStateFriend.cpp" />
+    <ClCompile Include="src\WonDeck.cpp" />
+    <ClCompile Include="src\GuiImpact.cpp" />
+    <ClCompile Include="src\MenuSound.cpp" />
+    <ClCompile Include="src\OnlineDuel.cpp" />
+    <ClCompile Include="src\PlayScreen.cpp" />
+    <ClCompile Include="src\Lesson.cpp" />
+    <ClCompile Include="src\WelcomeScreen.cpp" />
+    <ClCompile Include="src\Speech.cpp" />
+    <ClCompile Include="src\Tip.cpp" />
+    <ClCompile Include="src\Coach.cpp" />
     <ClCompile Include="src\Challenges.cpp" />
-    <ClCompile Include="src\Closest.cpp" />
+    <ClCompile Include="src\Closest.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="src\Draft.cpp" />
-    <ClCompile Include="src\GameStateDraft.cpp" />
     <ClCompile Include="src\DraftView.cpp" />
     <ClCompile Include="src\CoverArt.cpp" />
     <ClCompile Include="src\BinderCover.cpp" />
@@ -477,23 +499,8 @@
     <ClCompile Include="src\Winston.cpp" />
     <ClCompile Include="src\WinstonScreen.cpp" />
     <ClCompile Include="src\DuelFacts.cpp" />
-    <ClCompile Include="src\TestSuiteAI.cpp" />
-    <ClCompile Include="src\ThisDescriptor.cpp" />
-    <ClCompile Include="src\Token.cpp" />
-    <ClCompile Include="src\Translate.cpp" />
-    <ClCompile Include="src\TranslateKeys.cpp" />
-    <ClCompile Include="src\Trash.cpp" />
     <ClCompile Include="src\TrophyPage.cpp" />
     <ClCompile Include="src\UnlockProgress.cpp" />
-    <ClCompile Include="src\utils.cpp" />
-    <ClCompile Include="src\WCachedResource.cpp" />
-    <ClCompile Include="src\WDataSrc.cpp" />
-    <ClCompile Include="src\WEvent.cpp" />
-    <ClCompile Include="src\WFilter.cpp" />
-    <ClCompile Include="src\WFont.cpp" />
-    <ClCompile Include="src\WGui.cpp" />
-    <ClCompile Include="src\WParsedInt.cpp" />
-    <ClCompile Include="src\WResourceManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Makefile" />
@@ -504,24 +511,22 @@
     <ClInclude Include="include\ActionElement.h" />
     <ClInclude Include="include\ActionLayer.h" />
     <ClInclude Include="include\ActionStack.h" />
-    <ClInclude Include="include\AICombat.h" />
     <ClInclude Include="include\AIHints.h" />
-    <ClInclude Include="include\AIMomirPlayer.h" />
+    <ClInclude Include="include\AICombat.h" />
     <ClInclude Include="include\AIParams.h" />
+    <ClInclude Include="include\AIMomirPlayer.h" />
     <ClInclude Include="include\AIPlayer.h" />
     <ClInclude Include="include\AIPlayerBaka.h" />
-    <ClInclude Include="include\AIPlayerUrza.h" />
     <ClInclude Include="include\AIPlayerBakaB.h" />
     <ClInclude Include="include\AIStats.h" />
     <ClInclude Include="include\AllAbilities.h" />
     <ClInclude Include="include\AutoMana.h" />
     <ClInclude Include="include\CacheEngine.h" />
-    <ClInclude Include="include\CardBurn.h" />
     <ClInclude Include="include\CardDescriptor.h" />
     <ClInclude Include="include\CardDisplay.h" />
+    <ClInclude Include="include\CardRefs.h" />
     <ClInclude Include="include\CardGui.h" />
     <ClInclude Include="include\CardPrimitive.h" />
-    <ClInclude Include="include\CardRefs.h" />
     <ClInclude Include="include\CardSelector.h" />
     <ClInclude Include="include\CardSelectorSingleton.h" />
     <ClInclude Include="include\CarouselDeckView.h" />
@@ -536,27 +541,23 @@
     <ClInclude Include="include\DeckMenu.h" />
     <ClInclude Include="include\DeckMenuItem.h" />
     <ClInclude Include="include\DeckMetaData.h" />
-    <ClInclude Include="include\DeckShare.h" />
     <ClInclude Include="include\DeckStats.h" />
     <ClInclude Include="include\DeckView.h" />
     <ClInclude Include="include\DuelLayers.h" />
     <ClInclude Include="include\Easing.h" />
     <ClInclude Include="include\ExtraCost.h" />
-    <ClInclude Include="include\FriendLink.h" />
     <ClInclude Include="include\GameApp.h" />
     <ClInclude Include="include\GameObserver.h" />
     <ClInclude Include="include\GameOptions.h" />
     <ClInclude Include="include\GameState.h" />
-    <ClInclude Include="include\GameStateBinders.h" />
     <ClInclude Include="include\GameStateDeckViewer.h" />
+    <ClInclude Include="include\GameStateDraft.h" />
     <ClInclude Include="include\GameStateDuel.h" />
-    <ClInclude Include="include\GameStateFriend.h" />
     <ClInclude Include="include\GameStateMenu.h" />
     <ClInclude Include="include\GameStateOptions.h" />
     <ClInclude Include="include\GameStateShop.h" />
     <ClInclude Include="include\GameStateStory.h" />
     <ClInclude Include="include\GameStateTransitions.h" />
-    <ClInclude Include="include\WonDeck.h" />
     <ClInclude Include="include\GridDeckView.h" />
     <ClInclude Include="include\GuiAvatars.h" />
     <ClInclude Include="include\GuiBackground.h" />
@@ -564,7 +565,6 @@
     <ClInclude Include="include\GuiCombat.h" />
     <ClInclude Include="include\GuiFrame.h" />
     <ClInclude Include="include\GuiHand.h" />
-    <ClInclude Include="include\GuiImpact.h" />
     <ClInclude Include="include\GuiLayers.h" />
     <ClInclude Include="include\GuiMana.h" />
     <ClInclude Include="include\GuiPhaseBar.h" />
@@ -575,7 +575,6 @@
     <ClInclude Include="include\Manacost.h" />
     <ClInclude Include="include\ManaCostHybrid.h" />
     <ClInclude Include="include\MenuItem.h" />
-    <ClInclude Include="include\MenuSound.h" />
     <ClInclude Include="include\ModRules.h" />
     <ClInclude Include="include\MTGAbility.h" />
     <ClInclude Include="include\MTGCard.h" />
@@ -589,9 +588,7 @@
     <ClInclude Include="include\Navigator.h" />
     <ClInclude Include="include\NetworkPlayer.h" />
     <ClInclude Include="include\ObjectAnalytics.h" />
-    <ClInclude Include="include\OnlineDuel.h" />
     <ClInclude Include="include\OptionItem.h" />
-    <ClInclude Include="include\PanelLook.h" />
     <ClInclude Include="include\PhaseRing.h" />
     <ClInclude Include="include\Player.h" />
     <ClInclude Include="include\PlayerData.h" />
@@ -603,44 +600,23 @@
     <ClInclude Include="include\PriceList.h" />
     <ClInclude Include="include\ReplacementEffects.h" />
     <ClInclude Include="include\Rules.h" />
-    <ClInclude Include="include\SavedFiles.h" />
     <ClInclude Include="include\SimpleButton.h" />
     <ClInclude Include="include\SimpleMenu.h" />
     <ClInclude Include="include\SimpleMenuItem.h" />
     <ClInclude Include="include\SimplePad.h" />
     <ClInclude Include="include\SimplePopup.h" />
-    <ClInclude Include="include\Lesson.h" />
-    <ClInclude Include="include\WelcomeScreen.h" />
-    <ClInclude Include="include\Speech.h" />
-    <ClInclude Include="include\Tip.h" />
-    <ClInclude Include="include\Coach.h" />
     <ClInclude Include="include\StoryFlow.h" />
     <ClInclude Include="include\StyleManager.h" />
     <ClInclude Include="include\Subtypes.h" />
     <ClInclude Include="include\Targetable.h" />
     <ClInclude Include="include\TargetChooser.h" />
     <ClInclude Include="include\TargetsList.h" />
-    <ClInclude Include="include\Challenges.h" />
-    <ClInclude Include="include\Draft.h" />
-    <ClInclude Include="include\GameStateDraft.h" />
-    <ClInclude Include="include\DraftView.h" />
-    <ClInclude Include="include\CoverArt.h" />
-    <ClInclude Include="include\BinderCover.h" />
-    <ClInclude Include="include\Binders.h" />
-    <ClInclude Include="include\BoosterOpening.h" />
-    <ClInclude Include="include\DeckBoxes.h" />
-    <ClInclude Include="include\Personalize.h" />
-    <ClInclude Include="include\Winston.h" />
-    <ClInclude Include="include\WinstonScreen.h" />
-    <ClInclude Include="include\DuelFacts.h" />
     <ClInclude Include="include\TestSuiteAI.h" />
     <ClInclude Include="include\ThisDescriptor.h" />
     <ClInclude Include="include\Token.h" />
     <ClInclude Include="include\Translate.h" />
     <ClInclude Include="include\TranslateKeys.h" />
     <ClInclude Include="include\Trash.h" />
-    <ClInclude Include="include\TrophyPage.h" />
-    <ClInclude Include="include\UnlockProgress.h" />
     <ClInclude Include="include\utils.h" />
     <ClInclude Include="include\WCachedResource.h" />
     <ClInclude Include="include\WDataSrc.h" />
@@ -653,6 +629,37 @@
     <ClInclude Include="include\WResourceManagerImpl.h" />
     <ClInclude Include="include\WResource_Fwd.h" />
     <ClInclude Include="Windows\resource.h" />
+    <ClInclude Include="include\AIPlayerUrza.h" />
+    <ClInclude Include="include\CardBurn.h" />
+    <ClInclude Include="include\DeckShare.h" />
+    <ClInclude Include="include\FriendLink.h" />
+    <ClInclude Include="include\GameStateBinders.h" />
+    <ClInclude Include="include\GameStateFriend.h" />
+    <ClInclude Include="include\WonDeck.h" />
+    <ClInclude Include="include\GuiImpact.h" />
+    <ClInclude Include="include\MenuSound.h" />
+    <ClInclude Include="include\OnlineDuel.h" />
+    <ClInclude Include="include\PanelLook.h" />
+    <ClInclude Include="include\SavedFiles.h" />
+    <ClInclude Include="include\Lesson.h" />
+    <ClInclude Include="include\WelcomeScreen.h" />
+    <ClInclude Include="include\Speech.h" />
+    <ClInclude Include="include\Tip.h" />
+    <ClInclude Include="include\Coach.h" />
+    <ClInclude Include="include\Challenges.h" />
+    <ClInclude Include="include\Draft.h" />
+    <ClInclude Include="include\DraftView.h" />
+    <ClInclude Include="include\CoverArt.h" />
+    <ClInclude Include="include\BinderCover.h" />
+    <ClInclude Include="include\Binders.h" />
+    <ClInclude Include="include\BoosterOpening.h" />
+    <ClInclude Include="include\DeckBoxes.h" />
+    <ClInclude Include="include\Personalize.h" />
+    <ClInclude Include="include\Winston.h" />
+    <ClInclude Include="include\WinstonScreen.h" />
+    <ClInclude Include="include\DuelFacts.h" />
+    <ClInclude Include="include\TrophyPage.h" />
+    <ClInclude Include="include\UnlockProgress.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\JGE\JGE.vcxproj">

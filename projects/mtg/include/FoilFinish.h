@@ -17,8 +17,8 @@ inline void face(const CardPose& pose, JTexture* texture, float x, float y,
     {
         const int next = (flat || shadow) && j==4 ? 10 : j+1;
         const float v=rows[j], b=rows[next];
-        const float top=inset[std::min(4,std::min(j,14-j))];
-        const float bottom=inset[std::min(4,std::min(next,14-next))];
+        const float top=inset[(std::min)(4,(std::min)(j,14-j))];
+        const float bottom=inset[(std::min)(4,(std::min)(next,14-next))];
         const int cols = flat || shadow ? 1 : 4;
         for (int i=0; i<cols; ++i)
         {
@@ -47,9 +47,9 @@ inline void face(const CardPose& pose, JTexture* texture, float x, float y,
 // and fades before it reaches the edge.
 inline void gleam(const CardPose& pose,JTexture* atlas,float along,bool flat,int alpha)
 {
-    const float far=fabsf(along);
-    if (far>=1) return;
-    const float strength=far<.4f ? 1.f : (1-far)/.6f;
+    const float far_=fabsf(along);
+    if (far_>=1) return;
+    const float strength=far_<.4f ? 1.f : (1-far_)/.6f;
     JRenderer * r=JRenderer::GetInstance();
     r->SetTexBlend(BLEND_SRC_ALPHA,BLEND_ONE);
     face(pose,atlas,32-31*along,147-18*along,64,90,SCREEN_COLOR((int)(alpha*strength),255,255,255),false,flat);
@@ -62,7 +62,7 @@ inline void sheen(const CardPose& pose,const InspectTilt& t,bool flat)
 {
     JQuadPtr glare=WResourceManager::Instance()->RetrieveTempQuad("card_glare.png");
     if (!glare) return;
-    const float turn=std::min(1.f,sqrtf(t.x*t.x+t.y*t.y));
+    const float turn=(std::min)(1.f,sqrtf(t.x*t.x+t.y*t.y));
     JRenderer * r=JRenderer::GetInstance();
     r->SetTexBlend(BLEND_SRC_ALPHA,BLEND_ONE);
     face(pose,glare->mTex,32-31*t.x,19-18*t.y,64,90,SCREEN_COLOR(24+(int)(80*turn),255,255,255),false,flat);
@@ -80,7 +80,7 @@ inline void inspect(JQuad* card,float x,float y,float width,float height,
     w*=.982f; h*=.987f;
     face(pose,card->mTex,u,v,w,h,SCREEN_COLOR(150,0,0,0),true,flat);
     glare=glare && !foil;
-    const int lit=glare ? 255-(int)(52*std::max(0.f,std::min(1.f,.7f*t.x+.7f*t.y))) : 255;
+    const int lit=glare ? 255-(int)(52*(std::max)(0.f,(std::min)(1.f,.7f*t.x+.7f*t.y))) : 255;
     face(pose,card->mTex,u,v,w,h,SCREEN_COLOR(255,lit,lit,lit),false,flat);
     if (glare) sheen(pose,t,flat);
     if (!foil) return;

@@ -152,8 +152,8 @@ protected:
         size_t best = 0;
         for (size_t i = 1; i < mRequests.size(); ++i)
         {
-            const bool small = (mRequests[i].submode & TEXTURE_SUB_THUMB) != 0, bestSmall = (mRequests[best].submode & TEXTURE_SUB_THUMB) != 0;
-            if (small != bestSmall ? small : small ? mRequests[i].asked < mRequests[best].asked : mRequests[i].asked > mRequests[best].asked) best = i;
+            const bool small_ = (mRequests[i].submode & TEXTURE_SUB_THUMB) != 0, bestSmall = (mRequests[best].submode & TEXTURE_SUB_THUMB) != 0;
+            if (small_ != bestSmall ? small_ : small_ ? mRequests[i].asked < mRequests[best].asked : mRequests[i].asked > mRequests[best].asked) best = i;
         }
         mCurrent = mRequests[best];
         mRequests.erase(mRequests.begin() + best);
