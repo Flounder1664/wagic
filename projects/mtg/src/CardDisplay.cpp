@@ -314,7 +314,7 @@ void CardDisplay::Render(bool norect)
             const float roomX = x + nb_displayed_items * 30 + 20 - SCREEN_WIDTH_F / 2 - 6, roomY = 10 + 192 - 25 - 6;
             mFont->SetColor(ARGB(255,240,230,140));
             mFont->SetScale(1.0f);
-            mFont->SetScale(std::min(1.5f, roomX / (mFont->GetStringWidth(cardg->card->data->name.c_str()) + 1)));
+            mFont->SetScale((std::min)(1.5f, roomX / (mFont->GetStringWidth(cardg->card->data->name.c_str()) + 1)));
             mFont->DrawString(cardg->card->data->name.c_str(),SCREEN_WIDTH_F/2,20);
             mFont->SetColor(ARGB(255,255,255,255));
             mFont->SetScale(1.0f);
@@ -329,7 +329,7 @@ void CardDisplay::Render(bool norect)
                 widest = (std::max)(widest, mFont->GetStringWidth(it->c_str()));
             }
             //long texts are written smaller rather than over the edge
-            mFont->SetScale(std::min(1.0f, (std::min)(roomX / widest, roomY / ((txt.size() + 1) * mFont->GetHeight()))));
+            mFont->SetScale((std::min)(1.0f, (std::min)(roomX / widest, roomY / ((txt.size() + 1) * mFont->GetHeight()))));
             mFont->DrawString(details.c_str(),SCREEN_WIDTH_F/2,25);
             mFont->SetScale(1.0f);
         }

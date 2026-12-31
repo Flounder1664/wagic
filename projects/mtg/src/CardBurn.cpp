@@ -207,7 +207,7 @@ void CardBurn::Render()
             for (int col = 0; col < kCols; ++col)
             {
                 const int at = row * (kCols + 1) + col;
-                const float nearest = (std::min)(std::min(fabsf(mBurnAt[at] - mTime), fabsf(mBurnAt[at + 1] - mTime)),
+                const float nearest = (std::min)((std::min)(fabsf(mBurnAt[at] - mTime), fabsf(mBurnAt[at + 1] - mTime)),
                                                (std::min)(fabsf(mBurnAt[at + kCols + 1] - mTime), fabsf(mBurnAt[at + kCols + 2] - mTime)));
                 if (nearest > 0.06f)
                     continue;

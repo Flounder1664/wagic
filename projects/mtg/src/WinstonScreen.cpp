@@ -468,7 +468,7 @@ void WinstonScreen::press(JButton key)
         else if (mState == CHOOSING && (key == JGE_BTN_UP || key == JGE_BTN_DOWN))
         {
             mLine = (mLine + (key == JGE_BTN_DOWN ? 1 : lines - 1)) % lines;
-            mFirst = (std::max)(std::min(mFirst, mLine), mLine - MenuSheet::kRows + 1);
+            mFirst = (std::max)((std::min)(mFirst, mLine), mLine - MenuSheet::kRows + 1);
             MenuSound::play(MenuSound::MOVE);
         }
         else if (!mLink.isBroken() && (key == JGE_BTN_OK || (key == JGE_BTN_PRI && !again && canPay() && GameStateDraft::price())))

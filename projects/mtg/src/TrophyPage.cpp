@@ -348,7 +348,7 @@ void TrophyPage::renderText()
     string status, note;
     const bool bar = plate.next > 1;
     if (bar)
-        status = thousands(std::min(plate.have, plate.next)) + with(_(" of %s"), thousands(plate.next));
+        status = thousands((std::min)(plate.have, plate.next)) + with(_(" of %s"), thousands(plate.next));
     else if (!plate.metal)
         status = _("Not won yet");
     else if (*trophy.option)

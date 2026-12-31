@@ -160,7 +160,7 @@ void OtherMenuItem::Render()
   //onQuad->SetColor(ARGB(abs(alpha),255,255,255));
   mFont->SetScale(1.0f);
   //as wide as the button for a long label; a short one is not blown up to fill it
-  mFont->SetScale(std::min(50.0f / mFont->GetStringWidth(mText.c_str()), 50.0f / mFont->GetStringWidth("Trophy Room")));
+  mFont->SetScale((std::min)(50.0f / mFont->GetStringWidth(mText.c_str()), 50.0f / mFont->GetStringWidth("Trophy Room")));
   //JRenderer::GetInstance()->RenderQuad(onQuad, xPos, yPos+2, 0, mScale, mScale);
   //JRenderer::GetInstance()->FillRoundRect(xPos,yPos+2,mFont->GetStringWidth(mText.c_str()),mFont->GetHeight(),2,ARGB(abs(alpha),255,255,255));
   //the button is as wide as for a long label, whatever the label, which is written in its middle

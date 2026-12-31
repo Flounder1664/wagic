@@ -1229,9 +1229,9 @@ void BoosterOpening::drawLabel(const string& packName, MTGCard * card, float x, 
     WFont * font = resources->GetWFont(Fonts::MAIN_FONT);
     font->SetColor(SCREEN_COLOR(a, 255, 240, 190));
     font->SetScale(1);
-    font->SetScale(std::min(1.2f * scale, (width - 12) / (font->GetStringWidth(name.c_str()) + 1)));
+    font->SetScale((std::min)(1.2f * scale, (width - 12) / (font->GetStringWidth(name.c_str()) + 1)));
     font->DrawString(name, x, artTop + artHeight + 8 * scale, JGETEXT_CENTER);
-    font->SetScale(std::max(0.9f, scale));
+    font->SetScale((std::max)(0.9f, scale));
     font->SetColor(SCREEN_COLOR(a * 3 / 4, 255, 255, 255));
     font->DrawString(_(count), x, artTop + artHeight + 25 * scale, JGETEXT_CENTER);
     font->SetScale(1);
@@ -1443,7 +1443,7 @@ void BoosterOpening::renderBinder()
     WFont * font = WResourceManager::Instance()->GetWFont(Fonts::MAIN_FONT);
     const float middle = kSideX + 110 * enter, under = top + kBinderHeight + 5;
     font->SetScale(1);
-    font->SetScale(std::min(1.0f, 100 / (font->GetStringWidth(binder.name.c_str()) + 1)));
+    font->SetScale((std::min)(1.0f, 100 / (font->GetStringWidth(binder.name.c_str()) + 1)));
     font->SetColor(SCREEN_COLOR(255, 196, 186, 164));
     font->DrawString(binder.name, middle, under, JGETEXT_CENTER);
     const float pop = since < 0.3f ? 1 - since / 0.3f : 0;

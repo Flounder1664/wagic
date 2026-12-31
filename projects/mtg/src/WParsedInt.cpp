@@ -880,7 +880,51 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
     {
         intValue = (s == "olandw")?countManaProducedby(Constants::MTG_COLOR_WHITE, target, target->controller()->opponent()):(countManaProducedby(Constants::MTG_COLOR_ARTIFACT, target, target->controller()->opponent()) + countManaProducedby(Constants::MTG_COLOR_WASTE, target, target->controller()->opponent()));
     }
-    else if (s == "plandg" || s == "plandu")
+    else //the rest of this chain is in middleParse: one more branch here hits MSVC C1061 (blocks nested too deeply)
+        middleParse(s, spell, card, target);
+    if (intValue > 0)//dont divide by 0 the rest are valid.
+    {
+        if (halfup)
+        {
+            if (intValue % 2 == 1)
+                intValue++;
+            intValue = intValue / 2;
+        }
+        if (halfdown)
+            intValue = intValue / 2;
+
+        if (thirdup)
+        {
+            if (intValue % 3 > 0)
+                intValue = (intValue / 3) + 1;
+            else 
+                intValue = intValue / 3;
+        }
+        if (thirddown)
+            intValue = intValue / 3;
+    }
+    if (twice)
+        intValue = intValue * 2;
+    if (thrice)
+        intValue = intValue * 3;
+    if (fourtimes)
+        intValue = intValue * 4;
+    if (fivetimes)
+        intValue = intValue * 5;
+    if (intValue < 0)
+    {
+        //we remove "-" at the start and are parsing for real values.
+        //if we ended up with a value less than 0, then we return just 0
+        intValue = 0;
+    }
+
+    intValue *= multiplier;
+}
+
+//The second part of init()'s else-if chain (MSVC C1061 limits how deep one chain may go).
+void WParsedInt::middleParse(string s, Spell * spell, MTGCardInstance * card, MTGCardInstance * target)
+{
+    if (s == "plandg" || s == "plandu")
     {
         intValue = (s == "plandg")?countManaProducedby(Constants::MTG_COLOR_GREEN, target, target->controller()):countManaProducedby(Constants::MTG_COLOR_BLUE, target, target->controller());
     }
@@ -1234,43 +1278,6 @@ void WParsedInt::init(string s, Spell * spell, MTGCardInstance * card)
     {
         extendedParse(s, spell, card);
     }
-    if (intValue > 0)//dont divide by 0 the rest are valid.
-    {
-        if (halfup)
-        {
-            if (intValue % 2 == 1)
-                intValue++;
-            intValue = intValue / 2;
-        }
-        if (halfdown)
-            intValue = intValue / 2;
-
-        if (thirdup)
-        {
-            if (intValue % 3 > 0)
-                intValue = (intValue / 3) + 1;
-            else 
-                intValue = intValue / 3;
-        }
-        if (thirddown)
-            intValue = intValue / 3;
-    }
-    if (twice)
-        intValue = intValue * 2;
-    if (thrice)
-        intValue = intValue * 3;
-    if (fourtimes)
-        intValue = intValue * 4;
-    if (fivetimes)
-        intValue = intValue * 5;
-    if (intValue < 0)
-    {
-        //we remove "-" at the start and are parsing for real values.
-        //if we ended up with a value less than 0, then we return just 0
-        intValue = 0;
-    }
-
-    intValue *= multiplier;
 }
 
 void WParsedInt::extendedParse(string s, Spell * spell, MTGCardInstance * card)

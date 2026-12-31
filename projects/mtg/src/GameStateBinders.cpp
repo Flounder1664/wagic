@@ -236,7 +236,7 @@ GameStateBinders::Cover GameStateBinders::coverOf(int setId)
     const Look& look = lookOf(data);
     Cover cover;
     cover.sheet = string("binder_ui") + look.suffix + ".png";
-    const int * dye = look.dyes[(std::max(0, setId) * 11 + 3) % look.nbDyes]; //as on the shelf
+    const int * dye = look.dyes[((std::max)(0, setId) * 11 + 3) % look.nbDyes]; //as on the shelf
     for (int i = 0; i < 3; ++i)
     {
         cover.dye[i] = dye[i];

@@ -915,7 +915,7 @@ void Credits::Render()
             write(buf,240,39,1.38f,white(),JGETEXT_CENTER,350);
             divider(65);
             const float step = count >= kRows ? 15.f : 18.f;
-            const float top = 103 - (std::min(count,kRows)-1)*step/2;
+            const float top = 103 - ((std::min)(count,kRows)-1)*step/2;
             for (int i=mFirstLine; i<count && i<mFirstLine+kRows; ++i)
             {
                 float part = rolling ? countedPart(i) : 1;
