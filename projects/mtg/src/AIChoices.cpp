@@ -194,7 +194,7 @@ vector<MTGAbility*> AIPlayerBaka::findPayment(MTGCardInstance * target, ManaCost
         }
         Source& source = pay.sources[at];
         source.ways.push_back(way);
-        source.most = std::max(source.most, way->output->getConvertedCost());
+        source.most = (std::max)(source.most, way->output->getConvertedCost());
         for (int c = 1; c < Constants::MTG_COLOR_LAND; ++c)
             if (way->output->getCost(c) > 0)
                 source.colours |= 1 << c;
