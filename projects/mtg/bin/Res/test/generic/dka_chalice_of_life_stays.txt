@@ -1,0 +1,20 @@
+#Chalice of Life: {T}: gain 1 life, then transform if you have at least 10 more than your starting 20.
+#At 28 life the gain makes 29, only 9 up: it stays.
+[INIT]
+firstmain
+[PLAYER1]
+inplay:Chalice of Life
+life:28
+[PLAYER2]
+life:20
+[DO]
+Chalice of Life
+choice 0
+[ASSERT]
+firstmain
+[PLAYER1]
+inplay:Chalice of Life
+life:29
+[PLAYER2]
+life:20
+[END]

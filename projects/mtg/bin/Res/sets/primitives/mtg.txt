@@ -19723,12 +19723,16 @@ toughness=2
 [/card]
 [card]
 name=Chalice of Death
+backside=Chalice of Life
 auto={t}:target(player) life:-5
 text={T}: Target player loses 5 life.
 type=Artifact
 [/card]
 [card]
 name=Chalice of Life
+backside=Chalice of Death
+restriction=compare(isflipped)~equalto~0
+anyzone={0}:doubleside(backside)
 auto={t}:life:1 && if compare(lifetotalminusstartinglifeminusend)~morethan~9 then flip(Chalice of Death)
 text={T}: You gain 1 life. Then if you have at least 10 life more than your starting life total, transform Chalice of Life.
 mana={3}
