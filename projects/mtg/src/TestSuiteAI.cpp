@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <new>
 #include <typeinfo>
+#include <sstream>
 #include "GuiCombat.h"
 #include "GuiPlay.h"
 #include "Rules.h"
@@ -1742,24 +1743,43 @@ void TestSuite::pregameTests()
         }
     }
 
-    //Meta theme decks (Nov 2026): every line must resolve through the real deck
-    //loader. MTGDeck drops an unknown card name silently, so a typo or a card
-    //with no set printing shows up only as a short deck.
+    //Computer decks: every card line must resolve through the real deck loader. MTGDeck drops an
+    //unknown card name silently, so a typo, or a card whose name changed, shows up only as a short
+    //deck. The count a deck should have is summed from its own lines ("name (SET) * n", or one card).
     {
-        const char * metaDecks[] = { "ai/baka/deck165.txt", "ai/baka/deck166.txt" };
-        for (size_t i = 0; i < sizeof(metaDecks) / sizeof(metaDecks[0]); i++)
+        nbTests++;
+        Log("<h3>pregame/AIDecks</h3>");
+        int checked = 0;
+        for (int n = 1; n <= 300; n++)
         {
-            nbTests++;
-            sprintf(result, "<h3>pregame/MetaDeck %s</h3>", metaDecks[i]);
-            Log(result);
-            MTGDeck deck(metaDecks[i], MTGCollection());
-            if (deck.totalCards() != 60)
+            char path[64];
+            sprintf(path, "ai/baka/deck%i.txt", n);
+            string contents;
+            if (!JFileSystem::GetInstance()->readIntoString(path, contents))
+                continue;
+            int expected = 0;
+            std::istringstream lines(contents);
+            string line;
+            while (std::getline(lines, line))
             {
-                sprintf(result, "<span class=\"error\">%s loaded %i cards, expected 60</span><br />", metaDecks[i], deck.totalCards());
+                size_t start = line.find_first_not_of(" \t\r");
+                if (start == string::npos || line[start] == '#')
+                    continue;
+                size_t star = line.rfind('*');
+                int count = (star == string::npos) ? 0 : atoi(line.c_str() + star + 1);
+                expected += count > 0 ? count : 1;
+            }
+            checked++;
+            MTGDeck deck(path, MTGCollection());
+            if (deck.totalCards() != expected)
+            {
+                sprintf(result, "<span class=\"error\">%s loaded %i cards, its lines list %i</span><br />", path, deck.totalCards(), expected);
                 Log(result);
                 nbFailed++;
             }
         }
+        sprintf(result, "%i computer decks checked<br />", checked);
+        Log(result);
     }
 }
 
