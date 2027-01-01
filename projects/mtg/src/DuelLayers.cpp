@@ -18,6 +18,8 @@
 #include "WResourceManager.h"
 #include "GameApp.h"
 #include "GameOptions.h"
+#include "TargetChooser.h"
+#include "ExtraCost.h"
 #include <ctime>
 #include <cstring>
 #include "GuiStatic.h"
@@ -395,8 +397,15 @@ void DuelLayers::updatePassing(float dt, bool playerInput)
 bool DuelLayers::renderResponding()
 {
     Player * me = getRenderedPlayer();
-    if (observer->isInterrupting != me || me->isAI() || stack->askIfWishesToInterrupt || !stack->getLatest(NOT_RESOLVED)
-        || action->menuObject || observer->OpenedDisplay || combat->isOpen())
+    if (me->isAI() || stack->askIfWishesToInterrupt || action->menuObject || observer->OpenedDisplay || combat->isOpen())
+        return false;
+    const bool responding = observer->isInterrupting == me && stack->getLatest(NOT_RESOLVED);
+    //A target or a cost being chosen for one of my own cards, with nothing on the stack too: without this the
+    //only way out was the right mouse button, and nothing said so
+    TargetChooser * tc = observer->getCurrentTargetChooser();
+    const bool choosing = (observer->mExtraPayment && observer->mExtraPayment->source && observer->mExtraPayment->source->controller() == me)
+        || (tc && tc->source && tc->source->controller() == me);
+    if (!responding && !choosing)
         return false;
     const char * what = observer->mExtraPayment ? "Choose how to pay" : observer->getCurrentTargetChooser() ? "Choose a target" : "Choose your response";
     JRenderer::GetInstance()->FillRoundRect(120, 21, 228, 10, 6, SCREEN_COLOR(226, 16, 15, 18));
