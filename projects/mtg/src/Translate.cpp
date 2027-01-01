@@ -86,7 +86,9 @@ void Dictionary::read(string& contents, Letters letters, bool pagebreaks)
         const size_t next = end + 1;
         if (end > start && from[end - 1] == '\r') --end; //Handle DOS files
         const size_t middle = from.find('=', start);
-        if (middle + 1 < end) //(where the translation is empty, the English text is shown)
+        //(where the translation is empty, the English text is shown). No "=" at all: npos + 1 is 0, which made every
+        //line after the last "=" an entry, and an empty one gave an empty text the next line for its translation
+        if (middle != string::npos && middle + 1 < end)
         {
             mStarts.push_back(at);
             for (size_t i = start; i < end; ++i)

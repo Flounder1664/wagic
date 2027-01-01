@@ -19,6 +19,7 @@
 #include "GameStateShop.h"
 #include "MTGPack.h"
 #include "MTGDeck.h"
+#include "Translate.h"
 #ifdef QT_CONFIG
 #include <QThread>
 #endif
@@ -1780,6 +1781,25 @@ void TestSuite::pregameTests()
         }
         sprintf(result, "%i computer decks checked<br />", checked);
         Log(result);
+    }
+
+    //A language file's lines without "=" are no entries: an empty line or a comment read as one made an empty
+    //menu title show the comment that ends lang/en.txt
+    {
+        nbTests++;
+        Log("<h3>pregame/LangFileLines</h3>");
+        string english = "#LANG:English\r\n\r\n#this file is here only to allow people to choose english";
+        Dictionary plain;
+        plain.read(english);
+        string other = "Yes=Oui\n\nno sign here\n";
+        Dictionary french;
+        french.read(other);
+        const char * yes = french.find("Yes");
+        if (plain.find("") || french.find("") || french.find("no sign here") || !yes || string(yes) != "Oui")
+        {
+            Log("<span class=\"error\">a line without = became an entry, or Yes=Oui was lost</span><br />");
+            nbFailed++;
+        }
     }
 }
 
